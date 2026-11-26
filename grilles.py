@@ -5,7 +5,7 @@ ticks what the copy contains; every unticked criterion is a flagged mistake (eve
 exo_id '<grid>:<index>') and is recalled on the next exercise of the same type.
 Grids follow the official corrections: APIS S1 (TD4 Suites 2031, finals 2020-2029): theorem named, every sign justified,
 quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE; architecture S1-S3: see GRILLES_ARCHI;
-electronics S1-S3: see GRILLES_ELEC.
+electronics S1-S3: see GRILLES_ELEC; algorithmics S1-S3: see GRILLES_ALGO.
 """
 
 # key -> (title, [(criterion, points, mistake flagged when unticked)])
@@ -685,6 +685,190 @@ GRILLES_ELEC = {
 }
 GRILLES.update(GRILLES_ELEC)
 
+# Algorithmics (S1 to S3). No algo correction is transcribed in annales/md: sources are the official corrections and exam
+# rules cited by parcours/src/algo_*.py (annex of the Python subjects: only len, range, append, pop() and raise Exception;
+# Caml B1: no predefined function except failwith and invalid_arg; heap, BST, AVL and B-tree corrections of the P2, C3 and
+# B4 exams; hashing corrections of the C3 2016-2021; graph partiels P3 2017-2021; THLR TD corrections 2026).
+GRILLES_ALGO = {
+    'al_python': ("Fonction Python, règles de l'examen", [
+        ("Nom et paramètres exactement ceux de l'énoncé", 2, "signature changée"),
+        ("Seules les fonctions de l'annexe (`len`, `range`, `append`, `pop()`) : pas de tranche, pas de test `in`, "
+         "pas d'opérateur sur les listes", 5, "fonction hors annexe"),
+        ("Préconditions : `raise Exception(...)` quand l'énoncé le demande", 3, "exception oubliée"),
+        ("Boucle juste : bornes de `range`, `while` arrêté dès que c'est trouvé", 4, "borne de boucle fausse"),
+        ("`return` dans tous les cas (pas de `None` oublié)", 2, "retour oublié"),
+        ("Cas limites essayés à la main : liste vide, un élément, élément en tête et en fin", 3, "cas limite non testé"),
+        ("Indentation et noms lisibles", 1, "code illisible"),
+    ]),
+    'al_trace': ("Exécuter un programme à la main", [
+        ("Tableau des variables à chaque tour de boucle", 8, "trace sans tableau"),
+        ("Valeurs de `range` justes (borne de fin exclue)", 4, "borne de `range` incluse"),
+        ("Sortie exacte, au caractère près", 4, "sortie inexacte"),
+        ("Nombre de tours ou complexité justifiés", 4, "complexité non justifiée"),
+    ]),
+    'al_dicho': ("Recherche dichotomique", [
+        ("Milieu $m=(g+d)//2$", 4, "milieu mal calculé"),
+        ("Bornes mises à jour comme dans la version du cours", 5, "mise à jour des bornes fausse"),
+        ("Condition d'arrêt écrite", 4, "boucle sans fin"),
+        ("Comparaisons comptées sur l'arbre de décision", 4, "comparaisons mal comptées"),
+        ("Cas de l'élément absent traité", 3, "élément absent non traité"),
+    ]),
+    'al_tri': ("Tris", [
+        ("Invariant de boucle énoncé", 5, "invariant absent"),
+        ("Bornes des deux boucles justes", 5, "borne de boucle fausse"),
+        ("Tri en place ou nouvelle liste, comme l'énoncé le demande", 4, "liste modifiée au lieu d'une copie"),
+        ("Trace sur l'exemple de l'énoncé", 4, "trace absente"),
+        ("Complexité donnée", 2, "complexité oubliée"),
+    ]),
+    'al_taa_sig': ("Types abstraits : signature et axiomes", [
+        ("Profils : chaque opération avec domaine et codomaine", 5, "profil faux"),
+        ("Hiérarchie : type défini et types utilisés", 3, "hiérarchie oubliée"),
+        ("Opérations classées : internes et observateurs", 3, "opération mal classée"),
+        ("Complétude : chaque observateur appliqué à chaque opération interne", 5, "axiome manquant"),
+        ("Préconditions écrites avec « est-défini »", 4, "précondition oubliée"),
+    ]),
+    'al_taa_eval': ("Types abstraits : évaluer un terme", [
+        ("Un axiome par ligne, nommé", 8, "axiome non nommé"),
+        ("Terme réécrit en entier à chaque étape", 4, "étape sautée"),
+        ("Précondition vérifiée, sinon « indéfini »", 4, "précondition violée non vue"),
+        ("Résultat dans la forme du cours ($\\langle a, b\\rangle$, empiler imbriqués)", 4, "forme du résultat fausse"),
+    ]),
+    'al_caml': ("Fonction Caml", [
+        ("Type de la fonction écrit (`val f : int -> int`)", 3, "type faux"),
+        ("Aucune fonction prédéfinie sauf `failwith` et `invalid_arg`", 4, "fonction prédéfinie utilisée"),
+        ("Cas d'arrêt avant l'appel récursif", 4, "cas d'arrêt manquant"),
+        ("Filtrage exhaustif (`[]` et `e :: l`)", 3, "filtrage non exhaustif"),
+        ("Erreurs : `invalid_arg` si un paramètre est invalide, `failwith` sinon, message de l'énoncé", 3, "mauvaise exception"),
+        ("Fonction chapeau ou accumulateur pour éviter un calcul répété", 2, "calcul répété"),
+        ("Exemple rejoué : réponse du toplevel", 1, "exemple non rejoué"),
+    ]),
+    'al_arbre_mesures': ("Arbres : mesures et parcours", [
+        ("Définitions du cours : hauteur de la racine $=0$, LCE, LCI, PMI $=$ LCI / nombre de nœuds internes", 6,
+         "définition du cours fausse"),
+        ("Chaque nœud compté une fois (tableau)", 4, "nœud compté deux fois"),
+        ("Parcours : ordre annoncé (préfixe, infixe, suffixe, largeur), liste complète", 5, "ordre de parcours faux"),
+        ("Numérotation hiérarchique : fils $2n$ et $2n+1$", 3, "numéro hiérarchique faux"),
+        ("Vérification par une relation (taille $=$ internes $+$ feuilles)", 2, "mesure non vérifiée"),
+    ]),
+    'al_arbre_code': ("Fonction récursive sur un arbre", [
+        ("Arbre vide (`None`) traité d'abord", 4, "arbre vide oublié"),
+        ("Appels sur `left` et `right` (ou sur chaque fils), résultats combinés", 5, "sous-arbre oublié"),
+        ("Largeur : file, seuls les fils non vides enfilés", 3, "file mal gérée"),
+        ("Règles de l'annexe respectées", 3, "fonction hors annexe"),
+        ("Retour dans tous les cas", 2, "retour oublié"),
+        ("Testé sur la figure de l'énoncé", 3, "code non testé sur la figure"),
+    ]),
+    'al_general': ("Arbres généraux", [
+        ("Premier fils - frère droit : fils vers la gauche, frère vers la droite", 6, "fils et frère inversés"),
+        ("N-uplets : (clé, liste des fils)", 4, "n-uplet mal formé"),
+        ("Forme linéaire parenthésée complète", 4, "parenthèse oubliée"),
+        ("Mesures : arité moyenne, hauteur", 4, "mesure fausse"),
+        ("Vérifié sur la figure", 2, "conversion non vérifiée"),
+    ]),
+    'al_tas': ("Tas", [
+        ("Arbre parfait dans un vecteur : fils en $2i$ et $2i+1$, père en $i//2$", 5, "indices du tas faux"),
+        ("Ajout : en dernière place puis remontée", 5, "remontée oubliée"),
+        ("Suppression : dernier à la racine puis descente vers le plus petit fils", 5, "descente vers le mauvais fils"),
+        ("Vecteur écrit après chaque opération", 3, "étape non écrite"),
+        ("Taille mise à jour", 2, "taille oubliée"),
+    ]),
+    'al_abr': ("Arbres binaires de recherche", [
+        ("Propriété d'ABR vérifiée", 4, "propriété d'ABR non vérifiée"),
+        ("Ajout en feuille : comparaison à chaque nœud de la descente", 4, "descente fausse"),
+        ("Suppression : feuille, un fils, deux fils remplacé selon la convention du cours", 5, "remplaçant faux"),
+        ("Ajout en racine : coupure en deux sous-arbres", 3, "coupure fausse"),
+        ("Arbre redessiné après chaque opération", 4, "étape non dessinée"),
+    ]),
+    'al_avl': ("AVL", [
+        ("Déséquilibres recalculés de la feuille vers la racine", 5, "déséquilibre non recalculé"),
+        ("Premier nœud à $\\pm2$ identifié", 4, "mauvais nœud rééquilibré"),
+        ("Rotation nommée (rd, rg, rgd, rdg), simple ou double selon le fils", 6, "simple et double rotation confondues"),
+        ("Arbre et déséquilibres après chaque rotation", 3, "étape non dessinée"),
+        ("Suppression : vérification poursuivie jusqu'à la racine", 2, "remontée arrêtée trop tôt"),
+    ]),
+    'al_barbre': ("B-arbres", [
+        ("Nombre de clés par nœud selon le degré du cours", 5, "nombre de clés hors limites"),
+        ("Insertion : éclatement des nœuds pleins à la descente", 5, "éclatement oublié"),
+        ("Suppression : rotation si le frère est riche, sinon fusion, à la descente", 5, "rotation et fusion confondues"),
+        ("Arbre redessiné après chaque opération", 3, "étape non dessinée"),
+        ("Clés triées dans chaque nœud", 2, "nœud non trié"),
+    ]),
+    'al_graphe_base': ("Graphes : degrés et représentations", [
+        ("Degré : somme d'une ligne (et d'une colonne si le graphe est orienté)", 5, "degré faux"),
+        ("$\\sum$ des degrés $=2|A|$ vérifié", 4, "somme des degrés non vérifiée"),
+        ("$M^k[i][j]$ = nombre de chemins de longueur $k$", 5, "puissance de matrice mal lue"),
+        ("Listes d'adjacence triées, taille $n+m$", 4, "liste d'adjacence fausse"),
+        ("Orienté ou non orienté précisé", 2, "orientation oubliée"),
+    ]),
+    'al_graphe_parcours': ("Parcours de graphes", [
+        ("Sommets pris dans l'ordre croissant en cas d'égalité", 4, "ordre des voisins faux"),
+        ("Structure : file en largeur, pile ou récursion en profondeur", 4, "file et pile confondues"),
+        ("Sommet marqué dès sa découverte", 4, "sommet visité deux fois"),
+        ("Ordre, distances, préfixe et suffixe écrits", 4, "ordre de parcours faux"),
+        ("Forêt couvrante et types d'arcs (couvrant, retour, avant, croisé)", 4, "type d'arc faux"),
+    ]),
+    'al_connexite': ("Connexité", [
+        ("Composantes par parcours ou par trouver-réunir", 5, "composante oubliée"),
+        ("Vecteur des pères : on réunit les racines, pas les sommets", 5, "réunion des sommets au lieu des racines"),
+        ("Warshall : $k$ dans la boucle extérieure", 5, "ordre des boucles de Warshall faux"),
+        ("Vecteur final et nombre de composantes", 5, "vecteur final faux"),
+    ]),
+    'al_hachage': ("Hachage", [
+        ("$h(x)$ calculé pour chaque clé, en tableau", 4, "valeur de hachage fausse"),
+        ("Collision repérée", 3, "collision non vue"),
+        ("Méthode appliquée : chaînage, pas $d$ en linéaire, $h_2$ en double, coalescent depuis le bas", 6, "résolution de collision fausse"),
+        ("Table écrite après chaque insertion", 3, "étape non écrite"),
+        ("Facteur de charge $\\alpha=\\frac{n}{m}$ et coût moyen", 2, "coût moyen faux"),
+        ("Table finale vérifiée valide", 2, "table non vérifiée"),
+    ]),
+    'al_mots': ("Mots et langages", [
+        ("Définitions citées ($|u|$, $|u|_a$, préfixe, facteur)", 5, "définition fausse"),
+        ("$\\varepsilon$ compté (préfixe et facteur de tout mot)", 4, "$\\varepsilon$ oublié"),
+        ("Distance d'édition : tableau complet", 5, "tableau d'édition incomplet"),
+        ("Ensemble énuméré en entier ou écrit en compréhension", 4, "élément oublié"),
+        ("Vérification", 2, "résultat non vérifié"),
+    ]),
+    'al_regex': ("Expressions rationnelles", [
+        ("Langage décrit en français", 4, "langage non décrit"),
+        ("Mot testé par un découpage écrit", 5, "découpage non écrit"),
+        ("Cas limites : $\\varepsilon$, une seule lettre", 5, "cas limite oublié"),
+        ("Contre-exemple pour montrer que deux expressions diffèrent", 4, "contre-exemple absent"),
+        ("Priorités : étoile, puis concaténation, puis $+$", 2, "priorité des opérateurs fausse"),
+    ]),
+    'al_automate': ("Automates", [
+        ("États, initial, finals et transitions listés", 4, "état initial ou final oublié"),
+        ("Lecture d'un mot : chemin d'états écrit", 4, "chemin non écrit"),
+        ("DFA complet : état puits ajouté", 4, "état puits oublié"),
+        ("Complément : finals échangés sur un DFA complet seulement", 4, "complément d'un automate non complet"),
+        ("États accessibles et co-accessibles", 2, "état inutile gardé"),
+        ("Vérifié sur un mot accepté et un mot refusé", 2, "automate non vérifié"),
+    ]),
+    'al_construction': ("Algorithmes sur les automates", [
+        ("Algorithme nommé (Thompson, retour arrière, sous-ensembles, Moore, BMC)", 3, "algorithme non nommé"),
+        ("Chaque étape en tableau (clôtures, sous-ensembles, classes)", 7, "étape sautée"),
+        ("État initial et états finals recalculés", 4, "état final faux"),
+        ("États inaccessibles non créés", 3, "état inaccessible créé"),
+        ("Résultat vérifié sur un mot", 3, "résultat non vérifié"),
+    ]),
+    'al_etoile': ("Lemme de l'étoile", [
+        ("Lemme énoncé avec ses quantificateurs ($\\exists N,\\ \\forall w,\\ \\exists x,y,z,\\ \\forall k$)", 6,
+         "quantificateurs du lemme faux"),
+        ("Mot choisi en fonction de $N$", 4, "mot indépendant de $N$"),
+        ("Tous les découpages traités", 5, "découpage oublié"),
+        ("$xy^kz$ hors du langage pour un $k$", 3, "$k$ non exhibé"),
+        ("Conclusion : langage non rationnel", 2, "conclusion absente"),
+    ]),
+    'al_probleme': ("Sujet d'algorithmique", [
+        ("Signature et structure de l'énoncé respectées", 3, "signature changée"),
+        ("Règles de l'examen respectées (annexe)", 4, "règle de l'examen violée"),
+        ("Méthode du cours nommée", 3, "méthode non nommée"),
+        ("Étapes posées (traces, tableaux, arbres redessinés)", 5, "étape sautée"),
+        ("Cas limites traités", 3, "cas limite oublié"),
+        ("Vérifié sur l'exemple de l'énoncé", 2, "exemple non vérifié"),
+    ]),
+}
+GRILLES.update(GRILLES_ALGO)
+
 # (subject, level) -> grid; exercise ids override (definitions inside method levels, exam exercises)
 NIVEAUX = {
     ('maths-s1-apis-suites', 1): 'ag', ('maths-s1-apis-suites', 2): 'variation', ('maths-s1-apis-suites', 3): 'bornee',
@@ -740,6 +924,33 @@ NIVEAUX |= {
     **_niveaux('electronique-s3-transistors', 'el_kirchhoff', 'el_bipolaire', 'el_bipolaire', 'el_bipolaire', 'el_bipolaire',
                'el_bipolaire', 'el_bipolaire', 'el_commutation', 'el_petits_signaux', 'el_petits_signaux', 'el_petits_signaux',
                'el_cmos', 'el_cmos', 'el_cmos', 'el_probleme', 'el_probleme', 'el_cmos', 'el_probleme'),
+    **_niveaux('algo-s1-taa', 'al_taa_sig', 'al_taa_sig', 'al_taa_sig', 'al_taa_eval', 'al_taa_eval', 'al_taa_eval',
+               'al_taa_eval', 'al_taa_eval', 'al_taa_sig', 'al_taa_eval', 'al_taa_sig', 'al_probleme', 'al_dicho',
+               'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s1-caml', 'al_caml', 'al_caml', 'al_caml', 'al_caml', 'al_caml', 'al_caml', 'al_caml', 'al_caml',
+               'al_caml', 'al_caml', 'al_caml', 'al_caml', 'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s1-python', 'al_python', 'al_python', 'al_python', 'al_python', 'al_python', 'al_python', 'al_python',
+               'al_dicho', 'al_python', 'al_python', 'al_python', 'al_tri', 'al_probleme', 'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s2-matrices', 'al_python', 'al_python', 'al_python', 'al_python', 'al_python', 'al_python', 'al_python',
+               'al_python', 'al_python', 'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s2-abg', 'al_arbre_code', 'al_arbre_mesures', 'al_arbre_mesures', 'al_arbre_mesures', 'al_arbre_mesures',
+               'al_arbre_mesures', 'al_arbre_code', 'al_arbre_code', 'al_arbre_code', 'al_arbre_code', 'al_arbre_code',
+               'al_arbre_code', 'al_general', 'al_probleme', 'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s2-recherche', 'al_tas', 'al_tas', 'al_tas', 'al_abr', 'al_abr', 'al_abr', 'al_abr', 'al_abr', 'al_abr',
+               'al_avl', 'al_avl', 'al_avl', 'al_probleme', 'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s3-arbres', 'al_arbre_mesures', 'al_abr', 'al_general', 'al_general', 'al_arbre_mesures',
+               'al_arbre_code', 'al_barbre', 'al_barbre', 'al_barbre', 'al_barbre', 'al_barbre', 'al_barbre', 'al_probleme',
+               'al_probleme'),
+    **_niveaux('algo-s3-graphes', 'al_trace', 'al_graphe_parcours', 'al_graphe_base', 'al_graphe_base', 'al_graphe_base',
+               'al_graphe_parcours', 'al_graphe_parcours', 'al_graphe_parcours', 'al_connexite', 'al_connexite', 'al_python',
+               'al_python', 'al_probleme', 'al_probleme'),
+    **_niveaux('algo-s3-hachage', 'al_trace', 'al_trace', 'al_hachage', 'al_hachage', 'al_hachage', 'al_hachage',
+               'al_hachage', 'al_hachage', 'al_hachage', 'al_hachage', 'al_hachage', 'al_hachage', 'al_hachage', 'al_hachage',
+               'al_hachage'),
+    **_niveaux('algo-s3-thlr', 'al_mots', 'al_mots', 'al_mots', 'al_mots', 'al_mots', 'al_mots', 'al_regex', 'al_regex',
+               'al_regex', 'al_automate', 'al_automate', 'al_automate', 'al_construction', 'al_construction', 'al_automate',
+               'al_construction', 'al_construction', 'al_etoile', 'al_construction', 'al_automate', 'al_probleme',
+               'al_probleme'),
 }
 
 EXOS = {
