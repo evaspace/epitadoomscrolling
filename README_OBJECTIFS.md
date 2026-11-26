@@ -387,7 +387,7 @@ Fait : matière `bases` (« Bases maths »), 10 chapitres, 21 niveaux, 88 exerci
 - « Le but c'est que la correction soit simple, et type d'un élève qui aura obligatoirement 20 sans être superficielle. Surtout pour les suites de S1 en maths, ensuite le reste des maths, puis les autres matières. »
 
 Fait (suites S1) : chaque exercice du parcours « Suites numériques » a sa copie 20/20 (`COPIES` à la fin de `parcours/src/apis_suites.py`, 87 exercices + les 6 exercices d'annales qui les assemblent). Une étape par ligne, chaque signe ou inégalité justifié, théorème nommé, phrase de conclusion, résultat encadré. L'ordre suit le squelette du type (`squelettes.py`), lui-même tiré des corrigés officiels. Affichée dépliée sous la correction, « Copie 20/20 de cet exercice » (propriétaire seulement, comme le reste de la beta). Une variante (autres nombres) n'a pas de copie.
-Fait (2026-11-26) : « Primitives et intégrales » a aussi sa copie 20/20 pour chaque exercice (`COPIES` de `parcours/src/apis_integrales.py`).
+Fait (2026-11-26) : « Primitives et intégrales » et « Équations différentielles » ont aussi leur copie 20/20 pour chaque exercice (`COPIES` de `parcours/src/apis_integrales.py`).
 Reste : les autres parcours de maths, puis les autres matières.
 
 ### Retour du 2026-11-25 : signaler un exercice

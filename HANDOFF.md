@@ -11,10 +11,11 @@ Extend the « copie 20/20 » method mode (teacher grids out of 20, ticked after 
 ## Current state
 - Tests: grilles + levels + squelettes = 54 passed. Full suite: 172 passed, 5 failed in `tests/test_md_to_cards.py` (FileNotFoundError `/w/EPITA_Moodle_Notes_MD/...`), same before this work (folder absent in the worktree).
 - Browser check done (2026-11-26): all 139 grids (criteria, mistake texts, titles) rendered with the page KaTeX: 0 error, no raw `$` or backtick. README has a screenshot (`docs/grille-copie-physique.png`, commit 9b156c5).
-- Per-exercise model copies (`COPIES` in `parcours/src/*.py`) exist only for `apis_suites`: elsewhere the grid shows, the full copy does not.
+- Per-exercise copies (`COPIES`) complete for `apis_suites`, `apis_integrales` (230b331), `apis_edo`. Checks used (scratchpad, not in repo): boxed values vs sympy `ans` (parse_latex + antlr4 4.11), ODE solutions substituted back; KaTeX batch render in the browser. `x5` (integrales) now includes the `sin x` primitive (p9).
+- Grid mismatch to fix: integrales level 1 (derivatives) uses `ma_primitive` (asks interval and derivative check); needs a derivative grid.
 
 ## Next steps
-1. Write `COPIES` for more paths, starting with levels that have official corrections (`parcours/baremes.json`, `annales/md`).
+1. Write `COPIES` for the next maths paths (obm, dp, apef_*, ev, alm, maths_s3_*), then other subjects, starting with levels that have official corrections (`parcours/baremes.json`, `annales/md`).
 2. Ask the user before pushing and before deploying (`tools/deploy.sh`).
 3. Weak sources to tighten when corrections get transcribed: algo (none in annales/md), archi and élec (one S2 2020 correction each), THLR, diodes, prog-s1-c-debut (no EPITA material).
 
