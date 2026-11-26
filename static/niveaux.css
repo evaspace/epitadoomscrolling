@@ -544,3 +544,4 @@ a.bt-card:hover, a.bt-card:focus-visible { transform: translateY(-2px); backgrou
 .lv-btn.primary.lv-dwell { background-image: linear-gradient(var(--success-color), var(--success-color)); }
 @keyframes lv-dwell { to { background-size: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { .lv-dwell { animation: none; background-size: 100% 100%; } }
+#pari-row .lv-btn[aria-pressed="true"] { background: var(--text-color); color: var(--on-ink); }
