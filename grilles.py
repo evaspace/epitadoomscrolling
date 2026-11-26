@@ -6,7 +6,7 @@ exo_id '<grid>:<index>') and is recalled on the next exercise of the same type.
 Grids follow the official corrections: APIS S1 (TD4 Suites 2031, finals 2020-2029): theorem named, every sign justified,
 quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE; architecture S1-S3: see GRILLES_ARCHI;
 electronics S1-S3: see GRILLES_ELEC; algorithmics S1-S3: see GRILLES_ALGO;
-C programming: see GRILLES_PROG.
+C programming: see GRILLES_PROG; other maths paths: see GRILLES_MATHS.
 """
 
 # key -> (title, [(criterion, points, mistake flagged when unticked)])
@@ -902,6 +902,198 @@ GRILLES_PROG = {
 }
 GRILLES.update(GRILLES_PROG)
 
+# Other maths paths (S1 to S3). Sources: the official corrections of annales/md tagged with these paths (ALM 91 exercises,
+# EV 71, OBM 52, APEF fonctions 50, DP 48, APEF polynômes 38, intégrales 20, EDO 18): S0 then a particular solution then
+# S written as a set, subspace by 0 and closure under alpha u + v, IPP with u and v' announced, Bayes written in full,
+# multiplicity by successive derivatives, TVI on an auxiliary function, DL truncated at the stated order. S3 (ASN, PSE,
+# AL): the Moodle TD corrections and B5 exams cited by parcours/src/maths_s3_*.py. bases-copie has no grid: one-tap reflexes.
+GRILLES_MATHS = {
+    'ma_logique': ("Logique et raisonnements", [
+        ("Table de vérité complète ($2^n$ lignes)", 4, "ligne manquante"),
+        ("Implication fausse seulement quand vrai implique faux", 4, "implication mal évaluée"),
+        ("Négations : $\\lnot(P\\land Q)=\\lnot P\\lor\\lnot Q$, $\\lnot(P\\Rightarrow Q)=P\\land\\lnot Q$", 5, "négation fausse"),
+        ("Contraposée ou absurde annoncée, hypothèse écrite", 4, "raisonnement non annoncé"),
+        ("Conclusion", 3, "conclusion absente"),
+    ]),
+    'ma_quantif': ("Quantificateurs", [
+        ("Chaque variable avec son ensemble", 5, "variable non quantifiée"),
+        ("Ordre des quantificateurs respecté", 5, "ordre des quantificateurs"),
+        ("Négation : $\\forall$ et $\\exists$ échangés, domaines gardés, seul le prédicat nié", 6, "domaine nié"),
+        ("Vrai ou faux justifié (preuve ou contre-exemple chiffré)", 4, "valeur de vérité non justifiée"),
+    ]),
+    'ma_recurrence': ("Récurrence", [
+        ("$P(n)$ écrite en entier", 4, "$P(n)$ non écrite"),
+        ("Initialisation vérifiée", 4, "initialisation oubliée"),
+        ("Hérédité : « soit $n$ tel que $P(n)$ », pas « pour tout $n$ »", 6, "« pour tout $n$ » supposé dans l'hérédité"),
+        ("Hypothèse de récurrence utilisée et citée", 3, "hypothèse non citée"),
+        ("Conclusion de la récurrence", 3, "récurrence non conclue"),
+    ]),
+    'ma_ensembles': ("Ensembles et images", [
+        ("Double inclusion : « soit $x\\in A$, montrons $x\\in B$ », dans les deux sens", 8, "une inclusion oubliée"),
+        ("Définitions écrites : $f(A)=\\{f(x)\\mid x\\in A\\}$, $f^{-1}(B)=\\{x\\mid f(x)\\in B\\}$", 5, "image réciproque mal définie"),
+        ("Chaque appartenance justifiée", 4, "appartenance non justifiée"),
+        ("Conclusion : égalité ou inclusion stricte avec contre-exemple", 3, "conclusion absente"),
+    ]),
+    'ma_applications': ("Injection, surjection, bijection", [
+        ("Injective : $f(x)=f(y)\\Rightarrow x=y$ ; sinon contre-exemple chiffré ($f(1)=f(2)$, $1\\neq2$)", 6, "injectivité non prouvée"),
+        ("Surjective : pour tout $y$, un $x$ exhibé et vérifié", 6, "antécédent non exhibé"),
+        ("Bijective : les deux, ou réciproque calculée", 4, "bijection non prouvée"),
+        ("Ensembles de départ et d'arrivée précisés", 4, "ensemble d'arrivée oublié"),
+    ]),
+    'ma_relations': ("Relations binaires", [
+        ("Chaque propriété traitée à part (réflexive, symétrique, antisymétrique, transitive)", 8, "propriété oubliée"),
+        ("Contre-exemple pour chaque propriété fausse", 5, "contre-exemple absent"),
+        ("Conclusion : équivalence (classes) ou ordre", 4, "conclusion absente"),
+        ("Quantificateurs écrits", 3, "variable non quantifiée"),
+    ]),
+    'ma_denombrement': ("Dénombrement", [
+        ("Ensemble des issues décrit", 4, "issues non décrites"),
+        ("Modèle justifié par l'ordre et la répétition (p-liste, arrangement, combinaison)", 6, "mauvais modèle de dénombrement"),
+        ("Principe multiplicatif ou additif cité, cas disjoints", 4, "cas comptés deux fois"),
+        ("« Au moins » par le complémentaire", 3, "complémentaire non utilisé"),
+        ("Résultat simplifié", 3, "résultat non simplifié"),
+    ]),
+    'ma_proba': ("Probabilités", [
+        ("Événements nommés par des lettres", 3, "événements non nommés"),
+        ("Équiprobabilité justifiée avant $\\frac{\\mathrm{card}\\,A}{\\mathrm{card}\\,\\Omega}$", 3, "équiprobabilité non justifiée"),
+        ("Formule nommée et écrite en entier : probabilités totales sur un système complet, Bayes", 6, "formule non nommée"),
+        ("Arbre ou tableau", 3, "arbre absent"),
+        ("Indépendance prouvée par $P(A\\cap B)=P(A)P(B)$", 3, "indépendance supposée"),
+        ("Résultat entre 0 et 1, en fraction ou en pourcentage", 2, "probabilité hors de $[0,1]$"),
+    ]),
+    'ma_va': ("Variables aléatoires", [
+        ("$X(\\Omega)$ donné", 3, "valeurs de $X$ oubliées"),
+        ("Loi : somme des probabilités $=1$ vérifiée", 4, "loi non vérifiée"),
+        ("$E(X)=\\sum x\\,P(X=x)$, $V(X)=E(X^2)-E(X)^2$", 5, "König-Huygens faux"),
+        ("$E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$", 3, "$V(aX+b)$ faux"),
+        ("Loi nommée avec ses paramètres, justifiée (épreuves indépendantes et identiques)", 5, "loi binomiale non justifiée"),
+    ]),
+    'ma_primitive': ("Primitives", [
+        ("Forme reconnue et annoncée ($u'u^n$, $\\frac{u'}{u}$, $u'e^u$…)", 6, "forme non annoncée"),
+        ("Constante multiplicative ajustée", 4, "constante oubliée"),
+        ("Intervalle précisé ($\\ln|u|$)", 3, "intervalle oublié"),
+        ("Vérification en dérivant", 5, "primitive non vérifiée"),
+        ("Constante ou crochets écrits", 2, "crochets oubliés"),
+    ]),
+    'ma_ipp': ("Intégration par parties", [
+        ("$u$ et $v'$ annoncés", 5, "$u$ et $v'$ non annoncés"),
+        ("Formule $[uv]-\\int u'v$ écrite", 5, "formule de l'IPP fausse"),
+        ("Crochet évalué aux bornes", 4, "crochet non évalué"),
+        ("Choix justifié ($\\ln$ ou le polynôme dérivé)", 3, "mauvais choix de $u$"),
+        ("Résultat simplifié", 3, "résultat non simplifié"),
+    ]),
+    'ma_changement': ("Changement de variable", [
+        ("$u=\\dots$ et $du$ écrits", 5, "$du$ oublié"),
+        ("Bornes changées", 5, "bornes non changées"),
+        ("$dx$ exprimé en fonction de $du$", 4, "$dx$ non remplacé"),
+        ("Intégrale en $u$ calculée", 4, "intégrale en $u$ fausse"),
+        ("Résultat simplifié", 2, "résultat non simplifié"),
+    ]),
+    'ma_edo1': ("Équations différentielles du premier ordre", [
+        ("Forme $ay'+by=c$, $a$ ne s'annule pas sur l'intervalle", 3, "intervalle non précisé"),
+        ("$S_0=\\{x\\mapsto ke^{-B(x)}\\}$ avec $B$ primitive de $\\frac{b}{a}$", 5, "solution homogène fausse"),
+        ("Solution particulière : constante, forme du second membre ou variation de la constante", 5, "solution particulière fausse"),
+        ("$S=\\{y_p+y_0\\}$ écrit comme un ensemble, $k\\in\\mathbb R$", 4, "ensemble des solutions non écrit"),
+        ("Condition initiale : $k$ calculé", 3, "condition initiale oubliée"),
+    ]),
+    'ma_edo2': ("Équations différentielles du second ordre", [
+        ("Équation caractéristique et $\\Delta$", 4, "équation caractéristique fausse"),
+        ("Forme selon le cas : deux racines réelles, racine double, racines complexes", 5, "mauvaise forme de solution"),
+        ("Solution particulière cherchée sous la forme du second membre", 5, "solution particulière fausse"),
+        ("$S$ écrit avec $(k_1,k_2)\\in\\mathbb R^2$", 3, "constantes non quantifiées"),
+        ("Conditions initiales : deux équations résolues", 3, "condition initiale oubliée"),
+    ]),
+    'ma_polynomes': ("Polynômes", [
+        ("Degré et coefficient dominant", 3, "degré faux"),
+        ("Division posée, reste de degré plus petit que le diviseur", 5, "reste de degré trop grand"),
+        ("Multiplicité : $P(a)=P'(a)=\\dots=0$ et $P^{(k)}(a)\\neq0$", 5, "multiplicité non prouvée"),
+        ("Reste sans division : $R$ de degré $<\\deg B$, valeurs aux racines de $B$", 4, "reste mal cherché"),
+        ("Factorisation dans $\\mathbb R[X]$ : facteurs de degré 2 avec $\\Delta < 0$", 3, "factorisation incomplète"),
+    ]),
+    'ma_elements_simples': ("Éléments simples", [
+        ("Partie entière quand $\\deg P\\geqslant\\deg Q$", 4, "partie entière oubliée"),
+        ("Forme de la décomposition : un terme par pôle et par multiplicité", 6, "terme de la décomposition oublié"),
+        ("Coefficients : multiplier par $(X-a)^m$ puis évaluer en $a$", 6, "coefficient faux"),
+        ("Vérification en une valeur", 4, "décomposition non vérifiée"),
+    ]),
+    'ma_tvi': ("Continuité et valeurs intermédiaires", [
+        ("Fonction auxiliaire définie, continuité justifiée", 6, "continuité non justifiée"),
+        ("$\\varphi(a)\\varphi(b)\\leqslant0$ calculé", 5, "signe non calculé"),
+        ("TVI nommé avec ses hypothèses (continue sur $[a,b]$)", 5, "théorème non nommé"),
+        ("Conclusion : $\\exists c\\in[a,b]$", 4, "conclusion absente"),
+    ]),
+    'ma_dl': ("Développements limités", [
+        ("Ordre visé annoncé", 3, "ordre non annoncé"),
+        ("DL usuels cités avec leur $o(x^n)$", 4, "$o(x^n)$ oublié"),
+        ("Produit et composée tronqués au bon ordre ; $u\\to0$ vérifié avant de composer", 5, "composée sans $u\\to0$"),
+        ("Termes regroupés par puissance", 3, "termes non regroupés"),
+        ("Limite ou équivalent par le premier terme non nul", 3, "premier terme non nul mal pris"),
+        ("Résultat encadré", 2, "résultat non encadré"),
+    ]),
+    'ma_ev': ("Espaces vectoriels", [
+        ("Sous-espace : $0_E\\in F$ et $\\alpha u+v\\in F$ pour tous $u,v\\in F$, $\\alpha\\in\\mathbb R$", 6, "stabilité non prouvée"),
+        ("Pas un sous-espace : contre-exemple chiffré", 3, "contre-exemple absent"),
+        ("Famille libre : définition avec quantificateurs, puis système résolu", 4, "liberté non prouvée"),
+        ("Base : libre et génératrice, ou libre avec le bon nombre de vecteurs", 3, "base non justifiée"),
+        ("Somme directe : $F\\cap G=\\{0\\}$ et dimensions", 2, "intersection non calculée"),
+        ("Coordonnées vérifiées", 2, "coordonnées non vérifiées"),
+    ]),
+    'ma_al': ("Applications linéaires et matrices", [
+        ("Linéarité : $f(\\alpha u+v)=\\alpha f(u)+f(v)$", 4, "linéarité non prouvée"),
+        ("Noyau : système résolu, base donnée", 4, "noyau faux"),
+        ("Image : engendrée par les images d'une base, rang", 3, "image fausse"),
+        ("Théorème du rang cité", 3, "théorème du rang non cité"),
+        ("Matrice : colonnes = coordonnées des images dans la base d'arrivée", 4, "colonnes de la matrice fausses"),
+        ("Inverse : $\\det\\neq0$ justifié, puis $AA^{-1}=I$ vérifié", 2, "inverse non vérifiée"),
+    ]),
+    'ma_diagonalisation': ("Déterminant et diagonalisation", [
+        ("Déterminant : développement avec les signes, ou opérations sur les lignes", 4, "signe du développement faux"),
+        ("$\\chi_A=\\det(A-\\lambda I)$ factorisé", 4, "polynôme caractéristique non factorisé"),
+        ("Sous-espaces propres : noyau de $A-\\lambda I$ résolu", 4, "sous-espace propre faux"),
+        ("Critère : $\\dim E_\\lambda$ égale la multiplicité de $\\lambda$", 4, "critère de diagonalisabilité oublié"),
+        ("$P$ (vecteurs propres en colonnes) et $D$ dans le même ordre, $A=PDP^{-1}$", 4, "ordre de $P$ et $D$ différent"),
+    ]),
+    'ma_couplees': ("Suites et systèmes couplés", [
+        ("Écriture matricielle : $X_{n+1}=AX_n$ ou $X'=AX$", 4, "système non écrit en matrice"),
+        ("$A$ diagonalisée", 4, "diagonalisation fausse"),
+        ("$Y=P^{-1}X$ : équations découplées", 5, "système non découplé"),
+        ("Retour : $X=PY$", 4, "retour à $X$ oublié"),
+        ("Conditions initiales", 3, "condition initiale oubliée"),
+    ]),
+    'ma_series': ("Séries", [
+        ("Terme général $u_n$ écrit", 3, "terme général faux"),
+        ("Condition nécessaire $u_n\\to0$ testée d'abord", 4, "divergence grossière non vue"),
+        ("Critère nommé avec ses hypothèses (termes positifs pour comparer, Riemann, d'Alembert, Cauchy)", 6,
+         "critère hors de ses hypothèses"),
+        ("Cas $\\ell=1$ dit non concluant", 3, "$\\ell=1$ pris pour une conclusion"),
+        ("Conclusion : converge ou diverge", 2, "conclusion absente"),
+        ("Somme calculée si demandée", 2, "somme oubliée"),
+    ]),
+    'ma_generatrice': ("Fonction génératrice", [
+        ("$G_X(t)=\\sum P(X=k)\\,t^k=E(t^X)$", 4, "fonction génératrice mal définie"),
+        ("$G_X(1)=1$ vérifié", 3, "$G_X(1)$ non vérifié"),
+        ("$E(X)=G_X'(1)$, $V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2$", 5, "variance par $G_X$ fausse"),
+        ("Somme : $G_{X+Y}=G_XG_Y$, indépendance citée", 4, "indépendance non citée"),
+        ("Rayon de convergence justifié", 4, "rayon de convergence non justifié"),
+    ]),
+    'ma_calcul': ("Calcul", [
+        ("Règle nommée (identité remarquable, règle des puissances, propriété de $\\ln$)", 6, "règle non nommée"),
+        ("Une étape par ligne", 5, "étape sautée"),
+        ("Conditions écrites (dénominateur non nul, $x > 0$ pour $\\ln$)", 4, "condition d'existence oubliée"),
+        ("Résultat simplifié", 3, "résultat non simplifié"),
+        ("Vérification sur une valeur", 2, "résultat non vérifié"),
+    ]),
+    'ma_probleme': ("Sujet de mathématiques", [
+        ("Hypothèses et but écrits", 3, "but non écrit"),
+        ("Théorème ou méthode nommé avant d'être appliqué", 4, "théorème non nommé"),
+        ("Une étape par ligne, chaque égalité justifiée", 5, "étape non justifiée"),
+        ("Variables quantifiées, ensembles précisés", 3, "variable non quantifiée"),
+        ("Résultat encadré", 2, "résultat non encadré"),
+        ("Vérification (valeur, cas particulier)", 3, "résultat non vérifié"),
+    ]),
+}
+GRILLES.update(GRILLES_MATHS)
+
 # (subject, level) -> grid; exercise ids override (definitions inside method levels, exam exercises)
 NIVEAUX = {
     ('maths-s1-apis-suites', 1): 'ag', ('maths-s1-apis-suites', 2): 'variation', ('maths-s1-apis-suites', 3): 'bornee',
@@ -987,6 +1179,44 @@ NIVEAUX |= {
     **_niveaux('prog-s1-c-debut', *['pr_c'] * 8),
     **_niveaux('prog-s2-c-minimake', 'pr_c', 'pr_fichiers', 'pr_c', 'pr_fichiers', 'pr_c', 'pr_fichiers', 'pr_c', 'pr_fichiers',
                'pr_processus', 'pr_processus', 'pr_fichiers', 'pr_fichiers', 'pr_fichiers'),
+    **_niveaux('maths-s1-obm', 'ma_logique', 'ma_logique', 'ma_logique', 'ma_quantif', 'ma_quantif', 'ma_logique',
+               'ma_recurrence', 'ma_ensembles', 'ma_ensembles', 'ma_applications', 'ma_relations', 'ma_probleme',
+               'ma_probleme'),
+    **_niveaux('maths-s1-dp', 'ma_denombrement', 'ma_denombrement', 'ma_denombrement', 'ma_denombrement', 'ma_denombrement',
+               'ma_denombrement', 'ma_proba', 'ma_proba', 'ma_proba', 'ma_proba', 'ma_proba', 'ma_va', 'ma_va', 'ma_va',
+               'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s1-apis-integrales', 'ma_primitive', 'ma_primitive', 'ma_primitive', 'ma_primitive', 'ma_primitive',
+               'ma_ipp', 'ma_ipp', 'ma_ipp', 'ma_ipp', 'ma_changement', 'ma_changement', 'ma_changement', 'ma_probleme',
+               'ma_probleme'),
+    **_niveaux('maths-s1-apis-edo', 'ma_edo1', 'ma_edo1', 'ma_edo1', 'ma_edo1', 'ma_edo1', 'ma_edo1', 'ma_edo2', 'ma_edo2',
+               'ma_edo2', 'ma_edo2', 'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s2-apef-polynomes', 'ma_polynomes', 'ma_polynomes', 'ma_polynomes', 'ma_polynomes', 'ma_polynomes',
+               'ma_polynomes', 'ma_polynomes', 'ma_elements_simples', 'ma_probleme', 'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s2-apef-fonctions', 'ma_tvi', 'ma_tvi', 'landau', 'landau', 'ma_dl', 'ma_dl', 'ma_dl', 'ma_dl', 'ma_dl',
+               'ma_probleme', 'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s2-ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_ev', 'ma_probleme',
+               'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s2-alm', 'ma_al', 'ma_al', 'ma_al', 'ma_al', 'ma_al', 'ma_al', 'ma_al', 'ma_al', 'ma_al', 'ma_al',
+               'ma_probleme', 'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s3-asn', 'limite', 'ma_dl', 'landau', 'ma_dl', 'ma_dl', 'ma_series', 'ma_series', 'ma_series',
+               'ma_series', 'ma_series', 'ma_series', 'ma_series', 'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s3-pse', 'ma_proba', 'ma_va', 'ma_series', 'ma_generatrice', 'ma_generatrice', 'ma_generatrice',
+               'ma_generatrice', 'ma_generatrice', 'ma_generatrice', 'ma_generatrice', 'ma_generatrice', 'ma_generatrice',
+               'ma_generatrice', 'ma_generatrice', 'ma_probleme', 'ma_probleme', 'ma_probleme', 'ma_probleme'),
+    **_niveaux('maths-s3-al', 'ma_ev', 'ma_al', 'demo', 'ma_diagonalisation', 'ma_diagonalisation', 'ma_diagonalisation',
+               'ma_diagonalisation', 'ma_diagonalisation', 'ma_diagonalisation', 'ma_diagonalisation', 'ma_diagonalisation',
+               'ma_diagonalisation', 'ma_diagonalisation', 'ma_couplees', 'ma_couplees', 'ma_probleme', 'ma_probleme'),
+    ('maths-s1-apis-suites', 14): 'ma_probleme', ('maths-s1-apis-suites', 15): 'ma_probleme',
+    **_niveaux('bases-algebre', 'ma_calcul', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-derivees', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-divisions', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-equations', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-exp-ln', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-fractions', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-puissances', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-sommes', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-trigo', 'ma_calcul', 'ma_calcul'),
+    **_niveaux('bases-limites', 'limite', 'limite'),
 }
 
 EXOS = {
