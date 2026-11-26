@@ -40,24 +40,37 @@ def star4(cx, cy, r):
             f'Q{cx} {cy} {cx - r} {cy} Q{cx} {cy} {cx} {cy - r} Z"/>')
 
 
-def background():
-    g = '#E6E6E6'
-    parts = [f'<rect width="1920" height="1080" fill="#FFFFFF"/>', f'<g stroke="{g}" stroke-width="2" fill="none">']
-    for x0, y0 in ((1600, 70), (70, 820)):  # wireframe grids
+# Desktop motifs in a 1920x1080 frame; the phone frame (390x844, CSS px at a phone width) puts them in the
+# empty zones around the cat and under the buttons, because `cover` on a portrait screen cropped them all away.
+DESK = dict(w=1920, h=1080, cell=32, grids=((1600, 70), (70, 820)), spiral=(1760, 900, 4), checks=((1500, 330), (330, 640)),
+            stars=((120, 110, 22), (210, 70, 12), (260, 160, 16), (90, 230, 10)))
+PHONE = dict(w=390, h=844, cell=12, grids=((16, 6), (20, 548)), spiral=(330, 590, 1.4), checks=((292, 98), (62, 104)),
+             stars=((300, 34, 12), (352, 62, 8), (200, 600, 10), (150, 574, 6)))
+# day = white ground, light grey motifs; night = pure black ground, motifs a quiet step above it
+GROUNDS = {'jour': ('#FFFFFF', '#E6E6E6'), 'nuit': ('#000000', '#262626')}
+
+
+def background(f=DESK, mode='jour'):
+    ground, g = GROUNDS[mode]
+    w, h, c = f['w'], f['h'], f['cell']
+    parts = [f'<rect width="{w}" height="{h}" fill="{ground}"/>', f'<g stroke="{g}" stroke-width="2" fill="none">']
+    for x0, y0 in f['grids']:  # wireframe grids
         for i in range(7):
-            parts.append(f'<line x1="{x0 + i * 32}" y1="{y0}" x2="{x0 + i * 32}" y2="{y0 + 192}"/>')
-            parts.append(f'<line x1="{x0}" y1="{y0 + i * 32}" x2="{x0 + 192}" y2="{y0 + i * 32}"/>')
-    spiral = [(1760 + 4 * t * math.cos(t), 900 + 4 * t * math.sin(t)) for t in (k * 0.12 for k in range(260))]
+            parts.append(f'<line x1="{x0 + i * c}" y1="{y0}" x2="{x0 + i * c}" y2="{y0 + 6 * c}"/>')
+            parts.append(f'<line x1="{x0}" y1="{y0 + i * c}" x2="{x0 + 6 * c}" y2="{y0 + i * c}"/>')
+    sx, sy, k = f['spiral']
+    spiral = [(sx + k * t * math.cos(t), sy + k * t * math.sin(t)) for t in (n * 0.12 for n in range(260))]
     parts.append(f'<polyline points="{pts(spiral)}"/></g><g fill="{g}">')
-    for x0, y0 in ((1500, 330), (330, 640)):  # pixel checkerboards
+    q = c // 2
+    for x0, y0 in f['checks']:  # pixel checkerboards
         for i in range(4):
             for j in range(4):
                 if (i + j) % 2 == 0:
-                    parts.append(f'<rect x="{x0 + i * 16}" y="{y0 + j * 16}" width="16" height="16"/>')
-    for cx, cy, r in ((120, 110, 22), (210, 70, 12), (260, 160, 16), (90, 230, 10)):
+                    parts.append(f'<rect x="{x0 + i * q}" y="{y0 + j * q}" width="{q}" height="{q}"/>')
+    for cx, cy, r in f['stars']:
         parts.append(star4(cx, cy, r))
     parts.append('</g>')
-    return svg(1920, 1080, ''.join(parts))
+    return svg(w, h, ''.join(parts))
 
 
 def non_stop():
@@ -150,7 +163,8 @@ def cocarde():
 
 
 FILES = {
-    'fond.svg': background, 'badge-non-stop.svg': non_stop, 'badge-new.svg': new, 'bulle-cest-parti.svg': bulle,
+    'fond.svg': background, 'fond-nuit.svg': lambda: background(DESK, 'nuit'),
+    'fond-mobile.svg': lambda: background(PHONE), 'fond-mobile-nuit.svg': lambda: background(PHONE, 'nuit'), 'badge-non-stop.svg': non_stop, 'badge-new.svg': new, 'bulle-cest-parti.svg': bulle,
     'etoiles-fleur.svg': etoiles_fleur, 'curseur-explosion.svg': curseur_explosion, 'feuilles-examens.svg': feuilles,
     'livre-carnet.svg': livre_carnet, 'trophee.svg': trophee, 'badge-100-c.svg': badge_100c, 'cocarde-smiley.svg': cocarde,
 }

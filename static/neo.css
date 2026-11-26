@@ -1,6 +1,8 @@
 /* Neo-brutalist landing (docs/refonte-neobrutaliste.md). Loaded by index.html only and scoped to #landing-screen:
    the feed, the exercise pages and the footer keep their own calm style. */
 #landing-screen { background: #fff url('/static/neo/fond.svg') center top / cover no-repeat; overflow-x: hidden; }
+/* portrait screens: a 390x844 frame with the motifs in the empty zones (cover cropped the 16:9 one to blank white) */
+@media (max-aspect-ratio: 4/5) { #landing-screen { background-image: url('/static/neo/fond-mobile.svg'); background-size: 100% auto; } }
 
 #landing-screen .quick-action-wrap { position: relative; }
 #landing-screen .quick-all-btn {
@@ -74,3 +76,13 @@
     .neo-stk { animation: none !important; transition: none; }
     #landing-screen .quick-all-btn { transition: none; }
 }
+
+/* Night theme: black ground, every black block turns white with black text, outlines and hard shadows turn white */
+:root[data-theme="dark"] #landing-screen { background-color: #000; background-image: url('/static/neo/fond-nuit.svg'); }
+@media (max-aspect-ratio: 4/5) { :root[data-theme="dark"] #landing-screen { background-image: url('/static/neo/fond-mobile-nuit.svg'); } }
+:root[data-theme="dark"] #landing-screen .quick-all-btn { border-color: #fff; box-shadow: 4px 4px 0 #fff !important; }
+:root[data-theme="dark"] #landing-screen .quick-all-btn:hover,
+:root[data-theme="dark"] #landing-screen .quick-all-btn:focus-visible { box-shadow: 6px 6px 0 #fff !important; }
+:root[data-theme="dark"] #landing-screen .quick-all-btn:active { box-shadow: 0 0 0 #fff !important; }
+:root[data-theme="dark"] #landing-screen .quick-all-btn:not(.quick-red, .quick-blue, .quick-yellow, .quick-white) { background: #fff; color: #000; }
+:root[data-theme="dark"] #landing-screen .quick-all-btn.quick-white { background: #000; color: #fff; }

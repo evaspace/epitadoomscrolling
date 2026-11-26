@@ -22,14 +22,16 @@
   background: var(--slide-color, var(--text-color, #111827)); opacity: 0; transition: transform .38s cubic-bezier(.22, .9, .25, 1), opacity .2s; }
 .slide-ready.slide-fill .slide-item, .slide-ready.slide-fill .slide-item:hover { background: transparent; transition: color .25s; }
 .slide-ready.slide-fill .slide-item[aria-current], .slide-ready.slide-fill .slide-item[aria-selected="true"] { background: transparent; color: inherit; }
-.slide-fill .slide-item.on, .slide-fill .slide-item.on * { color: #fff !important; }
+.slide-fill .slide-item.on, .slide-fill .slide-item.on * { color: var(--on-ink, #fff) !important; }
+/* coloured blocks keep white text in both themes */
+.cal-filter .slide-item.on, .cal-filter .slide-item.on *, .lv-row .slide-item.on:is(.primary, .ok, .ia) { color: #fff !important; }
 .slide-fill .slide-item.on .cat-count { background: transparent; }
 /* home lists (app.js) and level list (niveaux.html): wrappers let the block show through */
 .slide-ready .category-card, .theme-body.slide-ready { background: transparent; }
 .lv-levels.slide-ready { background: var(--bg-color); }
 .app-nav-links.slide-ready { --slide-color: var(--accent-color, #FF5252); }
 .morgan-footer-nav.slide-ready { --slide-color: #ec6a11; }
-.adm-tabs.slide-ready { background: #F4F5F7; }
+.adm-tabs.slide-ready { background: var(--surface-2, #F4F5F7); }
 /* exercise page buttons: the ink block glides under them; coloured buttons keep their fill above it */
 .lv-row.slide-ready .slide-item.primary { background: var(--accent-color); }
 .lv-row.slide-ready .slide-item.primary.on { background: var(--accent-hover); }
@@ -37,3 +39,18 @@
 .lv-row.slide-ready .slide-item.ia { background: #1f5fbf; }
 .cal-filter.slide-ready { --slide-color: var(--accent-color, #FF5252); }
 @media (prefers-reduced-motion: reduce) { .slide-pill { transition: opacity .2s; } }
+
+/* Night theme: the morgan footer above stays byte-identical to morgan's, only overridden here */
+:root[data-theme="dark"] .morgan-footer { background: #000; }
+:root[data-theme="dark"] .morgan-footer-nav a { color: #fff; }
+:root[data-theme="dark"] .morgan-footer-nav a.mf-muted, :root[data-theme="dark"] .mf-copy { color: #a8a8a8; }
+:root[data-theme="dark"] .morgan-footer-nav a:hover, :root[data-theme="dark"] .mf-copy a:hover { color: #ec6a11; }
+:root[data-theme="dark"] .mf-huge { -webkit-text-stroke-color: #3a3a3a; }
+:root[data-theme="dark"] .mf-huge:hover { color: #fff; }
+/* Jour / Nuit switch: a footer link like the others, the current mode in full ink, the other one muted */
+.mf-theme { font: inherit; letter-spacing: inherit; background: none; border: 0; padding: .5rem 0; cursor: pointer; color: #6b7280; }
+:root:not([data-theme="dark"]) .mf-day { color: #111827; }
+:root[data-theme="dark"] .mf-theme { color: #a8a8a8; }
+:root[data-theme="dark"] .mf-night { color: #fff; }
+.mf-theme:hover, .mf-theme:hover span { color: #ec6a11 !important; }
+.mf-theme:focus-visible { outline: 2px solid #ec6a11; outline-offset: 4px; }

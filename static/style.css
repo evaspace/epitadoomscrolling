@@ -18,6 +18,52 @@
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --app-max-width: 460px;
     --header-height: 54px;
+    /* theme tokens: hard-coded greys and tints go through these so the night theme only swaps values */
+    --ground: #F4F5F7;
+    --surface-2: #F4F5F7;
+    --surface-3: #EAEAEA;
+    --on-ink: #FFFFFF;
+    --ink-hover: #333333;
+    --ink-active: #555555;
+    --line-mid: #CCCCCC;
+    --text-faint: #999999;
+    --tint-warm: #FFF3E0;
+    --tint-red: #FFE9E9;
+    --tint-red-soft: #FFF6F6;
+    --tint-blue: #EAF0F8;
+    --me-color: #2563C9;
+    color-scheme: light;
+}
+
+/* Night theme (toggle Jour / Nuit in the footer, templates/theme.html): pure black ground, white ink, and every
+   "ink field with white text" flips to a white field with black text. Accent, success and error keep their hue. */
+:root[data-theme="dark"] {
+    --bg-color: #000000;
+    --card-bg: #000000;
+    --text-color: #FFFFFF;
+    --text-muted: #A8A8A8;
+    --success-bg: #06291A;
+    --error-bg: #2E0A0E;
+    --border-color: #FFFFFF;
+    --border-light: #2A2A2A;
+    --ground: #000000;
+    --surface-2: #141414;
+    --surface-3: #2A2A2A;
+    --on-ink: #000000;
+    --ink-hover: #D6D6D6;
+    --ink-active: #B5B5B5;
+    --line-mid: #4D4D4D;
+    --text-faint: #8F8F8F;
+    --tint-warm: #2B1A00;
+    --tint-red: #2E0B0B;
+    --tint-red-soft: #1A0606;
+    --tint-blue: #0B1B30;
+    --me-color: #7AA7FF;
+    color-scheme: dark;
+}
+/* black-on-transparent figures drawn at build time: invert them, hue kept */
+:root[data-theme="dark"] img:is([src*="/static/schemas/"], [src*="/static/arbres/"], [src*="/static/graphes/"], [src*="/static/automates/"]) {
+    filter: invert(1) hue-rotate(180deg);
 }
 
 * {
@@ -31,7 +77,7 @@ html, body {
     width: 100%;
     height: 100%;
     height: 100dvh;
-    background-color: #F4F5F7;
+    background-color: var(--ground);
     color: var(--text-color);
     font-family: var(--font-family);
     overflow: hidden;
@@ -88,7 +134,7 @@ button {
     height: var(--header-height);
     min-height: var(--header-height);
     width: 100%;
-    background: #FFFFFF;
+    background: var(--card-bg);
     border-bottom: 2px solid var(--border-color);
     display: flex;
     align-items: center;
@@ -120,7 +166,7 @@ button {
 
 .search-loupe {
     font-size: 1.4rem;
-    color: #000000;
+    color: var(--text-color);
     filter: grayscale(0%);
 }
 
@@ -166,7 +212,7 @@ button {
     font-weight: 700;
     padding: 3px 8px;
     border: 2px solid var(--border-color);
-    background: #FFF;
+    background: var(--card-bg);
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -175,7 +221,7 @@ button {
 
 .streak-pill.pulse {
     animation: firePulse 0.3s ease-out;
-    background-color: #FFF3E0;
+    background-color: var(--tint-warm);
 }
 
 @keyframes firePulse {
@@ -189,7 +235,7 @@ button {
     font-weight: 800;
     padding: 3px 7px;
     background: var(--border-color);
-    color: #FFF;
+    color: var(--on-ink);
     border: 2px solid var(--border-color);
     box-shadow: none !important;
 }
@@ -200,7 +246,7 @@ button {
     align-items: center;
     gap: 6px;
     padding: 3px 8px 3px 4px;
-    background: #FFF;
+    background: var(--card-bg);
     border: 2px solid var(--border-color);
     cursor: pointer;
     font-size: 0.72rem;
@@ -210,12 +256,12 @@ button {
 }
 
 .share-cat-btn:hover {
-    background: #F0F0F0;
+    background: var(--surface-2);
 }
 
 .share-cat-btn:active {
     background: var(--text-color);
-    color: #FFF;
+    color: var(--on-ink);
 }
 
 .share-cat-icon {
@@ -236,7 +282,7 @@ button {
 .progress-bar {
     width: 100%;
     height: 3px;
-    background: #EEE;
+    background: var(--surface-2);
     position: relative;
     z-index: 120;
 }
@@ -350,7 +396,7 @@ button {
     align-items: center;
     padding: 1rem 1.25rem;
     background: var(--text-color);
-    color: #FFF;
+    color: var(--on-ink);
     border: 2px solid var(--border-color);
     cursor: pointer;
     font-size: 0.95rem;
@@ -361,11 +407,11 @@ button {
 }
 
 .quick-all-btn:hover {
-    background-color: #333333;
+    background-color: var(--ink-hover);
 }
 
 .quick-all-btn:active {
-    background-color: #555555;
+    background-color: var(--ink-active);
 }
 
 .quick-all-arrow {
@@ -403,7 +449,7 @@ button {
 }
 
 .category-header-btn:hover {
-    background-color: #F8F8F8;
+    background-color: var(--surface-2);
 }
 
 .cat-title-wrap {
@@ -431,10 +477,10 @@ button {
 .cat-count {
     font-size: 0.75rem;
     font-weight: 700;
-    background: #F0F0F0;
+    background: var(--surface-2);
     color: var(--text-color);
     padding: 2px 7px;
-    border: 1px solid #CCC;
+    border: 1px solid var(--line-mid);
 }
 
 .cat-chevron {
@@ -450,7 +496,7 @@ button {
 .subcategory-dropdown {
     display: none;
     border-top: 2px solid var(--border-color);
-    background: #FAFAFA;
+    background: var(--surface-2);
     padding: 8px 10px;
 }
 
@@ -466,7 +512,7 @@ button {
     justify-content: space-between;
     align-items: center;
     padding: 8px 10px;
-    background: #FFF;
+    background: var(--card-bg);
     border: 1.5px solid var(--border-color);
     font-size: 0.82rem;
     font-weight: 700;
@@ -477,7 +523,7 @@ button {
 }
 
 .subcat-btn:hover {
-    background: #F0F0F0;
+    background: var(--surface-2);
 }
 
 .subcat-count {
@@ -515,8 +561,8 @@ button {
     justify-content: center;
     width: 42px;
     height: 42px;
-    background: #000000;
-    color: #FFFFFF;
+    background: var(--text-color);
+    color: var(--on-ink);
     border-radius: 8px;
     text-decoration: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
@@ -529,7 +575,7 @@ button {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
-.social-github:hover { background: #333333; }
+.social-github:hover { background: var(--ink-hover); }
 .social-linkedin:hover { background: #0a66c2; }
 
 /* FEED & CARTES (PUR FLAT) */
@@ -598,7 +644,7 @@ button {
     font-weight: 800;
     padding: 3px 7px;
     background: var(--border-color);
-    color: #FFF;
+    color: var(--on-ink);
     letter-spacing: 0.5px;
 }
 
@@ -625,7 +671,7 @@ button {
 .action-btn {
     width: 42px;
     height: 42px;
-    background: #FFF;
+    background: var(--card-bg);
     border: 2px solid var(--border-color);
     display: flex;
     align-items: center;
@@ -642,16 +688,16 @@ button {
 }
 
 .action-btn:hover {
-    background: #F0F0F0;
+    background: var(--surface-2);
 }
 
 .action-btn:active {
     background: var(--text-color);
-    color: #FFF;
+    color: var(--on-ink);
 }
 
 .action-btn.liked {
-    background-color: #FFE5E5;
+    background-color: var(--tint-red);
     border-color: var(--accent-color);
     color: var(--accent-color);
 }
@@ -703,8 +749,8 @@ button {
 }
 
 .math-code {
-    background: #EEEEEE;
-    color: #111;
+    background: var(--surface-2);
+    color: var(--text-color);
     padding: 2px 6px;
     font-size: 0.86em;
     font-family: inherit;
@@ -726,7 +772,7 @@ button {
     width: 100%;
     padding: 0.9rem 1.1rem;
     border: 2px solid var(--border-color);
-    background: #FFF;
+    background: var(--card-bg);
     color: var(--text-color);
     font-size: 0.92rem;
     font-weight: 700;
@@ -738,12 +784,12 @@ button {
 }
 
 .choice-btn:hover:not(:disabled) {
-    background: #F5F5F5;
+    background: var(--surface-2);
 }
 
 .choice-btn.selected {
     border-color: var(--text-color);
-    background: #EAF0F8;
+    background: var(--tint-blue);
 }
 
 .qcm-mode-hint {
@@ -758,7 +804,7 @@ button {
     padding: 0.8rem 1rem;
     border: 2px solid var(--text-color);
     background: var(--text-color);
-    color: #FFF;
+    color: var(--on-ink);
     font: inherit;
     font-weight: 800;
     cursor: pointer;
@@ -770,7 +816,7 @@ button {
 }
 
 .choice-btn:active:not(:disabled) {
-    background: #EAEAEA;
+    background: var(--surface-3);
 }
 
 .choice-btn.correct {
@@ -803,7 +849,7 @@ button {
     font-weight: 800;
     letter-spacing: 0.5px;
     cursor: pointer;
-    background: #FFF;
+    background: var(--card-bg);
     box-shadow: none !important;
     transition: background-color 0.15s;
 }
@@ -817,11 +863,11 @@ button {
 }
 
 .tf-btn:hover:not(:disabled) {
-    background: #F8F8F8;
+    background: var(--surface-2);
 }
 
 .tf-btn:active:not(:disabled) {
-    background: #EAEAEA;
+    background: var(--surface-3);
 }
 
 .tf-indicator {
@@ -860,7 +906,7 @@ button {
     padding: 0.8rem;
     margin-top: 1rem;
     border: 2px dashed var(--border-color);
-    background: #FFF;
+    background: var(--card-bg);
     font-weight: 700;
     font-size: 0.85rem;
     cursor: pointer;
@@ -869,7 +915,7 @@ button {
 }
 
 .reveal-btn:hover {
-    background: #F5F5F5;
+    background: var(--surface-2);
 }
 
 /* EXPLICATION / BACK TEXT */
@@ -907,7 +953,7 @@ button {
 }
 
 .cat-speech-bubble {
-    background: #FFFFFF;
+    background: var(--card-bg);
     border: 2px solid var(--border-color);
     padding: 5px 12px;
     font-size: 0.75rem;
@@ -932,7 +978,7 @@ button {
     right: 18px;
     width: 8px;
     height: 8px;
-    background: #FFF;
+    background: var(--card-bg);
     border-right: 2px solid var(--border-color);
     border-bottom: 2px solid var(--border-color);
     transform: rotate(45deg);
@@ -1245,7 +1291,7 @@ button {
     display: flex;
     gap: 10px;
     font-size: 0.68rem;
-    color: #999;
+    color: var(--text-faint);
     font-weight: 600;
     pointer-events: none;
     z-index: 10;
@@ -1310,7 +1356,7 @@ button {
     width: 100%;
     padding: 0.9rem;
     text-align: left;
-    background: #FFF;
+    background: var(--card-bg);
     border: 2px solid var(--border-color);
     font-weight: 700;
     font-size: 0.9rem;
@@ -1320,7 +1366,7 @@ button {
 }
 
 .folder-item-btn:hover {
-    background: #F0F0F0;
+    background: var(--surface-2);
 }
 
 .new-folder-row {
@@ -1341,7 +1387,7 @@ button {
 .new-folder-btn {
     padding: 0.8rem 1.2rem;
     background: var(--border-color);
-    color: #FFF;
+    color: var(--on-ink);
     border: none;
     font-weight: 800;
     cursor: pointer;
@@ -1351,7 +1397,7 @@ button {
 .modal-done-btn {
     width: 100%;
     padding: 0.9rem;
-    background: #FFF;
+    background: var(--card-bg);
     border: 2px solid var(--border-color);
     font-weight: 800;
     cursor: pointer;
@@ -1365,7 +1411,7 @@ button {
     left: 50%;
     transform: translateX(-50%);
     background: var(--border-color);
-    color: #FFF;
+    color: var(--on-ink);
     padding: 8px 18px;
     font-size: 0.8rem;
     font-weight: 700;
@@ -1421,8 +1467,8 @@ button {
     height: 54px;
     border: none;
     border-bottom: 2px solid var(--border-color);
-    background: #FFFFFF;
-    color: #000000;
+    background: var(--card-bg);
+    color: var(--text-color);
     font-family: var(--font-family);
     font-size: 0.95rem;
     padding: 0 16px;
@@ -1431,7 +1477,7 @@ button {
 }
 
 .search-input::placeholder {
-    color: #999999;
+    color: var(--text-faint);
 }
 
 .search-results {
@@ -1447,7 +1493,7 @@ button {
 }
 
 .search-result-item:hover {
-    background: #F4F5F7;
+    background: var(--surface-2);
 }
 
 .search-result-item .search-result-cat {
@@ -1469,7 +1515,7 @@ button {
 }
 
 .search-card-result:hover {
-    background: #F4F5F7;
+    background: var(--surface-2);
 }
 
 .search-card-result .search-card-type {
@@ -1638,4 +1684,10 @@ body.home #app-viewport { flex: 1; min-height: 0; height: auto; }
 .quick-all-btn:focus-visible { background-size: 100% 100%; }
 @media (prefers-reduced-motion: reduce) {
     .quick-all-btn { transition: none; }
+}
+
+/* night theme: form fields on the pure black ground instead of the browser's grey dark field */
+:root[data-theme="dark"] :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+    background-color: var(--card-bg);
+    color: var(--text-color);
 }
