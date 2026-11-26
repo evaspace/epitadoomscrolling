@@ -9,7 +9,7 @@ COUVERTS = ['apis_suites', 'phys_meca', 'phys_energie', 'phys_em', 'phys_thermo'
             'archi_numeration', 'archi_boole', 'archi_circuits', 'archi_sequentielle', 'archi_micro', 'archi_s3_68000',
             'elec_circuits', 'elec_sinus', 'elec_filtres', 'elec_transitoires', 'elec_diodes', 'elec_s3_transistors',
             'algo_taa', 'algo_caml', 'algo_python', 'algo_matrices', 'algo_abg', 'algo_recherche', 'algo_s3_arbres',
-            'algo_s3_graphes', 'algo_s3_hachage', 'algo_s3_thlr']
+            'algo_s3_graphes', 'algo_s3_hachage', 'algo_s3_thlr', 'prog_c_debut', 'prog_minimake']
 
 
 def test_every_level_of_covered_paths_has_a_grid():

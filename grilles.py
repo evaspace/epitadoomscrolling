@@ -5,7 +5,8 @@ ticks what the copy contains; every unticked criterion is a flagged mistake (eve
 exo_id '<grid>:<index>') and is recalled on the next exercise of the same type.
 Grids follow the official corrections: APIS S1 (TD4 Suites 2031, finals 2020-2029): theorem named, every sign justified,
 quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE; architecture S1-S3: see GRILLES_ARCHI;
-electronics S1-S3: see GRILLES_ELEC; algorithmics S1-S3: see GRILLES_ALGO.
+electronics S1-S3: see GRILLES_ELEC; algorithmics S1-S3: see GRILLES_ALGO;
+C programming: see GRILLES_PROG.
 """
 
 # key -> (title, [(criterion, points, mistake flagged when unticked)])
@@ -869,6 +870,38 @@ GRILLES_ALGO = {
 }
 GRILLES.update(GRILLES_ALGO)
 
+# Programming (C). Source: the Minimake 1.0.1 subject (/opt/pierref/pepexator/documentation/pepex-subject.md: flags
+# -Wall -Wextra -fsanitize=address -g, tests passed with no leaks, error cases, stop at the first non-zero exit code,
+# fflush before fork). prog-s1-c-debut has no EPITA material on the server: it reuses the same compile and memory rules.
+GRILLES_PROG = {
+    'pr_c': ("Programme C", [
+        ("Compile sans avertissement avec `-Wall -Wextra -fsanitize=address -g`", 4, "avertissement à la compilation"),
+        ("Types justes (`int`, `size_t`, `char`), pas de conversion implicite douteuse", 3, "type faux"),
+        ("Chaque `malloc` vérifié (`NULL`) et libéré : aucune fuite", 5, "fuite mémoire"),
+        ("Chaînes terminées par `'\\0'`, taille $+1$ allouée", 3, "`'\\0'` oublié"),
+        ("Aucun accès hors du tableau (bornes de boucle)", 3, "accès hors du tableau"),
+        ("Sortie exacte, retour à la ligne compris", 2, "sortie inexacte"),
+    ]),
+    'pr_fichiers': ("Minimake : fichiers, options et erreurs", [
+        ("`fopen` vérifié (`NULL` donne une erreur), fichier fermé", 4, "`fopen` non vérifié"),
+        ("`getline` : ligne libérée, `'\\n'` final retiré", 3, "ligne de `getline` non libérée"),
+        ("Cas d'erreur du sujet : `-f` sans fichier, fichier illisible, aucune cible, cible ou dépendance non définie", 5,
+         "cas d'erreur du sujet oublié"),
+        ("Message sur `stderr` et code de retour du sujet", 4, "code de retour faux"),
+        ("Aucune fuite (vérifié avec ASan)", 2, "fuite mémoire"),
+        ("Test ajouté à la testsuite (arguments, `exit_code`, sortie)", 2, "test non ajouté"),
+    ]),
+    'pr_processus': ("Minimake : processus", [
+        ("`fork` vérifié ($-1$)", 3, "`fork` non vérifié"),
+        ("Enfant : `exec`, puis sortie 127 si `exec` échoue", 5, "enfant qui continue après `exec` raté"),
+        ("Parent : `waitpid`, code lu avec `WIFEXITED` et `WEXITSTATUS`", 5, "code de retour mal lu"),
+        ("Règle arrêtée à la première commande au code non nul", 3, "règle non arrêtée"),
+        ("`fflush(stdout)` et `fflush(stderr)` avant `fork`", 3, "`fflush` oublié"),
+        ("Commande affichée avant d'être exécutée", 1, "commande non affichée"),
+    ]),
+}
+GRILLES.update(GRILLES_PROG)
+
 # (subject, level) -> grid; exercise ids override (definitions inside method levels, exam exercises)
 NIVEAUX = {
     ('maths-s1-apis-suites', 1): 'ag', ('maths-s1-apis-suites', 2): 'variation', ('maths-s1-apis-suites', 3): 'bornee',
@@ -951,6 +984,9 @@ NIVEAUX |= {
                'al_regex', 'al_automate', 'al_automate', 'al_automate', 'al_construction', 'al_construction', 'al_automate',
                'al_construction', 'al_construction', 'al_etoile', 'al_construction', 'al_automate', 'al_probleme',
                'al_probleme'),
+    **_niveaux('prog-s1-c-debut', *['pr_c'] * 8),
+    **_niveaux('prog-s2-c-minimake', 'pr_c', 'pr_fichiers', 'pr_c', 'pr_fichiers', 'pr_c', 'pr_fichiers', 'pr_c', 'pr_fichiers',
+               'pr_processus', 'pr_processus', 'pr_fichiers', 'pr_fichiers', 'pr_fichiers'),
 }
 
 EXOS = {
