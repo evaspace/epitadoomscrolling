@@ -37,3 +37,7 @@
 .lv-row.slide-ready .slide-item.ia { background: #1f5fbf; }
 .cal-filter.slide-ready { --slide-color: var(--accent-color, #FF5252); }
 @media (prefers-reduced-motion: reduce) { .slide-pill { transition: opacity .2s; } }
+
+/* Neo background on every page except the exercise page (body.lv-exo) and the scroll quiz (no body class). */
+body.lv-page:not(.lv-exo), body.docs-page { background: transparent; }
+body.lv-page:not(.lv-exo)::before, body.docs-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #fff url('/static/neo/fond.svg') center top / cover no-repeat; }

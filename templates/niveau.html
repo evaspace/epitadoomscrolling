@@ -7,13 +7,13 @@
   <title>Niveau {{ lvl.n }} · {{ subject.titre }}</title>
   {% include "share.html" %}
   <link rel="stylesheet" href="/static/style.css?v=20261122c">
-  <link rel="stylesheet" href="/static/footer.css?v=20261126">
+  <link rel="stylesheet" href="/static/footer.css?v=20261126b">
   <link rel="stylesheet" href="/static/niveaux.css?v=43">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 </head>
-<body class="lv-page">
+<body class="lv-page lv-exo">
 {% set active = 'niveaux' %}{% include 'nav.html' %}
 <div class="lv-wrap" id="exo" data-subject="{{ subject.id }}" data-level="{{ lvl.n }}" data-exo="{{ exo.id }}" data-duree="{{ exo.duree }}" data-ref="{{ exo.ref }}" data-revoir="{{ 1 if review else 0 }}" data-combo="{{ combo }}" data-pari="{{ 1 if pari else 0 }}">
   <h1 tabindex="-1">Niveau {{ lvl.n }} : {{ lvl.titre }}</h1>
