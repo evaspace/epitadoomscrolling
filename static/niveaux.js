@@ -300,7 +300,7 @@
     };
     $('pari-row').querySelectorAll('[data-conf]').forEach(b => {
       b.onclick = () => { if (!$('pari-row').hidden) { conf = b.dataset.conf === '' ? null : +b.dataset.conf; reveal(); } };
-      dwell(b, () => b.click());
+      dwell(b, () => b.click(), 0);
     });
 
     async function answer(ok, timeout = false, fautes = null) {
@@ -384,8 +384,8 @@
     boxes.forEach(b => {
       b.onchange = () => { $('note').textContent = note(); };
       const li = b.closest('li');
-      // mouse: resting on a line ticks it; a click right after must not untick it again
-      dwell(li, () => { if (!b.checked) { b.checked = true; b.onchange(); li.dataset.t = Date.now(); } });
+      // mouse: passing over a line ticks it; a click right after must not untick it again
+      dwell(li, () => { if (!b.checked) { b.checked = true; b.onchange(); li.dataset.t = Date.now(); } }, 0);
       li.addEventListener('click', (e) => { if (Date.now() - (+li.dataset.t || 0) < 800) e.preventDefault(); });
     });
     if (grille) {
@@ -449,6 +449,7 @@
     el.style.setProperty('--dwell', ms + 'ms');
     el.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || el.disabled || el.closest('[hidden]')) return;
+      if (!ms) return fn();  // instant: just passing over it counts
       el.classList.add('lv-dwell');
       t = setTimeout(() => { stop(); if (!el.disabled) fn(); }, ms);
     });
