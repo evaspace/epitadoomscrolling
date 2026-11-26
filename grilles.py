@@ -4,7 +4,8 @@ One grid per method type, binary criteria summing to 20: after writing the copy 
 ticks what the copy contains; every unticked criterion is a flagged mistake (event_log kind 'faute',
 exo_id '<grid>:<index>') and is recalled on the next exercise of the same type.
 Grids follow the official corrections: APIS S1 (TD4 Suites 2031, finals 2020-2029): theorem named, every sign justified,
-quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE; architecture S1-S3: see GRILLES_ARCHI.
+quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE; architecture S1-S3: see GRILLES_ARCHI;
+electronics S1-S3: see GRILLES_ELEC.
 """
 
 # key -> (title, [(criterion, points, mistake flagged when unticked)])
@@ -548,6 +549,142 @@ GRILLES_ARCHI = {
 }
 GRILLES.update(GRILLES_ARCHI)
 
+# Electronics (S1 to S3). Sources: the official correction of the S2 final 2020 (annales/md: sine reference, qualitative
+# study at very low and very high frequency first, transfer function, normalised form, Bode asymptotes, -3 dB at the cutoff)
+# and the TD and exam corrections cited by parcours/src/elec_*.py (B1 2024-2025, B3 March 2026, February 2023 test with
+# s(t) = beta + (s0 - beta) exp(-t/tau), diode TD corrections, transistor exam of March 2026).
+GRILLES_ELEC = {
+    'el_grandeurs': ("Courant, tension, puissance", [
+        ("Convention fléchée pour chaque dipôle (récepteur ou générateur)", 5, "convention non fléchée"),
+        ("$P=UI$, signe interprété : puissance reçue ou fournie", 5, "signe de la puissance non interprété"),
+        ("Préfixes convertis (k, m, µ)", 4, "préfixe non converti"),
+        ("Résultat avec unité", 3, "unité oubliée"),
+        ("Bilan vérifié : puissance fournie = puissance reçue", 3, "bilan de puissance non vérifié"),
+    ]),
+    'el_kirchhoff': ("Lois d'Ohm et de Kirchhoff", [
+        ("Schéma fléché : sens de chaque courant et de chaque tension", 4, "sens non fléché"),
+        ("Loi d'Ohm $U=RI$ en convention récepteur", 3, "loi d'Ohm en mauvaise convention"),
+        ("Loi des nœuds écrite à chaque nœud utile", 4, "loi des nœuds oubliée"),
+        ("Loi des mailles avec les signes du sens de parcours", 4, "signe faux dans une maille"),
+        ("Système résolu, courant négatif interprété (sens réel opposé)", 3, "signe négatif non interprété"),
+        ("Résultat avec unité", 2, "unité oubliée"),
+    ]),
+    'el_resistances': ("Associations et ponts diviseurs", [
+        ("Série et parallèle identifiés (parallèle : mêmes deux nœuds)", 6, "série et parallèle confondus"),
+        ("$R_{eq}$ par étapes, schéma redessiné à chaque étape", 5, "étape d'association sautée"),
+        ("Pont diviseur : même courant dans les deux résistances (rien en sortie) vérifié", 5, "pont diviseur chargé"),
+        ("$U_2=\\frac{R_2}{R_1+R_2}E$ écrit", 2, "formule du diviseur fausse"),
+        ("Résultat avec unité", 2, "unité oubliée"),
+    ]),
+    'el_thevenin': ("Thévenin et Norton", [
+        ("Dipôle AB isolé : la charge est retirée", 3, "charge laissée"),
+        ("$E_{th}$ : tension à vide entre A et B", 5, "tension à vide fausse"),
+        ("$R_{th}$ : sources éteintes (tension par un fil, courant par un circuit ouvert)", 5, "source mal éteinte"),
+        ("Norton : $I_N=\\frac{E_{th}}{R_{th}}$, même $R$", 3, "équivalence Norton fausse"),
+        ("Charge remise, grandeur demandée calculée", 2, "charge non remise"),
+        ("Résultat avec unité", 2, "unité oubliée"),
+    ]),
+    'el_millman': ("Théorème de Millman", [
+        ("Nœud de référence (masse) choisi", 4, "masse non choisie"),
+        ("$V=\\frac{\\sum E_i/R_i}{\\sum 1/R_i}$ écrit", 6, "formule de Millman fausse"),
+        ("Branche sans générateur : $E_i=0$ ; source de courant ajoutée au numérateur", 4, "branche oubliée"),
+        ("Signe de chaque générateur selon son orientation", 3, "signe d'un générateur faux"),
+        ("Application numérique avec unité", 3, "unité oubliée"),
+    ]),
+    'el_complexe': ("Régime sinusoïdal et impédances", [
+        ("Amplitude, pulsation et phase lues, référence (sinus) précisée", 4, "référence de phase oubliée"),
+        ("Amplitude complexe : module et argument", 4, "amplitude complexe fausse"),
+        ("$Z_R=R$, $Z_L=jL\\omega$, $Z_C=\\frac{1}{jC\\omega}$", 4, "impédance fausse"),
+        ("Associations : série additionnée, parallèle par les inverses", 3, "association d'impédances fausse"),
+        ("Module et argument calculés, quadrant de l'argument vérifié", 3, "argument dans le mauvais quadrant"),
+        ("Retour à $s(t)$", 2, "retour au temps oublié"),
+    ]),
+    'el_filtre_qual': ("Étude qualitative d'un filtre", [
+        ("TBF : bobine = fil, condensateur = circuit ouvert ; THF : l'inverse", 6, "TBF et THF inversés"),
+        ("Gain en TBF et en THF calculés sur le schéma simplifié", 5, "gain limite non calculé"),
+        ("Nature déduite (passe-bas, passe-haut, passe-bande)", 4, "nature du filtre fausse"),
+        ("Ordre donné (degré du dénominateur)", 3, "ordre faux"),
+        ("Gain maximal en dB", 2, "gain en dB oublié"),
+    ]),
+    'el_transfert': ("Fonction de transfert et Bode", [
+        ("Étude qualitative TBF et THF faite d'abord", 3, "étude qualitative absente"),
+        ("$\\underline H(j\\omega)$ calculé (diviseur, Thévenin), associations justes", 4, "fonction de transfert fausse"),
+        ("Forme normalisée : $A_0$, $\\omega_c$ (ou $\\omega_0$ et $z$) identifiés", 4, "forme normalisée non identifiée"),
+        ("$G_{dB}=20\\log|\\underline H|$ et $\\varphi=\\arg\\underline H$", 3, "gain en dB faux"),
+        ("Asymptotes : pente de $\\pm20$ dB/décade par ordre, intersection en $\\omega_c$", 3, "pente d'asymptote fausse"),
+        ("En $\\omega_c$ : $-3$ dB sous l'asymptote (résonance si $z < \\frac{1}{\\sqrt2}$)", 2, "point à $-3$ dB oublié"),
+        ("Cohérence avec l'étude qualitative", 1, "incohérence avec TBF et THF"),
+    ]),
+    'el_transitoire': ("Régimes transitoires", [
+        ("$i=C\\frac{du}{dt}$ ou $u=L\\frac{di}{dt}$ écrit", 3, "relation du composant oubliée"),
+        ("Continuité : $u_C$ (ou $i_L$) continue en $t=0$", 4, "continuité non utilisée"),
+        ("Conditions initiales en $0^-$ puis $0^+$", 3, "condition initiale fausse"),
+        ("Régime permanent : condensateur ouvert, bobine fil, valeur finale", 3, "valeur finale fausse"),
+        ("Équation différentielle par la loi des mailles : $\\tau\\frac{ds}{dt}+s=\\beta$", 3, "équation différentielle fausse"),
+        ("$s(t)=\\beta+(s_0-\\beta)e^{-t/\\tau}$, $\\tau=RC$ ou $\\frac{L}{R}$", 3, "constante de temps fausse"),
+        ("Vérification de $s(0)$ et $s(\\infty)$", 1, "solution non vérifiée"),
+    ]),
+    'el_diode': ("Circuits à diodes", [
+        ("Hypothèse d'état posée (passante ou bloquée)", 4, "hypothèse non posée"),
+        ("Modèle annoncé (idéal, seuil $V_0$, résistance)", 3, "modèle non annoncé"),
+        ("Calcul mené dans l'hypothèse", 4, "calcul hors hypothèse"),
+        ("Vérification : passante si $I > 0$, bloquée si $V_D < V_0$, sinon hypothèse rejetée", 5, "hypothèse non vérifiée"),
+        ("Transfert : zones de $V_e$ et points de basculement", 2, "zone de fonctionnement oubliée"),
+        ("Résultat avec unité", 2, "unité oubliée"),
+    ]),
+    'el_redressement': ("Redressement", [
+        ("Diodes passantes à chaque alternance identifiées", 5, "diode passante fausse"),
+        ("Chemin du courant tracé", 4, "chemin du courant faux"),
+        ("Tension de sortie avec la chute $V_0$ ($2V_0$ dans un pont de Graetz)", 5, "chute de tension oubliée"),
+        ("Chronogramme sur une période", 4, "chronogramme absent"),
+        ("Valeur maximale de la sortie", 2, "valeur maximale fausse"),
+    ]),
+    'el_zener': ("Diode Zéner", [
+        ("Trois états : direct, bloqué, Zéner (en inverse)", 5, "état Zéner mal placé"),
+        ("Hypothèse puis vérification ($I_Z > 0$, $|V|\\geqslant V_Z$)", 5, "hypothèse non vérifiée"),
+        ("Écrêtage : seuils par zone de $V_e$", 3, "seuil d'écrêtage faux"),
+        ("Stabilisateur : $I_Z=I_R-I_{charge}$, $R$ choisie pour garder $I_Z\\geqslant I_{Z,min}$", 4, "courant de Zéner faux"),
+        ("Puissance $P=V_ZI_Z$ comparée au maximum", 3, "puissance non vérifiée"),
+    ]),
+    'el_bipolaire': ("Transistor bipolaire en continu", [
+        ("État des jonctions BE et BC", 3, "jonction mal analysée"),
+        ("Mode supposé : bloqué, linéaire ou saturé", 3, "mode non supposé"),
+        ("Maille d'entrée : $I_B=\\frac{V-V_{BE}}{R_B}$", 4, "maille d'entrée fausse"),
+        ("Mode linéaire : $I_C=\\beta I_B$", 3, "$I_C=\\beta I_B$ hors mode linéaire"),
+        ("Vérification : $V_{CE} > V_{CE,sat}$ et $I_C < I_{C,sat}$, sinon saturé", 4, "saturation non vérifiée"),
+        ("Droite de charge et point de repos", 3, "point de repos faux"),
+    ]),
+    'el_commutation': ("Transistor en commutation", [
+        ("Bloqué ou saturé pour chaque combinaison d'entrées", 6, "état du transistor faux"),
+        ("Saturation prouvée : $\\beta I_B\\geqslant I_{C,sat}$", 6, "saturation non prouvée"),
+        ("Table de vérité de la porte", 5, "table de vérité fausse"),
+        ("Niveaux logiques en volts", 3, "niveau logique faux"),
+    ]),
+    'el_petits_signaux': ("Petits signaux et amplificateur", [
+        ("Continu et variable séparés (condensateurs en court-circuit en variable)", 4, "continu et variable mélangés"),
+        ("Schéma équivalent : $h_{11}$, $\\beta i_b$, sources continues éteintes", 5, "schéma équivalent faux"),
+        ("$R_i$ et $R_o$ définies puis calculées", 4, "résistance d'entrée ou de sortie fausse"),
+        ("$A_v=\\frac{v_s}{v_e}$ avec son signe", 4, "signe du gain oublié"),
+        ("Darlington $\\beta=\\beta_1\\beta_2$, cascade : gains multipliés avec la charge de l'étage suivant", 3, "charge de l'étage suivant oubliée"),
+    ]),
+    'el_cmos': ("Portes CMOS", [
+        ("NMOS passant si $V_{GS} > V_T$, PMOS passant si $V_{GS} < -V_T$", 4, "conduction NMOS et PMOS inversée"),
+        ("Réseau N : série pour un ET, parallèle pour un OU (sortie complémentée)", 5, "réseau N faux"),
+        ("Réseau P dual du réseau N", 5, "réseau P non dual"),
+        ("Sortie reliée à VDD ou à la masse, jamais aux deux", 3, "court-circuit VDD masse"),
+        ("Table de vérité vérifiée", 3, "table de vérité fausse"),
+    ]),
+    'el_probleme': ("Sujet d'électronique", [
+        ("Schéma fléché, nœuds nommés", 3, "schéma non fléché"),
+        ("Méthode nommée (Kirchhoff, Thévenin, Millman, hypothèse sur la diode)", 4, "méthode non nommée"),
+        ("Expression littérale avant l'application numérique", 4, "application numérique sans expression littérale"),
+        ("Hypothèses vérifiées (état d'un composant, pont à vide)", 3, "hypothèse non vérifiée"),
+        ("Unités et préfixes", 3, "unité oubliée"),
+        ("Cohérence vérifiée (TBF et THF, bilan de puissance, $s(\\infty)$)", 3, "cohérence non vérifiée"),
+    ]),
+}
+GRILLES.update(GRILLES_ELEC)
+
 # (subject, level) -> grid; exercise ids override (definitions inside method levels, exam exercises)
 NIVEAUX = {
     ('maths-s1-apis-suites', 1): 'ag', ('maths-s1-apis-suites', 2): 'variation', ('maths-s1-apis-suites', 3): 'bornee',
@@ -590,6 +727,19 @@ NIVEAUX |= {
     **_niveaux('archi-s3-assembleur-68000', 'ar_complement', 'as_memoire', 'as_memoire', 'as_move', 'as_flags', 'as_adressage',
                'as_adressage', 'as_move', 'as_arith', 'as_arith', 'as_flags', 'as_programme', 'as_programme', 'as_programme',
                'as_programme', 'as_examen', 'as_examen', 'as_examen', 'as_examen'),
+    **_niveaux('elec-s1-circuits', 'el_grandeurs', 'el_kirchhoff', 'el_kirchhoff', 'el_resistances', 'el_resistances', 'el_thevenin',
+               'el_thevenin', 'el_millman', 'el_complexe', 'el_complexe', 'el_probleme', 'el_probleme'),
+    **_niveaux('elec-s1-sinus', 'el_complexe', 'el_complexe', 'el_complexe', 'el_complexe', 'el_complexe', 'el_thevenin',
+               'el_filtre_qual', 'el_transfert', 'el_transfert', 'el_transfert', 'el_probleme', 'el_probleme'),
+    **_niveaux('elec-s2-filtres', 'el_transfert', 'el_filtre_qual', 'el_filtre_qual', 'el_transfert', 'el_transfert', 'el_transfert',
+               'el_transfert', 'el_transfert', 'el_transfert', 'el_transfert', 'el_transfert', 'el_probleme'),
+    **_niveaux('elec-s2-transitoires', 'el_transitoire', 'el_transitoire', 'el_transitoire', 'el_transitoire', 'el_transitoire',
+               'el_transitoire', 'el_transitoire', 'el_transitoire', 'el_thevenin', 'el_transitoire', 'el_millman', 'el_probleme'),
+    **_niveaux('elec-s2-diodes', 'el_diode', 'el_diode', 'el_diode', 'el_diode', 'el_diode', 'el_diode', 'el_redressement',
+               'el_redressement', 'el_zener', 'el_zener', 'el_zener', 'el_probleme'),
+    **_niveaux('electronique-s3-transistors', 'el_kirchhoff', 'el_bipolaire', 'el_bipolaire', 'el_bipolaire', 'el_bipolaire',
+               'el_bipolaire', 'el_bipolaire', 'el_commutation', 'el_petits_signaux', 'el_petits_signaux', 'el_petits_signaux',
+               'el_cmos', 'el_cmos', 'el_cmos', 'el_probleme', 'el_probleme', 'el_cmos', 'el_probleme'),
 }
 
 EXOS = {
