@@ -4,7 +4,7 @@ One grid per method type, binary criteria summing to 20: after writing the copy 
 ticks what the copy contains; every unticked criterion is a flagged mistake (event_log kind 'faute',
 exo_id '<grid>:<index>') and is recalled on the next exercise of the same type.
 Grids follow the official corrections: APIS S1 (TD4 Suites 2031, finals 2020-2029): theorem named, every sign justified,
-quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE.
+quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE; architecture S1-S3: see GRILLES_ARCHI.
 """
 
 # key -> (title, [(criterion, points, mistake flagged when unticked)])
@@ -355,6 +355,199 @@ GRILLES_PHYSIQUE = {
 }
 GRILLES.update(GRILLES_PHYSIQUE)
 
+# Computer architecture (S1 to S3). Sources: the official correction of the S2 final 2020 (annales/md: IEEE 754 step by step,
+# zone decoding with AS and mirror images, JK synthesis by excitation table and Karnaugh, modulo N counter by reset, timing
+# diagrams) and the course conventions and exam corrections cited by parcours/src/archi_*.py (unused address bit at 0,
+# AS in every CS, active clock edge stated, 68000 sizes and flags as in the Contrôle and Partiel S3 2025/2026 corrections).
+# Hexadecimal stays in backticks: a dollar sign would be read as LaTeX.
+GRILLES_ARCHI = {
+    'ar_conversion': ("Changement de base", [
+        ("Base de chaque nombre notée (indice ou préfixe)", 3, "base non notée"),
+        ("Poids des positions écrits ($\\sum a_i\\,b^i$) ou divisions successives posées", 5, "poids des positions faux"),
+        ("Bits groupés par 3 (octal) ou par 4 (hexadécimal) en partant de la droite", 4, "groupement de bits faux"),
+        ("Restes lus du dernier au premier", 4, "restes lus à l'envers"),
+        ("Vérification par la conversion inverse", 4, "conversion non vérifiée"),
+    ]),
+    'ar_virgule': ("Nombres à virgule", [
+        ("Partie entière et partie fractionnaire traitées séparément", 4, "parties non séparées"),
+        ("Partie fractionnaire multipliée par 2 ligne à ligne, bits lus dans l'ordre", 6, "bits fractionnaires dans le désordre"),
+        ("Arrêt justifié : résultat exact, nombre de bits demandé, ou période notée", 4, "arrêt non justifié"),
+        ("Retour en décimal avec les poids $2^{-i}$", 4, "poids négatifs faux"),
+        ("Résultat écrit avec sa base", 2, "base non notée"),
+    ]),
+    'ar_operation': ("Opérations en base 2 et 16", [
+        ("Opérandes alignés à droite (sur la virgule)", 3, "opérandes mal alignés"),
+        ("Retenues ou emprunts écrits au-dessus de chaque colonne", 6, "retenue oubliée"),
+        ("Règle de la base appliquée par colonne ($1+1=10_2$ ; en hexa, au-delà de 15 on retire 16 et on retient 1)", 5,
+         "règle de la base fausse"),
+        ("Retenue sortante et taille du résultat dites", 3, "retenue sortante oubliée"),
+        ("Vérification en décimal", 3, "opération non vérifiée"),
+    ]),
+    'ar_complement': ("Mots de n bits et complément à deux", [
+        ("Taille $n$ annoncée", 3, "taille du mot oubliée"),
+        ("Plage écrite : $0$ à $2^n-1$ non signé, $-2^{n-1}$ à $2^{n-1}-1$ signé", 4, "plage de valeurs fausse"),
+        ("Complément à deux : inverser les bits puis ajouter 1 (ou poids $-2^{n-1}$ du bit de signe)", 5, "complément à deux faux"),
+        ("Bit de signe lu avant de convertir", 3, "bit de signe ignoré"),
+        ("Dépassement : retenue en non signé ; en signé, deux opérandes de même signe et résultat de signe opposé", 3,
+         "retenue confondue avec dépassement"),
+        ("Vérification en décimal", 2, "résultat non vérifié"),
+    ]),
+    'ar_ieee': ("Flottants IEEE 754", [
+        ("Signe $S$ donné", 2, "signe oublié"),
+        ("Normalisation écrite : $1{,}M\\times2^e$", 5, "nombre non normalisé"),
+        ("Exposant biaisé : $E=e+127$ sur 8 bits (ou $e+1023$ sur 11 bits)", 5, "biais de l'exposant oublié"),
+        ("Mantisse sur 23 bits, le 1 implicite retiré", 4, "1 implicite gardé dans la mantisse"),
+        ("Cas particuliers : $E=0$ dénormalisé ($0{,}M\\times2^{-126}$), $E=255$ infini ou NaN", 2, "cas particulier non reconnu"),
+        ("Résultat regroupé en hexadécimal (par exemple `3F400000`)", 2, "résultat non regroupé en hexa"),
+    ]),
+    'ar_table': ("Tables de vérité et formes canoniques", [
+        ("$2^n$ lignes dans l'ordre binaire", 5, "ligne manquante"),
+        ("Variable de poids fort à gauche, comme dans l'énoncé", 3, "ordre des variables changé"),
+        ("Colonnes intermédiaires pour les sous-expressions", 4, "colonne intermédiaire absente"),
+        ("Forme canonique : un minterme par ligne à 1 (ou un maxterme par ligne à 0)", 5, "minterme et maxterme confondus"),
+        ("Notation $\\sum m$ ou $\\prod M$ avec les bons indices", 3, "indices faux"),
+    ]),
+    'ar_algebre': ("Simplifier par l'algèbre de Boole", [
+        ("Une loi par ligne, nommée (absorption, De Morgan, distributivité, complément)", 8, "loi non nommée"),
+        ("De Morgan appliqué sur toute la barre, $+$ et $\\cdot$ échangés", 4, "De Morgan appliqué à moitié"),
+        ("Forme finale minimale", 4, "forme non minimale"),
+        ("Vérification par la table de vérité ou par des valeurs", 4, "simplification non vérifiée"),
+    ]),
+    'ar_karnaugh': ("Tableau de Karnaugh", [
+        ("Lignes et colonnes en code de Gray ($00,01,11,10$)", 4, "ordre binaire au lieu de Gray"),
+        ("Cases remplies depuis la table, indices vérifiés", 3, "case mal placée"),
+        ("Groupes de $2^k$ cases, les plus grands possibles, bords adjacents", 6, "groupe trop petit"),
+        ("Indifférents utilisés seulement s'ils agrandissent un groupe", 3, "indifférent mal utilisé"),
+        ("Chaque groupe écrit avec les variables qui ne changent pas", 2, "groupe mal lu"),
+        ("Expression finale : somme des groupes, vérifiée sur une case", 2, "expression non vérifiée"),
+    ]),
+    'ar_probleme_logique': ("Problème de logique combinatoire", [
+        ("Variables d'entrée et de sortie définies, avec le sens de la valeur 1", 4, "variable mal définie"),
+        ("Table de vérité complète", 6, "table incomplète"),
+        ("Cas impossibles mis en indifférents", 3, "cas impossible oublié"),
+        ("Simplification par Karnaugh", 4, "sortie non simplifiée"),
+        ("Expression ou schéma de chaque sortie", 3, "sortie oubliée"),
+    ]),
+    'ar_nand': ("Tout en portes NON-ET", [
+        ("Double négation introduite sur l'expression minimale", 5, "double négation absente"),
+        ("De Morgan : chaque $+$ devient un NON-ET de NON-ET", 6, "OU laissé dans le circuit"),
+        ("NON réalisé par un NON-ET aux entrées reliées", 4, "porte NON laissée"),
+        ("Schéma en NON-ET seulement, nombre de portes donné", 3, "nombre de portes non donné"),
+        ("Vérification sur la table de vérité", 2, "circuit non vérifié"),
+    ]),
+    'ar_circuit': ("Circuits combinatoires", [
+        ("Table de vérité du bloc (entrées, sorties)", 5, "table du bloc absente"),
+        ("Expression de chaque sortie, simplifiée ($S=a\\oplus b\\oplus c$, $C=ab+c(a\\oplus b)$…)", 5, "expression de sortie fausse"),
+        ("Liaisons entre blocs nommées : retenue vers l'étage suivant, entrées de sélection", 4, "liaison entre blocs fausse"),
+        ("Bits de commande et leur effet expliqués (soustraction : $B\\oplus c$ et $C_0=c$)", 3, "bit de commande non expliqué"),
+        ("Vérification sur un exemple chiffré", 3, "circuit non vérifié"),
+    ]),
+    'ar_bascule': ("Bascules et chronogrammes", [
+        ("Type de bascule et front actif (montant ou descendant) écrits", 4, "front actif faux"),
+        ("Table de fonctionnement citée (par exemple $JK=10$ : mise à 1)", 4, "table de la bascule non citée"),
+        ("Entrées asynchrones (Pre, Clr) prioritaires sur l'horloge", 3, "entrée asynchrone ignorée"),
+        ("$Q$ change seulement au front actif, entrées lues juste avant le front", 6, "changement hors du front actif"),
+        ("État initial écrit", 3, "état initial oublié"),
+    ]),
+    'ar_compteur_async': ("Compteurs asynchrones", [
+        ("Bascules en mode basculement ($J=K=1$)", 3, "bascules pas en basculement"),
+        ("Horloge de chaque bascule : $Q_{i-1}$ ou $\\overline{Q_{i-1}}$ selon le front et le sens de comptage", 5, "horloge de bascule fausse"),
+        ("Séquence et modulo écrits", 3, "modulo non écrit"),
+        ("État transitoire détecté : le premier état à ne pas atteindre", 4, "mauvais état détecté"),
+        ("Remise à zéro : NON-ET relié aux Clr et Pre voulus, les autres entrées asynchrones à 1", 5, "remise à zéro mal câblée"),
+    ]),
+    'ar_compteur_sync': ("Compteurs synchrones", [
+        ("Table des transitions : état présent puis état suivant", 4, "transition fausse"),
+        ("Table d'excitation de la bascule citée ($JK$ : $0\\to1$ donne $1\\Phi$)", 4, "table d'excitation non citée"),
+        ("Entrées de chaque bascule pour chaque transition", 4, "entrée de bascule fausse"),
+        ("États non utilisés en $\\Phi$", 2, "état non utilisé oublié"),
+        ("Un Karnaugh par entrée", 4, "entrée non simplifiée"),
+        ("Vérification : les états non utilisés reviennent dans le cycle", 2, "état bloquant non vérifié"),
+    ]),
+    'ar_registre': ("Registres à décalage", [
+        ("Sens du décalage écrit", 4, "sens du décalage faux"),
+        ("Entrée série ou chargement parallèle identifié", 4, "mode de chargement faux"),
+        ("État du registre à chaque front, en tableau", 8, "état après un front faux"),
+        ("Sortie lue au bon front", 4, "sortie mal lue"),
+    ]),
+    'ar_memoire': ("Mémoires et assemblage", [
+        ("Capacité = profondeur × largeur, en bits ou en octets", 4, "capacité fausse"),
+        ("Bits d'adresse : $\\log_2$ de la profondeur", 4, "nombre de bits d'adresse faux"),
+        ("Bus de donnée : la largeur", 3, "bus de donnée faux"),
+        ("Parallèle : largeur multipliée ; série : profondeur multipliée ; nombre de boîtiers", 5, "série et parallèle confondus"),
+        ("Série : bits d'adresse en plus pour choisir le boîtier", 4, "sélection du boîtier oubliée"),
+    ]),
+    'ar_decodage': ("Décodage d'adresse", [
+        ("Bits d'adresse de chaque composant ($2^k$ cases)", 3, "bits d'un composant faux"),
+        ("Mode annoncé (zone ou linéaire), bits de sélection choisis parmi les poids forts", 3, "bits de sélection faux"),
+        ("Équation de chaque CS, avec AS", 4, "AS oublié dans un CS"),
+        ("Adresses basse et haute en hexadécimal, bits inutilisés à 0", 4, "adresse haute fausse"),
+        ("Redondance : bits inutilisés $k$, donc $2^k$ images", 3, "nombre d'images faux"),
+        ("Vérification : aucune zone ne se chevauche", 3, "chevauchement non vérifié"),
+    ]),
+    'ar_probleme': ("Sujet d'architecture", [
+        ("Données converties, taille des mots annoncée", 3, "taille non annoncée"),
+        ("Méthode du cours nommée (table, Karnaugh, table d'excitation, décodage)", 4, "méthode non nommée"),
+        ("Chaque étape posée : retenues, tables, transitions", 6, "étape sautée"),
+        ("Conventions du cours respectées : bit inutilisé à 0, AS, front actif", 3, "convention du cours oubliée"),
+        ("Résultat dans la base ou la forme demandée", 2, "forme du résultat fausse"),
+        ("Vérification", 2, "résultat non vérifié"),
+    ]),
+    'as_memoire': ("Registres et mémoire du 68000", [
+        ("Big-endian : octet de poids fort à l'adresse la plus basse", 5, "ordre des octets inversé"),
+        ("Taille .B, .W ou .L et nombre d'octets touchés", 5, "taille de l'opérande fausse"),
+        ("Registres : Dn de donnée, An d'adresse, A7 pointeur de pile", 4, "Dn et An confondus"),
+        ("Directives DC et DS : réservation et contenu", 3, "directive mal lue"),
+        ("Valeurs écrites en hexadécimal", 3, "base du résultat oubliée"),
+    ]),
+    'as_move': ("MOVE et tailles", [
+        ("Seuls les octets de la taille de l'opération changent dans Dn", 6, "registre entier modifié"),
+        ("MOVEA.W : extension de signe sur 32 bits", 3, "extension de signe oubliée"),
+        ("MOVEQ étend sur 32 bits, EXT recopie le bit de signe", 3, "MOVEQ ou EXT mal étendu"),
+        ("Mémoire : adresses et octets en big-endian", 5, "image mémoire fausse"),
+        ("Drapeaux après MOVE : N et Z mis à jour, V et C à 0", 3, "drapeaux de MOVE faux"),
+    ]),
+    'as_flags': ("Drapeaux et branchements", [
+        ("Taille de l'opération annoncée", 3, "taille non annoncée"),
+        ("Résultat tronqué à la taille", 4, "résultat non tronqué"),
+        ("N : bit de poids fort ; Z : résultat nul", 4, "N ou Z faux"),
+        ("C : retenue ou emprunt en non signé ; V : dépassement en signé", 5, "C et V confondus"),
+        ("Branchement signé (BGT, BLT) ou non signé (BHI, BCS) choisi selon les données", 4, "branchement signé et non signé confondus"),
+    ]),
+    'as_adressage': ("Modes d'adressage", [
+        ("Mode nommé", 3, "mode non nommé"),
+        ("Adresse effective calculée : An + d16, An + d8 + Xn, avec extension de signe du déplacement", 6, "adresse effective fausse"),
+        ("(An)+ et -(An) de la taille de l'opérande (A7 en .B : 2)", 5, "incrément de An faux"),
+        ("Nouvelle valeur de An reportée", 3, "modification de An oubliée"),
+        ("Contenu lu ou écrit en mémoire", 3, "contenu mémoire faux"),
+    ]),
+    'as_arith': ("Arithmétique, logique, décalages", [
+        ("Taille de l'opération annoncée", 3, "taille non annoncée"),
+        ("Résultat tronqué à la taille", 4, "résultat non tronqué"),
+        ("MULU .W fois .W donne .L ; DIVU : quotient en poids faible, reste en poids fort", 4, "quotient et reste inversés"),
+        ("Décalage ou rotation : bit sorti vers C (et X)", 4, "bit sorti perdu"),
+        ("Drapeaux mis à jour", 3, "drapeaux oubliés"),
+        ("Valeurs en hexadécimal", 2, "base du résultat oubliée"),
+    ]),
+    'as_programme': ("Programmes et sous-programmes", [
+        ("Registres d'entrée et de sortie annoncés", 3, "registres d'entrée et de sortie non annoncés"),
+        ("Boucle : compteur et condition d'arrêt justes (DBRA s'arrête à $-1$, donc $n-1$ au départ)", 5, "boucle décalée d'un tour"),
+        ("Registres modifiés sauvés par MOVEM sur la pile puis restaurés", 4, "registre non sauvegardé"),
+        ("Pile équilibrée : RTS retrouve son adresse de retour", 3, "pile déséquilibrée"),
+        ("Cas limites traités (chaîne vide, valeur nulle)", 3, "cas limite oublié"),
+        ("Chaque ligne commentée", 2, "code non commenté"),
+    ]),
+    'as_examen': ("Sujet d'assembleur 68000", [
+        ("Taille de chaque instruction annoncée", 4, "taille non annoncée"),
+        ("Registre ou mémoire modifié sur cette taille seulement", 4, "registre entier modifié"),
+        ("Drapeaux N Z V C de chaque ligne", 4, "drapeau faux"),
+        ("Adresses et octets en big-endian", 4, "ordre des octets inversé"),
+        ("Valeurs en hexadécimal", 2, "base du résultat oubliée"),
+        ("Programme vérifié à la main sur un petit exemple", 2, "programme non vérifié"),
+    ]),
+}
+GRILLES.update(GRILLES_ARCHI)
+
 # (subject, level) -> grid; exercise ids override (definitions inside method levels, exam exercises)
 NIVEAUX = {
     ('maths-s1-apis-suites', 1): 'ag', ('maths-s1-apis-suites', 2): 'variation', ('maths-s1-apis-suites', 3): 'bornee',
@@ -384,6 +577,19 @@ NIVEAUX |= {
     **_niveaux('physique-s3-quantique', 'ph_photon', 'ph_bohr', 'ph_photon', 'ph_photon', 'ph_bohr', 'ph_bohr', 'ph_debroglie',
                'ph_fonction_onde', 'ph_fonction_onde', 'ph_schrodinger', 'ph_fonction_onde', 'ph_schrodinger', 'ph_qubit', 'ph_probleme',
                'ph_probleme'),
+    **_niveaux('archi-s1-numeration', 'ar_conversion', 'ar_conversion', 'ar_conversion', 'ar_virgule', 'ar_operation', 'ar_operation',
+               'ar_operation', 'ar_complement', 'ar_complement', 'ar_complement', 'ar_ieee', 'ar_ieee', 'ar_probleme', 'ar_probleme'),
+    **_niveaux('archi-s1-boole', 'ar_table', 'ar_algebre', 'ar_algebre', 'ar_algebre', 'ar_table', 'ar_karnaugh', 'ar_karnaugh',
+               'ar_karnaugh', 'ar_probleme_logique', 'ar_nand', 'ar_probleme', 'ar_probleme'),
+    **_niveaux('archi-s1-circuits', 'ar_circuit', 'ar_circuit', 'ar_circuit', 'ar_circuit', 'ar_circuit', 'ar_probleme_logique',
+               'ar_probleme', 'ar_probleme'),
+    **_niveaux('archi-s2-sequentielle', 'ar_bascule', 'ar_bascule', 'ar_compteur_async', 'ar_compteur_async', 'ar_compteur_sync',
+               'ar_compteur_sync', 'ar_compteur_sync', 'ar_registre', 'ar_probleme', 'ar_probleme'),
+    **_niveaux('archi-s2-microprocesseur', 'ar_memoire', 'ar_memoire', 'ar_memoire', 'ar_memoire', 'ar_memoire', 'ar_decodage',
+               'ar_decodage', 'ar_decodage', 'ar_decodage', 'ar_decodage', 'ar_decodage', 'ar_probleme', 'ar_probleme'),
+    **_niveaux('archi-s3-assembleur-68000', 'ar_complement', 'as_memoire', 'as_memoire', 'as_move', 'as_flags', 'as_adressage',
+               'as_adressage', 'as_move', 'as_arith', 'as_arith', 'as_flags', 'as_programme', 'as_programme', 'as_programme',
+               'as_programme', 'as_examen', 'as_examen', 'as_examen', 'as_examen'),
 }
 
 EXOS = {
