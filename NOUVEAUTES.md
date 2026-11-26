@@ -9,6 +9,14 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 - Bases maths : nouveau chapitre « Rendu de copie », 20 réflexes de rédaction en un tap.
 - Fiche des formules : un fond de couleur par chapitre et des boutons pour y aller directement.
 - Cours OBM réécrit pour être appris : chaque fiche a « À retenir », la méthode à écrire en copie, un corrigé du TD, les pièges et deux questions pour se tester.
+- Thème nuit : clique sur « Jour / Nuit » en bas de n'importe quelle page. Fond noir pur, texte blanc, et ton choix est gardé sur cet appareil.
+- Accueil sur téléphone : le décor de fond est redessiné pour l'écran vertical, il n'est plus coupé.
+- Nouvelle page d'accueil : boutons en couleur, stickers qui bougent au survol. Les pages d'exercices ne changent pas, pour rester concentré.
+- Niveaux : les bases de maths ne s'ajoutent plus quand tu coches S3 ou S4, seulement avec S1. Elles restent toujours dans la liste des matières.
+- Pari de confiance : à la souris, il suffit de s'arrêter sur « Sûr », « Moyen » ou « Au hasard », plus besoin de cliquer. Nouveau choix « Passer » pour voir la correction sans parier.
+- Pari de confiance : passer la souris sur un choix suffit, sans s'arrêter. Les choix restent affichés après la correction : glisse d'un choix à l'autre jusqu'à « Réussi » ou « Raté ».
+- Barème 20/20 : passer la souris sur une ligne la coche tout de suite.
+- Niveau passé : plus de grand fond vert, juste le nouveau niveau qui s'affiche.
 
 ## 25 novembre 2026
 

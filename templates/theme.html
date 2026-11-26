@@ -1,0 +1,21 @@
+<script>
+/* Night theme: applied before first paint from localStorage; any [data-theme-toggle] button flips it (footer « Jour / Nuit »). */
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t === 'dark') d.dataset.theme = 'dark';
+  function sync() {
+    var dark = d.dataset.theme === 'dark', m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = dark ? '#000000' : '#FFFFFF';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', dark); });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-theme-toggle]')) return;
+    var dark = d.dataset.theme !== 'dark';
+    if (dark) d.dataset.theme = 'dark'; else delete d.dataset.theme;
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e2) {}
+    sync();
+  });
+  document.addEventListener('DOMContentLoaded', sync);
+})();
+</script>

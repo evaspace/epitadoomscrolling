@@ -6,9 +6,10 @@
   <meta name="robots" content="noindex">
   <title>Niveau {{ lvl.n }} · {{ subject.titre }}</title>
   {% include "share.html" %}
-  <link rel="stylesheet" href="/static/style.css?v=20261122c">
-  <link rel="stylesheet" href="/static/footer.css?v=20261124b">
-  <link rel="stylesheet" href="/static/niveaux.css?v=43">
+  <link rel="stylesheet" href="/static/style.css?v=20261126n">
+  {% include "theme.html" %}
+  <link rel="stylesheet" href="/static/footer.css?v=20261126n">
+  <link rel="stylesheet" href="/static/niveaux.css?v=45">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -43,14 +44,14 @@
     <ol>{% for lab, t in squelette.etapes %}<li><strong>{{ lab }}</strong>{% if squelette.palier == 2 %}{{ t|safe }}{% endif %}</li>{% endfor %}</ol>
     <p class="lv-muted">{{ 'Complète les trous sur ta feuille.' if squelette.palier == 2 else 'Les étapes seules : écris chacune, dans cet ordre.' }}</p></details>{% endif %}
 
-  <div class="lv-row">
+  <div class="lv-row" data-slide="fill" data-slide-items=".lv-btn">
     <button class="lv-btn" type="button" id="btn-fiche" aria-expanded="false" aria-controls="fiche">Fiche du chapitre</button>
     <button class="lv-btn" type="button" id="btn-formules" aria-expanded="false" aria-controls="notions">Formules de la solution</button>
     <button class="lv-btn" type="button" id="btn-temps">Plus de temps</button>
     <button class="lv-btn primary" type="button" id="btn-correction" aria-controls="solution"{% if choix %} hidden{% endif %}>J'ai ma réponse</button>
     {% if not practice and not review and not mix %}<a class="lv-btn" id="btn-skip" href="/niveaux/{{ subject.id }}?facile={{ exo.id }}">Trop dur, passer</a>{% endif %}
   </div>
-  <div class="lv-row" id="pari-row" hidden><span class="lv-pari-q">Ta confiance avant de voir la correction</span>
+  <div class="lv-row" data-slide="fill" data-slide-items=".lv-btn" id="pari-row" hidden><span class="lv-pari-q">Ta confiance avant de voir la correction</span>
     <button class="lv-btn" type="button" data-conf="2">Sûr</button>
     <button class="lv-btn" type="button" data-conf="1">Moyen</button>
     <button class="lv-btn" type="button" data-conf="0">Au hasard</button>
@@ -123,7 +124,7 @@
     <p class="lv-muted" id="signal-note" role="status"></p>
   </details>
 
-  <div class="lv-row">
+  <div class="lv-row" data-slide="fill" data-slide-items=".lv-btn">
     <button class="lv-btn ok" type="button" id="btn-ok" disabled>Réussi</button>
     <button class="lv-btn primary" type="button" id="btn-ko" disabled>Raté</button>
   </div>
@@ -138,7 +139,7 @@
 </div>
 {% include 'footer.html' %}
 <script src="/static/cat.js?v=20261122"></script>
-<script src="/static/niveaux.js?v=30"></script>
+<script src="/static/niveaux.js?v=31"></script>
 <script src="/static/copy-for-llm.js?v=1.0.0"></script>
 <script>CopyForLLM.config({ done: 'Copié', failed: 'Copie impossible' });</script>
 </body>

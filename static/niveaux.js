@@ -283,8 +283,10 @@
       const res = await post('/api/pari', { on: pariOn.checked });
       if (!res.ok) pariOn.checked = !pariOn.checked;
     };
+    let revealed = false;
     const reveal = () => {
-      $('pari-row').hidden = true;
+      if (revealed) return;
+      revealed = true;
       showSolution();
       $('timer').textContent = $('grille') ? 'Coche le barème selon ce qui est écrit sur ta copie.' : 'Compare ta réponse avec la correction.';
       $('btn-ko').disabled = false;
@@ -299,7 +301,13 @@
       $('pari-row').querySelector('button').focus();
     };
     $('pari-row').querySelectorAll('[data-conf]').forEach(b => {
-      b.onclick = () => { if (!$('pari-row').hidden) { conf = b.dataset.conf === '' ? null : +b.dataset.conf; reveal(); } };
+      // the row stays up until Réussi / Raté: gliding over another choice just changes the bet
+      b.onclick = () => {
+        if ($('pari-row').hidden) return;
+        conf = b.dataset.conf === '' ? null : +b.dataset.conf;
+        $('pari-row').querySelectorAll('[data-conf]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        reveal();
+      };
       dwell(b, () => b.click(), 0);
     });
 

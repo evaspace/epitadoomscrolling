@@ -428,3 +428,5 @@ Dit par le propriétaire :
 - Fiche de toutes les formules : zones par fond de couleur qui disent à quel chapitre elles appartiennent, et boutons pour s'y téléporter.
 - Cours OBM : bancal, impossible à apprendre (à refaire).
 Décisions (conseil du 2026-11-26) : pas de correcteur IA ; une grille de critères binaires par méthode, sur 20, cochée après la copie papier ; chaque case vide = faute notée et rappelée ; mode tryhard/méthode = un interrupteur.
+## Accueil néo-brutaliste (2026-11-26)
+Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord générer tous les visuels (fond + 10 stickers) avec un outil gratuit, sans rien intégrer ; le chat existant est gardé. Liste, prompts et spécifications d'intégration : `docs/refonte-neobrutaliste.md`.

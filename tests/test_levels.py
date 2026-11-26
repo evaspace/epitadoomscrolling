@@ -129,15 +129,17 @@ class Selection(unittest.TestCase):
 
     def test_filters(self):
         self.assertEqual(self.ids(), ['a', 'b', 'c', 'd', 'z'])
-        self.assertEqual(self.ids(sem=['S1', 'S2']), ['a', 'b', 'c', 'z'])  # S3 apart, bases always there
-        self.assertEqual(self.ids(sem=['S3']), ['d', 'z'])
+        self.assertEqual(self.ids(sem=['S1', 'S2']), ['a', 'b', 'c', 'z'])  # S3 apart, bases come with S1
+        self.assertEqual(self.ids(sem=['S3']), ['d'])
+        self.assertEqual(self.ids(sem=['S3'], mat='bases'), ['z'])  # still reachable from the subject list
         self.assertEqual(self.ids(sem=['S1'], mat='maths'), ['a'])
         self.assertEqual(self.ids(ch='b'), ['b'])
         self.assertEqual(self.ids(sem=['S1'], ch='b'), ['a', 'c', 'z'])  # chapter outside the semester: ignored
 
     def test_options_follow_order(self):
         self.assertEqual(levels.selector(self.P, self.f())['sems'], ['S1', 'S2', 'S3'])  # no box for S0
-        self.assertEqual(levels.selector(self.P, self.f(sem=['S2']))['mats'], ['bases', 'maths'])
+        self.assertEqual(levels.selector(self.P, self.f(sem=['S2']))['mats'], ['bases', 'maths'])  # bases always listed
+        self.assertEqual(levels.selector(self.P, self.f(sem=['S3']))['mats'], ['bases', 'maths'])
         self.assertEqual(levels.selector(self.P, self.f(ordre='matiere', sem=['S2']))['mats'], ['bases', 'info', 'maths'])
 
 
@@ -315,7 +317,7 @@ class Api(unittest.TestCase):
         basic = {'Authorization': 'Basic ' + base64.b64encode(b'x:anything').decode()}
         self.assertEqual(self.c.get('/admin/stats', headers=basic).status_code, 302)  # no password access
         self.register('plainuser')
-        for url in ('/admin', '/admin/stats', '/admin/users', '/admin/beta'):
+        for url in ('/admin', '/admin/stats', '/admin/users', '/admin/beta', '/admin/stickers'):
             self.assertEqual(self.c.get(url).status_code, 403, url)
         self.assertNotIn('>Admin</a>', self.c.get('/niveaux').get_data(as_text=True))
         self.c.post('/api/logout')
@@ -325,6 +327,7 @@ class Api(unittest.TestCase):
         html = self.c.get('/admin/stats').get_data(as_text=True)
         self.assertIn('app-nav', html)
         self.assertIn('Comportements', html)
+        self.assertIn('st-black', self.c.get('/admin/stickers').get_data(as_text=True))
         self.c.post('/admin', data={'raw_text': 'Q: Carte de test admin\nR: Verso'})
         html = self.c.get('/admin').get_data(as_text=True)
         self.assertIn('app-nav', html)
