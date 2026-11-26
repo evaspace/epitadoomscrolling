@@ -40,8 +40,11 @@ class TestSquelettes(unittest.TestCase):
                 self.assertTrue(lab and t, key)
                 self.assertEqual(t.count('$') % 2, 0, f'{key}: unbalanced $ in « {t} »')
 
-    def test_every_suites_exercise_has_a_copy(self):
-        data = json.loads((PARCOURS / 'apis_suites.json').read_text(encoding='utf-8'))
+    def test_every_exercise_of_a_copied_path_has_a_copy(self):
+        for name in ('apis_suites', 'apis_integrales'):  # paths whose COPIES are complete
+            self._check_copies(json.loads((PARCOURS / f'{name}.json').read_text(encoding='utf-8')))
+
+    def _check_copies(self, data):
         for lvl in data['levels']:
             for e in lvl['exos']:
                 self.assertTrue(e.get('copie'), e['id'])
