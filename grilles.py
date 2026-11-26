@@ -3,8 +3,8 @@
 One grid per method type, binary criteria summing to 20: after writing the copy on paper the student
 ticks what the copy contains; every unticked criterion is a flagged mistake (event_log kind 'faute',
 exo_id '<grid>:<index>') and is recalled on the next exercise of the same type.
-Grids follow the APIS S1 official corrections (TD4 Suites 2031, finals 2020-2029): theorem named,
-every sign justified, quantifiers written, conclusion sentence.
+Grids follow the official corrections: APIS S1 (TD4 Suites 2031, finals 2020-2029): theorem named, every sign justified,
+quantifiers written, conclusion sentence; physics S1-S3: see GRILLES_PHYSIQUE.
 """
 
 # key -> (title, [(criterion, points, mistake flagged when unticked)])
@@ -113,6 +113,248 @@ GRILLES = {
     ]),
 }
 
+# Physics (S1 to S3). Sources: the official corrections of annales/md (S1 midterms and finals 2022-2026: QCM then
+# exercises where every answer gives the system, the law, the projection, the literal expression then the numbers;
+# S2 midterms and finals 2021-2030: tennis shot, pendulum, bowl, Brayton and Carnot cycles), and for S2 electromagnetism,
+# S3 Gauss and quantum the Moodle TD corrections the paths are built from (parcours/src/phys_*.py docstrings).
+GRILLES_PHYSIQUE = {
+    'ph_vecteurs': ("Vecteurs et produits", [
+        ("Composantes écrites dans une base nommée ($\\vec u_x,\\vec u_y,\\vec u_z$)", 4, "base non nommée"),
+        ("Produit scalaire : somme des produits des composantes, résultat écrit comme un nombre", 4, "produit scalaire écrit comme un vecteur"),
+        ("Produit vectoriel : chaque composante calculée, résultat écrit comme un vecteur", 5, "composante du produit vectoriel fausse"),
+        ("Norme : $\\sqrt{x^2+y^2+z^2}$ simplifiée", 3, "norme non simplifiée"),
+        ("Vérification : $\\vec u\\wedge\\vec v$ orthogonal à $\\vec u$ et à $\\vec v$ (produit scalaire nul)", 2, "orthogonalité non vérifiée"),
+        ("Résultat encadré, avec son unité s'il en a une", 2, "résultat non encadré"),
+    ]),
+    'ph_derivee': ("Dériver en fonction du temps", [
+        ("Variable $t$ annoncée, constantes repérées ($\\omega$, $R$, $K$…)", 3, "constante dérivée comme une variable"),
+        ("Règle nommée : composée ($\\cos\\omega t)'=-\\omega\\sin\\omega t$, produit, quotient", 5, "facteur $\\omega$ de la composée oublié"),
+        ("Chaque composante dérivée séparément", 4, "composante oubliée"),
+        ("Base mobile : $\\frac{d\\vec u_\\rho}{dt}=\\dot\\theta\\,\\vec u_\\theta$ dérivé, base cartésienne fixe", 5, "vecteur unitaire mobile non dérivé"),
+        ("Résultat simplifié et encadré", 3, "résultat non simplifié"),
+    ]),
+    'ph_cinematique': ("Cinématique en cartésiennes", [
+        ("Repère et base précisés", 2, "repère non précisé"),
+        ("Trajectoire : $t$ éliminé ($\\cos^2+\\sin^2=1$ ou $t=\\frac{x}{v_0}$), nature nommée (droite, ellipse, parabole)", 4,
+         "nature de la trajectoire non nommée"),
+        ("$\\vec V$ : dérivée de $\\overrightarrow{OM}$ composante par composante", 4, "vitesse non dérivée composante par composante"),
+        ("Norme $V=\\sqrt{\\dot x^2+\\dot y^2}$ simplifiée", 3, "norme non simplifiée"),
+        ("$\\vec a$ : dérivée de $\\vec V$, reliée à $\\overrightarrow{OM}$ si l'énoncé le demande", 3, "accélération non dérivée"),
+        ("Conditions initiales écrites pour fixer les constantes d'intégration", 2, "constante d'intégration oubliée"),
+        ("Cohérence vérifiée (par exemple $\\dot y=-2\\dot x$ pour $y=2-2x$)", 2, "cohérence non vérifiée"),
+    ]),
+    'ph_projectile': ("Chute libre et projectile", [
+        ("Référentiel terrestre, système, repère cartésien", 3, "référentiel ou système non précisé"),
+        ("Deuxième loi de Newton : seul le poids, donc $\\vec a=(0,-g)$", 4, "loi de Newton non écrite"),
+        ("$\\vec v$ par intégration, avec $\\vec v(0)$ écrit", 3, "vitesse initiale oubliée"),
+        ("$\\overrightarrow{OM}$ par intégration, avec $\\overrightarrow{OM}(0)$ écrit", 3, "position initiale oubliée"),
+        ("Trajectoire : $t=\\frac{x}{v_0}$ remplacé, parabole nommée", 3, "trajectoire non nommée"),
+        ("Expression littérale puis valeur avec unité, comparée à la donnée (filet, ligne)", 3, "valeur non comparée à la donnée"),
+        ("Limite du modèle : frottements de l'air négligés", 1, "limite du modèle oubliée"),
+    ]),
+    'ph_polaires': ("Polaires, cylindriques, Frenet", [
+        ("$\\overrightarrow{OM}$ écrit dans la base mobile ($\\rho\\,\\vec u_\\rho+z\\,\\vec u_z$)", 3, "position mal écrite en base mobile"),
+        ("$\\frac{d\\vec u_\\rho}{dt}=\\dot\\theta\\,\\vec u_\\theta$ et $\\frac{d\\vec u_\\theta}{dt}=-\\dot\\theta\\,\\vec u_\\rho$ cités", 4,
+         "dérivée des vecteurs unitaires oubliée"),
+        ("$\\vec V$ dérivé terme à terme, pas recopié du cours", 4, "vitesse recopiée sans dérivation"),
+        ("$\\vec a$ dérivé, puis le cas de l'énoncé appliqué ($\\rho$ constant, $\\dot\\theta$ constant)", 4, "cas particulier non appliqué"),
+        ("Normes calculées", 2, "norme oubliée"),
+        ("Frenet : $a_T=\\frac{dV}{dt}$, $a_N=\\frac{V^2}{R_c}$, et cas limite vérifié ($K=0$ donne $R_c=R$)", 3, "cas limite non vérifié"),
+    ]),
+    'ph_newton': ("Lois de Newton", [
+        ("Système et référentiel galiléen précisés", 2, "système ou référentiel non précisé"),
+        ("Bilan des forces complet : chaque force avec son point d'application et sa direction, sur un schéma", 4, "force oubliée au bilan"),
+        ("Deuxième loi écrite en vecteurs : $\\sum\\vec F_{ext}=m\\vec a$", 3, "loi de Newton non écrite en vecteurs"),
+        ("Projection sur des axes nommés (le long du plan, normale), signes justifiés", 4, "erreur de signe en projection"),
+        ("Hypothèses utilisées : fil inextensible et de masse négligeable, donc même $a$ et même $T$", 2, "hypothèse du fil non citée"),
+        ("Expression littérale avant l'application numérique", 3, "application numérique sans expression littérale"),
+        ("Application numérique avec unité", 2, "unité oubliée"),
+    ]),
+    'ph_statique': ("Moments et équilibre", [
+        ("Bilan des forces avec points d'application (poids d'un corps homogène en son milieu)", 4, "point d'application faux"),
+        ("Équilibre de translation : $\\sum\\vec F_{ext}=\\vec 0$ projeté sur deux axes", 4, "équilibre de translation non projeté"),
+        ("Axe de rotation choisi, moments $\\pm F\\,d$ avec le bras de levier et le signe", 6, "bras de levier ou signe du moment faux"),
+        ("Expression littérale puis application numérique avec unité", 4, "application numérique sans expression littérale"),
+        ("Chaque inconnue conclue", 2, "inconnue non conclue"),
+    ]),
+    'ph_frenet': ("Newton en base de Frenet", [
+        ("Forces représentées au point M (poids, réaction normale)", 3, "force oubliée au bilan"),
+        ("$\\vec a=\\frac{dv}{dt}\\vec u_T+\\frac{v^2}{r}\\vec u_N$ écrit", 4, "accélération de Frenet non écrite"),
+        ("Newton projeté sur $\\vec u_T$ et sur $\\vec u_N$, signes justifiés", 5, "erreur de signe en projection"),
+        ("Vitesse remplacée par son expression ($V^2=2gr(1-\\cos\\theta)$)", 3, "vitesse non remplacée"),
+        ("Condition physique traduite (décollement : $R=0$)", 3, "condition physique non traduite"),
+        ("Résultat littéral encadré", 2, "résultat non encadré"),
+    ]),
+    'ph_travail': ("Travail et puissance", [
+        ("Force constante et déplacement $\\overrightarrow{AB}$ identifiés", 3, "déplacement non identifié"),
+        ("$W=\\vec F\\cdot\\overrightarrow{AB}=F\\,AB\\cos\\alpha$, angle entre la force et le déplacement", 5, "mauvais angle dans le travail"),
+        ("Signe interprété : moteur, résistant, nul pour une force perpendiculaire ($\\vec R_N$)", 4, "signe du travail non interprété"),
+        ("Poids : $W=mg(z_A-z_B)$, indépendant du chemin", 3, "travail du poids faux"),
+        ("Puissance $P=\\vec F\\cdot\\vec v$ ou $\\frac{W}{\\Delta t}$ si demandée", 2, "puissance mal définie"),
+        ("Application numérique en joules ou en watts", 3, "unité oubliée"),
+    ]),
+    'ph_energie': ("Théorèmes énergétiques", [
+        ("Système, état initial et état final nommés", 3, "états initial et final non nommés"),
+        ("Théorème nommé et ses conditions : énergie cinétique, ou conservation de $E_m$ si les forces sont conservatives", 5,
+         "théorème appliqué hors de ses conditions"),
+        ("Travail de chaque force calculé, travail nul justifié", 4, "travail d'une force oublié"),
+        ("Équation écrite entre les deux points ($\\frac12mv_B^2=mgh$)", 3, "équation entre les deux points absente"),
+        ("Expression littérale puis application numérique avec unité", 3, "application numérique sans expression littérale"),
+        ("Vérification : signe et ordre de grandeur", 2, "résultat non vérifié"),
+    ]),
+    'ph_coulomb': ("Coulomb, champ, superposition", [
+        ("Schéma : charges, distances, vecteurs unitaires", 3, "schéma absent"),
+        ("Loi citée : $\\vec F=k\\frac{q_1q_2}{r^2}\\vec u$, $\\vec u$ de la charge source vers le point", 4, "vecteur unitaire mal orienté"),
+        ("Signe des charges : sens attractif ou répulsif", 3, "sens de la force faux"),
+        ("Superposition : somme des vecteurs, pas des normes", 4, "normes additionnées"),
+        ("Projection sur les axes, symétrie utilisée pour annuler des composantes", 3, "symétrie non utilisée"),
+        ("Application numérique avec unité (N, V/m)", 3, "unité oubliée"),
+    ]),
+    'ph_symetries': ("Symétries et invariances", [
+        ("Plans de symétrie de la distribution cités : $\\vec E$ y est contenu", 6, "plan de symétrie oublié"),
+        ("Plans d'antisymétrie cités : $\\vec E$ leur est perpendiculaire", 4, "antisymétrie confondue avec symétrie"),
+        ("Invariances (translation, rotation) : variables dont $\\vec E$ ne dépend pas", 6, "invariance non justifiée"),
+        ("Conclusion de la forme $\\vec E=E(r)\\,\\vec u_r$", 4, "conclusion absente"),
+    ]),
+    'ph_potentiel': ("Potentiel et énergie électrostatique", [
+        ("Potentiel : $V=\\frac{kq}{r}$, somme algébrique, pas vectorielle", 5, "potentiel traité comme un vecteur"),
+        ("Énergie : $E_p=qV$, ou somme sur les paires, chaque paire comptée une fois", 5, "paire comptée deux fois"),
+        ("Référence précisée : potentiel nul à l'infini", 3, "référence du potentiel oubliée"),
+        ("Lien $\\vec E=-\\overrightarrow{\\mathrm{grad}}\\,V$ (ou $dV=-\\vec E\\cdot d\\vec l$) avec le signe", 4, "signe du gradient oublié"),
+        ("Application numérique avec unité (V, J)", 3, "unité oubliée"),
+    ]),
+    'ph_distribution': ("Distribution continue et intégrales", [
+        ("Densité identifiée ($\\lambda$, $\\sigma$, $\\rho$) avec son unité", 3, "densité non identifiée"),
+        ("Élément $dq=\\lambda\\,dl$, $\\sigma\\,dS$ ou $\\rho\\,d\\tau$ avec le bon élément d'intégration", 6, "élément d'intégration faux"),
+        ("Bornes d'intégration justifiées", 4, "bornes fausses"),
+        ("Symétrie utilisée avant d'intégrer (composantes qui s'annulent)", 3, "symétrie non utilisée"),
+        ("Intégrale calculée, résultat vérifié (dimension ou cas limite)", 4, "résultat non vérifié"),
+    ]),
+    'ph_lorentz': ("Force de Lorentz", [
+        ("$\\vec F=q(\\vec E+\\vec v\\wedge\\vec B)$ écrit", 4, "force de Lorentz non écrite"),
+        ("Sens trouvé avec le signe de $q$ et le produit vectoriel", 3, "sens de la force faux"),
+        ("Accélération par une tension : $\\frac12mv^2=|q|U$", 4, "vitesse d'entrée non calculée"),
+        ("Newton : mouvement circulaire uniforme, $R=\\frac{mv}{|q|B}$", 5, "rayon de la trajectoire faux"),
+        ("Application numérique avec unité", 2, "unité oubliée"),
+        ("Résultat interprété (séparation des masses, point d'impact)", 2, "résultat non interprété"),
+    ]),
+    'ph_gauss': ("Théorème de Gauss", [
+        ("Symétries : direction de $\\vec E$", 4, "direction de $\\vec E$ non justifiée"),
+        ("Invariances : variables dont $E$ dépend", 3, "invariance non justifiée"),
+        ("Surface de Gauss fermée, adaptée à la symétrie, décrite", 4, "surface de Gauss non fermée"),
+        ("Flux : $E\\,S$ sur les faces utiles, flux nul justifié sur les autres", 4, "flux d'une face oublié"),
+        ("$Q_{int}$ calculée zone par zone ($r < R$, $r > R$)", 3, "charge intérieure fausse"),
+        ("$E(r)$ par zone, continuité vérifiée", 2, "zone oubliée"),
+    ]),
+    'ph_flux': ("Flux d'un champ", [
+        ("Surface orientée, vecteur $d\\vec S$ écrit", 5, "surface non orientée"),
+        ("Produit scalaire $\\vec E\\cdot d\\vec S$ calculé", 5, "produit scalaire oublié"),
+        ("Intégrale face par face", 5, "face oubliée"),
+        ("Signe du flux justifié (sortant ou entrant)", 3, "signe du flux faux"),
+        ("Résultat avec unité ($\\mathrm{V\\cdot m}$)", 2, "unité oubliée"),
+    ]),
+    'ph_onde': ("Onde plane progressive monochromatique", [
+        ("Forme $\\vec E=\\vec E_0\\cos(\\omega t-\\vec k\\cdot\\vec r)$, direction de propagation donnée", 5, "direction de propagation fausse"),
+        ("Relations $k=\\frac{\\omega}{c}$, $\\lambda=\\frac{2\\pi}{k}$, $f=\\frac{\\omega}{2\\pi}$", 5, "relation de dispersion fausse"),
+        ("Transversalité : $\\vec E\\perp\\vec k$ et $\\vec B=\\frac{\\vec k\\wedge\\vec E}{\\omega}$", 6, "champ $\\vec B$ mal orienté"),
+        ("Application numérique avec unités", 4, "unité oubliée"),
+    ]),
+    'ph_gaz': ("Gaz parfait et énergie interne", [
+        ("État listé ($P$, $V$, $T$, $n$) en unités SI : Pa, m³, K", 6, "unité non SI"),
+        ("$PV=nRT$ cité", 4, "loi des gaz parfaits non citée"),
+        ("Conversions faites : °C en K, L en m³, bar en Pa", 4, "conversion oubliée"),
+        ("$U$ et capacités : $\\Delta U=C_v\\Delta T$, Mayer $C_p-C_v=nR$, $\\gamma=\\frac{C_p}{C_v}$", 3, "relation de Mayer oubliée"),
+        ("Application numérique avec unité", 3, "unité oubliée"),
+    ]),
+    'ph_transfo': ("Transformations et premier principe", [
+        ("Nature de chaque transformation nommée : isotherme, isobare, isochore, adiabatique", 3, "nature de la transformation non nommée"),
+        ("Premier principe écrit : $\\Delta U=W+Q$", 3, "premier principe non écrit"),
+        ("$W=-\\int P\\,dV$ calculé selon la transformation (isotherme : $-nRT\\ln\\frac{V_2}{V_1}$)", 4, "travail des forces de pression faux"),
+        ("$Q$ et $\\Delta U$ de chaque étape, signe : reçu par le gaz si positif", 4, "convention de signe fausse"),
+        ("Laplace ($PV^\\gamma$, $TV^{\\gamma-1}$ constants) seulement pour une adiabatique réversible", 3, "Laplace hors adiabatique réversible"),
+        ("Application numérique avec unité, températures en K", 3, "température non convertie en K"),
+    ]),
+    'ph_calorimetrie': ("Calorimétrie et changement d'état", [
+        ("Système isolé : $\\sum Q=0$ écrit", 6, "bilan $\\sum Q=0$ absent"),
+        ("$Q=mc\\Delta T$ pour chaque corps, $Q=mL$ pour un changement d'état", 6, "chaleur latente oubliée"),
+        ("Signe : $Q > 0$ reçu, $Q < 0$ cédé", 3, "convention de signe fausse"),
+        ("Température finale entre les températures initiales (cohérence)", 3, "température finale incohérente"),
+        ("Application numérique avec unité", 2, "unité oubliée"),
+    ]),
+    'ph_diagrammes': ("Diagramme de Clapeyron", [
+        ("Axes : $P$ en ordonnée, $V$ en abscisse", 3, "axes inversés"),
+        ("Isotherme en hyperbole, adiabatique plus raide", 6, "adiabatique moins raide que l'isotherme"),
+        ("Sens du cycle : horaire pour un moteur, antihoraire pour un récepteur", 5, "sens du cycle faux"),
+        ("Points nommés avec leurs $P$, $V$, $T$", 4, "point non nommé"),
+        ("Aire du cycle $=|W|$", 2, "aire du cycle non reliée au travail"),
+    ]),
+    'ph_entropie': ("Entropie et deuxième principe", [
+        ("$S$ fonction d'état : chemin réversible choisi entre les mêmes états", 5, "chemin réversible non choisi"),
+        ("$\\Delta S=C_v\\ln\\frac{T_2}{T_1}+nR\\ln\\frac{V_2}{V_1}$ (ou $\\frac{Q}{T}$ à $T$ constante)", 5, "formule de $\\Delta S$ fausse"),
+        ("$S_e=\\frac{Q}{T_{ext}}$, $S_c=\\Delta S-S_e\\geqslant0$", 6, "entropie créée non calculée"),
+        ("Conclusion : réversible si $S_c=0$, irréversible sinon", 2, "conclusion absente"),
+        ("Unité $\\mathrm{J\\cdot K^{-1}}$", 2, "unité oubliée"),
+    ]),
+    'ph_cycles': ("Machines et cycles", [
+        ("Cycle tracé en Clapeyron, sens de parcours donné (moteur : horaire)", 3, "sens du cycle faux"),
+        ("Températures des points par Laplace ou $PV=nRT$", 3, "température d'un point fausse"),
+        ("$W$, $Q$, $\\Delta U$ de chaque transformation", 5, "transformation oubliée au bilan"),
+        ("Bilan du cycle : $\\Delta U=0$ donc $W=-Q$", 3, "$\\Delta U=0$ non utilisé"),
+        ("Rendement défini : $\\eta=\\frac{-W}{Q_{chaud}}$ (énergie utile sur énergie payée)", 3, "rendement mal défini"),
+        ("Comparé à Carnot $1-\\frac{T_f}{T_c}$, application numérique", 3, "comparaison à Carnot absente"),
+    ]),
+    'ph_photon': ("Photon et effet photoélectrique", [
+        ("$E=h\\nu=\\frac{hc}{\\lambda}$ cité", 4, "énergie du photon non citée"),
+        ("Conversion eV et J ($1\\ \\mathrm{eV}=1{,}6\\times10^{-19}$ J)", 4, "conversion eV et J oubliée"),
+        ("Effet photoélectrique : $h\\nu=W_0+E_{c,max}$, seuil $\\lambda_0=\\frac{hc}{W_0}$", 5, "travail d'extraction oublié"),
+        ("Condition $h\\nu > W_0$ vérifiée avant de calculer $E_c$", 3, "seuil non vérifié"),
+        ("Application numérique avec unité et ordre de grandeur", 4, "unité oubliée"),
+    ]),
+    'ph_bohr': ("Modèle de Bohr", [
+        ("Coulomb égale $m\\frac{v^2}{r}$ et quantification $L=n\\hbar$ écrites", 5, "hypothèse de Bohr non écrite"),
+        ("$r_n=\\frac{n^2a_0}{Z}$ et $E_n=-\\frac{13{,}6\\,Z^2}{n^2}$ eV", 5, "facteur $Z^2$ oublié"),
+        ("Transition : $\\Delta E=E_p-E_n=h\\nu$, émission ou absorption dite", 5, "sens de la transition faux"),
+        ("$\\lambda=\\frac{hc}{\\Delta E}$ calculée", 3, "longueur d'onde non calculée"),
+        ("Application numérique avec unité", 2, "unité oubliée"),
+    ]),
+    'ph_debroglie': ("De Broglie et Heisenberg", [
+        ("$\\lambda=\\frac{h}{p}$ avec $p=mv$ ou $\\sqrt{2mE_c}$", 6, "quantité de mouvement fausse"),
+        ("$\\Delta x\\,\\Delta p\\geqslant\\frac{\\hbar}{2}$ cité", 6, "relation d'Heisenberg non citée"),
+        ("Ordre de grandeur comparé à la taille du système (atome, noyau)", 5, "ordre de grandeur non comparé"),
+        ("Application numérique avec unité", 3, "unité oubliée"),
+    ]),
+    'ph_fonction_onde': ("Fonction d'onde et mesures", [
+        ("Normalisation : $\\int|\\psi|^2\\,dx=1$ écrite et utilisée", 5, "normalisation oubliée"),
+        ("Probabilité : $\\int_a^b|\\psi|^2\\,dx$ avec les bonnes bornes", 5, "bornes de la probabilité fausses"),
+        ("Moyennes : $\\langle x\\rangle=\\int x|\\psi|^2\\,dx$, $\\langle E\\rangle=\\sum|c_n|^2E_n$", 5, "moyenne mal définie"),
+        ("Incertitude : $\\Delta x=\\sqrt{\\langle x^2\\rangle-\\langle x\\rangle^2}$", 3, "incertitude mal définie"),
+        ("Résultat vérifié : probabilité entre 0 et 1", 2, "probabilité hors de $[0,1]$"),
+    ]),
+    'ph_schrodinger': ("Schrödinger et puits infini", [
+        ("Équation de Schrödinger écrite dans le puits ($V=0$)", 4, "équation non écrite"),
+        ("Conditions aux limites $\\psi(0)=\\psi(L)=0$ appliquées", 5, "conditions aux limites oubliées"),
+        ("$k_n=\\frac{n\\pi}{L}$ puis $E_n=\\frac{n^2h^2}{8mL^2}$", 5, "quantification de $k$ fausse"),
+        ("Normalisation : $A=\\sqrt{\\frac{2}{L}}$", 3, "constante de normalisation oubliée"),
+        ("Boîte 2D : couples $(n_x,n_y)$ comptés pour la dégénérescence", 3, "dégénérescence mal comptée"),
+    ]),
+    'ph_qubit': ("Qubits et portes", [
+        ("État normalisé : $|\\alpha|^2+|\\beta|^2=1$", 5, "état non normalisé"),
+        ("Porte appliquée par produit matrice fois vecteur", 6, "produit matriciel faux"),
+        ("Probabilités de mesure : $|\\alpha|^2$ et $|\\beta|^2$", 5, "probabilité de mesure fausse"),
+        ("État final vérifié normé", 4, "état final non vérifié"),
+    ]),
+    'ph_probleme': ("Problème de physique", [
+        ("Système, référentiel et hypothèses du modèle écrits", 3, "hypothèses non écrites"),
+        ("Schéma ou bilan (forces, charges, transformations)", 3, "bilan absent"),
+        ("Loi ou théorème nommé avant d'être appliqué", 4, "loi non nommée"),
+        ("Expression littérale complète avant l'application numérique", 4, "application numérique sans expression littérale"),
+        ("Homogénéité vérifiée", 2, "homogénéité non vérifiée"),
+        ("Application numérique avec unité SI", 3, "unité oubliée"),
+        ("Résultat interprété ou cas limite vérifié", 1, "résultat non interprété"),
+    ]),
+}
+GRILLES.update(GRILLES_PHYSIQUE)
+
 # (subject, level) -> grid; exercise ids override (definitions inside method levels, exam exercises)
 NIVEAUX = {
     ('maths-s1-apis-suites', 1): 'ag', ('maths-s1-apis-suites', 2): 'variation', ('maths-s1-apis-suites', 3): 'bornee',
@@ -121,6 +363,29 @@ NIVEAUX = {
     ('maths-s1-apis-suites', 10): 'recurrente', ('maths-s1-apis-suites', 11): 'extraites', ('maths-s1-apis-suites', 12): 'landau',
     ('maths-s1-apis-suites', 13): 'demo',
 }
+
+def _niveaux(subject, *grids):
+    """Grids listed level by level, from level 1."""
+    return {(subject, n): g for n, g in enumerate(grids, 1)}
+
+
+NIVEAUX |= {
+    **_niveaux('physique-s1-meca', 'ph_vecteurs', 'ph_derivee', 'ph_cinematique', 'ph_cinematique', 'ph_projectile', 'ph_polaires',
+               'ph_polaires', 'ph_polaires', 'ph_newton', 'ph_newton', 'ph_newton', 'ph_statique', 'ph_frenet', 'ph_probleme', 'ph_probleme'),
+    **_niveaux('physique-s2-energie', 'ph_travail', 'ph_travail', 'ph_travail', 'ph_energie', 'ph_energie', 'ph_energie', 'ph_energie',
+               'ph_energie', 'ph_newton', 'ph_probleme', 'ph_probleme'),
+    **_niveaux('physique-s2-em', 'ph_coulomb', 'ph_coulomb', 'ph_coulomb', 'ph_symetries', 'ph_coulomb', 'ph_potentiel', 'ph_potentiel',
+               'ph_potentiel', 'ph_distribution', 'ph_coulomb', 'ph_lorentz', 'ph_lorentz', 'ph_probleme', 'ph_probleme'),
+    **_niveaux('physique-s2-thermo', 'ph_gaz', 'ph_gaz', 'ph_transfo', 'ph_calorimetrie', 'ph_calorimetrie', 'ph_transfo', 'ph_transfo',
+               'ph_transfo', 'ph_diagrammes', 'ph_entropie', 'ph_cycles', 'ph_cycles', 'ph_probleme', 'ph_probleme'),
+    **_niveaux('physique-s3-em', 'ph_vecteurs', 'ph_distribution', 'ph_coulomb', 'ph_potentiel', 'ph_lorentz', 'ph_onde', 'ph_symetries',
+               'ph_flux', 'ph_gauss', 'ph_gauss', 'ph_gauss', 'ph_gauss', 'ph_gauss', 'ph_potentiel', 'ph_distribution', 'ph_probleme',
+               'ph_probleme', 'ph_probleme'),
+    **_niveaux('physique-s3-quantique', 'ph_photon', 'ph_bohr', 'ph_photon', 'ph_photon', 'ph_bohr', 'ph_bohr', 'ph_debroglie',
+               'ph_fonction_onde', 'ph_fonction_onde', 'ph_schrodinger', 'ph_fonction_onde', 'ph_schrodinger', 'ph_qubit', 'ph_probleme',
+               'ph_probleme'),
+}
+
 EXOS = {
     'maths-s1-apis-suites': {
         **dict.fromkeys(('td1', 'td3', 'td4', 'td5', 'td6', 'td7', 'td8', 'td9', 'la1', 'lm4'), 'definition'),
