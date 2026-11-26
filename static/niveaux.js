@@ -307,7 +307,7 @@
         $('pari-row').querySelectorAll('[data-conf]').forEach(x => x.setAttribute('aria-pressed', x === b));
         reveal();
       };
-      dwell(b, () => b.click());
+      dwell(b, () => b.click(), 0);
     });
 
     async function answer(ok, timeout = false) {
@@ -395,6 +395,7 @@
     el.style.setProperty('--dwell', ms + 'ms');
     el.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || el.disabled || el.closest('[hidden]')) return;
+      if (!ms) return fn();  // instant: just passing over it counts
       el.classList.add('lv-dwell');
       t = setTimeout(() => { stop(); if (!el.disabled) fn(); }, ms);
     });

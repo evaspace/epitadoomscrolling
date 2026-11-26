@@ -9,7 +9,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 - Nouvelle page d'accueil : boutons en couleur, stickers qui bougent au survol. Les pages d'exercices ne changent pas, pour rester concentré.
 - Niveaux : les bases de maths ne s'ajoutent plus quand tu coches S3 ou S4, seulement avec S1. Elles restent toujours dans la liste des matières.
 - Pari de confiance : à la souris, il suffit de s'arrêter sur « Sûr », « Moyen » ou « Au hasard », plus besoin de cliquer. Nouveau choix « Passer » pour voir la correction sans parier.
-- Pari de confiance : les choix restent affichés après la correction. Tu peux glisser d'un choix à l'autre jusqu'à « Réussi » ou « Raté ».
+- Pari de confiance : passer la souris sur un choix suffit, sans s'arrêter. Les choix restent affichés après la correction : glisse d'un choix à l'autre jusqu'à « Réussi » ou « Raté ».
 
 ## 25 novembre 2026
 
