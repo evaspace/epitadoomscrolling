@@ -54,3 +54,13 @@
 :root[data-theme="dark"] .mf-night { color: #fff; }
 .mf-theme:hover, .mf-theme:hover span { color: #ec6a11 !important; }
 .mf-theme:focus-visible { outline: 2px solid #ec6a11; outline-offset: 4px; }
+/* Neo background on every page except the exercise page (body.lv-exo) and the scroll quiz (no body class). */
+body.lv-page:not(.lv-exo), body.docs-page { background: transparent; }
+body.lv-page:not(.lv-exo)::before, body.docs-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #fff url('/static/neo/fond.svg') center top / cover no-repeat; }
+@media (max-aspect-ratio: 4/5) {
+  body.lv-page:not(.lv-exo)::before, body.docs-page::before { background-image: url('/static/neo/fond-mobile.svg'); background-size: 100% auto; }
+}
+:root[data-theme="dark"] body.lv-page:not(.lv-exo)::before, :root[data-theme="dark"] body.docs-page::before { background-color: #000; background-image: url('/static/neo/fond-nuit.svg'); }
+@media (max-aspect-ratio: 4/5) {
+  :root[data-theme="dark"] body.lv-page:not(.lv-exo)::before, :root[data-theme="dark"] body.docs-page::before { background-image: url('/static/neo/fond-mobile-nuit.svg'); }
+}
