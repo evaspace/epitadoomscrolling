@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/static/style.css?v=20261126n">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=45">
+  <link rel="stylesheet" href="/static/niveaux.css?v=46">
 </head>
 <body class="lv-page">
 {% set tab = 'stats' %}{% include 'admin_nav.html' %}
@@ -98,13 +98,13 @@
   {% else %}<p class="lv-muted">Pas encore assez d'essais (5 minimum par exercice).</p>{% endif %}
 
   <h2>Triche possible</h2>
-  <p class="lv-muted">Réponses trop rapides, séries sans erreur, niveaux de plusieurs matières validés en moins d'une heure. Rien n'est exclu automatiquement.</p>
+  <p class="lv-muted">Réponses trop rapides, séries sans erreur, niveaux de plusieurs matières validés en moins d'une heure. Rien n'est exclu automatiquement : « Triche » exclut du classement, « Pas triche » retire l'avertissement de l'élève. Reclique pour annuler.</p>
   {% if s.suspects %}
   <div class="st-hist-scroll">
   <table class="st-hist cl-suspects">
-    <thead><tr><th scope="col">Compte</th><th scope="col">Pourquoi</th><th scope="col">Classement</th></tr></thead>
+    <thead><tr><th scope="col">Compte</th><th scope="col">Pourquoi</th><th scope="col">Verdict</th></tr></thead>
     <tbody>{% for u in s.suspects %}<tr><th scope="row">{{ u.username }}</th><td>{{ u.reasons | join(' · ') }}</td>
-      <td><button class="lv-btn" type="button" data-ban="{{ u.id }}" data-to="{{ 0 if u.banned else 1 }}">{{ 'Réintégrer' if u.banned else 'Exclure' }}</button>{% if not u.visible %} <span class="lv-muted">(caché)</span>{% endif %}</td></tr>{% endfor %}</tbody>
+      <td class="cl-verdict">{% for v, label in [('triche', 'Triche'), ('ok', 'Pas triche')] %}<button class="lv-btn" type="button" data-compte="{{ u.id }}" data-verdict="{{ v }}" aria-pressed="{{ 'true' if u.verdict == v else 'false' }}">{{ label }}</button> {% endfor %}{% if not u.visible %} <span class="lv-muted">(caché)</span>{% endif %}</td></tr>{% endfor %}</tbody>
   </table>
   </div>
   {% else %}<p class="lv-muted">Aucun compte suspect.</p>{% endif %}
@@ -124,13 +124,14 @@
 </div>
 </div>
 <script>
-// « Exclure du classement »: delegated, the #live block is replaced every minute
+// Cheat verdict: delegated, the #live block is replaced every minute
 document.addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-ban]');
+  const b = e.target.closest('[data-verdict]');
   if (!b) return;
+  const verdict = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.verdict;
   const r = await fetch('/api/admin/classement', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ account_id: Number(b.dataset.ban), ban: b.dataset.to === '1' }) });
-  if (r.ok) { b.dataset.to = b.dataset.to === '1' ? '0' : '1'; b.textContent = b.dataset.to === '1' ? 'Exclure' : 'Réintégrer'; }
+    body: JSON.stringify({ account_id: Number(b.dataset.compte), verdict }) });
+  if (r.ok) b.parentElement.querySelectorAll('[data-verdict]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.verdict === verdict)));
 });
 // « Traité » on a report: same delegated pattern
 document.addEventListener('click', async (e) => {

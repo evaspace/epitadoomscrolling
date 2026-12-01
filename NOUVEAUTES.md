@@ -2,6 +2,13 @@
 
 Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse un avis en bas de page : il est lu.
 
+## 1er décembre 2026
+
+- Mode copie 20/20 : disponible en électronique, en physique, en archi, en algo, en C et sur tout le reste des maths.
+- Circuits S1 : chaque exercice a sa copie modèle, avec un barème court de 4 lignes sur les exercices de base.
+- Copies modèles aussi sur les intégrales et les équations différentielles.
+- Avertissement « Triche suspectée » : il disparaît quand l'admin a vérifié que tu ne triches pas.
+
 ## 26 novembre 2026
 
 - Mode copie 20/20 : bouton dans le « ? » sous l'exercice, sous le pari. Enfoncé, il montre la copie modèle de l'exercice et le barème du prof à cocher ; réussi seulement à 20/20, et chaque case vide est rappelée au prochain exercice du même type. Barèmes sur les maths S1 (suites, intégrales, dénombrement et probabilités, OBM) et sur tout le S3 (maths, physique, électronique, archi, algo) ; copies modèles sur les suites.

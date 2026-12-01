@@ -183,6 +183,9 @@ def init_levels_db(path=DB_PATH):
         if 'board_ban' not in {r[1] for r in conn.execute('PRAGMA table_info(account)')}:
             # set by the admin from the « Triche possible » list of /admin/stats
             conn.execute('ALTER TABLE account ADD COLUMN board_ban INTEGER NOT NULL DEFAULT 0')
+        if 'pas_triche' not in {r[1] for r in conn.execute('PRAGMA table_info(account)')}:
+            # admin verdict « Pas triche »: the account is never warned again
+            conn.execute('ALTER TABLE account ADD COLUMN pas_triche INTEGER NOT NULL DEFAULT 0')
         if 'pari' not in {r[1] for r in conn.execute('PRAGMA table_info(account)')}:
             # opt-in confidence bet before the correction (an extra tap: off by default)
             conn.execute('ALTER TABLE account ADD COLUMN pari INTEGER NOT NULL DEFAULT 0')
@@ -677,7 +680,7 @@ def nav_state():
         best = {r['subject']: r['best'] for r in conn.execute(
             'SELECT subject, best FROM level_progress WHERE account_id=?', (uid,))}
         points = xp(conn, uid)
-        fraud = all_suspects(conn).get(uid, [])
+        fraud = fraud_reasons(conn, uid)
         hours = [r[0] for r in conn.execute('SELECT DISTINCT substr(at, 1, 13) FROM exo_log WHERE account_id=?', (uid,))]
     days = {datetime.fromisoformat(h + ':00:00').replace(tzinfo=timezone.utc).astimezone(tz).date() for h in hours}
     today = datetime.now(tz).date()
@@ -995,7 +998,7 @@ def level_result(subject):
         extra = dict(note=20 - sum(grilles.GRILLES[grille][1][i][1] for i in fautes) if grille and isinstance(body.get('fautes'), list) else None,
                      combo=combo_now, points=pts, double=double, calib=calib, conf=conf, xp=total_xp, timeout=timeout, secs=secs, ref=ref, peek=peek, green=green, total=len(status),
                      percent=total_percent(st, data))
-        fraud = all_suspects(conn).get(uid)
+        fraud = fraud_reasons(conn, uid)
         if fraud:
             extra['warning'] = FRAUD_WARNING + ' (' + ' · '.join(fraud) + ')'
         if not ok:
@@ -1622,18 +1625,25 @@ def all_suspects(conn):
     return suspects([tuple(r) for r in logs], [tuple(r) for r in ups], matiere_of, authored)
 
 
+def fraud_reasons(conn, uid):
+    """Reasons shown to the student, none once the admin has cleared the account."""
+    cleared = conn.execute('SELECT pas_triche FROM account WHERE id=?', (uid,)).fetchone()
+    return [] if cleared and cleared[0] else all_suspects(conn).get(uid, [])
+
+
 def suspect_list(conn):
-    """Rows for the « Triche possible » table of /admin/stats, most reasons first."""
+    """Rows for the « Triche possible » table of /admin/stats: no verdict yet first, then most reasons first."""
     found = all_suspects(conn)
-    names = {r[0]: (r[1], r[2], r[3]) for r in conn.execute('SELECT id, username, leaderboard, board_ban FROM account')}
-    rows = [{'id': aid, 'username': names[aid][0], 'visible': names[aid][1], 'banned': names[aid][2], 'reasons': why}
+    names = {r[0]: r[1:] for r in map(tuple, conn.execute('SELECT id, username, leaderboard, board_ban, pas_triche FROM account'))}
+    rows = [{'id': aid, 'username': names[aid][0], 'visible': names[aid][1], 'reasons': why,
+             'verdict': 'triche' if names[aid][2] else 'ok' if names[aid][3] else ''}
             for aid, why in found.items() if aid in names]
-    return sorted(rows, key=lambda r: (-len(r['reasons']), r['username'].lower()))
+    return sorted(rows, key=lambda r: (bool(r['verdict']), -len(r['reasons']), r['username'].lower()))
 
 
 @bp.route('/api/admin/classement', methods=['POST'])
 @login_required
-def ban_from_leaderboard():
+def cheat_verdict():
     if not is_admin():
         return jsonify(error='réservé à l\'admin'), 403
     body = request.get_json(silent=True) or {}
@@ -1641,6 +1651,9 @@ def ban_from_leaderboard():
         aid = int(body.get('account_id'))
     except (TypeError, ValueError):
         return jsonify(error='compte invalide'), 400
+    verdict = body.get('verdict')
+    if verdict not in ('triche', 'ok', ''):  # '' takes the verdict back
+        return jsonify(error='verdict invalide'), 400
     with db() as conn:
-        conn.execute('UPDATE account SET board_ban=? WHERE id=?', (int(bool(body.get('ban'))), aid))
+        conn.execute('UPDATE account SET board_ban=?, pas_triche=? WHERE id=?', (verdict == 'triche', verdict == 'ok', aid))
     return jsonify(ok=True)

@@ -402,3 +402,246 @@ FORMULES = {
 }
 
 ajoute(LEVELS, FIGS)
+
+# 20/20 student copies: law named, literal expression, numbers, boxed result with its unit (style of the official B1 corrections)
+COPIES = {
+    # level 1
+    "r11": r"""Définition du courant (constant) : $Q=I\,t$.
+$Q=2\times5$, donc $\boxed{Q=10\ \text{C}}$.""",
+    "r12": r"""Définition du courant (constant) : $Q=I\,t$.
+$Q=3\ \text{mA}\times2\ \text{s}$, donc $\boxed{Q=6\ \text{mC}}$.""",
+    "r13": r"""Puissance en convention récepteur : $P=U\,I$.
+$P=12\times0{,}5$, donc $\boxed{P=6\ \text{W}}$ ($P > 0$ : puissance reçue).""",
+    "r14": r"""Énergie à puissance constante : $W=P\,t$.
+$W=6\times10$, donc $\boxed{W=60\ \text{J}}$.""",
+    "r15": r"""Définition de la tension : $U_{AB}=V_A-V_B$.
+$U_{AB}=5-2$, donc $\boxed{U_{AB}=3\ \text{V}}$.""",
+    "r16": r"""Définition de la tension : $U_{BA}=V_B-V_A$ (première lettre moins deuxième).
+$U_{BA}=4-1$, donc $\boxed{U_{BA}=3\ \text{V}}$.""",
+    "r17": r"""Convention récepteur : flèches de $U$ et de $I$ en sens opposés. Si $P=UI > 0$, le dipôle reçoit de la puissance.
+Convention générateur : flèches de $U$ et de $I$ dans le même sens. Si $P=UI > 0$, le dipôle fournit de la puissance.
+Dans les deux cas, si $P < 0$, c'est l'inverse.""",
+    # level 2
+    "r21": r"""Loi d'Ohm (convention récepteur) : $U=R\,I$.
+$U=2\ \text{k}\Omega\times3\ \text{mA}$, donc $\boxed{U=6\ \text{V}}$ (kΩ $\times$ mA $=$ V).""",
+    "r22": r"""Loi d'Ohm (convention récepteur) : $U=R\,I$, donc $I=\dfrac UR$.
+$I=\dfrac{10\ \text{V}}{5\ \text{k}\Omega}$, donc $\boxed{I=2\ \text{mA}}$ (V $/$ kΩ $=$ mA).""",
+    "r23": r"""Effet Joule : $P=U\,I$ et $U=R\,I$ (loi d'Ohm), donc $P=R\,I^2$.
+$P=100\times0{,}1^2$, donc $\boxed{P=1\ \text{W}}$.""",
+    "r24": r"""Condensateur (convention récepteur) : $i=C\,\dfrac{du}{dt}$.
+$i=10^{-6}\times10^3=10^{-3}\ \text{A}$, donc $\boxed{i=1\ \text{mA}}$.""",
+    "r25": r"""Bobine (convention récepteur) : $u=L\,\dfrac{di}{dt}$.
+$u=10\times10^{-3}\times200$, donc $\boxed{u=2\ \text{V}}$.""",
+    "r26": r"""Un interrupteur fermé est équivalent à un fil : ses deux bornes sont au même potentiel.
+Donc $\boxed{U=0\ \text{V}}$.""",
+    "r27": r"""En régime continu établi, les tensions et les courants sont constants : leurs dérivées sont nulles.
+Condensateur : $i=C\,\dfrac{du}{dt}=0$, donc on le remplace par un circuit ouvert.
+Bobine : $u=L\,\dfrac{di}{dt}=0$, donc on la remplace par un fil.""",
+    # level 3
+    "r31": r"""Loi des nœuds en $B$ : $I_3=I_2+I_4$, donc $I_2=I_3-I_4$.
+$I_2=2-7$, donc $\boxed{I_2=-5\ \text{mA}}$.
+$I_2 < 0$ : le courant circule en réalité dans le sens contraire de la flèche.""",
+    "r32": r"""Loi d'Ohm (convention récepteur) : $U_2=R_2\,I_2$.
+$U_2=2\ \text{k}\Omega\times(-5\ \text{mA})$, donc $\boxed{U_2=-10\ \text{V}}$.""",
+    "r33": r"""Loi d'Ohm (convention récepteur) : $U_3=R_3\,I_3$, donc $R_3=\dfrac{U_3}{I_3}$.
+$R_3=\dfrac{4\ \text{V}}{2\ \text{mA}}$, donc $\boxed{R_3=2\ \text{k}\Omega}$.""",
+    "r34": r"""Loi des mailles : $U_4+U_3-E=0$, donc $U_4=E-U_3$.
+$U_4=6-4$, donc $\boxed{U_4=2\ \text{V}}$.""",
+    "r35": r"""Loi des nœuds (somme des courants entrants $=$ somme des courants sortants) : $5+3+I=12$ (en mA).
+Donc $\boxed{I=4\ \text{mA}}$.""",
+    "r36": r"""Nombre de mailles indépendantes : $b-n+1$, avec $b=6$ branches et $n=4$ nœuds.
+$6-4+1$, donc $\boxed{3\text{ mailles indépendantes}}$.""",
+    "r37": r"""Non, on ne peut rien dire en général.
+Deux dipôles sont en série s'ils sont parcourus par le même courant.
+Être dans la même maille ne suffit pas : si un nœud les sépare, une partie du courant peut partir dans une autre branche.
+Ici, $E$, $R_1$ et $R_2$ sont en série parce qu'aucun nœud ne les sépare, pas parce qu'ils sont dans la même maille.""",
+    # level 4
+    "r41": r"""$R_1$ et $R_2$ sont en série (même courant) : $R_{eq}=R_1+R_2$.
+$R_{eq}=2+3$, donc $\boxed{R_{eq}=5\ \text{k}\Omega}$.""",
+    "r42": r"""Les deux résistances sont en parallèle (même tension) : $R_{eq}=\dfrac{R_1R_2}{R_1+R_2}$.
+$R_{eq}=\dfrac{2\times2}{2+2}$, donc $\boxed{R_{eq}=1\ \text{k}\Omega}$.""",
+    "r43": r"""Les deux résistances sont en parallèle (même tension) : $R_{eq}=\dfrac{R_1R_2}{R_1+R_2}$.
+$R_{eq}=\dfrac{6\times3}{6+3}=\dfrac{18}{9}$, donc $\boxed{R_{eq}=2\ \text{k}\Omega}$.""",
+    "r44": r"""Les trois résistances sont en parallèle (même tension) : $\dfrac1{R_{eq}}=\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}$.
+$\dfrac1{R_{eq}}=\dfrac16+\dfrac13+\dfrac12=\dfrac{1+2+3}6=1\ \Omega^{-1}$, donc $\boxed{R_{eq}=1\ \Omega}$.""",
+    "r45": r"""$R_1$ et $R_2$ sont en parallèle : $R_{12}=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{2\times2}{2+2}=1\ \text{k}\Omega$.
+$R_3$ et $R_4$ sont en parallèle : $R_{34}=\dfrac{R_3R_4}{R_3+R_4}=\dfrac{1\times1}{1+1}=0{,}5\ \text{k}\Omega$.
+$R_{12}$ et $R_{34}$ sont en série : $R_{eq}=R_{12}+R_{34}=1+0{,}5$.
+Donc $\boxed{R_{eq}=1{,}5\ \text{k}\Omega}$.""",
+    "r46": r"""Les quatre résistances sont en série : $R_s=4\times10=40\ \Omega$.
+$R_s$ est en parallèle avec $R=40\ \Omega$ : $R_{eq}=\dfrac{R_sR}{R_s+R}=\dfrac{40\times40}{40+40}$.
+Donc $\boxed{R_{eq}=20\ \Omega}$.""",
+    "r47": r"""Série : les résistances sont parcourues par le même courant (aucun nœud entre elles). $R_{eq}=R_1+R_2$.
+Parallèle : les résistances ont la même tension (mêmes deux nœuds). $R_{eq}=\dfrac{R_1R_2}{R_1+R_2}$.
+Méthode : repérer une association série ou parallèle, la remplacer par sa résistance équivalente, refaire le schéma, puis recommencer jusqu'à une seule résistance $R_{eq}$.""",
+    # level 5
+    "r51": r"""$R_1$ et $R_2$ sont en série : pont diviseur de tension, $U_2=\dfrac{R_2}{R_1+R_2}\,E$.
+$U_2=\dfrac{2}{1+2}\times15$, donc $\boxed{U_2=10\ \text{V}}$.""",
+    "r52": r"""$R_1$ et $R_2$ sont en parallèle : pont diviseur de courant, $I_1=\dfrac{R_2}{R_1+R_2}\,I$ (l'autre résistance au numérateur).
+$I_1=\dfrac{2}{1+2}\times9$, donc $\boxed{I_1=6\ \text{mA}}$.""",
+    "r53": r"""$R_1$ et $R_2$ sont en parallèle : pont diviseur de courant, $I_2=\dfrac{R_1}{R_1+R_2}\,I$ (l'autre résistance au numérateur).
+$I_2=\dfrac{1}{1+2}\times9$, donc $\boxed{I_2=3\ \text{mA}}$.
+Vérification : $I_1+I_2=6+3=9\ \text{mA}=I$ (loi des nœuds).""",
+    "r54": r"""$R_1$ et $R_2$ sont en parallèle : $R_{12}=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{2\times2}{2+2}=1\ \text{k}\Omega$.
+$R_3$ et $R_4$ sont en parallèle : $R_{34}=\dfrac{R_3R_4}{R_3+R_4}=\dfrac{1\times1}{1+1}=0{,}5\ \text{k}\Omega$.
+$R_{12}$ et $R_{34}$ sont en série : pont diviseur de tension, $U=\dfrac{R_{12}}{R_{12}+R_{34}}\,E$.
+$U=\dfrac{1}{1+0{,}5}\times15$, donc $\boxed{U=10\ \text{V}}$.""",
+    "r55": r"""Pont diviseur de tension (question précédente) : $U=10\ \text{V}$.
+Loi des mailles : la tension aux bornes de $R_4$ est $U'=E-U=15-10=5\ \text{V}$.
+Loi d'Ohm : $I_4=\dfrac{U'}{R_4}=\dfrac{5\ \text{V}}{1\ \text{k}\Omega}$, donc $\boxed{I_4=5\ \text{mA}}$.""",
+    "r56": r"""La charge $R_c$ prend du courant : $R_1$ et $R_2$ ne sont plus en série, on associe d'abord $R_2$ et $R_c$.
+$R_2$ et $R_c$ sont en parallèle : $R'=\dfrac{R_2R_c}{R_2+R_c}=\dfrac{1\times1}{1+1}=0{,}5\ \text{k}\Omega$.
+$R_1$ et $R'$ sont en série : pont diviseur de tension, $U=\dfrac{R'}{R_1+R'}\,E=\dfrac{0{,}5}{1+0{,}5}\times12$.
+Donc $\boxed{U=4\ \text{V}}$.""",
+    "r57": r"""$R_1$ et $R_2$ sont en série : elles sont parcourues par le même courant $I$.
+Loi des mailles : $E-U_1-U_2=0$.
+Loi d'Ohm : $U_1=R_1I$ et $U_2=R_2I$, donc $E=(R_1+R_2)\,I$, soit $I=\dfrac{E}{R_1+R_2}$.
+Or $U_2=R_2I$, donc $\boxed{U_2=\dfrac{R_2}{R_1+R_2}\,E}$.""",
+    # level 6
+    "r61": r"""Générateur réel (loi des mailles) : $U=E-r\,I$.
+$U=12-2\times3$, donc $\boxed{U=6\ \text{V}}$.""",
+    "r62": r"""Équivalence Thévenin/Norton : $I_N=\dfrac{E}{R}$, avec la même résistance $R=4\ \Omega$ en parallèle.
+$I_N=\dfrac{12}{4}$, donc $\boxed{I_N=3\ \text{A}}$.""",
+    "r63": r"""Équivalence Thévenin/Norton : $E_{th}=R\,I_N$, avec la même résistance $R=5\ \Omega$ en série.
+$E_{th}=5\times2$, donc $\boxed{E_{th}=10\ \text{V}}$.""",
+    "r64": r"""$R$ et $R_c$ sont en série : pont diviseur de tension, $U=\dfrac{R_c}{R+R_c}\,E$.
+$U=\dfrac{5}{5+5}\times10$, donc $\boxed{U=5\ \text{V}}$.""",
+    "r65": r"""$E_{th}$ est la tension à vide : rien n'est branché en sortie, donc $R_1$ et $R_2$ sont en série.
+Pont diviseur de tension : $E_{th}=\dfrac{R_2}{R_1+R_2}\,E=\dfrac{6}{3+6}\times6$.
+Donc $\boxed{E_{th}=4\ \text{V}}$.""",
+    "r66": r"""On éteint la source de tension : on la remplace par un fil.
+Vues de la sortie, $R_1$ et $R_2$ sont en parallèle : $R_{th}=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{3\times6}{3+6}$.
+Donc $\boxed{R_{th}=2\ \Omega}$.""",
+    "r67": r"""Source de tension idéale éteinte : $E=0$, donc on la remplace par un fil.
+Source de courant idéale éteinte : $\eta=0$, donc on la remplace par un circuit ouvert.""",
+    # level 7
+    "r71": r"""$E_{th}$ est la tension à vide entre $A$ et $B$ : $R_1$ et $R_2$ sont alors en série.
+Pont diviseur de tension : $E_{th}=\dfrac{R_2}{R_1+R_2}\,E=\dfrac{3}{6+3}\times12$.
+Donc $\boxed{E_{th}=4\ \text{V}}$.""",
+    "r72": r"""On éteint la source de tension : on la remplace par un fil.
+Vues de $AB$, $R_1$ et $R_2$ sont en parallèle : $R_{th}=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{6\times3}{6+3}$.
+Donc $\boxed{R_{th}=2\ \Omega}$.""",
+    "r73": r"""Équivalence Thévenin/Norton : $I_N=\dfrac{E_{th}}{R_{th}}$.
+$I_N=\dfrac{4}{2}$, donc $\boxed{I_N=2\ \text{A}}$.
+Vérification : en court-circuit $R_2$ est court-circuitée, $I_N=\dfrac{E}{R_1}=\dfrac{12}{6}=2\ \text{A}$.""",
+    "r74": r"""On remplace le montage par son générateur de Thévenin : $R_{th}$ et $R_L$ sont en série.
+Loi d'Ohm : $I=\dfrac{E_{th}}{R_{th}+R_L}=\dfrac{4}{2+2}$.
+Donc $\boxed{I=1\ \text{A}}$.""",
+    "r75": r"""Équivalence Norton/Thévenin : $E=R_1\,I$, avec $R_1=4\ \Omega$ en série.
+$E=4\times3$, donc $\boxed{E=12\ \text{V}}$.""",
+    "r76": r"""$R_1$ et $R_2$ sont en série : $R_{th}=R_1+R_2$.
+$R_{th}=4+4$, donc $\boxed{R_{th}=8\ \Omega}$.""",
+    "r77": r"""But : arriver à un seul générateur de Thévenin $(E_{th},R_{th})$, en refaisant le schéma à chaque étape.
+1. Générateur de Thévenin $(E,R)$ en parallèle avec une autre branche : on le transforme en Norton ($I_N=\frac ER$, même $R$).
+2. En parallèle : on additionne les sources de courant (avec leur sens) et on associe les résistances.
+3. Norton en série avec une autre branche : on le transforme en Thévenin ($E_{th}=R\,I_N$, même $R$), puis on additionne les tensions (avec leur sens) et les résistances.
+4. On termine par un pont diviseur de tension.
+Sujet d'octobre 2024 : $E_{th}=2RI-2E$, $R_{th}=5R$, donc $\boxed{U=\dfrac{2R}{2R+5R}\,E_{th}=\dfrac47(RI-E)}$.""",
+    # level 8
+    "r81": r"""Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\dfrac{\frac{E_1}{R_1}+\frac{E_2}{R_2}+\frac{0}{R_3}}{\frac1{R_1}+\frac1{R_2}+\frac1{R_3}}$.
+$V_A=\dfrac{\frac{12}2+\frac63}{\frac12+\frac13+\frac16}=\dfrac{6+2}{1}$ (en mA et mS), donc $\boxed{V_A=8\ \text{V}}$.""",
+    "r82": r"""Théorème de Millman au nœud $A$ (référence : la masse), source de courant $\eta$ entrant en $A$ : $V_A=\dfrac{\frac{E}{R}+\frac{0}{R_3}+\eta}{\frac1R+\frac1{R_3}}$.
+$V_A=\dfrac{\frac{10}5+2}{\frac15+\frac15}=\dfrac{4}{0{,}4}$ (en mA et mS), donc $\boxed{V_A=10\ \text{V}}$.""",
+    "r83": r"""Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\dfrac{\frac ER+\frac ER}{\frac1R+\frac1R}=\dfrac{2E/R}{2/R}=E$.
+Donc $\boxed{V_A=9\ \text{V}}$.""",
+    "r84": r"""Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\dfrac{\frac ER+\frac{E'}{R'}}{\frac1R+\frac1{R'}}$.
+$V_A=\dfrac{\frac{10}1+\frac{-10}1}{\frac11+\frac11}=\dfrac{0}{2}$ (en mA et mS), donc $\boxed{V_A=0\ \text{V}}$.""",
+    "r85": r"""Théorème de Millman au nœud $A$ (référence : la masse), une seule branche : $V_A=\dfrac{E/R}{1/R}=E$.
+Donc $\boxed{V_A=12\ \text{V}}$.
+Vérification : aucun courant ne circule, donc la tension aux bornes de $R$ est nulle.""",
+    "r86": r"""On prend la masse comme référence des potentiels. On note $I_1$ et $I_2$ les courants entrant en $A$.
+Loi d'Ohm dans chaque branche : $I_1=\dfrac{E_1-V_A}{R_1}$ et $I_2=\dfrac{E_2-V_A}{R_2}$.
+Loi des nœuds en $A$ : $I_1+I_2=0$, donc $\dfrac{E_1-V_A}{R_1}+\dfrac{E_2-V_A}{R_2}=0$.
+On regroupe : $V_A\left(\dfrac1{R_1}+\dfrac1{R_2}\right)=\dfrac{E_1}{R_1}+\dfrac{E_2}{R_2}$.
+Donc $\boxed{V_A=\dfrac{\frac{E_1}{R_1}+\frac{E_2}{R_2}}{\frac1{R_1}+\frac1{R_2}}}$.""",
+    # level 9
+    "r91": r"""$T=\dfrac1f$.
+$T=\dfrac1{50}=0{,}02\ \text{s}$, donc $\boxed{T=20\ \text{ms}}$.""",
+    "r92": r"""$f=\dfrac1T$.
+$f=\dfrac1{2\times10^{-3}}$, donc $\boxed{f=500\ \text{Hz}}$.""",
+    "r93": r"""$\omega=2\pi f$.
+$\omega=2\pi\times50$, donc $\boxed{\omega=100\pi\ \text{rad/s}}$.""",
+    "r94": r"""Grandeur sinusoïdale : $U_{eff}=\dfrac{U_m}{\sqrt2}$.
+$U_{eff}=\dfrac{10\sqrt2}{\sqrt2}$, donc $\boxed{U_{eff}=10\ \text{V}}$.""",
+    "r95": r"""Grandeur sinusoïdale : $U_{eff}=\dfrac{U_m}{\sqrt2}$, donc $U_m=U_{eff}\sqrt2$.
+Donc $\boxed{U_m=230\sqrt2\ \text{V}}$, soit environ $325\ \text{V}$.""",
+    "r96": r"""Déphasage : $\varphi=360^\circ\times\dfrac{\Delta t}{T}$ (une période correspond à $360^\circ$).
+$\varphi=360^\circ\times\dfrac{2}{20}$, donc $\boxed{\varphi=36^\circ}$.""",
+    "r97": r"""Valeur moyenne sur une période : $\dfrac1T\displaystyle\int_0^T U_m\cos(\omega t+\varphi)\,dt=\dfrac{U_m}{T\omega}\big[\sin(\omega t+\varphi)\big]_0^T$.
+Comme $\omega T=2\pi$, $\sin(2\pi+\varphi)-\sin\varphi=0$.
+Donc $\boxed{\text{valeur moyenne}=0\ \text{V}}$.""",
+    # level 10
+    "ra1": r"""Bobine : $\underline Z_L=jL\omega$, donc $|\underline Z_L|=L\omega$.
+$|\underline Z_L|=10\times10^{-3}\times1000$, donc $\boxed{|\underline Z_L|=10\ \Omega}$.""",
+    "ra2": r"""Condensateur : $\underline Z_C=\dfrac1{jC\omega}$, donc $|\underline Z_C|=\dfrac1{C\omega}$.
+$|\underline Z_C|=\dfrac1{100\times10^{-6}\times1000}=\dfrac1{0{,}1}$, donc $\boxed{|\underline Z_C|=10\ \Omega}$.""",
+    "ra3": r"""$R$ et $L$ sont en série : $\underline Z=R+jL\omega=10+10j$.
+$|\underline Z|=\sqrt{R^2+(L\omega)^2}=\sqrt{10^2+10^2}$, donc $\boxed{|\underline Z|=10\sqrt2\ \Omega}$.""",
+    "ra4": r"""$R$ et $L$ sont en série : $\underline U=\underline Z\,\underline I$ avec $\underline Z=R+jL\omega=10+10j$.
+Le déphasage de la tension sur le courant est $\varphi=\arg\underline Z$.
+$\text{Re}(\underline Z)=10 > 0$, donc $\varphi=\arctan\dfrac{L\omega}{R}=\arctan1$.
+Donc $\boxed{\varphi=45^\circ}$ (la tension est en avance sur le courant).""",
+    "ra5": r"""RLC série : $\underline Z=R+j\left(L\omega-\dfrac1{C\omega}\right)$. À la résonance, la partie imaginaire est nulle : $L\omega_0=\dfrac1{C\omega_0}$.
+Donc $\omega_0=\dfrac1{\sqrt{LC}}$.
+$LC=10\times10^{-3}\times100\times10^{-6}=10^{-6}$, donc $\omega_0=\dfrac1{10^{-3}}$.
+Donc $\boxed{\omega_0=1000\ \text{rad/s}}$.""",
+    "ra6": r"""$R$ et $C$ sont en série : pont diviseur de tension, $\dfrac{\underline U_C}{\underline U}=\dfrac{\underline Z_C}{R+\underline Z_C}=\dfrac{\frac1{jC\omega}}{R+\frac1{jC\omega}}=\dfrac1{1+jRC\omega}$.
+Module au carré : $\left|\dfrac{\underline U_C}{\underline U}\right|^2=\dfrac1{1+(RC\omega)^2}$.
+Avec $RC\omega=1$ : $\boxed{\left|\dfrac{\underline U_C}{\underline U}\right|^2=\dfrac12}$ (sans unité).""",
+    "ra7": r"""$\underline Z_R=R$, $\underline Z_L=jL\omega$, $\underline Z_C=\dfrac1{jC\omega}$.
+Résistance : $R$ ne dépend pas de $\omega$, elle reste inchangée.
+Quand $\omega\to0$ : $|\underline Z_L|=L\omega\to0$, la bobine est un fil ; $|\underline Z_C|=\dfrac1{C\omega}\to+\infty$, le condensateur est un circuit ouvert.
+Quand $\omega\to+\infty$ : $|\underline Z_L|\to+\infty$, la bobine est un circuit ouvert ; $|\underline Z_C|\to0$, le condensateur est un fil.""",
+    # level 11 (official correction, October 2025)
+    "rx1": r"""Un courant est un déplacement ordonné de charges électriques.
+Une tension est une différence de potentiels entre deux points.
+Le courant qui sort d'un générateur est le même que celui qui y rentre : vrai.
+Deux dipôles parcourus par le même courant sont en série.
+Deux dipôles de la même maille : on ne peut rien dire.
+Circuit à six résistances du sujet : $R_1$ et $R_2$ sont en série (même courant : celui qui traverse le générateur).""",
+    "rx2": r"""$R_1$ et $R_2$ sont en parallèle : $R_{12}=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{2\times2}{2+2}=1\ \text{k}\Omega$.
+$R_3$ et $R_4$ sont en parallèle : $R_{34}=\dfrac{R_3R_4}{R_3+R_4}=\dfrac{1\times1}{1+1}=0{,}5\ \text{k}\Omega$.
+$R_{12}$ et $R_{34}$ sont en série : pont diviseur de tension, $U=\dfrac{R_{12}}{R_{12}+R_{34}}\,E$.
+$U=\dfrac{1}{1+0{,}5}\times15$, donc $\boxed{U=10\ \text{V}}$.""",
+    "rx3": r"""On note $U'$ la tension aux bornes de $R_4$.
+Loi des mailles : $U'=E-U=15-10=5\ \text{V}$.
+Loi d'Ohm : $I_4=\dfrac{U'}{R_4}=\dfrac{5\ \text{V}}{1\ \text{k}\Omega}$, donc $\boxed{I_4=5\ \text{mA}}$.""",
+    "rx4": r"""$3$ nœuds, $5$ branches ($E$, $R_1$, $R_2$, $R_3$, $R_4$), $6$ mailles.
+$R_1$ et $R_2$ sont en parallèle : $R_{12}=\dfrac{R_1R_2}{R_1+R_2}$. $R_3$ et $R_4$ sont en parallèle : $R_{34}=\dfrac{R_3R_4}{R_3+R_4}$.
+$R_{12}$ et $R_{34}$ sont en série : pont diviseur de tension, $U=\dfrac{R_{12}}{R_{12}+R_{34}}\,E$.
+On multiplie en haut et en bas par $(R_1+R_2)(R_3+R_4)$ :
+$\boxed{U=\dfrac{R_1R_2(R_3+R_4)}{R_1R_2(R_3+R_4)+R_3R_4(R_1+R_2)}\,E}$.
+Loi des mailles : $U'=E-U=\dfrac{R_3R_4(R_1+R_2)}{R_1R_2(R_3+R_4)+R_3R_4(R_1+R_2)}\,E$.
+Loi d'Ohm : $I_4=\dfrac{U'}{R_4}$, donc $\boxed{I_4=\dfrac{R_3(R_1+R_2)}{R_1R_2(R_3+R_4)+R_3R_4(R_1+R_2)}\,E}$.""",
+    "rx5": r"""On redessine le circuit dans chaque cas (interrupteur ouvert : pas de courant ; fermé : fil). Colonne du milieu : $6R$ ($U_1$) puis $2R$ ($U_3$). Colonne de droite : $6R$ ($U_2$).
+$K_1$ ouvert, $K_2$ ouvert : aucun courant dans la branche de droite, donc $U_2=0$. $6R$ et $2R$ en série, pont diviseur : $U_1=\dfrac{6R}{8R}E=\dfrac34E$ et $U_3=\dfrac{2R}{8R}E=\dfrac14E$.
+$K_1$ ouvert, $K_2$ fermé : les deux $6R$ sont en parallèle, soit $3R$, en série avec $2R$. Pont diviseur : $U_1=U_2=\dfrac{3R}{5R}E=\dfrac35E$ et $U_3=\dfrac25E$.
+$K_1$ fermé, $K_2$ ouvert : la branche de droite est directement sous $E$, donc $U_2=E$. Au milieu, $6R$ et $2R$ en série : $U_1=\dfrac34E$ et $U_3=\dfrac14E$.
+$K_1$ fermé, $K_2$ fermé : $2R$ est court-circuitée, donc $U_3=0$, et $U_1=U_2=E$.
+$$\begin{array}{c|c|c|c|c} K_1 & K_2 & U_1 & U_2 & U_3 \\ \hline O & O & \frac34E & 0 & \frac14E \\ O & F & \frac35E & \frac35E & \frac25E \\ F & O & \frac34E & E & \frac14E \\ F & F & E & E & 0 \end{array}$$""",
+    # level 12 (official correction, October 2024)
+    "ry1": r"""Loi d'Ohm (convention récepteur) : $U_3=R_3\,I_3$, donc $R_3=\dfrac{U_3}{I_3}$.
+$R_3=\dfrac{4\ \text{V}}{2\ \text{mA}}$, donc $\boxed{R_3=2\ \text{k}\Omega}$.""",
+    "ry2": r"""Loi des nœuds en $B$ : $I_3=I_2+I_4$, donc $I_2=I_3-I_4$.
+$I_2=2-7$, donc $\boxed{I_2=-5\ \text{mA}}$.
+$I_2 < 0$ : le courant circule en réalité dans le sens contraire de la flèche.""",
+    "ry3": r"""Loi d'Ohm (convention récepteur) : $U_2=R_2\,I_2$.
+$U_2=2\ \text{k}\Omega\times(-5\ \text{mA})$, donc $\boxed{U_2=-10\ \text{V}}$.""",
+    "ry4": r"""Loi des mailles : $U_4+U_3-E=0$, donc $U_4=E-U_3$.
+$U_4=6-4$, donc $\boxed{U_4=2\ \text{V}}$.""",
+    "ry5": r"""On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape. Le dipôle $AB$ est isolé : $2R$ est retirée.
+Branche $2E$ en série avec $4R$ : Norton, source de courant $\dfrac{2E}{4R}=\dfrac{E}{2R}$ en parallèle avec $4R$.
+En parallèle avec la source $I$ : source de courant $I-\dfrac{E}{2R}$ en parallèle avec $4R$.
+Retour en Thévenin : $4R\left(I-\dfrac{E}{2R}\right)=4RI-2E$ en série avec $4R$.
+Source $2I$ en parallèle avec $R$ : Thévenin, $2RI$ en série avec $R$, en sens opposé.
+En série : $E_{th}=4RI-2E-2RI$ et $R_{th}=4R+R$, donc $\boxed{E_{th}=2RI-2E}$ et $\boxed{R_{th}=5R}$.
+On remet $2R$, en série avec $R_{th}$ : pont diviseur de tension, $U=\dfrac{2R}{2R+5R}\,E_{th}=\dfrac27(2RI-2E)$.
+Donc $\boxed{U=\dfrac47(RI-E)}$.""",
+    "ry6": r"""On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape.
+$E$ en série avec $4R$ : Norton, source de courant $\dfrac{E}{4R}$ en parallèle avec $4R$.
+Les deux $4R$ sont en parallèle : $2R$. Retour en Thévenin : $2R\times\dfrac{E}{4R}=\dfrac E2$ en série avec $2R$.
+En série avec les deux $R$ : $\dfrac E2$ en série avec $2R+R+R=4R$.
+Norton : source de courant $\dfrac{E/2}{4R}=\dfrac{E}{8R}$ en parallèle avec $4R$ et avec $2R$.
+$4R$ et $2R$ en parallèle : $\dfrac{4R\times2R}{4R+2R}=\dfrac{4R}3$. La source $I$ sort de $A$ : le courant total entrant en $A$ est $\dfrac{E}{8R}-I$.
+Loi d'Ohm : $U=\dfrac{4R}3\left(\dfrac{E}{8R}-I\right)$, donc $\boxed{U=\dfrac{E-8RI}{6}}$.""",
+}

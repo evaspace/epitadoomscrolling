@@ -736,7 +736,7 @@ class Cheat(unittest.TestCase):
         import app as app_module
         c = app_module.app.test_client()
         c.post('/api/register', json={'username': 'notboss', 'password': 'secret1'})
-        self.assertEqual(c.post('/api/admin/classement', json={'account_id': 1, 'ban': True}).status_code, 403)
+        self.assertEqual(c.post('/api/admin/classement', json={'account_id': 1, 'verdict': 'triche'}).status_code, 403)
 
 
 class FraudWarning(unittest.TestCase):
@@ -753,3 +753,22 @@ class FraudWarning(unittest.TestCase):
             exo_id = page.split('data-exo="')[1].split('"')[0]
             d = c.post(f'/api/niveaux/{SUBJECT}/result', json={'level': 1, 'exo_id': exo_id, 'ok': True}).get_json()
             self.assertIn('Triche suspectée', d['warning'])
+            with levels.db() as conn:
+                aid = conn.execute("SELECT id FROM account WHERE username='fastcheat'").fetchone()[0]
+
+            def verdict(v):
+                with mock.patch.object(levels, 'is_admin', lambda: True):
+                    return c.post('/api/admin/classement', json={'account_id': aid, 'verdict': v}).status_code
+
+            def row():
+                with levels.db() as conn, mock.patch.object(levels, 'all_suspects', lambda conn: {aid: ['x']}):
+                    return levels.suspect_list(conn)[0]['verdict'], conn.execute('SELECT board_ban FROM account WHERE id=?', (aid,)).fetchone()[0]
+            self.assertEqual(verdict('ok'), 200)
+            self.assertEqual(row(), ('ok', 0))
+            self.assertNotIn('fraud-warn', c.get('/stats').get_data(as_text=True))
+            self.assertEqual(verdict('triche'), 200)
+            self.assertEqual(row(), ('triche', 1))
+            self.assertIn('fraud-warn', c.get('/stats').get_data(as_text=True))
+            self.assertEqual(verdict(''), 200)
+            self.assertEqual(row(), ('', 0))
+            self.assertEqual(verdict('peut-être'), 400)
