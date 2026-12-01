@@ -19,6 +19,27 @@
  },
  "notions": [
   {
+   "id": "dipoles",
+   "titre": "Dipôles : résistance, condensateur, bobine",
+   "formule": "$U=R\\,I$ · $P=R\\,I^2=U^2/R$ · $i=C\\dfrac{du}{dt}$ · $u=L\\dfrac{di}{dt}$ · interrupteur fermé : $U=0$ · ouvert : $I=0$ · en continu : condensateur $=$ circuit ouvert, bobine $=$ fil",
+   "exemple": "$R=2$ kΩ et $I=3$ mA : $U=6$ V",
+   "cours": "La loi d'Ohm lie la tension et le courant d'une résistance (effet Joule : $P=RI^2$). Un condensateur stocke des charges, une bobine stocke de l'énergie magnétique ; en régime continu établi, $du/dt=0$ et $di/dt=0$."
+  },
+  {
+   "id": "sinus",
+   "titre": "Grandeurs sinusoïdales",
+   "formule": "$u(t)=U_m\\cos(\\omega t+\\varphi)$ · $\\omega=2\\pi f=\\dfrac{2\\pi}T$ · $U_{eff}=\\dfrac{U_m}{\\sqrt2}$ · valeur moyenne $=0$ · déphasage $\\varphi=360°\\dfrac{\\Delta t}T$",
+   "exemple": "$f=50$ Hz : $T=20$ ms, $\\omega=100\\pi$ rad/s",
+   "cours": "Une grandeur sinusoïdale est définie par son amplitude, sa pulsation et sa phase à l'origine. La valeur efficace est celle d'une tension continue qui dissiperait la même puissance dans une résistance."
+  },
+  {
+   "id": "complexes",
+   "titre": "Impédances complexes",
+   "formule": "$Z_R=R$ · $Z_L=jL\\omega$ · $Z_C=\\dfrac1{jC\\omega}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$ · $\\omega_0=\\dfrac1{\\sqrt{LC}}$ · RC série : $\\left|\\dfrac{U_C}{U}\\right|=\\dfrac1{\\sqrt{1+(RC\\omega)^2}}$",
+   "exemple": "$L=10$ mH, $\\omega=1000$ rad/s : $|Z_L|=10$ Ω",
+   "cours": "En régime sinusoïdal forcé, on remplace les grandeurs par leurs amplitudes complexes : les lois (Ohm, Kirchhoff, diviseurs, Thévenin, Millman) s'appliquent avec des impédances. Le module donne le rapport des amplitudes, l'argument le déphasage."
+  },
+  {
    "id": "amplitude",
    "titre": "Signal sinusoïdal et amplitude complexe",
    "formule": "$s(t)=S\\sqrt2\\sin(\\omega t+\\varphi)$ · $S$ : valeur efficace · $\\omega=2\\pi f=\\dfrac{2\\pi}T$ · $\\underline S=S\\,e^{j\\varphi}$ : $|\\underline S|=S$, $\\arg\\underline S=\\varphi$ · $e^{j\\theta}=\\cos\\theta+j\\sin\\theta$ · $\\cos(\\omega t)=\\sin(\\omega t+\\tfrac\\pi2)$",
@@ -90,6 +111,54 @@
   }
  ],
  "quiz": [
+  {
+   "notion": "dipoles",
+   "type": "qcm",
+   "q": "En régime continu établi, un condensateur se comporte comme :",
+   "choix": [
+    "un circuit ouvert",
+    "un fil",
+    "une résistance nulle",
+    "une source"
+   ],
+   "bonne": 0
+  },
+  {
+   "notion": "sinus",
+   "type": "qcm",
+   "q": "La valeur efficace d'une sinusoïde d'amplitude $U_m$ est :",
+   "choix": [
+    "$U_m/\\sqrt2$",
+    "$U_m\\sqrt2$",
+    "$U_m/2$",
+    "$2U_m$"
+   ],
+   "bonne": 0
+  },
+  {
+   "notion": "sinus",
+   "type": "vf",
+   "q": "La valeur moyenne d'une sinusoïde pure est nulle.",
+   "bonne": true
+  },
+  {
+   "notion": "complexes",
+   "type": "qcm",
+   "q": "L'impédance d'une bobine est :",
+   "choix": [
+    "$jL\\omega$",
+    "$1/(jL\\omega)$",
+    "$L/\\omega$",
+    "$R$"
+   ],
+   "bonne": 0
+  },
+  {
+   "notion": "complexes",
+   "type": "vf",
+   "q": "L'impédance d'un condensateur tend vers l'infini en continu.",
+   "bonne": true
+  },
   {
    "notion": "amplitude",
    "type": "qcm",
@@ -274,6 +343,228 @@
  "levels": [
   {
    "n": 1,
+   "titre": "Condensateur et bobine",
+   "notions": [
+    "dipoles"
+   ],
+   "exos": [
+    {
+     "id": "r24",
+     "enonce": "![Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-29035f720192.svg)\n\nCondensateur de $1\\,\\mu$F : $du/dt=1000$ V/s. Courant (en mA) ?",
+     "ans": "1",
+     "sol": "$i=C\\,du/dt=10^{-6}\\times10^3=10^{-3}$ A $=1$ mA.",
+     "duree": 2,
+     "formules": "$i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "copie": "Condensateur (convention récepteur) : $i=C\\,\\dfrac{du}{dt}$.\n$i=10^{-6}\\times10^3=10^{-3}\\ \\text{A}$, donc $\\boxed{i=1\\ \\text{mA}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r25",
+     "enonce": "![Schéma : bobine L entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-834870f03d0b.svg)\n\nBobine de $10$ mH : $di/dt=200$ A/s. Tension (en V) ?",
+     "ans": "2",
+     "sol": "$u=L\\,di/dt=0{,}01\\times200=2$ V.",
+     "duree": 2,
+     "formules": "$i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "copie": "Bobine (convention récepteur) : $u=L\\,\\dfrac{di}{dt}$.\n$u=10\\times10^{-3}\\times200$, donc $\\boxed{u=2\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r27",
+     "enonce": "En régime continu établi, par quoi peut-on remplacer un condensateur ? une bobine ? Pourquoi ?",
+     "sol": "Condensateur : circuit ouvert, car $i=C\\,du/dt=0$ quand $u$ est constante. Bobine : fil (court-circuit), car $u=L\\,di/dt=0$ quand $i$ est constant.",
+     "duree": 4,
+     "formules": "$i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "copie": "En régime continu établi, les tensions et les courants sont constants : leurs dérivées sont nulles.\nCondensateur : $i=C\\,\\dfrac{du}{dt}=0$, donc on le remplace par un circuit ouvert.\nBobine : $u=L\\,\\dfrac{di}{dt}=0$, donc on la remplace par un fil.",
+     "type": "open"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titre": "Grandeurs sinusoïdales",
+   "notions": [
+    "sinus"
+   ],
+   "exos": [
+    {
+     "id": "r91",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $50$ Hz. Période (en ms) ?",
+     "ans": "20",
+     "sol": "$T=1/f=20$ ms.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 1,
+     "variants": [
+      {
+       "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $100$ Hz. Période (en ms) ?",
+       "ans": "10",
+       "sol": "$T=10$ ms."
+      }
+     ],
+     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
+     "copie": "$T=\\dfrac1f$.\n$T=\\dfrac1{50}=0{,}02\\ \\text{s}$, donc $\\boxed{T=20\\ \\text{ms}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r92",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nPériode $2$ ms. Fréquence (en Hz) ?",
+     "ans": "500",
+     "sol": "$f=1/T=500$ Hz.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 1,
+     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
+     "copie": "$f=\\dfrac1T$.\n$f=\\dfrac1{2\\times10^{-3}}$, donc $\\boxed{f=500\\ \\text{Hz}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r93",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $50$ Hz. Pulsation en unités de $\\pi$ rad/s ?",
+     "ans": "100",
+     "sol": "$\\omega=2\\pi f=100\\pi$ rad/s.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 1,
+     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
+     "copie": "$\\omega=2\\pi f$.\n$\\omega=2\\pi\\times50$, donc $\\boxed{\\omega=100\\pi\\ \\text{rad/s}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r94",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nAmplitude $U_m=10\\sqrt2$ V. Valeur efficace (en V) ?",
+     "ans": "10",
+     "sol": "$U_{eff}=U_m/\\sqrt2=10$ V.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 1,
+     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
+     "copie": "Grandeur sinusoïdale : $U_{eff}=\\dfrac{U_m}{\\sqrt2}$.\n$U_{eff}=\\dfrac{10\\sqrt2}{\\sqrt2}$, donc $\\boxed{U_{eff}=10\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r95",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nValeur efficace $230$ V. Amplitude $U_m$ (en V) ?",
+     "ans": "230*sqrt(2)",
+     "sol": "$U_m=U_{eff}\\sqrt2=230\\sqrt2\\approx325$ V.",
+     "duree": 2,
+     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
+     "copie": "Grandeur sinusoïdale : $U_{eff}=\\dfrac{U_m}{\\sqrt2}$, donc $U_m=U_{eff}\\sqrt2$.\nDonc $\\boxed{U_m=230\\sqrt2\\ \\text{V}}$, soit environ $325\\ \\text{V}$.",
+     "type": "value"
+    },
+    {
+     "id": "r96",
+     "enonce": "![Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt](/static/schemas/elec-79098061d3f1.svg)\n\nPériode $20$ ms, retard $2$ ms entre $u$ et $i$. Déphasage (en degrés) ?",
+     "ans": "36",
+     "sol": "$\\varphi=360°\\times\\Delta t/T=36°$.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 2,
+     "variants": [
+      {
+       "enonce": "![Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt](/static/schemas/elec-79098061d3f1.svg)\n\nPériode $10$ ms, retard $1$ ms. Déphasage (en degrés) ?",
+       "ans": "36",
+       "sol": "$36°$."
+      }
+     ],
+     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
+     "copie": "Déphasage : $\\varphi=360^\\circ\\times\\dfrac{\\Delta t}{T}$ (une période correspond à $360^\\circ$).\n$\\varphi=360^\\circ\\times\\dfrac{2}{20}$, donc $\\boxed{\\varphi=36^\\circ}$.",
+     "type": "value"
+    },
+    {
+     "id": "r97",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nValeur moyenne d'une tension sinusoïdale de période $T$ sur une période (en V) ?",
+     "ans": "0",
+     "sol": "Les alternances positive et négative se compensent.",
+     "duree": 1,
+     "formules": "valeur moyenne d'une sinusoïde $=0$",
+     "copie": "Valeur moyenne sur une période : $\\dfrac1T\\displaystyle\\int_0^T U_m\\cos(\\omega t+\\varphi)\\,dt=\\dfrac{U_m}{T\\omega}\\big[\\sin(\\omega t+\\varphi)\\big]_0^T$.\nComme $\\omega T=2\\pi$, $\\sin(2\\pi+\\varphi)-\\sin\\varphi=0$.\nDonc $\\boxed{\\text{valeur moyenne}=0\\ \\text{V}}$.",
+     "type": "value"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titre": "Impédances complexes : premiers calculs",
+   "notions": [
+    "complexes",
+    "sinus"
+   ],
+   "exos": [
+    {
+     "id": "ra1",
+     "enonce": "![Schéma : bobine L entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-834870f03d0b.svg)\n\nBobine $L=10$ mH, $\\omega=1000$ rad/s. $|Z_L|$ (en Ω) ?",
+     "ans": "10",
+     "sol": "$|Z_L|=L\\omega=10$ Ω.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 2,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
+     "copie": "Bobine : $\\underline Z_L=jL\\omega$, donc $|\\underline Z_L|=L\\omega$.\n$|\\underline Z_L|=10\\times10^{-3}\\times1000$, donc $\\boxed{|\\underline Z_L|=10\\ \\Omega}$.",
+     "type": "value"
+    },
+    {
+     "id": "ra2",
+     "enonce": "![Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-29035f720192.svg)\n\nCondensateur $C=100\\,\\mu$F, $\\omega=1000$ rad/s. $|Z_C|$ (en Ω) ?",
+     "ans": "10",
+     "sol": "$|Z_C|=\\dfrac1{C\\omega}=10$ Ω.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 2,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
+     "copie": "Condensateur : $\\underline Z_C=\\dfrac1{jC\\omega}$, donc $|\\underline Z_C|=\\dfrac1{C\\omega}$.\n$|\\underline Z_C|=\\dfrac1{100\\times10^{-6}\\times1000}=\\dfrac1{0{,}1}$, donc $\\boxed{|\\underline Z_C|=10\\ \\Omega}$.",
+     "type": "value"
+    },
+    {
+     "id": "ra3",
+     "enonce": "![Schéma : source u, R en série, L en parallèle](/static/schemas/elec-d245c824faff.svg)\n\n$R=10$ Ω en série avec la bobine ci-dessus ($Z_L=10j$). $|Z|$ (en Ω) ?",
+     "ans": "10*sqrt(2)",
+     "sol": "$|Z|=\\sqrt{10^2+10^2}=10\\sqrt2$ Ω.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 2,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
+     "copie": "$R$ et $L$ sont en série : $\\underline Z=R+jL\\omega=10+10j$.\n$|\\underline Z|=\\sqrt{R^2+(L\\omega)^2}=\\sqrt{10^2+10^2}$, donc $\\boxed{|\\underline Z|=10\\sqrt2\\ \\Omega}$.",
+     "type": "value"
+    },
+    {
+     "id": "ra4",
+     "enonce": "![Schéma : source u, R en série, L en parallèle](/static/schemas/elec-d245c824faff.svg)\n\nMême circuit RL : déphasage de la tension sur le courant (en degrés) ?",
+     "ans": "45",
+     "sol": "$\\arg Z=\\arctan(L\\omega/R)=\\arctan1=45°$.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 2,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$ · $\\arg Z=\\arctan(\\text{Im}/\\text{Re})$",
+     "copie": "$R$ et $L$ sont en série : $\\underline U=\\underline Z\\,\\underline I$ avec $\\underline Z=R+jL\\omega=10+10j$.\nLe déphasage de la tension sur le courant est $\\varphi=\\arg\\underline Z$.\n$\\text{Re}(\\underline Z)=10 > 0$, donc $\\varphi=\\arctan\\dfrac{L\\omega}{R}=\\arctan1$.\nDonc $\\boxed{\\varphi=45^\\circ}$ (la tension est en avance sur le courant).",
+     "type": "value"
+    },
+    {
+     "id": "ra5",
+     "enonce": "![Schéma : source u, R en série, L en série, C en parallèle](/static/schemas/elec-ec38b3bef8e2.svg)\n\nRLC série idéal : $L=10$ mH, $C=100\\,\\mu$F. Pulsation de résonance $\\omega_0$ (en rad/s) ?",
+     "ans": "1000",
+     "sol": "$\\omega_0=\\dfrac1{\\sqrt{LC}}=\\dfrac1{\\sqrt{10^{-6}}}=1000$ rad/s.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 3,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
+     "copie": "RLC série : $\\underline Z=R+j\\left(L\\omega-\\dfrac1{C\\omega}\\right)$. À la résonance, la partie imaginaire est nulle : $L\\omega_0=\\dfrac1{C\\omega_0}$.\nDonc $\\omega_0=\\dfrac1{\\sqrt{LC}}$.\n$LC=10\\times10^{-3}\\times100\\times10^{-6}=10^{-6}$, donc $\\omega_0=\\dfrac1{10^{-3}}$.\nDonc $\\boxed{\\omega_0=1000\\ \\text{rad/s}}$.",
+     "type": "value"
+    },
+    {
+     "id": "ra6",
+     "enonce": "![Schéma : source U, R en série, C en parallèle, sortie U_C](/static/schemas/elec-55bc3b01dd50.svg)\n\nFiltre RC (sortie sur $C$) avec $RC\\omega=1$. Rapport $|U_C/U|$ au carré ?",
+     "ans": "Rational(1,2)",
+     "sol": "$|U_C/U|=\\dfrac1{\\sqrt{1+(RC\\omega)^2}}=\\dfrac1{\\sqrt2}$, donc le carré vaut $\\tfrac12$.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 3,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
+     "copie": "$R$ et $C$ sont en série : pont diviseur de tension, $\\dfrac{\\underline U_C}{\\underline U}=\\dfrac{\\underline Z_C}{R+\\underline Z_C}=\\dfrac{\\frac1{jC\\omega}}{R+\\frac1{jC\\omega}}=\\dfrac1{1+jRC\\omega}$.\nModule au carré : $\\left|\\dfrac{\\underline U_C}{\\underline U}\\right|^2=\\dfrac1{1+(RC\\omega)^2}$.\nAvec $RC\\omega=1$ : $\\boxed{\\left|\\dfrac{\\underline U_C}{\\underline U}\\right|^2=\\dfrac12}$ (sans unité).",
+     "type": "value"
+    },
+    {
+     "id": "ra7",
+     "enonce": "Donner l'impédance complexe d'une résistance, d'une bobine et d'un condensateur, et le comportement limite à $\\omega\\to0$ et $\\omega\\to\\infty$.",
+     "sol": "$Z_R=R$, $Z_L=jL\\omega$, $Z_C=\\dfrac1{jC\\omega}$. À $\\omega\\to0$ (continu) : bobine $\\to$ fil ($Z_L\\to0$), condensateur $\\to$ circuit ouvert ($Z_C\\to\\infty$). À $\\omega\\to\\infty$ : bobine $\\to$ circuit ouvert, condensateur $\\to$ fil.",
+     "src": "TD 4 d'électronique (régime sinusoïdal)",
+     "duree": 5,
+     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
+     "copie": "$\\underline Z_R=R$, $\\underline Z_L=jL\\omega$, $\\underline Z_C=\\dfrac1{jC\\omega}$.\nRésistance : $R$ ne dépend pas de $\\omega$, elle reste inchangée.\nQuand $\\omega\\to0$ : $|\\underline Z_L|=L\\omega\\to0$, la bobine est un fil ; $|\\underline Z_C|=\\dfrac1{C\\omega}\\to+\\infty$, le condensateur est un circuit ouvert.\nQuand $\\omega\\to+\\infty$ : $|\\underline Z_L|\\to+\\infty$, la bobine est un circuit ouvert ; $|\\underline Z_C|\\to0$, le condensateur est un fil.",
+     "type": "open"
+    }
+   ]
+  },
+  {
+   "n": 4,
    "titre": "Amplitude complexe",
    "notions": [
     "amplitude"
@@ -363,7 +654,7 @@
    ]
   },
   {
-   "n": 2,
+   "n": 5,
    "titre": "Impédances complexes",
    "notions": [
     "impedances",
@@ -457,7 +748,7 @@
    ]
   },
   {
-   "n": 3,
+   "n": 6,
    "titre": "Associations d'impédances",
    "notions": [
     "associations",
@@ -540,7 +831,7 @@
    ]
   },
   {
-   "n": 4,
+   "n": 7,
    "titre": "Loi d'Ohm généralisée",
    "notions": [
     "ohm_c",
@@ -637,7 +928,7 @@
    ]
   },
   {
-   "n": 5,
+   "n": 8,
    "titre": "Diviseur de tension en complexe",
    "notions": [
     "diviseur_c",
@@ -712,7 +1003,7 @@
    ]
   },
   {
-   "n": 6,
+   "n": 9,
    "titre": "Thévenin et Norton en complexe",
    "notions": [
     "thevenin_c",
@@ -796,7 +1087,7 @@
    ]
   },
   {
-   "n": 7,
+   "n": 10,
    "titre": "Très basses et très hautes fréquences",
    "notions": [
     "limites",
@@ -873,7 +1164,7 @@
    ]
   },
   {
-   "n": 8,
+   "n": 11,
    "titre": "Fonction de transfert et gain",
    "notions": [
     "transfert",
@@ -962,7 +1253,7 @@
    ]
   },
   {
-   "n": 9,
+   "n": 12,
    "titre": "Filtres du premier ordre",
    "notions": [
     "ordre1",
@@ -1052,7 +1343,7 @@
    ]
   },
   {
-   "n": 10,
+   "n": 13,
    "titre": "Filtres du second ordre",
    "notions": [
     "ordre2",
@@ -1135,7 +1426,7 @@
    ]
   },
   {
-   "n": 11,
+   "n": 14,
    "titre": "Niveau examen : sujet B2 janvier 2025",
    "notions": [
     "impedances",
@@ -1226,7 +1517,7 @@
    ]
   },
   {
-   "n": 12,
+   "n": 15,
    "titre": "Niveau examen : sujet janvier 2026",
    "notions": [
     "associations",

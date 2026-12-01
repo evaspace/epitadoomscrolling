@@ -4,6 +4,8 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 ## 1er décembre 2026
 
+- Électronique S1 découpée comme les partiels : « 1er partiel » (nœuds, mailles, résistance équivalente), « 2e partiel » (Thévenin, Norton, Millman), puis condensateur, bobine et sinus à part, après Noël.
+- Loi des nœuds, loi des mailles et équivalences Thévenin / Norton expliquées pas à pas, avec la méthode dans le cours du niveau et les exercices des TD 1 et 2.
 - Mode copie 20/20 : disponible en électronique, en physique, en archi, en algo, en C et sur tout le reste des maths.
 - Circuits S1 : chaque exercice a sa copie modèle, avec un barème court de 4 lignes sur les exercices de base.
 - Circuits S1 : un schéma sur 75 des 80 exercices (dipôles, associations, ponts diviseurs, Thévenin, Norton, Millman, sinusoïdes).

@@ -1,4 +1,8 @@
-"""Level path: S1 electronics, circuit analysis tools (definitions, laws, theorems), promo 2031.
+"""Level path: S1 electronics, first partial (Ohm, nodes, meshes, equivalent resistance, dividers), promo 2031.
+
+POOL holds every S1 continuous-regime exercise; this path, `elec_thevenin` (second partial) and the first levels of
+`elec_sinus` (after Christmas) each pick theirs by id, so no path asks for what the next partial covers.
+
 
 Calibrated on the Moodle course « S1 - Electronique - Promo 2030 » (`Concepts de base`, `Kit de survie régime sinusoïdal`),
 TD1-4 and the B1 exams of October 2024 and October 2025 (`Examen1 Elec - InfoS1`). Exam circuits are redrawn as SVG
@@ -19,13 +23,13 @@ SUBJECT = {
     "matiere": "electronique",
     "semestre": "S1",
     "ecue": "Outils d'analyse de circuits",
-    "titre": "Outils d'analyse de circuits : lois et théorèmes",
+    "titre": "1er partiel : nœuds, mailles, résistance équivalente",
     "chapitres_moodle": ["01_Outils d'analyse de circuits - Définitions, Lois et Théorèmes [2526_I_INF_FISE_S01_CN_OAC]", "02_Documents de cours", "05_Travaux Dirigés"],
-    "td": "TD 1 à 4 d'électronique S1 (lois fondamentales, Thévenin/Norton, Millman, régime sinusoïdal)",
-    "examens": ["Examen B1 d'électronique (octobre)", "Examen B2 d'électronique (janvier)"],
+    "td": "TD 1 d'électronique S1 (généralités, lois fondamentales)",
+    "examens": ["Examen B1 d'électronique (octobre) et son rattrapage"],
 }
 
-NOTIONS = [
+NOTIONS_POOL = [
     {"id": "grandeurs", "titre": "Courant, tension, puissance",
      "formule": r"$Q=I\,t$ · $U_{AB}=V_A-V_B$ · $P=U\,I$ · $W=P\,t$ · récepteur : $U$ et $I$ en sens opposés · générateur : $U$ et $I$ dans le même sens",
      "exemple": r"$I=2$ A pendant $5$ s : $Q=10$ C",
@@ -432,7 +436,7 @@ FIG_M2 = fig(_millman([("E_1", "R_1"), ("E_2", "R_2")]), "Schéma : branches E1-
 FIG_SIN = fig(_sinusoide(), "Courbe : u(t) sinusoïdale, amplitude Um, période T")
 FIG_RL = schema_echelle("u", [("s", "R", "R"), ("p", "L", "L")])
 
-LEVELS = [
+POOL = [
     {"n": 1, "titre": "Courant, tension, puissance", "notions": ["grandeurs"], "exos": [
         v("r11", r"Un courant de $2$ A traverse un fil pendant $5$ s. Charge transportée (en C) ?", "2*5", "10", r"$Q=It=10$ C.", duree=1),
         v("r12", r"Un courant de $3$ mA circule pendant $2$ s. Charge en mC ?", "3*2", "6", r"$Q=It=6$ mC.", duree=1),
@@ -614,7 +618,7 @@ VARIANTS = {
     "r91": [_v(r"Fréquence $100$ Hz. Période (en ms) ?", "1000/100", "10", r"$T=10$ ms.")],
     "r96": [_v(r"Période $10$ ms, retard $1$ ms. Déphasage (en degrés) ?", "360*1/10", "36", r"$36°$.")],
 }
-for _lvl in LEVELS:
+for _lvl in POOL:
     for _e in _lvl["exos"]:
         if _e["id"] in VARIANTS:
             _e["variants"] = VARIANTS[_e["id"]]
@@ -622,7 +626,7 @@ for _lvl in LEVELS:
 
 EXTRA_PARTS = []
 
-QUIZ = [
+QUIZ_POOL = [
     {"notion": "grandeurs", "type": "qcm", "q": r"Un déplacement ordonné de charges électriques est :", "choix": [r"un courant", r"une tension", r"une résistance", r"une puissance"], "bonne": 0},
     {"notion": "grandeurs", "type": "vf", "q": r"Le courant qui sort d'un générateur est égal à celui qui y entre.", "bonne": True},
     {"notion": "dipoles", "type": "qcm", "q": r"En régime continu établi, un condensateur se comporte comme :", "choix": [r"un circuit ouvert", r"un fil", r"une résistance nulle", r"une source"], "bonne": 0},
@@ -644,7 +648,8 @@ QUIZ = [
 ]
 
 _G = r"$Q=It$ · $P=UI$ · $W=Pt$ · $U_{AB}=V_A-V_B$"
-_D = r"$U=RI$ · $P=RI^2$ · $i=C\,du/dt$ · $u=L\,di/dt$"
+_D = r"$U=RI$ · $P=RI^2$"
+_DC = r"$i=C\,du/dt$ · $u=L\,di/dt$"
 _K = r"nœuds : $\sum I_e=\sum I_s$ · mailles : $\sum U=0$ · indépendantes $=b-n+1$"
 _A = r"série : $\sum R$ · parallèle : $\dfrac{R_1R_2}{R_1+R_2}$"
 _V = r"$U_2=\dfrac{R_2}{R_1+R_2}E$ · $I_1=\dfrac{R_2}{R_1+R_2}I$"
@@ -653,9 +658,9 @@ _M = r"$V_A=\dfrac{\sum E_i/R_i+\sum\eta_i}{\sum1/R_i}$"
 _S = r"$T=1/f$ · $\omega=2\pi f$ · $U_{eff}=U_m/\sqrt2$ · $\varphi=360°\,\Delta t/T$"
 _Z = r"$Z_L=jL\omega$ · $Z_C=1/(jC\omega)$ · $\omega_0=1/\sqrt{LC}$ · $|Z|=\sqrt{\text{Re}^2+\text{Im}^2}$"
 
-FORMULES = {
+FORMULES_POOL = {
     "r11": _G, "r12": _G, "r13": _G, "r14": _G, "r15": _G, "r16": _G, "r17": _G,
-    "r21": _D, "r22": _D, "r23": _D, "r24": _D, "r25": _D, "r26": _D, "r27": _D,
+    "r21": _D, "r22": _D, "r23": _D, "r24": _DC, "r25": _DC, "r26": r"interrupteur fermé : $U=0$", "r27": _DC,
     "r31": _K, "r32": _K + " · " + _D, "r33": _D, "r34": _K, "r35": _K, "r36": _K, "r37": _K + " · série : même courant",
     "r41": _A, "r42": _A, "r43": _A, "r44": r"$\dfrac1{R_{eq}}=\sum\dfrac1{R_i}$", "r45": _A, "r46": _A, "r47": _A,
     "r51": _V, "r52": _V, "r53": _V, "r54": _V + " · " + _A, "r55": _V + " · " + _D, "r56": _V + " · " + _A, "r57": _V + " · " + _D,
@@ -668,9 +673,9 @@ FORMULES = {
     "ry1": _D, "ry2": _K, "ry3": _D, "ry4": _K, "ry5": _T + " · " + _V, "ry6": _T + " · " + _V,
 }
 
-ajoute(LEVELS, FIGS)
+ajoute(POOL, FIGS)
 # the variant of r81 has no R3: one figure each
-for _e in LEVELS[7]["exos"]:
+for _e in POOL[7]["exos"]:
     if _e["id"] == "r81":
         _e["enonce"] = fig(_millman([("E_1", "R_1"), ("E_2", "R_2"), (None, "R_3")]),
                            "Schéma : branches E1-R1, E2-R2 et R3 entre A et la masse") + "\n\n" + _e["enonce"]
@@ -678,7 +683,7 @@ for _e in LEVELS[7]["exos"]:
             _v81["enonce"] = FIG_M2 + "\n\n" + _v81["enonce"]
 
 # 20/20 student copies: law named, literal expression, numbers, boxed result with its unit (style of the official B1 corrections)
-COPIES = {
+COPIES_POOL = {
     # level 1
     "r11": r"""Définition du courant (constant) : $Q=I\,t$.
 $Q=2\times5$, donc $\boxed{Q=10\ \text{C}}$.""",
@@ -919,3 +924,378 @@ Norton : source de courant $\dfrac{E/2}{4R}=\dfrac{E}{8R}$ en parallèle avec $4
 $4R$ et $2R$ en parallèle : $\dfrac{4R\times2R}{4R+2R}=\dfrac{4R}3$. La source $I$ sort de $A$ : le courant total entrant en $A$ est $\dfrac{E}{8R}-I$.
 Loi d'Ohm : $U=\dfrac{4R}3\left(\dfrac{E}{8R}-I\right)$, donc $\boxed{U=\dfrac{E-8RI}{6}}$.""",
 }
+
+
+# ---------------------------------------------------------------- guided exercises on nodes and meshes
+
+X26 = "Examen 2 d'électronique, janvier 2026"
+NOUVEAUX = {}
+
+
+def _n(id, enonce, calc, ans, sol, copie, formule, src=None, duree=3, figure=None):
+    """New exercise with its copy and formula; calc None = open question."""
+    e = v(id, enonce, calc, ans, sol, src, duree) if calc else o(id, enonce, sol, src, duree)
+    if figure:
+        e["enonce"] = figure + "\n\n" + e["enonce"]
+    NOUVEAUX[id] = e
+    COPIES_POOL[id], FORMULES_POOL[id] = copie, formule
+
+
+def _meme_sens(d):
+    d += Point(open=True).at((0, 0)).label("$A$", loc="left")
+    d += (w := Fil().endpoints((0, 0), (1.5, 0)))
+    courant(d, w, "$I$", debut=False)
+    d += (e := R().endpoints((1.5, 0), (4.5, 0)).label("$R$"))
+    tension(d, e, "$U$", cote=False, ofst=0.7)
+    d += Point(open=True).at((4.5, 0)).label("$B$", loc="right")
+
+
+def _noeud3(d):
+    d += (w := Fil().endpoints((-3, 0), (0, 0)))
+    courant(d, w, "$I_1$")
+    d += (w := Fil().endpoints((0, 0), (2.5, 1.8)))
+    courant(d, w, "$I_2$", debut=False)
+    d += (w := Fil().endpoints((0, 0), (2.5, -1.8)))
+    courant(d, w, "$I_3$", debut=False)
+    d += Point().at((0, 0)).label("$A$", loc="top")
+
+
+def _separe(d):
+    d += (w := Fil().endpoints((-2, 0), (0, 0)))
+    courant(d, w, "$I$")
+    d += Point().at((0, 0))
+    d += elm.Label().at((-0.45, 0.35)).label("$A$")
+    d += Fil().endpoints((0, -1.3), (0, 1.3))
+    for y, k in ((1.3, 1), (-1.3, 2)):
+        d += (r := R().endpoints((0, y), (4.5, y)).label(f"$R_{k}$"))
+        courant(d, r, f"$I_{k}$")
+    d += Fil().endpoints((4.5, -1.3), (4.5, 1.3))
+    d += Point().at((4.5, 0))
+    d += elm.Label().at((4.95, 0.35)).label("$B$")
+    d += (w := Fil().endpoints((4.5, 0), (6.5, 0)))
+    courant(d, w, "$I'$", debut=False)
+
+
+def _maille1(d):
+    d += (s := SrcU().endpoints((0, 0), (0, 3.5)))
+    tension(d, s, "$E$")
+    d += (r := R().endpoints((0, 3.5), (5, 3.5)).label("$R_1$"))
+    courant(d, r, "$I$")
+    tension(d, r, "$U_1$", sens=-1, cote=False, ofst=0.6)
+    d += (r := R().endpoints((5, 3.5), (5, 0)).label("$R_2$", loc="top"))
+    tension(d, r, "$U_2$", sens=-1, ofst=0.8)
+    d += Fil().endpoints((5, 0), (0, 0))
+
+
+def _maille2(avec_i=False):
+    def draw(d):
+        d += (s := SrcU().endpoints((0, 0), (0, 3.5)))
+        tension(d, s, "$E_1$")
+        d += (r := R().endpoints((0, 3.5), (5, 3.5)).label("$R_1$"))
+        courant(d, r, "$I$")
+        if not avec_i:
+            tension(d, r, "$U_1$", sens=-1, cote=False, ofst=0.6)
+        d += (s := SrcU().endpoints((5, 0), (5, 3.5)))
+        tension(d, s, "$E_2$", cote=False)
+        if avec_i:
+            d += R().endpoints((5, 0), (0, 0)).label("$R_2$")
+        else:
+            d += Fil().endpoints((5, 0), (0, 0))
+    return draw
+
+
+def _deux_mailles(d):
+    d += (s := SrcU().endpoints((0, 0), (0, 3.5)))
+    tension(d, s, "$E$")
+    d += (r := R().endpoints((0, 3.5), (4.5, 3.5)).label("$R_1$"))
+    courant(d, r, "$I_1$", debut=False)
+    tension(d, r, "$U_1$", sens=-1, cote=False, ofst=0.6)
+    d += Point().at((4.5, 3.5)).label("$A$", loc="top")
+    d += Fil().endpoints((4.5, 3.5), (8, 3.5))
+    d += (r := R().endpoints((4.5, 3.5), (4.5, 0)).label("$R_2$", loc="bottom"))
+    courant(d, r, "$I_2$")
+    d += (r := R().endpoints((8, 3.5), (8, 0)).label("$R_3$", loc="top"))
+    courant(d, r, "$I_3$")
+    tension(d, r, "$U$", sens=-1, ofst=0.9)
+    d += Point().at((4.5, 0)).label("$B$", loc="bottom")
+    d += Fil().endpoints((0, 0), (8, 0))
+
+
+def _td1e2(d):
+    d += Fil().endpoints((0, 0), (0, 3))
+    d += (r := R().endpoints((0, 3), (5, 3)).label("$R_1$", loc="bottom"))
+    courant(d, r, "$I_1$", sens=-1, loc="top")
+    tension(d, r, "$U_1$")
+    d += Point().at((5, 3)).label("$F$", loc="top")
+    d += (r := R().endpoints((5, 3), (10, 3)).label("$R_2$", loc="bottom"))
+    tension(d, r, "$U_2$", sens=-1)
+    d += Fil().endpoints((10, 3), (10, 0))
+    d += Point().at((0, 0)).label("$A$", loc="left")
+    d += (r := R().endpoints((0, 0), (3.33, 0)).label("$R_3$", loc="bottom"))
+    courant(d, r, "$I_2$", loc="bottom")
+    tension(d, r, "$U_3$", sens=-1)
+    d += Point().at((3.33, 0)).label("$D$", loc="bottom")
+    d += (r := R().endpoints((3.33, 0), (6.66, 0)).label("$R_4$", loc="bottom"))
+    tension(d, r, "$U_4$")
+    d += Point().at((6.66, 0)).label("$C$", loc="bottom")
+    d += (r := R().endpoints((6.66, 0), (10, 0)).label("$R_5$", loc="bottom"))
+    tension(d, r, "$U_5$", sens=-1)
+    d += Point().at((10, 0)).label("$B$", loc="right")
+    d += elm.Line(arrow="->").endpoints((3.5, 0.4), (4.8, 2.6)).label("$U_7$", loc="top")
+    d += elm.Line(arrow="->").endpoints((5.2, 2.6), (6.5, 0.4)).label("$U_6$", loc="top")
+    d += (w := Fil().endpoints((0, -2.5), (0, 0)))
+    courant(d, w, "$I$")
+    d += (s := SrcU().endpoints((0, -2.5), (10, -2.5)))
+    tension(d, s, "$E$", sens=-1, cote=False, ofst=0.8)
+    d += Fil().endpoints((10, -2.5), (10, 0))
+
+
+def _td1e1(d):
+    d += Fil().endpoints((0, 0), (0, 6.5))
+    d += R().endpoints((0, 6.5), (6, 6.5)).label("$R_1$")
+    d += R().endpoints((0, 4.7), (6, 4.7)).label("$R_2$")
+    d += Fil().endpoints((6, 6.5), (6, 4.7))
+    d += R().endpoints((6, 4.7), (6, 2)).label("$R_3$", loc="top")
+    d += (r := R().endpoints((0, 2), (3, 2)).label("$R_4$", loc="bottom"))
+    d += R().endpoints((3, 2), (6, 2)).label("$R_5$", loc="bottom")
+    d += (g := elm.Gap().endpoints((0, 2), (6, 2)))
+    tension(d, g, "$U$", sens=-1, ofst=0.6, length=3)
+    d += Point().at((0, 4.7))
+    d += Point().at((6, 4.7))
+    d += Point().at((0, 2))
+    d += Point().at((6, 2))
+    d += (w := Fil().endpoints((1.2, 0), (0.4, 0)))
+    courant(d, w, "$I$", debut=False)
+    d += Fil().endpoints((0.4, 0), (0, 0))
+    d += (s := SrcU().endpoints((1.2, 0), (6, 0)))
+    tension(d, s, "$E$", sens=-1, cote=False, ofst=0.8)
+    d += Fil().endpoints((6, 0), (6, 2))
+
+
+def _court(d):
+    d += Point(open=True).at((-1, 0.8)).label("$A$", loc="left")
+    d += Fil().endpoints((-1, 0.8), (0, 0.8))
+    d += Fil().endpoints((0, 0), (0, 1.7))
+    d += R().endpoints((0, 1.7), (4, 1.7)).label("$R$")
+    d += Fil().endpoints((0, 0), (4, 0)).label("fil")
+    d += Fil().endpoints((4, 0), (4, 1.7))
+    d += Fil().endpoints((4, 0.8), (5, 0.8))
+    d += Point(open=True).at((5, 0.8)).label("$B$", loc="right")
+
+
+def _ouvert(d):
+    d += (s := SrcU().endpoints((0, 0), (0, 3)))
+    tension(d, s, "$E$")
+    d += (r := R().endpoints((0, 3), (4, 3)).label("$R$"))
+    courant(d, r, "$I$", debut=False)
+    d += Inter().endpoints((4, 3), (4, 0)).label("$K$", loc="bottom")
+    d += Fil().endpoints((4, 0), (0, 0))
+
+
+F_N3 = fig(_noeud3, "Schéma : nœud A, I1 arrive, I2 et I3 repartent")
+F_SEP = fig(_separe, "Schéma : I arrive en A et se partage en I1 (R1) et I2 (R2) ; tout se regroupe en B, d'où part I'")
+F_M1 = fig(_maille1, "Schéma : une maille, source E à gauche (flèche vers le haut), R1 en haut (U1 vers la gauche), R2 à droite (U2 vers le haut), courant I")
+F_M2 = fig(_maille2(), "Schéma : une maille, source E1 à gauche et source E2 à droite (flèches vers le haut), R1 en haut (U1 vers la gauche), courant I")
+F_M2I = fig(_maille2(True), "Schéma : une maille, source E1 à gauche, source E2 à droite (flèches vers le haut), R1 en haut, R2 en bas, courant I")
+F_2M = fig(_deux_mailles, "Schéma : E, R1 (I1, U1) vers le nœud A, puis R2 (I2) et R3 (I3) entre A et B, tension U aux bornes de R3")
+F_T12 = fig(_td1e2, "Schéma du TD 1 : R1 de A à F, R2 de F à B, R3 de A à D, R4 de D à C, R5 de C à B, source E entre A et B ; flèches U1 vers F, U2 vers F, U3 vers A, U4 vers C, U5 vers C, U6 de F à C, U7 de D à F ; I et I1 arrivent en A, I2 en repart")
+F_T11 = fig(_td1e1, "Schéma du TD 1 : R1 et R2 côte à côte, puis R3 ; en dessous R4 puis R5 (tension U) ; source E en bas, courant I")
+
+_LN = r"nœud : $\sum I_{\text{entrants}}=\sum I_{\text{sortants}}$"
+_LM = r"maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$"
+_LO = r"$U=RI$ (flèches de $U$ et $I$ opposées)"
+
+# Ohm
+_n("h1", r"Une résistance a $12$ V à ses bornes et $3$ mA qui la traversent. $R$ (en kΩ) ?", "12/3", "4",
+   r"$U=RI$, donc $R=U/I=12/3=4$ kΩ (V $/$ mA $=$ kΩ).",
+   r"""Loi d'Ohm (convention récepteur) : $U=R\,I$, donc $R=\dfrac UI$.
+$R=\dfrac{12\ \text{V}}{3\ \text{mA}}$, donc $\boxed{R=4\ \text{k}\Omega}$.""", _LO, figure=FIG_R)
+_n("h2", r"$R=2$ kΩ, $I=3$ mA, mais la flèche de $U$ est dans le même sens que celle de $I$. $U$ (en V) ?", "-2*3", "-6",
+   r"Flèches opposées : $U=RI$. Même sens : $U=-RI=-6$ V. Le signe vient seulement des flèches.",
+   r"""$U$ et $I$ sont fléchés dans le même sens (convention générateur) : la loi d'Ohm s'écrit $U=-R\,I$.
+$U=-2\ \text{k}\Omega\times3\ \text{mA}$, donc $\boxed{U=-6\ \text{V}}$.""", r"même sens : $U=-RI$",
+   figure=fig(_meme_sens, "Schéma : résistance R entre A et B, courant I de A vers B et tension U fléchée vers B"))
+_n("h3", r"L'interrupteur $K$ est ouvert. Courant $I$ (en mA) ?", "0", "0", r"Interrupteur ouvert : le chemin est coupé, $I=0$.",
+   r"""L'interrupteur est ouvert : aucun courant ne peut traverser la branche.
+Donc $\boxed{I=0\ \text{mA}}$.""", "interrupteur ouvert : $I=0$", duree=1, figure=fig(_ouvert, "Schéma : source E, résistance R et interrupteur K ouvert en série, courant I"))
+
+# nodes
+_n("n1", r"Au nœud $A$ : quels courants entrent, quels courants sortent ? Écrire la loi des nœuds.", None, None,
+   r"""1. Je regarde la pointe de chaque flèche. $I_1$ pointe vers $A$ : il entre. $I_2$ et $I_3$ s'éloignent de $A$ : ils sortent.
+2. Ce qui entre $=$ ce qui sort : $I_1=I_2+I_3$.""",
+   r"""$I_1$ entre en $A$ ; $I_2$ et $I_3$ sortent de $A$.
+Loi des nœuds en $A$ : $\boxed{I_1=I_2+I_3}$.""", _LN, figure=F_N3)
+_n("n2", r"Même nœud : $I_1=5$ mA et $I_2=2$ mA. $I_3$ (en mA) ?", "5-2", "3", r"$I_1=I_2+I_3$, donc $I_3=I_1-I_2=3$ mA.",
+   r"""Loi des nœuds en $A$ : $I_1=I_2+I_3$, donc $I_3=I_1-I_2$.
+$I_3=5-2$, donc $\boxed{I_3=3\ \text{mA}}$.""", _LN, duree=2, figure=F_N3)
+_n("n3", r"Même nœud : $I_1=2$ mA et $I_2=6$ mA. $I_3$ (en mA) ?", "2-6", "-4",
+   r"$I_3=I_1-I_2=2-6=-4$ mA. Négatif n'est pas une faute : le courant va dans l'autre sens que la flèche.",
+   r"""Loi des nœuds en $A$ : $I_1=I_2+I_3$, donc $I_3=I_1-I_2$.
+$I_3=2-6$, donc $\boxed{I_3=-4\ \text{mA}}$.
+$I_3 < 0$ : le courant circule en réalité dans le sens contraire de la flèche.""", _LN, duree=2, figure=F_N3)
+_n("n4", r"$I=9$ mA arrive en $A$ et $I_1=6$ mA. $I_2$ (en mA) ?", "9-6", "3", r"En $A$ : $I$ entre, $I_1$ et $I_2$ sortent. $I=I_1+I_2$, donc $I_2=3$ mA.",
+   r"""Loi des nœuds en $A$ : $I=I_1+I_2$, donc $I_2=I-I_1$.
+$I_2=9-6$, donc $\boxed{I_2=3\ \text{mA}}$.""", _LN, duree=2, figure=F_SEP)
+_n("n5", r"Même schéma : $I'$ qui repart de $B$ (en mA), avec $I_1=6$ mA et $I_2=3$ mA ?", "6+3", "9", r"En $B$ : $I_1$ et $I_2$ entrent, $I'$ sort. $I'=I_1+I_2=9$ mA : on retrouve $I$.",
+   r"""Loi des nœuds en $B$ : $I_1+I_2=I'$.
+$I'=6+3$, donc $\boxed{I'=9\ \text{mA}}$ (on retrouve $I$).""", _LN, duree=2, figure=F_SEP)
+_n("n6", r"Au nœud $A$ du schéma : $I_1=-1{,}84$ A et $I_2=0{,}84$ A. $I$ (en A) ?", "Rational(84,100)+Rational(184,100)", "Rational(67,25)",
+   r"En $A$ : $I$ et $I_1$ entrent, $I_2$ sort. $I+I_1=I_2$, donc $I=I_2-I_1=0{,}84-(-1{,}84)=2{,}68$ A. J'écris la loi avec les flèches, je remplace les valeurs (signe compris) seulement après.",
+   r"""Loi des nœuds en $A$ : $I+I_1=I_2$, donc $I=I_2-I_1$.
+$I=0{,}84-(-1{,}84)$, donc $\boxed{I=2{,}68\ \text{A}}$.""", _LN, TD1 + ", ex. 2", figure=F_T12)
+
+# meshes
+_n("m1", r"Je parcours la maille dans le sens des aiguilles d'une montre, en partant du bas à gauche. Écrire la loi des mailles.", None, None,
+   r"""1. Je monte par $E$ : sa flèche va vers le haut, dans mon sens : $+E$.
+2. Je vais à droite par $R_1$ : la flèche $U_1$ va vers la gauche, contre moi : $-U_1$.
+3. Je descends par $R_2$ : la flèche $U_2$ va vers le haut, contre moi : $-U_2$.
+4. Retour au départ, total nul : $E-U_1-U_2=0$.""",
+   r"""Loi des mailles (sens horaire) : $\boxed{E-U_1-U_2=0}$.""", _LM, TD1 + ", ex. 3", figure=F_M1)
+_n("m2", r"Même maille : $E=12$ V et $U_1=5$ V. $U_2$ (en V) ?", "12-5", "7", r"$E-U_1-U_2=0$, donc $U_2=E-U_1=7$ V.",
+   r"""Loi des mailles (sens horaire) : $E-U_1-U_2=0$, donc $U_2=E-U_1$.
+$U_2=12-5$, donc $\boxed{U_2=7\ \text{V}}$.""", _LM, duree=2, figure=F_M1)
+_n("m3", r"$E_1=10$ V et $E_2=4$ V. $U_1$ (en V) ?", "10-4", "6",
+   r"Sens horaire : je monte par $E_1$ ($+E_1$), je vais contre $U_1$ ($-U_1$), je descends contre la flèche de $E_2$ ($-E_2$). $E_1-U_1-E_2=0$, donc $U_1=6$ V.",
+   r"""Loi des mailles (sens horaire) : $E_1-U_1-E_2=0$, donc $U_1=E_1-E_2$.
+$U_1=10-4$, donc $\boxed{U_1=6\ \text{V}}$.""", _LM, figure=F_M2)
+_T12 = r"$E=240$ V, $U_1=-184$ V, $U_4=-110$ V, $U_5=46$ V. "
+_n("m4", _T12 + r"Maille $E$, $R_1$, $R_2$ : $U_2$ (en V) ?", "240-184", "56",
+   r"Je pars de $B$ : $E$ dans mon sens ($+E$, jusqu'à $A$), $U_1$ dans mon sens ($+U_1$, jusqu'à $F$), $U_2$ contre moi ($-U_2$, retour en $B$). $E+U_1-U_2=0$, donc $U_2=240-184=56$ V.",
+   r"""Loi des mailles ($B$, $A$, $F$, $B$) : $E+U_1-U_2=0$, donc $U_2=E+U_1$.
+$U_2=240+(-184)$, donc $\boxed{U_2=56\ \text{V}}$.""", _LM, TD1 + ", ex. 2", figure=F_T12)
+_n("m5", _T12 + r"Maille $E$, $R_3$, $R_4$, $R_5$ : $U_3$ (en V) ?", "240-110-46", "84",
+   r"De $B$ à $A$ : $+E$. De $A$ à $D$ : contre $U_3$. De $D$ à $C$ : avec $U_4$. De $C$ à $B$ : contre $U_5$. $E-U_3+U_4-U_5=0$, donc $U_3=240-110-46=84$ V.",
+   r"""Loi des mailles ($B$, $A$, $D$, $C$, $B$) : $E-U_3+U_4-U_5=0$, donc $U_3=E+U_4-U_5$.
+$U_3=240+(-110)-46$, donc $\boxed{U_3=84\ \text{V}}$.""", _LM, TD1 + ", ex. 2", figure=F_T12)
+_n("m6", _T12 + r"Maille $E$, $R_1$, flèche $U_6$, $R_5$ : $U_6$ (en V) ?", "46-240+184", "-10",
+   r"De $B$ à $A$ : $+E$. De $A$ à $F$ : $+U_1$. De $F$ à $C$ : $+U_6$. De $C$ à $B$ : $-U_5$. $E+U_1+U_6-U_5=0$, donc $U_6=46-240+184=-10$ V.",
+   r"""Loi des mailles ($B$, $A$, $F$, $C$, $B$) : $E+U_1+U_6-U_5=0$, donc $U_6=U_5-E-U_1$.
+$U_6=46-240-(-184)$, donc $\boxed{U_6=-10\ \text{V}}$.""", _LM, TD1 + ", ex. 2", figure=F_T12)
+
+# nodes, meshes and Ohm together
+_n("k1", r"$E=12$ V, $R_1=1$ kΩ, $R_2=2$ kΩ. Courant $I$ (en mA) ?", "12/(1+2)", "4",
+   r"""1. Maille : $E-U_1-U_2=0$.
+2. Ohm : $U_1=R_1I$ et $U_2=R_2I$.
+3. Je remplace : $E=(R_1+R_2)I$.
+4. $I=12/3=4$ mA.""",
+   r"""Loi des mailles (sens horaire) : $E-U_1-U_2=0$.
+Loi d'Ohm : $U_1=R_1I$ et $U_2=R_2I$, donc $E=(R_1+R_2)\,I$.
+$I=\dfrac{E}{R_1+R_2}=\dfrac{12}{1+2}$, donc $\boxed{I=4\ \text{mA}}$.""", _LM + " · " + _LO, figure=F_M1)
+_n("k2", r"$E_1=10$ V, $E_2=4$ V, $R_1=1$ kΩ, $R_2=2$ kΩ. Courant $I$ (en mA) ?", "(10-4)/(1+2)", "2",
+   r"Maille : $E_1-R_1I-E_2-R_2I=0$, donc $E_1-E_2=(R_1+R_2)I$ et $I=6/3=2$ mA.",
+   r"""Loi des mailles (sens horaire) et loi d'Ohm : $E_1-R_1I-E_2-R_2I=0$.
+$I=\dfrac{E_1-E_2}{R_1+R_2}=\dfrac{10-4}{1+2}$, donc $\boxed{I=2\ \text{mA}}$.""", _LM + " · " + _LO, duree=4, figure=F_M2I)
+_D2 = r"$E=12$ V, $R_1=2$ kΩ, $R_2=6$ kΩ, $R_3=3$ kΩ, $I_1=3$ mA. "
+_n("k3", _D2 + r"Étape 1 : $U_1$ (en V) ?", "2*3", "6", r"Loi d'Ohm sur $R_1$ : $U_1=R_1I_1=6$ V.",
+   r"""Loi d'Ohm : $U_1=R_1\,I_1$.
+$U_1=2\ \text{k}\Omega\times3\ \text{mA}$, donc $\boxed{U_1=6\ \text{V}}$.""", _LO, duree=2, figure=F_2M)
+_n("k4", _D2 + r"Étape 2 : $U$ (en V), sachant $U_1=6$ V ?", "12-6", "6", r"Grande maille : $E-U_1-U=0$, donc $U=6$ V.",
+   r"""Loi des mailles ($E$, $R_1$, $R_3$) : $E-U_1-U=0$, donc $U=E-U_1$.
+$U=12-6$, donc $\boxed{U=6\ \text{V}}$.""", _LM, duree=2, figure=F_2M)
+_n("k5", _D2 + r"Étape 3 : $I_2$ (en mA), sachant $U=6$ V ?", "6/6", "1", r"$R_2$ est entre $A$ et $B$ comme $R_3$ : même tension $U$. $I_2=U/R_2=1$ mA.",
+   r"""$R_2$ et $R_3$ sont en parallèle : la tension aux bornes de $R_2$ est aussi $U$.
+Loi d'Ohm : $I_2=\dfrac{U}{R_2}=\dfrac{6\ \text{V}}{6\ \text{k}\Omega}$, donc $\boxed{I_2=1\ \text{mA}}$.""", _LO, duree=2, figure=F_2M)
+_n("k6", _D2 + r"Étape 4 : $I_3$ (en mA), sachant $I_2=1$ mA ?", "3-1", "2", r"Nœud $A$ : $I_1=I_2+I_3$, donc $I_3=2$ mA. Contrôle : $R_3I_3=6$ V $=U$.",
+   r"""Loi des nœuds en $A$ : $I_1=I_2+I_3$, donc $I_3=I_1-I_2$.
+$I_3=3-1$, donc $\boxed{I_3=2\ \text{mA}}$.
+Vérification : $R_3I_3=3\times2=6\ \text{V}=U$.""", _LN, duree=2, figure=F_2M)
+
+# equivalent resistance of a full circuit
+_T11 = r"$R_1=R_2=4R$, $R_3=R_4=R$, $R_5=2R$. "
+_n("q1", _T11 + r"Étape 1 : $R_4$ et $R_5$. Résistance équivalente (en nombre de $R$) ?", "1+2", "3", r"Aucun nœud entre $R_4$ et $R_5$ : série, $R+2R=3R$.",
+   r"""$R_4$ et $R_5$ sont en série (même courant) : $R_{45}=R_4+R_5=R+2R$.
+Donc $\boxed{R_{45}=3R}$.""", _A, TD1 + ", ex. 1", figure=F_T11)
+_n("q2", _T11 + r"Étape 2 : $R_1$ et $R_2$. Résistance équivalente (en nombre de $R$) ?", "4*4/(4+4)", "2", r"Mêmes deux nœuds : parallèle, $\dfrac{4R\times4R}{8R}=2R$.",
+   r"""$R_1$ et $R_2$ sont en parallèle (mêmes deux nœuds) : $R_{12}=\dfrac{R_1R_2}{R_1+R_2}=\dfrac{4R\times4R}{4R+4R}$.
+Donc $\boxed{R_{12}=2R}$.""", _A, TD1 + ", ex. 1", figure=F_T11)
+_n("q3", _T11 + r"Étape 3 : $R_{12}=2R$ avec $R_3$. Résistance équivalente (en nombre de $R$) ?", "2+1", "3", r"Une fois $R_1$ et $R_2$ remplacées, $R_{12}$ et $R_3$ sont en série : $3R$.",
+   r"""$R_{12}$ et $R_3$ sont en série (même courant) : $R_{123}=R_{12}+R_3=2R+R$.
+Donc $\boxed{R_{123}=3R}$.""", _A, TD1 + ", ex. 1", figure=F_T11)
+_n("q4", _T11 + r"Étape 4 : $R_{eq}$ vue du générateur (en nombre de $R$) ?", "3*3/(3+3)", "Rational(3,2)", r"$R_{123}=3R$ et $R_{45}=3R$ ont les mêmes deux nœuds (ceux du générateur) : parallèle, $\dfrac{9R^2}{6R}=\dfrac32R$.",
+   r"""$R_{123}$ et $R_{45}$ sont en parallèle (mêmes deux nœuds) : $R_{eq}=\dfrac{3R\times3R}{3R+3R}$.
+Donc $\boxed{R_{eq}=\dfrac32R}$.""", _A, TD1 + ", ex. 1", figure=F_T11)
+_n("q5", _T11 + r"Étape 5 : courant $I$ débité par le générateur (en nombre de $\frac ER$) ?", "1/Rational(3,2)", "Rational(2,3)", r"Le circuit se résume à $E$ et $R_{eq}$ : $I=\dfrac{E}{R_{eq}}=\dfrac{2E}{3R}$.",
+   r"""Loi d'Ohm sur la résistance équivalente : $E=R_{eq}\,I$, donc $I=\dfrac{E}{\frac32R}$.
+Donc $\boxed{I=\dfrac{2E}{3R}}$.""", _LO, TD1 + ", ex. 1", figure=F_T11)
+_n("q6", r"Une résistance $R$ en parallèle avec un fil. Résistance équivalente (en Ω) ?", "0", "0", r"Le fil impose la même tension nulle : $R$ est court-circuitée, tout le courant passe par le fil.",
+   r"""Le fil impose une tension nulle aux bornes de $R$ : $R$ est court-circuitée.
+Donc $\boxed{R_{eq}=0\ \Omega}$.""", r"court-circuit : $R_{eq}=0$", duree=1, figure=fig(_court, "Schéma : résistance R en parallèle avec un fil entre A et B"))
+_n("ry0", r"Combien de nœuds, de branches et de mailles dans ce circuit ?", None, None,
+   r"Nœuds (au moins $3$ fils) : $4$. Branches (d'un nœud au suivant) : $6$. Mailles (chemins fermés) : $7$.",
+   r"""$\boxed{4\text{ nœuds, }6\text{ branches, }7\text{ mailles}}$.""", "nœud : au moins $3$ branches · branche : entre deux nœuds · maille : chemin fermé",
+   X24 + ", ex. 2", figure=FIG_X24E2)
+
+
+TOUS = {e["id"]: e for lvl in POOL for e in lvl["exos"]}
+
+
+def choisis(*niveaux):
+    """Levels from (title, notions, 'id id id', exam?) with the exercises of TOUS and NOUVEAUX."""
+    return [{"n": k, "titre": t, "notions": ns, "exos": [(TOUS | NOUVEAUX)[i] for i in ids.split()], **({"examen": True} if x else {})}
+            for k, (t, ns, ids, x) in enumerate(niveaux, 1)]
+
+
+def extrait(levels, d):
+    """Entries of d (FORMULES or COPIES) for the exercises of these levels."""
+    return {e["id"]: d[e["id"]] for lvl in levels for e in lvl["exos"] if e["id"] in d}
+
+
+LEVELS = choisis(
+    ("Courant, tension, puissance", ["grandeurs"], "r11 r12 r13 r14 r15 r16 r17", False),
+    ("Loi d'Ohm", ["ohm"], "r21 r22 r23 h1 h2 r26 h3", False),
+    ("Loi des nœuds, pas à pas", ["noeuds"], "n1 n2 n3 n4 n5 r35 r31 n6", False),
+    ("Loi des mailles, pas à pas", ["mailles"], "m1 m2 m3 r34 m4 m5 m6", False),
+    ("Nœuds, mailles et Ohm ensemble", ["noeuds", "mailles", "ohm"], "k1 k2 k3 k4 k5 k6 r32 r33", False),
+    ("Résistances en série et en parallèle", ["association"], "r41 r42 r43 r44 r37 r47", False),
+    ("Résistance équivalente d'un circuit", ["association", "ohm"], "r45 r46 q1 q2 q3 q4 q5 q6", False),
+    ("Ponts diviseurs", ["diviseurs", "association"], "r51 r52 r53 r54 r55 r56 r57", False),
+    ("Niveau examen : sujet B1 octobre 2025", ["association", "diviseurs", "mailles", "noeuds"], "rx1 rx2 rx3 rx4 rx5", True),
+    ("Niveau examen : sujet B1 octobre 2024, ex. 2", ["noeuds", "mailles", "ohm"], "ry0 ry1 ry2 ry3 ry4", True),
+)
+_np = {n["id"]: n for n in NOTIONS_POOL}
+NOTIONS = [
+    _np["grandeurs"],
+    {"id": "ohm", "titre": "Loi d'Ohm",
+     "formule": r"$U=R\,I$ (flèches de $U$ et $I$ opposées) · même sens : $U=-R\,I$ · $P=R\,I^2$ · interrupteur fermé : $U=0$ · ouvert : $I=0$",
+     "exemple": r"$R=2$ kΩ et $I=3$ mA : $U=6$ V",
+     "cours": r"Unités à retenir : kΩ $\times$ mA $=$ V ; V $/$ kΩ $=$ mA ; V $/$ mA $=$ kΩ. Dans une résistance, on dessine la flèche de $U$ dans le sens opposé à celle de $I$, et la formule est $U=RI$ sans signe moins."},
+    {"id": "noeuds", "titre": "Loi des nœuds",
+     "formule": r"ce qui entre $=$ ce qui sort : $\sum I_{\text{entrants}}=\sum I_{\text{sortants}}$",
+     "exemple": r"$I_1$ entre, $I_2$ et $I_3$ sortent : $I_1=I_2+I_3$",
+     "cours": F_N3 + "\n\n" + r"""Image : l'eau dans des tuyaux. À un croisement, l'eau qui arrive repart entièrement.
+
+Un nœud est un point où au moins trois fils se rejoignent.
+
+1. Je choisis un nœud.
+2. Je regarde la pointe de chaque flèche : elle pointe vers le nœud, le courant entre ; elle s'éloigne, il sort.
+3. J'écris : somme de ceux qui entrent $=$ somme de ceux qui sortent.
+4. J'isole le courant cherché, puis je remplace par les nombres.
+
+Un résultat négatif n'est pas une faute : le courant va dans l'autre sens que la flèche. On ne change pas la flèche."""},
+    {"id": "mailles", "titre": "Loi des mailles",
+     "formule": r"je fais le tour d'une boucle : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "exemple": r"$E-U_1-U_2=0$",
+     "cours": F_M1 + "\n\n" + r"""Image : une randonnée en boucle. Je monte, je descends, et je reviens à la même altitude : le total est nul.
+
+Une maille est un chemin fermé.
+
+1. Je choisis une boucle, un point de départ et un sens de parcours (par exemple celui des aiguilles d'une montre).
+2. À chaque flèche de tension rencontrée : dans mon sens, j'écris $+$ ; contre mon sens, j'écris $-$. Je ne regarde pas les courants.
+3. Retour au départ : le total vaut $0$.
+4. J'isole la tension cherchée, puis je remplace par les nombres.
+5. S'il faut un courant, je remplace chaque tension de résistance par $RI$.
+
+Sur le schéma : je monte par $E$ ($+E$), je vais contre $U_1$ ($-U_1$), je descends contre $U_2$ ($-U_2$), donc $E-U_1-U_2=0$."""},
+    _np["association"], _np["diviseurs"],
+]
+_fait = {"grandeurs": "grandeurs", "association": "association", "diviseurs": "diviseurs"}
+QUIZ = [q for q in QUIZ_POOL if q["notion"] in _fait]
+QUIZ += [{**q, "notion": n} for q in QUIZ_POOL for n, mot in (("ohm", "interrupteur"), ("noeuds", "Une branche"), ("mailles", "même maille"))
+         if q["notion"] in ("dipoles", "kirchhoff") and mot in q["q"]]
+QUIZ += [
+    {"notion": "ohm", "type": "qcm", "q": r"$2$ kΩ traversée par $3$ mA :", "choix": [r"$6$ V", r"$6$ kV", r"$1{,}5$ V", r"$6$ mV"], "bonne": 0},
+    {"notion": "noeuds", "type": "qcm", "q": r"$I_1$ entre, $I_2$ et $I_3$ sortent. La loi des nœuds est :", "choix": [r"$I_1=I_2+I_3$", r"$I_1+I_2=I_3$", r"$I_1+I_2+I_3=0$", r"$I_1=I_2=I_3$"], "bonne": 0},
+    {"notion": "mailles", "type": "qcm", "q": r"Je rencontre une flèche de tension contre mon sens de parcours. J'écris :", "choix": [r"$-$", r"$+$", r"rien", r"$=$"], "bonne": 0},
+]
+FORMULES = extrait(LEVELS, FORMULES_POOL)
+COPIES = extrait(LEVELS, COPIES_POOL)

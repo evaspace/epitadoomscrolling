@@ -5,6 +5,7 @@ linéaires en régime sinusoïdal forcé, with its correction) and the B2 exams 
 and January 2026 (`Examen 2 Elec`). Circuits are described in words and drawn as SVG (`schema.py`, `FIGS` at the end).
 Symbolic answers use the sympy symbols R, L, C, w (w = omega) and I (imaginary unit j); they are compared at sample points.
 """
+from . import elec_circuits as c
 from .schema import Fil, Point, R, SrcI, SrcU, ajoute, courant, fig, schema_echelle, tension
 
 
@@ -345,3 +346,15 @@ FIGS = {**dict.fromkeys(["s41", "s42", "s43", "s45", "s46"], FIG_RL),
         **dict.fromkeys(["s65", "s66", "s76", "sa6", "xb6", "xb7"], FIG_F3),
         "xb2": FIG_Q2, "xb3": FIG_F1, "xb4": FIG_F1}
 ajoute(LEVELS, FIGS)
+
+# basics taken from the continuous-regime pool: capacitor, coil, sine quantities (nothing of it before the sine chapter)
+_base = c.choisis(
+    ("Condensateur et bobine", ["dipoles"], "r24 r25 r27", False),
+    ("Grandeurs sinusoïdales", ["sinus"], "r91 r92 r93 r94 r95 r96 r97", False),
+    ("Impédances complexes : premiers calculs", ["complexes", "sinus"], "ra1 ra2 ra3 ra4 ra5 ra6 ra7", False),
+)
+LEVELS = [{**lvl, "n": k} for k, lvl in enumerate(_base + LEVELS, 1)]
+NOTIONS = [c._np["dipoles"], c._np["sinus"], c._np["complexes"]] + NOTIONS
+QUIZ = [q for q in c.QUIZ_POOL if q["notion"] in ("sinus", "complexes") or "condensateur se comporte" in q["q"]] + QUIZ
+FORMULES = FORMULES | c.extrait(_base, c.FORMULES_POOL)
+COPIES = c.extrait(_base, c.COPIES_POOL)

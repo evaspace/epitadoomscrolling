@@ -767,7 +767,7 @@
        "id": "Outils d'analyse de circuits",
        "titre": "Outils d'analyse de circuits : lois et théorèmes",
        "bloc": "B1",
-       "periode_examen": "octobre (B1), janvier (B2 : régime sinusoïdal)",
+       "periode_examen": "1er partiel (octobre : nœuds, mailles, résistance équivalente), 2e partiel (Thévenin, Norton), après Noël (condensateur, bobine, régime sinusoïdal)",
        "chapitres": [
         "01_Outils d'analyse de circuits - Définitions, Lois et Théorèmes [2526_I_INF_FISE_S01_CN_OAC]",
         "02_Documents de cours",
@@ -775,6 +775,7 @@
        ],
        "parcours": [
         "elec-s1-circuits",
+        "elec-s1-thevenin",
         "elec-s1-sinus"
        ],
        "a_faire": [],

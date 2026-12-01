@@ -5,16 +5,15 @@
   "matiere": "electronique",
   "semestre": "S1",
   "ecue": "Outils d'analyse de circuits",
-  "titre": "Outils d'analyse de circuits : lois et théorèmes",
+  "titre": "1er partiel : nœuds, mailles, résistance équivalente",
   "chapitres_moodle": [
    "01_Outils d'analyse de circuits - Définitions, Lois et Théorèmes [2526_I_INF_FISE_S01_CN_OAC]",
    "02_Documents de cours",
    "05_Travaux Dirigés"
   ],
-  "td": "TD 1 à 4 d'électronique S1 (lois fondamentales, Thévenin/Norton, Millman, régime sinusoïdal)",
+  "td": "TD 1 d'électronique S1 (généralités, lois fondamentales)",
   "examens": [
-   "Examen B1 d'électronique (octobre)",
-   "Examen B2 d'électronique (janvier)"
+   "Examen B1 d'électronique (octobre) et son rattrapage"
   ]
  },
  "notions": [
@@ -26,18 +25,25 @@
    "cours": "Le courant est un déplacement ordonné de charges (en ampères) ; la tension est une différence de potentiel entre deux points (en volts). Le courant qui entre dans un dipôle ressort du même dipôle avec la même intensité. Un dipôle reçoit de la puissance si $P=UI>0$ en convention récepteur."
   },
   {
-   "id": "dipoles",
-   "titre": "Dipôles : résistance, condensateur, bobine",
-   "formule": "$U=R\\,I$ · $P=R\\,I^2=U^2/R$ · $i=C\\dfrac{du}{dt}$ · $u=L\\dfrac{di}{dt}$ · interrupteur fermé : $U=0$ · ouvert : $I=0$ · en continu : condensateur $=$ circuit ouvert, bobine $=$ fil",
+   "id": "ohm",
+   "titre": "Loi d'Ohm",
+   "formule": "$U=R\\,I$ (flèches de $U$ et $I$ opposées) · même sens : $U=-R\\,I$ · $P=R\\,I^2$ · interrupteur fermé : $U=0$ · ouvert : $I=0$",
    "exemple": "$R=2$ kΩ et $I=3$ mA : $U=6$ V",
-   "cours": "La loi d'Ohm lie la tension et le courant d'une résistance (effet Joule : $P=RI^2$). Un condensateur stocke des charges, une bobine stocke de l'énergie magnétique ; en régime continu établi, $du/dt=0$ et $di/dt=0$."
+   "cours": "Unités à retenir : kΩ $\\times$ mA $=$ V ; V $/$ kΩ $=$ mA ; V $/$ mA $=$ kΩ. Dans une résistance, on dessine la flèche de $U$ dans le sens opposé à celle de $I$, et la formule est $U=RI$ sans signe moins."
   },
   {
-   "id": "kirchhoff",
-   "titre": "Lois de Kirchhoff",
-   "formule": "nœuds : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$ · mailles : $\\sum U=0$ le long d'une maille orientée · mailles indépendantes $=b-n+1$",
-   "exemple": "$I_3=I_2+I_4$ au nœud $B$ ; $U_4+U_3-E=0$ dans la maille",
-   "cours": "Un nœud relie au moins trois branches ; une branche est la portion de circuit entre deux nœuds consécutifs ; une maille est un chemin fermé. La loi des nœuds exprime la conservation de la charge, la loi des mailles l'unicité du potentiel."
+   "id": "noeuds",
+   "titre": "Loi des nœuds",
+   "formule": "ce qui entre $=$ ce qui sort : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+   "exemple": "$I_1$ entre, $I_2$ et $I_3$ sortent : $I_1=I_2+I_3$",
+   "cours": "![Schéma : nœud A, I1 arrive, I2 et I3 repartent](/static/schemas/elec-58ff4899a8c9.svg)\n\nImage : l'eau dans des tuyaux. À un croisement, l'eau qui arrive repart entièrement.\n\nUn nœud est un point où au moins trois fils se rejoignent.\n\n1. Je choisis un nœud.\n2. Je regarde la pointe de chaque flèche : elle pointe vers le nœud, le courant entre ; elle s'éloigne, il sort.\n3. J'écris : somme de ceux qui entrent $=$ somme de ceux qui sortent.\n4. J'isole le courant cherché, puis je remplace par les nombres.\n\nUn résultat négatif n'est pas une faute : le courant va dans l'autre sens que la flèche. On ne change pas la flèche."
+  },
+  {
+   "id": "mailles",
+   "titre": "Loi des mailles",
+   "formule": "je fais le tour d'une boucle : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+   "exemple": "$E-U_1-U_2=0$",
+   "cours": "![Schéma : une maille, source E à gauche (flèche vers le haut), R1 en haut (U1 vers la gauche), R2 à droite (U2 vers le haut), courant I](/static/schemas/elec-2a0967e8c7ec.svg)\n\nImage : une randonnée en boucle. Je monte, je descends, et je reviens à la même altitude : le total est nul.\n\nUne maille est un chemin fermé.\n\n1. Je choisis une boucle, un point de départ et un sens de parcours (par exemple celui des aiguilles d'une montre).\n2. À chaque flèche de tension rencontrée : dans mon sens, j'écris $+$ ; contre mon sens, j'écris $-$. Je ne regarde pas les courants.\n3. Retour au départ : le total vaut $0$.\n4. J'isole la tension cherchée, puis je remplace par les nombres.\n5. S'il faut un courant, je remplace chaque tension de résistance par $RI$.\n\nSur le schéma : je monte par $E$ ($+E$), je vais contre $U_1$ ($-U_1$), je descends contre $U_2$ ($-U_2$), donc $E-U_1-U_2=0$."
   },
   {
    "id": "association",
@@ -52,34 +58,6 @@
    "formule": "tension : $U_2=\\dfrac{R_2}{R_1+R_2}E$ (résistances en série) · courant : $I_1=\\dfrac{R_2}{R_1+R_2}I$ (résistances en parallèle)",
    "exemple": "$E=15$ V, $R_1=1$ kΩ, $R_2=2$ kΩ : $U_2=10$ V",
    "cours": "Le diviseur de tension s'applique à des résistances en série traversées par le même courant (sans courant de sortie), le diviseur de courant à des résistances en parallèle. Dans le diviseur de courant, le courant le plus grand passe dans la plus petite résistance."
-  },
-  {
-   "id": "equivalences",
-   "titre": "Générateurs réels, Thévenin et Norton",
-   "formule": "Thévenin : $E_{th}$ en série avec $R_{th}$ · Norton : $I_N$ en parallèle avec $R_N$ · $R_N=R_{th}$ · $E_{th}=R_{th}I_N$ · réel : $U=E-R\\,I$ · $E_{th}$ : tension à vide · $I_N$ : courant de court-circuit",
-   "exemple": "$E=12$ V, $R=4$ Ω : $I_N=3$ A en parallèle avec $4$ Ω",
-   "cours": "Un réseau linéaire vu de deux bornes équivaut à un générateur de Thévenin (tension à vide, résistance obtenue en éteignant les sources : source de tension $\\to$ fil, source de courant $\\to$ circuit ouvert) ou de Norton. On enchaîne les équivalences pour simplifier un montage."
-  },
-  {
-   "id": "millman",
-   "titre": "Théorème de Millman",
-   "formule": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum \\eta_i}{\\sum 1/R_i}$ · branches $(E_i,R_i)$ ou résistances seules entre le nœud $A$ et la masse · $\\eta_i$ : sources de courant entrant en $A$",
-   "exemple": "$E_1=12$ V, $R_1=2$ kΩ, $E_2=6$ V, $R_2=3$ kΩ, $R_3=6$ kΩ : $V_A=8$ V",
-   "cours": "Pour des branches en parallèle entre un nœud $A$ et une référence, la loi des nœuds donne le potentiel de $A$. Une branche sans source contribue seulement au dénominateur."
-  },
-  {
-   "id": "sinus",
-   "titre": "Grandeurs sinusoïdales",
-   "formule": "$u(t)=U_m\\cos(\\omega t+\\varphi)$ · $\\omega=2\\pi f=\\dfrac{2\\pi}T$ · $U_{eff}=\\dfrac{U_m}{\\sqrt2}$ · valeur moyenne $=0$ · déphasage $\\varphi=360°\\dfrac{\\Delta t}T$",
-   "exemple": "$f=50$ Hz : $T=20$ ms, $\\omega=100\\pi$ rad/s",
-   "cours": "Une grandeur sinusoïdale est définie par son amplitude, sa pulsation et sa phase à l'origine. La valeur efficace est celle d'une tension continue qui dissiperait la même puissance dans une résistance."
-  },
-  {
-   "id": "complexes",
-   "titre": "Impédances complexes",
-   "formule": "$Z_R=R$ · $Z_L=jL\\omega$ · $Z_C=\\dfrac1{jC\\omega}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$ · $\\omega_0=\\dfrac1{\\sqrt{LC}}$ · RC série : $\\left|\\dfrac{U_C}{U}\\right|=\\dfrac1{\\sqrt{1+(RC\\omega)^2}}$",
-   "exemple": "$L=10$ mH, $\\omega=1000$ rad/s : $|Z_L|=10$ Ω",
-   "cours": "En régime sinusoïdal forcé, on remplace les grandeurs par leurs amplitudes complexes : les lois (Ohm, Kirchhoff, diviseurs, Thévenin, Millman) s'appliquent avec des impédances. Le module donne le rapport des amplitudes, l'argument le déphasage."
   }
  ],
  "quiz": [
@@ -100,42 +78,6 @@
    "type": "vf",
    "q": "Le courant qui sort d'un générateur est égal à celui qui y entre.",
    "bonne": true
-  },
-  {
-   "notion": "dipoles",
-   "type": "qcm",
-   "q": "En régime continu établi, un condensateur se comporte comme :",
-   "choix": [
-    "un circuit ouvert",
-    "un fil",
-    "une résistance nulle",
-    "une source"
-   ],
-   "bonne": 0
-  },
-  {
-   "notion": "dipoles",
-   "type": "vf",
-   "q": "Un interrupteur fermé impose une tension nulle à ses bornes.",
-   "bonne": true
-  },
-  {
-   "notion": "kirchhoff",
-   "type": "qcm",
-   "q": "Une branche est :",
-   "choix": [
-    "une portion de circuit entre deux nœuds consécutifs",
-    "un fil reliant deux dipôles",
-    "un chemin fermé",
-    "une résistance"
-   ],
-   "bonne": 0
-  },
-  {
-   "notion": "kirchhoff",
-   "type": "vf",
-   "q": "Deux dipôles de la même maille sont toujours en série.",
-   "bonne": false
   },
   {
    "notion": "association",
@@ -174,76 +116,64 @@
    "bonne": true
   },
   {
-   "notion": "equivalences",
+   "notion": "ohm",
+   "type": "vf",
+   "q": "Un interrupteur fermé impose une tension nulle à ses bornes.",
+   "bonne": true
+  },
+  {
+   "notion": "noeuds",
    "type": "qcm",
-   "q": "Pour éteindre une source de courant idéale, on la remplace par :",
+   "q": "Une branche est :",
    "choix": [
-    "un circuit ouvert",
-    "un fil",
-    "une résistance de $1$ Ω",
-    "une source de tension"
+    "une portion de circuit entre deux nœuds consécutifs",
+    "un fil reliant deux dipôles",
+    "un chemin fermé",
+    "une résistance"
    ],
    "bonne": 0
   },
   {
-   "notion": "equivalences",
+   "notion": "mailles",
    "type": "vf",
-   "q": "$R_N=R_{th}$ pour un même réseau.",
-   "bonne": true
+   "q": "Deux dipôles de la même maille sont toujours en série.",
+   "bonne": false
   },
   {
-   "notion": "millman",
+   "notion": "ohm",
    "type": "qcm",
-   "q": "Le théorème de Millman donne :",
+   "q": "$2$ kΩ traversée par $3$ mA :",
    "choix": [
-    "le potentiel d'un nœud commun à des branches en parallèle",
-    "la résistance équivalente",
-    "la fréquence de coupure",
-    "la puissance dissipée"
+    "$6$ V",
+    "$6$ kV",
+    "$1{,}5$ V",
+    "$6$ mV"
    ],
    "bonne": 0
   },
   {
-   "notion": "millman",
-   "type": "vf",
-   "q": "Une branche sans source contribue seulement au dénominateur de Millman.",
-   "bonne": true
-  },
-  {
-   "notion": "sinus",
+   "notion": "noeuds",
    "type": "qcm",
-   "q": "La valeur efficace d'une sinusoïde d'amplitude $U_m$ est :",
+   "q": "$I_1$ entre, $I_2$ et $I_3$ sortent. La loi des nœuds est :",
    "choix": [
-    "$U_m/\\sqrt2$",
-    "$U_m\\sqrt2$",
-    "$U_m/2$",
-    "$2U_m$"
+    "$I_1=I_2+I_3$",
+    "$I_1+I_2=I_3$",
+    "$I_1+I_2+I_3=0$",
+    "$I_1=I_2=I_3$"
    ],
    "bonne": 0
   },
   {
-   "notion": "sinus",
-   "type": "vf",
-   "q": "La valeur moyenne d'une sinusoïde pure est nulle.",
-   "bonne": true
-  },
-  {
-   "notion": "complexes",
+   "notion": "mailles",
    "type": "qcm",
-   "q": "L'impédance d'une bobine est :",
+   "q": "Je rencontre une flèche de tension contre mon sens de parcours. J'écris :",
    "choix": [
-    "$jL\\omega$",
-    "$1/(jL\\omega)$",
-    "$L/\\omega$",
-    "$R$"
+    "$-$",
+    "$+$",
+    "rien",
+    "$=$"
    ],
    "bonne": 0
-  },
-  {
-   "notion": "complexes",
-   "type": "vf",
-   "q": "L'impédance d'un condensateur tend vers l'infini en continu.",
-   "bonne": true
   }
  ],
  "levels": [
@@ -342,10 +272,9 @@
   },
   {
    "n": 2,
-   "titre": "Loi d'Ohm et dipôles",
+   "titre": "Loi d'Ohm",
    "notions": [
-    "dipoles",
-    "grandeurs"
+    "ohm"
    ],
    "exos": [
     {
@@ -361,7 +290,7 @@
        "sol": "$U=RI=12$ V."
       }
      ],
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U=RI$ · $P=RI^2$",
      "copie": "Loi d'Ohm (convention récepteur) : $U=R\\,I$.\n$U=2\\ \\text{k}\\Omega\\times3\\ \\text{mA}$, donc $\\boxed{U=6\\ \\text{V}}$ (kΩ $\\times$ mA $=$ V).",
      "type": "value"
     },
@@ -378,7 +307,7 @@
        "sol": "$I=U/R=5$ mA."
       }
      ],
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U=RI$ · $P=RI^2$",
      "copie": "Loi d'Ohm (convention récepteur) : $U=R\\,I$, donc $I=\\dfrac UR$.\n$I=\\dfrac{10\\ \\text{V}}{5\\ \\text{k}\\Omega}$, donc $\\boxed{I=2\\ \\text{mA}}$ (V $/$ kΩ $=$ mA).",
      "type": "value"
     },
@@ -395,28 +324,28 @@
        "sol": "$P=RI^2=2$ W."
       }
      ],
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U=RI$ · $P=RI^2$",
      "copie": "Effet Joule : $P=U\\,I$ et $U=R\\,I$ (loi d'Ohm), donc $P=R\\,I^2$.\n$P=100\\times0{,}1^2$, donc $\\boxed{P=1\\ \\text{W}}$.",
      "type": "value"
     },
     {
-     "id": "r24",
-     "enonce": "![Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-29035f720192.svg)\n\nCondensateur de $1\\,\\mu$F : $du/dt=1000$ V/s. Courant (en mA) ?",
-     "ans": "1",
-     "sol": "$i=C\\,du/dt=10^{-6}\\times10^3=10^{-3}$ A $=1$ mA.",
-     "duree": 2,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
-     "copie": "Condensateur (convention récepteur) : $i=C\\,\\dfrac{du}{dt}$.\n$i=10^{-6}\\times10^3=10^{-3}\\ \\text{A}$, donc $\\boxed{i=1\\ \\text{mA}}$.",
+     "id": "h1",
+     "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance a $12$ V à ses bornes et $3$ mA qui la traversent. $R$ (en kΩ) ?",
+     "ans": "4",
+     "sol": "$U=RI$, donc $R=U/I=12/3=4$ kΩ (V $/$ mA $=$ kΩ).",
+     "duree": 3,
+     "formules": "$U=RI$ (flèches de $U$ et $I$ opposées)",
+     "copie": "Loi d'Ohm (convention récepteur) : $U=R\\,I$, donc $R=\\dfrac UI$.\n$R=\\dfrac{12\\ \\text{V}}{3\\ \\text{mA}}$, donc $\\boxed{R=4\\ \\text{k}\\Omega}$.",
      "type": "value"
     },
     {
-     "id": "r25",
-     "enonce": "![Schéma : bobine L entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-834870f03d0b.svg)\n\nBobine de $10$ mH : $di/dt=200$ A/s. Tension (en V) ?",
-     "ans": "2",
-     "sol": "$u=L\\,di/dt=0{,}01\\times200=2$ V.",
-     "duree": 2,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
-     "copie": "Bobine (convention récepteur) : $u=L\\,\\dfrac{di}{dt}$.\n$u=10\\times10^{-3}\\times200$, donc $\\boxed{u=2\\ \\text{V}}$.",
+     "id": "h2",
+     "enonce": "![Schéma : résistance R entre A et B, courant I de A vers B et tension U fléchée vers B](/static/schemas/elec-2f9b0ff9e04c.svg)\n\n$R=2$ kΩ, $I=3$ mA, mais la flèche de $U$ est dans le même sens que celle de $I$. $U$ (en V) ?",
+     "ans": "-6",
+     "sol": "Flèches opposées : $U=RI$. Même sens : $U=-RI=-6$ V. Le signe vient seulement des flèches.",
+     "duree": 3,
+     "formules": "même sens : $U=-RI$",
+     "copie": "$U$ et $I$ sont fléchés dans le même sens (convention générateur) : la loi d'Ohm s'écrit $U=-R\\,I$.\n$U=-2\\ \\text{k}\\Omega\\times3\\ \\text{mA}$, donc $\\boxed{U=-6\\ \\text{V}}$.",
      "type": "value"
     },
     {
@@ -425,29 +354,88 @@
      "ans": "0",
      "sol": "Un interrupteur fermé est un fil : $U=0$.",
      "duree": 1,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "interrupteur fermé : $U=0$",
      "copie": "Un interrupteur fermé est équivalent à un fil : ses deux bornes sont au même potentiel.\nDonc $\\boxed{U=0\\ \\text{V}}$.",
      "type": "value"
     },
     {
-     "id": "r27",
-     "enonce": "En régime continu établi, par quoi peut-on remplacer un condensateur ? une bobine ? Pourquoi ?",
-     "sol": "Condensateur : circuit ouvert, car $i=C\\,du/dt=0$ quand $u$ est constante. Bobine : fil (court-circuit), car $u=L\\,di/dt=0$ quand $i$ est constant.",
-     "duree": 4,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
-     "copie": "En régime continu établi, les tensions et les courants sont constants : leurs dérivées sont nulles.\nCondensateur : $i=C\\,\\dfrac{du}{dt}=0$, donc on le remplace par un circuit ouvert.\nBobine : $u=L\\,\\dfrac{di}{dt}=0$, donc on la remplace par un fil.",
-     "type": "open"
+     "id": "h3",
+     "enonce": "![Schéma : source E, résistance R et interrupteur K ouvert en série, courant I](/static/schemas/elec-5a99b4a64184.svg)\n\nL'interrupteur $K$ est ouvert. Courant $I$ (en mA) ?",
+     "ans": "0",
+     "sol": "Interrupteur ouvert : le chemin est coupé, $I=0$.",
+     "duree": 1,
+     "formules": "interrupteur ouvert : $I=0$",
+     "copie": "L'interrupteur est ouvert : aucun courant ne peut traverser la branche.\nDonc $\\boxed{I=0\\ \\text{mA}}$.",
+     "type": "value"
     }
    ]
   },
   {
    "n": 3,
-   "titre": "Lois de Kirchhoff",
+   "titre": "Loi des nœuds, pas à pas",
    "notions": [
-    "kirchhoff",
-    "dipoles"
+    "noeuds"
    ],
    "exos": [
+    {
+     "id": "n1",
+     "enonce": "![Schéma : nœud A, I1 arrive, I2 et I3 repartent](/static/schemas/elec-58ff4899a8c9.svg)\n\nAu nœud $A$ : quels courants entrent, quels courants sortent ? Écrire la loi des nœuds.",
+     "sol": "1. Je regarde la pointe de chaque flèche. $I_1$ pointe vers $A$ : il entre. $I_2$ et $I_3$ s'éloignent de $A$ : ils sortent.\n2. Ce qui entre $=$ ce qui sort : $I_1=I_2+I_3$.",
+     "duree": 3,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "$I_1$ entre en $A$ ; $I_2$ et $I_3$ sortent de $A$.\nLoi des nœuds en $A$ : $\\boxed{I_1=I_2+I_3}$.",
+     "type": "open"
+    },
+    {
+     "id": "n2",
+     "enonce": "![Schéma : nœud A, I1 arrive, I2 et I3 repartent](/static/schemas/elec-58ff4899a8c9.svg)\n\nMême nœud : $I_1=5$ mA et $I_2=2$ mA. $I_3$ (en mA) ?",
+     "ans": "3",
+     "sol": "$I_1=I_2+I_3$, donc $I_3=I_1-I_2=3$ mA.",
+     "duree": 2,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "Loi des nœuds en $A$ : $I_1=I_2+I_3$, donc $I_3=I_1-I_2$.\n$I_3=5-2$, donc $\\boxed{I_3=3\\ \\text{mA}}$.",
+     "type": "value"
+    },
+    {
+     "id": "n3",
+     "enonce": "![Schéma : nœud A, I1 arrive, I2 et I3 repartent](/static/schemas/elec-58ff4899a8c9.svg)\n\nMême nœud : $I_1=2$ mA et $I_2=6$ mA. $I_3$ (en mA) ?",
+     "ans": "-4",
+     "sol": "$I_3=I_1-I_2=2-6=-4$ mA. Négatif n'est pas une faute : le courant va dans l'autre sens que la flèche.",
+     "duree": 2,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "Loi des nœuds en $A$ : $I_1=I_2+I_3$, donc $I_3=I_1-I_2$.\n$I_3=2-6$, donc $\\boxed{I_3=-4\\ \\text{mA}}$.\n$I_3 < 0$ : le courant circule en réalité dans le sens contraire de la flèche.",
+     "type": "value"
+    },
+    {
+     "id": "n4",
+     "enonce": "![Schéma : I arrive en A et se partage en I1 (R1) et I2 (R2) ; tout se regroupe en B, d'où part I'](/static/schemas/elec-e2e342a62f2c.svg)\n\n$I=9$ mA arrive en $A$ et $I_1=6$ mA. $I_2$ (en mA) ?",
+     "ans": "3",
+     "sol": "En $A$ : $I$ entre, $I_1$ et $I_2$ sortent. $I=I_1+I_2$, donc $I_2=3$ mA.",
+     "duree": 2,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "Loi des nœuds en $A$ : $I=I_1+I_2$, donc $I_2=I-I_1$.\n$I_2=9-6$, donc $\\boxed{I_2=3\\ \\text{mA}}$.",
+     "type": "value"
+    },
+    {
+     "id": "n5",
+     "enonce": "![Schéma : I arrive en A et se partage en I1 (R1) et I2 (R2) ; tout se regroupe en B, d'où part I'](/static/schemas/elec-e2e342a62f2c.svg)\n\nMême schéma : $I'$ qui repart de $B$ (en mA), avec $I_1=6$ mA et $I_2=3$ mA ?",
+     "ans": "9",
+     "sol": "En $B$ : $I_1$ et $I_2$ entrent, $I'$ sort. $I'=I_1+I_2=9$ mA : on retrouve $I$.",
+     "duree": 2,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "Loi des nœuds en $B$ : $I_1+I_2=I'$.\n$I'=6+3$, donc $\\boxed{I'=9\\ \\text{mA}}$ (on retrouve $I$).",
+     "type": "value"
+    },
+    {
+     "id": "r35",
+     "enonce": "![Schéma : nœud où entrent 5 mA, 3 mA et I, et d'où sort 12 mA](/static/schemas/elec-e9b0029c612b.svg)\n\nTrois courants arrivent à un nœud : $5$ mA, $3$ mA et $I$ ; un seul sort : $12$ mA. $I$ (en mA) ?",
+     "ans": "4",
+     "sol": "$5+3+I=12$ donc $I=4$ mA.",
+     "duree": 2,
+     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$",
+     "copie": "Loi des nœuds (somme des courants entrants $=$ somme des courants sortants) : $5+3+I=12$ (en mA).\nDonc $\\boxed{I=4\\ \\text{mA}}$.",
+     "type": "value"
+    },
     {
      "id": "r31",
      "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nAu nœud $B$ : $I_3=I_2+I_4$ avec $I_3=2$ mA et $I_4=7$ mA. $I_2$ (en mA) ?",
@@ -460,25 +448,53 @@
      "type": "value"
     },
     {
-     "id": "r32",
-     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nMême circuit : $R_2=2$ kΩ traversée par $I_2=-5$ mA. $U_2$ (en V) ?",
-     "ans": "-10",
-     "sol": "$U_2=R_2I_2=-10$ V.",
-     "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
+     "id": "n6",
+     "enonce": "![Schéma du TD 1 : R1 de A à F, R2 de F à B, R3 de A à D, R4 de D à C, R5 de C à B, source E entre A et B ; flèches U1 vers F, U2 vers F, U3 vers A, U4 vers C, U5 vers C, U6 de F à C, U7 de D à F ; I et I1 arrivent en A, I2 en repart](/static/schemas/elec-92c62edf26e7.svg)\n\nAu nœud $A$ du schéma : $I_1=-1{,}84$ A et $I_2=0{,}84$ A. $I$ (en A) ?",
+     "ans": "Rational(67,25)",
+     "sol": "En $A$ : $I$ et $I_1$ entrent, $I_2$ sort. $I+I_1=I_2$, donc $I=I_2-I_1=0{,}84-(-1{,}84)=2{,}68$ A. J'écris la loi avec les flèches, je remplace les valeurs (signe compris) seulement après.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 2",
+     "duree": 3,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "Loi des nœuds en $A$ : $I+I_1=I_2$, donc $I=I_2-I_1$.\n$I=0{,}84-(-1{,}84)$, donc $\\boxed{I=2{,}68\\ \\text{A}}$.",
+     "type": "value"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titre": "Loi des mailles, pas à pas",
+   "notions": [
+    "mailles"
+   ],
+   "exos": [
+    {
+     "id": "m1",
+     "enonce": "![Schéma : une maille, source E à gauche (flèche vers le haut), R1 en haut (U1 vers la gauche), R2 à droite (U2 vers le haut), courant I](/static/schemas/elec-2a0967e8c7ec.svg)\n\nJe parcours la maille dans le sens des aiguilles d'une montre, en partant du bas à gauche. Écrire la loi des mailles.",
+     "sol": "1. Je monte par $E$ : sa flèche va vers le haut, dans mon sens : $+E$.\n2. Je vais à droite par $R_1$ : la flèche $U_1$ va vers la gauche, contre moi : $-U_1$.\n3. Je descends par $R_2$ : la flèche $U_2$ va vers le haut, contre moi : $-U_2$.\n4. Retour au départ, total nul : $E-U_1-U_2=0$.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 3",
+     "duree": 3,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles (sens horaire) : $\\boxed{E-U_1-U_2=0}$.",
+     "type": "open"
+    },
+    {
+     "id": "m2",
+     "enonce": "![Schéma : une maille, source E à gauche (flèche vers le haut), R1 en haut (U1 vers la gauche), R2 à droite (U2 vers le haut), courant I](/static/schemas/elec-2a0967e8c7ec.svg)\n\nMême maille : $E=12$ V et $U_1=5$ V. $U_2$ (en V) ?",
+     "ans": "7",
+     "sol": "$E-U_1-U_2=0$, donc $U_2=E-U_1=7$ V.",
      "duree": 2,
-     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$ · $U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
-     "copie": "Loi d'Ohm (convention récepteur) : $U_2=R_2\\,I_2$.\n$U_2=2\\ \\text{k}\\Omega\\times(-5\\ \\text{mA})$, donc $\\boxed{U_2=-10\\ \\text{V}}$.",
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles (sens horaire) : $E-U_1-U_2=0$, donc $U_2=E-U_1$.\n$U_2=12-5$, donc $\\boxed{U_2=7\\ \\text{V}}$.",
      "type": "value"
     },
     {
-     "id": "r33",
-     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nMême circuit : $U_3=4$ V et $I_3=2$ mA. $R_3$ (en kΩ) ?",
-     "ans": "2",
-     "sol": "$R_3=U_3/I_3=2$ kΩ.",
-     "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
-     "duree": 2,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
-     "copie": "Loi d'Ohm (convention récepteur) : $U_3=R_3\\,I_3$, donc $R_3=\\dfrac{U_3}{I_3}$.\n$R_3=\\dfrac{4\\ \\text{V}}{2\\ \\text{mA}}$, donc $\\boxed{R_3=2\\ \\text{k}\\Omega}$.",
+     "id": "m3",
+     "enonce": "![Schéma : une maille, source E1 à gauche et source E2 à droite (flèches vers le haut), R1 en haut (U1 vers la gauche), courant I](/static/schemas/elec-495ff9963370.svg)\n\n$E_1=10$ V et $E_2=4$ V. $U_1$ (en V) ?",
+     "ans": "6",
+     "sol": "Sens horaire : je monte par $E_1$ ($+E_1$), je vais contre $U_1$ ($-U_1$), je descends contre la flèche de $E_2$ ($-E_2$). $E_1-U_1-E_2=0$, donc $U_1=6$ V.",
+     "duree": 3,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles (sens horaire) : $E_1-U_1-E_2=0$, donc $U_1=E_1-E_2$.\n$U_1=10-4$, donc $\\boxed{U_1=6\\ \\text{V}}$.",
      "type": "value"
     },
     {
@@ -493,44 +509,138 @@
      "type": "value"
     },
     {
-     "id": "r35",
-     "enonce": "![Schéma : nœud où entrent 5 mA, 3 mA et I, et d'où sort 12 mA](/static/schemas/elec-e9b0029c612b.svg)\n\nTrois courants arrivent à un nœud : $5$ mA, $3$ mA et $I$ ; un seul sort : $12$ mA. $I$ (en mA) ?",
-     "ans": "4",
-     "sol": "$5+3+I=12$ donc $I=4$ mA.",
-     "duree": 2,
-     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$",
-     "copie": "Loi des nœuds (somme des courants entrants $=$ somme des courants sortants) : $5+3+I=12$ (en mA).\nDonc $\\boxed{I=4\\ \\text{mA}}$.",
+     "id": "m4",
+     "enonce": "![Schéma du TD 1 : R1 de A à F, R2 de F à B, R3 de A à D, R4 de D à C, R5 de C à B, source E entre A et B ; flèches U1 vers F, U2 vers F, U3 vers A, U4 vers C, U5 vers C, U6 de F à C, U7 de D à F ; I et I1 arrivent en A, I2 en repart](/static/schemas/elec-92c62edf26e7.svg)\n\n$E=240$ V, $U_1=-184$ V, $U_4=-110$ V, $U_5=46$ V. Maille $E$, $R_1$, $R_2$ : $U_2$ (en V) ?",
+     "ans": "56",
+     "sol": "Je pars de $B$ : $E$ dans mon sens ($+E$, jusqu'à $A$), $U_1$ dans mon sens ($+U_1$, jusqu'à $F$), $U_2$ contre moi ($-U_2$, retour en $B$). $E+U_1-U_2=0$, donc $U_2=240-184=56$ V.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 2",
+     "duree": 3,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles ($B$, $A$, $F$, $B$) : $E+U_1-U_2=0$, donc $U_2=E+U_1$.\n$U_2=240+(-184)$, donc $\\boxed{U_2=56\\ \\text{V}}$.",
      "type": "value"
     },
     {
-     "id": "r36",
-     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nCircuit à $4$ nœuds et $6$ branches. Nombre de mailles indépendantes ?",
-     "ans": "3",
-     "sol": "$b-n+1=6-4+1=3$.",
-     "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
-     "duree": 2,
-     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$",
-     "copie": "Nombre de mailles indépendantes : $b-n+1$, avec $b=6$ branches et $n=4$ nœuds.\n$6-4+1$, donc $\\boxed{3\\text{ mailles indépendantes}}$.",
+     "id": "m5",
+     "enonce": "![Schéma du TD 1 : R1 de A à F, R2 de F à B, R3 de A à D, R4 de D à C, R5 de C à B, source E entre A et B ; flèches U1 vers F, U2 vers F, U3 vers A, U4 vers C, U5 vers C, U6 de F à C, U7 de D à F ; I et I1 arrivent en A, I2 en repart](/static/schemas/elec-92c62edf26e7.svg)\n\n$E=240$ V, $U_1=-184$ V, $U_4=-110$ V, $U_5=46$ V. Maille $E$, $R_3$, $R_4$, $R_5$ : $U_3$ (en V) ?",
+     "ans": "84",
+     "sol": "De $B$ à $A$ : $+E$. De $A$ à $D$ : contre $U_3$. De $D$ à $C$ : avec $U_4$. De $C$ à $B$ : contre $U_5$. $E-U_3+U_4-U_5=0$, donc $U_3=240-110-46=84$ V.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 2",
+     "duree": 3,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles ($B$, $A$, $D$, $C$, $B$) : $E-U_3+U_4-U_5=0$, donc $U_3=E+U_4-U_5$.\n$U_3=240+(-110)-46$, donc $\\boxed{U_3=84\\ \\text{V}}$.",
      "type": "value"
     },
     {
-     "id": "r37",
-     "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle](/static/schemas/elec-1a520f4385ca.svg)\n\nDans le montage $E$, $R_1$, $R_2$ en série, deux dipôles appartiennent à la même maille : sont-ils forcément en série ? Justifier.",
-     "sol": "Non. Deux dipôles sont en série s'ils sont traversés par le même courant, c'est-à-dire sans nœud entre eux. Appartenir à la même maille ne suffit pas : si un nœud sépare les deux, les courants peuvent différer.",
-     "src": "Examen B1 d'électronique, octobre 2025, ex. 1",
-     "duree": 4,
-     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$ · série : même courant",
-     "copie": "Non, on ne peut rien dire en général.\nDeux dipôles sont en série s'ils sont parcourus par le même courant.\nÊtre dans la même maille ne suffit pas : si un nœud les sépare, une partie du courant peut partir dans une autre branche.\nIci, $E$, $R_1$ et $R_2$ sont en série parce qu'aucun nœud ne les sépare, pas parce qu'ils sont dans la même maille.",
-     "type": "open"
+     "id": "m6",
+     "enonce": "![Schéma du TD 1 : R1 de A à F, R2 de F à B, R3 de A à D, R4 de D à C, R5 de C à B, source E entre A et B ; flèches U1 vers F, U2 vers F, U3 vers A, U4 vers C, U5 vers C, U6 de F à C, U7 de D à F ; I et I1 arrivent en A, I2 en repart](/static/schemas/elec-92c62edf26e7.svg)\n\n$E=240$ V, $U_1=-184$ V, $U_4=-110$ V, $U_5=46$ V. Maille $E$, $R_1$, flèche $U_6$, $R_5$ : $U_6$ (en V) ?",
+     "ans": "-10",
+     "sol": "De $B$ à $A$ : $+E$. De $A$ à $F$ : $+U_1$. De $F$ à $C$ : $+U_6$. De $C$ à $B$ : $-U_5$. $E+U_1+U_6-U_5=0$, donc $U_6=46-240+184=-10$ V.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 2",
+     "duree": 3,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles ($B$, $A$, $F$, $C$, $B$) : $E+U_1+U_6-U_5=0$, donc $U_6=U_5-E-U_1$.\n$U_6=46-240-(-184)$, donc $\\boxed{U_6=-10\\ \\text{V}}$.",
+     "type": "value"
     }
    ]
   },
   {
-   "n": 4,
-   "titre": "Associations de résistances",
+   "n": 5,
+   "titre": "Nœuds, mailles et Ohm ensemble",
    "notions": [
-    "association",
-    "kirchhoff"
+    "noeuds",
+    "mailles",
+    "ohm"
+   ],
+   "exos": [
+    {
+     "id": "k1",
+     "enonce": "![Schéma : une maille, source E à gauche (flèche vers le haut), R1 en haut (U1 vers la gauche), R2 à droite (U2 vers le haut), courant I](/static/schemas/elec-2a0967e8c7ec.svg)\n\n$E=12$ V, $R_1=1$ kΩ, $R_2=2$ kΩ. Courant $I$ (en mA) ?",
+     "ans": "4",
+     "sol": "1. Maille : $E-U_1-U_2=0$.\n2. Ohm : $U_1=R_1I$ et $U_2=R_2I$.\n3. Je remplace : $E=(R_1+R_2)I$.\n4. $I=12/3=4$ mA.",
+     "duree": 3,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$ · $U=RI$ (flèches de $U$ et $I$ opposées)",
+     "copie": "Loi des mailles (sens horaire) : $E-U_1-U_2=0$.\nLoi d'Ohm : $U_1=R_1I$ et $U_2=R_2I$, donc $E=(R_1+R_2)\\,I$.\n$I=\\dfrac{E}{R_1+R_2}=\\dfrac{12}{1+2}$, donc $\\boxed{I=4\\ \\text{mA}}$.",
+     "type": "value"
+    },
+    {
+     "id": "k2",
+     "enonce": "![Schéma : une maille, source E1 à gauche, source E2 à droite (flèches vers le haut), R1 en haut, R2 en bas, courant I](/static/schemas/elec-0eb7831c26a8.svg)\n\n$E_1=10$ V, $E_2=4$ V, $R_1=1$ kΩ, $R_2=2$ kΩ. Courant $I$ (en mA) ?",
+     "ans": "2",
+     "sol": "Maille : $E_1-R_1I-E_2-R_2I=0$, donc $E_1-E_2=(R_1+R_2)I$ et $I=6/3=2$ mA.",
+     "duree": 4,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$ · $U=RI$ (flèches de $U$ et $I$ opposées)",
+     "copie": "Loi des mailles (sens horaire) et loi d'Ohm : $E_1-R_1I-E_2-R_2I=0$.\n$I=\\dfrac{E_1-E_2}{R_1+R_2}=\\dfrac{10-4}{1+2}$, donc $\\boxed{I=2\\ \\text{mA}}$.",
+     "type": "value"
+    },
+    {
+     "id": "k3",
+     "enonce": "![Schéma : E, R1 (I1, U1) vers le nœud A, puis R2 (I2) et R3 (I3) entre A et B, tension U aux bornes de R3](/static/schemas/elec-adb49c0872b5.svg)\n\n$E=12$ V, $R_1=2$ kΩ, $R_2=6$ kΩ, $R_3=3$ kΩ, $I_1=3$ mA. Étape 1 : $U_1$ (en V) ?",
+     "ans": "6",
+     "sol": "Loi d'Ohm sur $R_1$ : $U_1=R_1I_1=6$ V.",
+     "duree": 2,
+     "formules": "$U=RI$ (flèches de $U$ et $I$ opposées)",
+     "copie": "Loi d'Ohm : $U_1=R_1\\,I_1$.\n$U_1=2\\ \\text{k}\\Omega\\times3\\ \\text{mA}$, donc $\\boxed{U_1=6\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "k4",
+     "enonce": "![Schéma : E, R1 (I1, U1) vers le nœud A, puis R2 (I2) et R3 (I3) entre A et B, tension U aux bornes de R3](/static/schemas/elec-adb49c0872b5.svg)\n\n$E=12$ V, $R_1=2$ kΩ, $R_2=6$ kΩ, $R_3=3$ kΩ, $I_1=3$ mA. Étape 2 : $U$ (en V), sachant $U_1=6$ V ?",
+     "ans": "6",
+     "sol": "Grande maille : $E-U_1-U=0$, donc $U=6$ V.",
+     "duree": 2,
+     "formules": "maille : flèche dans mon sens $+$, contre mon sens $-$, total $=0$",
+     "copie": "Loi des mailles ($E$, $R_1$, $R_3$) : $E-U_1-U=0$, donc $U=E-U_1$.\n$U=12-6$, donc $\\boxed{U=6\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "k5",
+     "enonce": "![Schéma : E, R1 (I1, U1) vers le nœud A, puis R2 (I2) et R3 (I3) entre A et B, tension U aux bornes de R3](/static/schemas/elec-adb49c0872b5.svg)\n\n$E=12$ V, $R_1=2$ kΩ, $R_2=6$ kΩ, $R_3=3$ kΩ, $I_1=3$ mA. Étape 3 : $I_2$ (en mA), sachant $U=6$ V ?",
+     "ans": "1",
+     "sol": "$R_2$ est entre $A$ et $B$ comme $R_3$ : même tension $U$. $I_2=U/R_2=1$ mA.",
+     "duree": 2,
+     "formules": "$U=RI$ (flèches de $U$ et $I$ opposées)",
+     "copie": "$R_2$ et $R_3$ sont en parallèle : la tension aux bornes de $R_2$ est aussi $U$.\nLoi d'Ohm : $I_2=\\dfrac{U}{R_2}=\\dfrac{6\\ \\text{V}}{6\\ \\text{k}\\Omega}$, donc $\\boxed{I_2=1\\ \\text{mA}}$.",
+     "type": "value"
+    },
+    {
+     "id": "k6",
+     "enonce": "![Schéma : E, R1 (I1, U1) vers le nœud A, puis R2 (I2) et R3 (I3) entre A et B, tension U aux bornes de R3](/static/schemas/elec-adb49c0872b5.svg)\n\n$E=12$ V, $R_1=2$ kΩ, $R_2=6$ kΩ, $R_3=3$ kΩ, $I_1=3$ mA. Étape 4 : $I_3$ (en mA), sachant $I_2=1$ mA ?",
+     "ans": "2",
+     "sol": "Nœud $A$ : $I_1=I_2+I_3$, donc $I_3=2$ mA. Contrôle : $R_3I_3=6$ V $=U$.",
+     "duree": 2,
+     "formules": "nœud : $\\sum I_{\\text{entrants}}=\\sum I_{\\text{sortants}}$",
+     "copie": "Loi des nœuds en $A$ : $I_1=I_2+I_3$, donc $I_3=I_1-I_2$.\n$I_3=3-1$, donc $\\boxed{I_3=2\\ \\text{mA}}$.\nVérification : $R_3I_3=3\\times2=6\\ \\text{V}=U$.",
+     "type": "value"
+    },
+    {
+     "id": "r32",
+     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nMême circuit : $R_2=2$ kΩ traversée par $I_2=-5$ mA. $U_2$ (en V) ?",
+     "ans": "-10",
+     "sol": "$U_2=R_2I_2=-10$ V.",
+     "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
+     "duree": 2,
+     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$ · $U=RI$ · $P=RI^2$",
+     "copie": "Loi d'Ohm (convention récepteur) : $U_2=R_2\\,I_2$.\n$U_2=2\\ \\text{k}\\Omega\\times(-5\\ \\text{mA})$, donc $\\boxed{U_2=-10\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r33",
+     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nMême circuit : $U_3=4$ V et $I_3=2$ mA. $R_3$ (en kΩ) ?",
+     "ans": "2",
+     "sol": "$R_3=U_3/I_3=2$ kΩ.",
+     "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
+     "duree": 2,
+     "formules": "$U=RI$ · $P=RI^2$",
+     "copie": "Loi d'Ohm (convention récepteur) : $U_3=R_3\\,I_3$, donc $R_3=\\dfrac{U_3}{I_3}$.\n$R_3=\\dfrac{4\\ \\text{V}}{2\\ \\text{mA}}$, donc $\\boxed{R_3=2\\ \\text{k}\\Omega}$.",
+     "type": "value"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "titre": "Résistances en série et en parallèle",
+   "notions": [
+    "association"
    ],
    "exos": [
     {
@@ -595,6 +705,36 @@
      "type": "value"
     },
     {
+     "id": "r37",
+     "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle](/static/schemas/elec-1a520f4385ca.svg)\n\nDans le montage $E$, $R_1$, $R_2$ en série, deux dipôles appartiennent à la même maille : sont-ils forcément en série ? Justifier.",
+     "sol": "Non. Deux dipôles sont en série s'ils sont traversés par le même courant, c'est-à-dire sans nœud entre eux. Appartenir à la même maille ne suffit pas : si un nœud sépare les deux, les courants peuvent différer.",
+     "src": "Examen B1 d'électronique, octobre 2025, ex. 1",
+     "duree": 4,
+     "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$ · série : même courant",
+     "copie": "Non, on ne peut rien dire en général.\nDeux dipôles sont en série s'ils sont parcourus par le même courant.\nÊtre dans la même maille ne suffit pas : si un nœud les sépare, une partie du courant peut partir dans une autre branche.\nIci, $E$, $R_1$ et $R_2$ sont en série parce qu'aucun nœud ne les sépare, pas parce qu'ils sont dans la même maille.",
+     "type": "open"
+    },
+    {
+     "id": "r47",
+     "enonce": "Citer les deux critères pour reconnaître des résistances en série et en parallèle, puis en déduire la méthode de réduction d'un circuit.",
+     "sol": "Série : même courant (aucun nœud entre elles). Parallèle : même tension (mêmes deux nœuds). Méthode : repérer une association évidente, la remplacer par la résistance équivalente, refaire le schéma, recommencer jusqu'à une seule résistance $R_{eq}$.",
+     "src": "Examen B1 d'électronique, octobre 2025, ex. 2",
+     "duree": 5,
+     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "Série : les résistances sont parcourues par le même courant (aucun nœud entre elles). $R_{eq}=R_1+R_2$.\nParallèle : les résistances ont la même tension (mêmes deux nœuds). $R_{eq}=\\dfrac{R_1R_2}{R_1+R_2}$.\nMéthode : repérer une association série ou parallèle, la remplacer par sa résistance équivalente, refaire le schéma, puis recommencer jusqu'à une seule résistance $R_{eq}$.",
+     "type": "open"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "titre": "Résistance équivalente d'un circuit",
+   "notions": [
+    "association",
+    "ohm"
+   ],
+   "exos": [
+    {
      "id": "r45",
      "enonce": "![Schéma : source E, R1 et R2 en parallèle (tension U), puis R3 et R4 en parallèle vers la masse ; courant I4 dans R4](/static/schemas/elec-d66ae0976a48.svg)\n\n$R_1=R_2=2$ kΩ en parallèle, puis en série avec $R_3=R_4=1$ kΩ en parallèle. $R_{eq}$ (en kΩ) ?",
      "ans": "Rational(3,2)",
@@ -616,19 +756,74 @@
      "type": "value"
     },
     {
-     "id": "r47",
-     "enonce": "Citer les deux critères pour reconnaître des résistances en série et en parallèle, puis en déduire la méthode de réduction d'un circuit.",
-     "sol": "Série : même courant (aucun nœud entre elles). Parallèle : même tension (mêmes deux nœuds). Méthode : repérer une association évidente, la remplacer par la résistance équivalente, refaire le schéma, recommencer jusqu'à une seule résistance $R_{eq}$.",
-     "src": "Examen B1 d'électronique, octobre 2025, ex. 2",
-     "duree": 5,
+     "id": "q1",
+     "enonce": "![Schéma du TD 1 : R1 et R2 côte à côte, puis R3 ; en dessous R4 puis R5 (tension U) ; source E en bas, courant I](/static/schemas/elec-f907d3793266.svg)\n\n$R_1=R_2=4R$, $R_3=R_4=R$, $R_5=2R$. Étape 1 : $R_4$ et $R_5$. Résistance équivalente (en nombre de $R$) ?",
+     "ans": "3",
+     "sol": "Aucun nœud entre $R_4$ et $R_5$ : série, $R+2R=3R$.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 1",
+     "duree": 3,
      "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
-     "copie": "Série : les résistances sont parcourues par le même courant (aucun nœud entre elles). $R_{eq}=R_1+R_2$.\nParallèle : les résistances ont la même tension (mêmes deux nœuds). $R_{eq}=\\dfrac{R_1R_2}{R_1+R_2}$.\nMéthode : repérer une association série ou parallèle, la remplacer par sa résistance équivalente, refaire le schéma, puis recommencer jusqu'à une seule résistance $R_{eq}$.",
-     "type": "open"
+     "copie": "$R_4$ et $R_5$ sont en série (même courant) : $R_{45}=R_4+R_5=R+2R$.\nDonc $\\boxed{R_{45}=3R}$.",
+     "type": "value"
+    },
+    {
+     "id": "q2",
+     "enonce": "![Schéma du TD 1 : R1 et R2 côte à côte, puis R3 ; en dessous R4 puis R5 (tension U) ; source E en bas, courant I](/static/schemas/elec-f907d3793266.svg)\n\n$R_1=R_2=4R$, $R_3=R_4=R$, $R_5=2R$. Étape 2 : $R_1$ et $R_2$. Résistance équivalente (en nombre de $R$) ?",
+     "ans": "2",
+     "sol": "Mêmes deux nœuds : parallèle, $\\dfrac{4R\\times4R}{8R}=2R$.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 1",
+     "duree": 3,
+     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "$R_1$ et $R_2$ sont en parallèle (mêmes deux nœuds) : $R_{12}=\\dfrac{R_1R_2}{R_1+R_2}=\\dfrac{4R\\times4R}{4R+4R}$.\nDonc $\\boxed{R_{12}=2R}$.",
+     "type": "value"
+    },
+    {
+     "id": "q3",
+     "enonce": "![Schéma du TD 1 : R1 et R2 côte à côte, puis R3 ; en dessous R4 puis R5 (tension U) ; source E en bas, courant I](/static/schemas/elec-f907d3793266.svg)\n\n$R_1=R_2=4R$, $R_3=R_4=R$, $R_5=2R$. Étape 3 : $R_{12}=2R$ avec $R_3$. Résistance équivalente (en nombre de $R$) ?",
+     "ans": "3",
+     "sol": "Une fois $R_1$ et $R_2$ remplacées, $R_{12}$ et $R_3$ sont en série : $3R$.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 1",
+     "duree": 3,
+     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "$R_{12}$ et $R_3$ sont en série (même courant) : $R_{123}=R_{12}+R_3=2R+R$.\nDonc $\\boxed{R_{123}=3R}$.",
+     "type": "value"
+    },
+    {
+     "id": "q4",
+     "enonce": "![Schéma du TD 1 : R1 et R2 côte à côte, puis R3 ; en dessous R4 puis R5 (tension U) ; source E en bas, courant I](/static/schemas/elec-f907d3793266.svg)\n\n$R_1=R_2=4R$, $R_3=R_4=R$, $R_5=2R$. Étape 4 : $R_{eq}$ vue du générateur (en nombre de $R$) ?",
+     "ans": "Rational(3,2)",
+     "sol": "$R_{123}=3R$ et $R_{45}=3R$ ont les mêmes deux nœuds (ceux du générateur) : parallèle, $\\dfrac{9R^2}{6R}=\\dfrac32R$.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 1",
+     "duree": 3,
+     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "$R_{123}$ et $R_{45}$ sont en parallèle (mêmes deux nœuds) : $R_{eq}=\\dfrac{3R\\times3R}{3R+3R}$.\nDonc $\\boxed{R_{eq}=\\dfrac32R}$.",
+     "type": "value"
+    },
+    {
+     "id": "q5",
+     "enonce": "![Schéma du TD 1 : R1 et R2 côte à côte, puis R3 ; en dessous R4 puis R5 (tension U) ; source E en bas, courant I](/static/schemas/elec-f907d3793266.svg)\n\n$R_1=R_2=4R$, $R_3=R_4=R$, $R_5=2R$. Étape 5 : courant $I$ débité par le générateur (en nombre de $\\frac ER$) ?",
+     "ans": "Rational(2,3)",
+     "sol": "Le circuit se résume à $E$ et $R_{eq}$ : $I=\\dfrac{E}{R_{eq}}=\\dfrac{2E}{3R}$.",
+     "src": "TD 1 d'électronique (lois fondamentales), ex. 1",
+     "duree": 3,
+     "formules": "$U=RI$ (flèches de $U$ et $I$ opposées)",
+     "copie": "Loi d'Ohm sur la résistance équivalente : $E=R_{eq}\\,I$, donc $I=\\dfrac{E}{\\frac32R}$.\nDonc $\\boxed{I=\\dfrac{2E}{3R}}$.",
+     "type": "value"
+    },
+    {
+     "id": "q6",
+     "enonce": "![Schéma : résistance R en parallèle avec un fil entre A et B](/static/schemas/elec-d3859ec9e0cd.svg)\n\nUne résistance $R$ en parallèle avec un fil. Résistance équivalente (en Ω) ?",
+     "ans": "0",
+     "sol": "Le fil impose la même tension nulle : $R$ est court-circuitée, tout le courant passe par le fil.",
+     "duree": 1,
+     "formules": "court-circuit : $R_{eq}=0$",
+     "copie": "Le fil impose une tension nulle aux bornes de $R$ : $R$ est court-circuitée.\nDonc $\\boxed{R_{eq}=0\\ \\Omega}$.",
+     "type": "value"
     }
    ]
   },
   {
-   "n": 5,
+   "n": 8,
    "titre": "Ponts diviseurs",
    "notions": [
     "diviseurs",
@@ -697,7 +892,7 @@
      "sol": "Tension aux bornes de $R_3\\parallel R_4$ : $E-U=5$ V ; $I_4=5\\text{ V}/1\\text{ kΩ}=5$ mA.",
      "src": "Examen B1 d'électronique, octobre 2025, ex. 2",
      "duree": 3,
-     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$",
      "copie": "Pont diviseur de tension (question précédente) : $U=10\\ \\text{V}$.\nLoi des mailles : la tension aux bornes de $R_4$ est $U'=E-U=15-10=5\\ \\text{V}$.\nLoi d'Ohm : $I_4=\\dfrac{U'}{R_4}=\\dfrac{5\\ \\text{V}}{1\\ \\text{k}\\Omega}$, donc $\\boxed{I_4=5\\ \\text{mA}}$.",
      "type": "value"
     },
@@ -716,470 +911,21 @@
      "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle, sortie U_2](/static/schemas/elec-9ceec4907556.svg)\n\nÉtablir la formule du diviseur de tension pour deux résistances en série sous $E$.",
      "sol": "Même courant $I=\\dfrac{E}{R_1+R_2}$ dans les deux résistances (association série). Loi d'Ohm : $U_2=R_2I=\\dfrac{R_2}{R_1+R_2}E$.",
      "duree": 4,
-     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$",
      "copie": "$R_1$ et $R_2$ sont en série : elles sont parcourues par le même courant $I$.\nLoi des mailles : $E-U_1-U_2=0$.\nLoi d'Ohm : $U_1=R_1I$ et $U_2=R_2I$, donc $E=(R_1+R_2)\\,I$, soit $I=\\dfrac{E}{R_1+R_2}$.\nOr $U_2=R_2I$, donc $\\boxed{U_2=\\dfrac{R_2}{R_1+R_2}\\,E}$.",
      "type": "open"
     }
    ]
   },
   {
-   "n": 6,
-   "titre": "Générateurs réels et équivalences",
-   "notions": [
-    "equivalences",
-    "dipoles"
-   ],
-   "exos": [
-    {
-     "id": "r61",
-     "enonce": "![Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B](/static/schemas/elec-1c097dddb04f.svg)\n\nGénérateur réel : $E=12$ V, $r=2$ Ω, courant débité $3$ A. Tension de sortie (en V) ?",
-     "ans": "6",
-     "sol": "$U=E-rI=6$ V.",
-     "duree": 1,
-     "variants": [
-      {
-       "enonce": "![Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B](/static/schemas/elec-1c097dddb04f.svg)\n\nGénérateur réel : $E=10$ V, $r=1$ Ω, courant $4$ A. Tension de sortie (en V) ?",
-       "ans": "6",
-       "sol": "$U=E-rI=6$ V."
-      }
-     ],
-     "formules": "réel : $U=E-rI$",
-     "copie": "Générateur réel (loi des mailles) : $U=E-r\\,I$.\n$U=12-2\\times3$, donc $\\boxed{U=6\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r62",
-     "enonce": "![Schéma : générateur de Thévenin, E en série avec R, bornes A et B](/static/schemas/elec-15f4b5e0c7df.svg)\n\nThévenin $E=12$ V, $R=4$ Ω. Courant de Norton $I_N$ (en A) ?",
-     "ans": "3",
-     "sol": "$I_N=E/R=3$ A (avec $R_N=4$ Ω en parallèle).",
-     "duree": 1,
-     "variants": [
-      {
-       "enonce": "![Schéma : générateur de Thévenin, E en série avec R, bornes A et B](/static/schemas/elec-15f4b5e0c7df.svg)\n\nThévenin $E=20$ V, $R=5$ Ω. Courant de Norton (en A) ?",
-       "ans": "4",
-       "sol": "$I_N=4$ A."
-      }
-     ],
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
-     "copie": "Équivalence Thévenin/Norton : $I_N=\\dfrac{E}{R}$, avec la même résistance $R=4\\ \\Omega$ en parallèle.\n$I_N=\\dfrac{12}{4}$, donc $\\boxed{I_N=3\\ \\text{A}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r63",
-     "enonce": "![Schéma : générateur de Norton, source de courant IN en parallèle avec R, bornes A et B](/static/schemas/elec-1175912b97b9.svg)\n\nNorton $I_N=2$ A, $R=5$ Ω. Tension de Thévenin (en V) ?",
-     "ans": "10",
-     "sol": "$E_{th}=R\\,I_N=10$ V.",
-     "duree": 1,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
-     "copie": "Équivalence Thévenin/Norton : $E_{th}=R\\,I_N$, avec la même résistance $R=5\\ \\Omega$ en série.\n$E_{th}=5\\times2$, donc $\\boxed{E_{th}=10\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r64",
-     "enonce": "![Schéma : E en série avec R, chargé par Rc entre A et B, tension U](/static/schemas/elec-70e04d39e980.svg)\n\nThévenin $E=10$ V, $R=5$ Ω, chargé par $R_c=5$ Ω. Tension aux bornes de la charge (en V) ?",
-     "ans": "5",
-     "sol": "Diviseur de tension : $U=\\dfrac{R_c}{R+R_c}E=5$ V.",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
-     "copie": "$R$ et $R_c$ sont en série : pont diviseur de tension, $U=\\dfrac{R_c}{R+R_c}\\,E$.\n$U=\\dfrac{5}{5+5}\\times10$, donc $\\boxed{U=5\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r65",
-     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nGénérateur de tension $E=6$ V avec $R_1=3$ Ω en série ; $R_2=6$ Ω en parallèle sur la sortie. Tension de Thévenin vue de la sortie (en V) ?",
-     "ans": "4",
-     "sol": "Tension à vide : diviseur $\\dfrac{R_2}{R_1+R_2}E=4$ V.",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
-     "copie": "$E_{th}$ est la tension à vide : rien n'est branché en sortie, donc $R_1$ et $R_2$ sont en série.\nPont diviseur de tension : $E_{th}=\\dfrac{R_2}{R_1+R_2}\\,E=\\dfrac{6}{3+6}\\times6$.\nDonc $\\boxed{E_{th}=4\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r66",
-     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : résistance de Thévenin (source éteinte) (en Ω) ?",
-     "ans": "2",
-     "sol": "$R_{th}=R_1\\parallel R_2=2$ Ω.",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
-     "copie": "On éteint la source de tension : on la remplace par un fil.\nVues de la sortie, $R_1$ et $R_2$ sont en parallèle : $R_{th}=\\dfrac{R_1R_2}{R_1+R_2}=\\dfrac{3\\times6}{3+6}$.\nDonc $\\boxed{R_{th}=2\\ \\Omega}$.",
-     "type": "value"
-    },
-    {
-     "id": "r67",
-     "enonce": "Indiquer comment « éteindre » une source de tension idéale et une source de courant idéale pour calculer $R_{th}$.",
-     "sol": "Source de tension idéale éteinte : remplacée par un fil (court-circuit, $E=0$). Source de courant idéale éteinte : remplacée par un circuit ouvert ($\\eta=0$).",
-     "src": "TD 2 d'électronique (Thévenin / Norton)",
-     "duree": 3,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
-     "copie": "Source de tension idéale éteinte : $E=0$, donc on la remplace par un fil.\nSource de courant idéale éteinte : $\\eta=0$, donc on la remplace par un circuit ouvert.",
-     "type": "open"
-    }
-   ]
-  },
-  {
-   "n": 7,
-   "titre": "Thévenin et Norton : calculs",
-   "notions": [
-    "equivalences",
-    "diviseurs"
-   ],
-   "exos": [
-    {
-     "id": "r71",
-     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nSource $E=12$ V, $R_1=6$ Ω en série, $R_2=3$ Ω entre les bornes $A$ et $B$. Tension de Thévenin $E_{th}$ de $AB$ (en V) ?",
-     "ans": "4",
-     "sol": "$E_{th}=\\dfrac{R_2}{R_1+R_2}E=4$ V.",
-     "src": "TD 2 d'électronique (Thévenin / Norton)",
-     "duree": 3,
-     "variants": [
-      {
-       "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nSource $E=18$ V, $R_1=3$ Ω en série, $R_2=6$ Ω entre $A$ et $B$. $E_{th}$ (en V) ?",
-       "ans": "12",
-       "sol": "$\\tfrac{6}{9}\\times18=12$ V."
-      }
-     ],
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
-     "copie": "$E_{th}$ est la tension à vide entre $A$ et $B$ : $R_1$ et $R_2$ sont alors en série.\nPont diviseur de tension : $E_{th}=\\dfrac{R_2}{R_1+R_2}\\,E=\\dfrac{3}{6+3}\\times12$.\nDonc $\\boxed{E_{th}=4\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r72",
-     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : $R_{th}$ de $AB$ (en Ω) ?",
-     "ans": "2",
-     "sol": "$R_{th}=R_1\\parallel R_2=2$ Ω.",
-     "src": "TD 2 d'électronique (Thévenin / Norton)",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
-     "copie": "On éteint la source de tension : on la remplace par un fil.\nVues de $AB$, $R_1$ et $R_2$ sont en parallèle : $R_{th}=\\dfrac{R_1R_2}{R_1+R_2}=\\dfrac{6\\times3}{6+3}$.\nDonc $\\boxed{R_{th}=2\\ \\Omega}$.",
-     "type": "value"
-    },
-    {
-     "id": "r73",
-     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : courant de Norton $I_N$ (en A) ?",
-     "ans": "2",
-     "sol": "$I_N=E_{th}/R_{th}=2$ A (on retrouve $E/R_1=2$ A).",
-     "src": "TD 2 d'électronique (Thévenin / Norton)",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
-     "copie": "Équivalence Thévenin/Norton : $I_N=\\dfrac{E_{th}}{R_{th}}$.\n$I_N=\\dfrac{4}{2}$, donc $\\boxed{I_N=2\\ \\text{A}}$.\nVérification : en court-circuit $R_2$ est court-circuitée, $I_N=\\dfrac{E}{R_1}=\\dfrac{12}{6}=2\\ \\text{A}$.",
-     "type": "value"
-    },
-    {
-     "id": "r74",
-     "enonce": "![Schéma : source E, R1 en série, R2 puis RL entre A et B, courant I dans RL](/static/schemas/elec-e9e689098edf.svg)\n\nMême montage chargé par $R_L=2$ Ω entre $A$ et $B$. Courant dans $R_L$ (en A) ?",
-     "ans": "1",
-     "sol": "$I=\\dfrac{E_{th}}{R_{th}+R_L}=1$ A.",
-     "src": "TD 2 d'électronique (Thévenin / Norton)",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
-     "copie": "On remplace le montage par son générateur de Thévenin : $R_{th}$ et $R_L$ sont en série.\nLoi d'Ohm : $I=\\dfrac{E_{th}}{R_{th}+R_L}=\\dfrac{4}{2+2}$.\nDonc $\\boxed{I=1\\ \\text{A}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r75",
-     "enonce": "![Schéma : source de courant I en parallèle avec R1, bornes A et B](/static/schemas/elec-67d58ccad7e1.svg)\n\nSource de courant $I=3$ A en parallèle avec $R_1=4$ Ω. Tension $E$ de son équivalent de Thévenin (en V) ?",
-     "ans": "12",
-     "sol": "$E=R_1I=12$ V en série avec $R_1=4$ Ω.",
-     "duree": 2,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
-     "copie": "Équivalence Norton/Thévenin : $E=R_1\\,I$, avec $R_1=4\\ \\Omega$ en série.\n$E=4\\times3$, donc $\\boxed{E=12\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r76",
-     "enonce": "![Schéma : E en série avec R1 puis R2, bornes A et B](/static/schemas/elec-bd44448f3c30.svg)\n\nOn place $R_2=4$ Ω en série avec cet équivalent de Thévenin. Résistance de Thévenin totale (en Ω) ?",
-     "ans": "8",
-     "sol": "$R_1+R_2=8$ Ω.",
-     "duree": 1,
-     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
-     "copie": "$R_1$ et $R_2$ sont en série : $R_{th}=R_1+R_2$.\n$R_{th}=4+4$, donc $\\boxed{R_{th}=8\\ \\Omega}$.",
-     "type": "value"
-    },
-    {
-     "id": "r77",
-     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-56d830ba90fc.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-6231b9f3a9a7.svg)\n\nExpliquer la méthode générale d'enchaînement des équivalences Thévenin/Norton sur un circuit à plusieurs branches (exemple du sujet d'octobre 2024).",
-     "sol": "1. Transformer chaque générateur de Thévenin en Norton (ou l'inverse) pour obtenir des branches de même type. 2. Regrouper les résistances en parallèle et additionner les sources de courant en parallèle (en tenant compte du sens). 3. Revenir en Thévenin : $E_{th}=R_{eq}\\,I_{eq}$. 4. Terminer avec un diviseur de tension. Dans le sujet : $E_{th}=2RI-2E$, $R_{th}=5R$, puis $U=\\dfrac47(RI-E)$.",
-     "src": "Examen B1 d'électronique, octobre 2024, ex. 3",
-     "duree": 12,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
-     "copie": "But : arriver à un seul générateur de Thévenin $(E_{th},R_{th})$, en refaisant le schéma à chaque étape.\n1. Générateur de Thévenin $(E,R)$ en parallèle avec une autre branche : on le transforme en Norton ($I_N=\\frac ER$, même $R$).\n2. En parallèle : on additionne les sources de courant (avec leur sens) et on associe les résistances.\n3. Norton en série avec une autre branche : on le transforme en Thévenin ($E_{th}=R\\,I_N$, même $R$), puis on additionne les tensions (avec leur sens) et les résistances.\n4. On termine par un pont diviseur de tension.\nSujet d'octobre 2024 : $E_{th}=2RI-2E$, $R_{th}=5R$, donc $\\boxed{U=\\dfrac{2R}{2R+5R}\\,E_{th}=\\dfrac47(RI-E)}$.",
-     "type": "open"
-    }
-   ]
-  },
-  {
-   "n": 8,
-   "titre": "Théorème de Millman",
-   "notions": [
-    "millman",
-    "equivalences"
-   ],
-   "exos": [
-    {
-     "id": "r81",
-     "enonce": "![Schéma : branches E1-R1, E2-R2 et R3 entre A et la masse](/static/schemas/elec-bd4f665ffdcd.svg)\n\nEntre $A$ et la masse : $(E_1=12$ V, $R_1=2$ kΩ$)$, $(E_2=6$ V, $R_2=3$ kΩ$)$ et $R_3=6$ kΩ. $V_A$ (en V) ?",
-     "ans": "8",
-     "sol": "Numérateur : $6+2=8$ mA ; dénominateur : $\\tfrac12+\\tfrac13+\\tfrac16=1$ mS ; $V_A=8$ V.",
-     "src": "TD 3 d'électronique (théorème de Millman)",
-     "duree": 4,
-     "variants": [
-      {
-       "enonce": "![Schéma : branches E1-R1 et E2-R2 entre A et la masse](/static/schemas/elec-a42dd72726f7.svg)\n\nEntre $A$ et la masse : $(E_1=10$ V, $R_1=1$ kΩ$)$, $(E_2=5$ V, $R_2=1$ kΩ$)$, $R_3=\\infty$ (absente). $V_A$ (en V) ?",
-       "ans": "Rational(15,2)",
-       "sol": "$V_A=\\dfrac{10+5}{1+1}=7{,}5$ V."
-      }
-     ],
-     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
-     "copie": "Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\\dfrac{\\frac{E_1}{R_1}+\\frac{E_2}{R_2}+\\frac{0}{R_3}}{\\frac1{R_1}+\\frac1{R_2}+\\frac1{R_3}}$.\n$V_A=\\dfrac{\\frac{12}2+\\frac63}{\\frac12+\\frac13+\\frac16}=\\dfrac{6+2}{1}$ (en mA et mS), donc $\\boxed{V_A=8\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r82",
-     "enonce": "![Schéma : branche E-R, R3 et source de courant de 2 mA entrant en A, entre A et la masse](/static/schemas/elec-8032ea741ef6.svg)\n\nEntre $A$ et la masse : $(E=10$ V, $R=5$ kΩ$)$, $R_3=5$ kΩ et une source de courant de $2$ mA entrant en $A$. $V_A$ (en V) ?",
-     "ans": "10",
-     "sol": "Numérateur : $2+2=4$ mA ; dénominateur : $0{,}4$ mS ; $V_A=10$ V.",
-     "src": "TD 3 d'électronique (théorème de Millman)",
-     "duree": 4,
-     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
-     "copie": "Théorème de Millman au nœud $A$ (référence : la masse), source de courant $\\eta$ entrant en $A$ : $V_A=\\dfrac{\\frac{E}{R}+\\frac{0}{R_3}+\\eta}{\\frac1R+\\frac1{R_3}}$.\n$V_A=\\dfrac{\\frac{10}5+2}{\\frac15+\\frac15}=\\dfrac{4}{0{,}4}$ (en mA et mS), donc $\\boxed{V_A=10\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r83",
-     "enonce": "![Schéma : deux branches E-R identiques entre A et la masse](/static/schemas/elec-8a2a0528bd91.svg)\n\nDeux branches $(E,R)$ identiques entre $A$ et la masse. $V_A$ avec $E=9$ V (en V) ?",
-     "ans": "9",
-     "sol": "Deux sources identiques en parallèle : $V_A=E=9$ V.",
-     "duree": 2,
-     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
-     "copie": "Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\\dfrac{\\frac ER+\\frac ER}{\\frac1R+\\frac1R}=\\dfrac{2E/R}{2/R}=E$.\nDonc $\\boxed{V_A=9\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r84",
-     "enonce": "![Schéma : branches E-R et E'-R' entre A et la masse](/static/schemas/elec-1cd664be0600.svg)\n\nEntre $A$ et la masse : $(E=10$ V, $R=1$ kΩ$)$ et $(E'=-10$ V, $R'=1$ kΩ$)$. $V_A$ (en V) ?",
-     "ans": "0",
-     "sol": "Les courants se compensent : $V_A=0$.",
-     "duree": 2,
-     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
-     "copie": "Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\\dfrac{\\frac ER+\\frac{E'}{R'}}{\\frac1R+\\frac1{R'}}$.\n$V_A=\\dfrac{\\frac{10}1+\\frac{-10}1}{\\frac11+\\frac11}=\\dfrac{0}{2}$ (en mA et mS), donc $\\boxed{V_A=0\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r85",
-     "enonce": "![Schéma : une seule branche E-R entre A et la masse](/static/schemas/elec-93a5d81266e1.svg)\n\nEntre $A$ et la masse : $(E=12$ V, $R=4$ kΩ$)$ seule. $V_A$ (en V) ?",
-     "ans": "12",
-     "sol": "Aucun courant ne circule (rien d'autre) : $V_A=E$.",
-     "duree": 2,
-     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
-     "copie": "Théorème de Millman au nœud $A$ (référence : la masse), une seule branche : $V_A=\\dfrac{E/R}{1/R}=E$.\nDonc $\\boxed{V_A=12\\ \\text{V}}$.\nVérification : aucun courant ne circule, donc la tension aux bornes de $R$ est nulle.",
-     "type": "value"
-    },
-    {
-     "id": "r86",
-     "enonce": "![Schéma : branches E1-R1 et E2-R2 entre A et la masse](/static/schemas/elec-a42dd72726f7.svg)\n\nDémontrer la formule de Millman pour deux branches $(E_1,R_1)$ et $(E_2,R_2)$ entre $A$ et la masse.",
-     "sol": "Loi des nœuds en $A$ : $\\dfrac{E_1-V_A}{R_1}+\\dfrac{E_2-V_A}{R_2}=0$. On regroupe : $V_A\\left(\\dfrac1{R_1}+\\dfrac1{R_2}\\right)=\\dfrac{E_1}{R_1}+\\dfrac{E_2}{R_2}$, d'où $V_A=\\dfrac{E_1/R_1+E_2/R_2}{1/R_1+1/R_2}$.",
-     "src": "TD 3 d'électronique (théorème de Millman)",
-     "duree": 6,
-     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$ · nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$",
-     "copie": "On prend la masse comme référence des potentiels. On note $I_1$ et $I_2$ les courants entrant en $A$.\nLoi d'Ohm dans chaque branche : $I_1=\\dfrac{E_1-V_A}{R_1}$ et $I_2=\\dfrac{E_2-V_A}{R_2}$.\nLoi des nœuds en $A$ : $I_1+I_2=0$, donc $\\dfrac{E_1-V_A}{R_1}+\\dfrac{E_2-V_A}{R_2}=0$.\nOn regroupe : $V_A\\left(\\dfrac1{R_1}+\\dfrac1{R_2}\\right)=\\dfrac{E_1}{R_1}+\\dfrac{E_2}{R_2}$.\nDonc $\\boxed{V_A=\\dfrac{\\frac{E_1}{R_1}+\\frac{E_2}{R_2}}{\\frac1{R_1}+\\frac1{R_2}}}$.",
-     "type": "open"
-    }
-   ]
-  },
-  {
    "n": 9,
-   "titre": "Grandeurs sinusoïdales",
-   "notions": [
-    "sinus"
-   ],
-   "exos": [
-    {
-     "id": "r91",
-     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $50$ Hz. Période (en ms) ?",
-     "ans": "20",
-     "sol": "$T=1/f=20$ ms.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 1,
-     "variants": [
-      {
-       "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $100$ Hz. Période (en ms) ?",
-       "ans": "10",
-       "sol": "$T=10$ ms."
-      }
-     ],
-     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
-     "copie": "$T=\\dfrac1f$.\n$T=\\dfrac1{50}=0{,}02\\ \\text{s}$, donc $\\boxed{T=20\\ \\text{ms}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r92",
-     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nPériode $2$ ms. Fréquence (en Hz) ?",
-     "ans": "500",
-     "sol": "$f=1/T=500$ Hz.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 1,
-     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
-     "copie": "$f=\\dfrac1T$.\n$f=\\dfrac1{2\\times10^{-3}}$, donc $\\boxed{f=500\\ \\text{Hz}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r93",
-     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $50$ Hz. Pulsation en unités de $\\pi$ rad/s ?",
-     "ans": "100",
-     "sol": "$\\omega=2\\pi f=100\\pi$ rad/s.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 1,
-     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
-     "copie": "$\\omega=2\\pi f$.\n$\\omega=2\\pi\\times50$, donc $\\boxed{\\omega=100\\pi\\ \\text{rad/s}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r94",
-     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nAmplitude $U_m=10\\sqrt2$ V. Valeur efficace (en V) ?",
-     "ans": "10",
-     "sol": "$U_{eff}=U_m/\\sqrt2=10$ V.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 1,
-     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
-     "copie": "Grandeur sinusoïdale : $U_{eff}=\\dfrac{U_m}{\\sqrt2}$.\n$U_{eff}=\\dfrac{10\\sqrt2}{\\sqrt2}$, donc $\\boxed{U_{eff}=10\\ \\text{V}}$.",
-     "type": "value"
-    },
-    {
-     "id": "r95",
-     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nValeur efficace $230$ V. Amplitude $U_m$ (en V) ?",
-     "ans": "230*sqrt(2)",
-     "sol": "$U_m=U_{eff}\\sqrt2=230\\sqrt2\\approx325$ V.",
-     "duree": 2,
-     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
-     "copie": "Grandeur sinusoïdale : $U_{eff}=\\dfrac{U_m}{\\sqrt2}$, donc $U_m=U_{eff}\\sqrt2$.\nDonc $\\boxed{U_m=230\\sqrt2\\ \\text{V}}$, soit environ $325\\ \\text{V}$.",
-     "type": "value"
-    },
-    {
-     "id": "r96",
-     "enonce": "![Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt](/static/schemas/elec-79098061d3f1.svg)\n\nPériode $20$ ms, retard $2$ ms entre $u$ et $i$. Déphasage (en degrés) ?",
-     "ans": "36",
-     "sol": "$\\varphi=360°\\times\\Delta t/T=36°$.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 2,
-     "variants": [
-      {
-       "enonce": "![Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt](/static/schemas/elec-79098061d3f1.svg)\n\nPériode $10$ ms, retard $1$ ms. Déphasage (en degrés) ?",
-       "ans": "36",
-       "sol": "$36°$."
-      }
-     ],
-     "formules": "$T=1/f$ · $\\omega=2\\pi f$ · $U_{eff}=U_m/\\sqrt2$ · $\\varphi=360°\\,\\Delta t/T$",
-     "copie": "Déphasage : $\\varphi=360^\\circ\\times\\dfrac{\\Delta t}{T}$ (une période correspond à $360^\\circ$).\n$\\varphi=360^\\circ\\times\\dfrac{2}{20}$, donc $\\boxed{\\varphi=36^\\circ}$.",
-     "type": "value"
-    },
-    {
-     "id": "r97",
-     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nValeur moyenne d'une tension sinusoïdale de période $T$ sur une période (en V) ?",
-     "ans": "0",
-     "sol": "Les alternances positive et négative se compensent.",
-     "duree": 1,
-     "formules": "valeur moyenne d'une sinusoïde $=0$",
-     "copie": "Valeur moyenne sur une période : $\\dfrac1T\\displaystyle\\int_0^T U_m\\cos(\\omega t+\\varphi)\\,dt=\\dfrac{U_m}{T\\omega}\\big[\\sin(\\omega t+\\varphi)\\big]_0^T$.\nComme $\\omega T=2\\pi$, $\\sin(2\\pi+\\varphi)-\\sin\\varphi=0$.\nDonc $\\boxed{\\text{valeur moyenne}=0\\ \\text{V}}$.",
-     "type": "value"
-    }
-   ]
-  },
-  {
-   "n": 10,
-   "titre": "Impédances complexes",
-   "notions": [
-    "complexes",
-    "sinus"
-   ],
-   "exos": [
-    {
-     "id": "ra1",
-     "enonce": "![Schéma : bobine L entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-834870f03d0b.svg)\n\nBobine $L=10$ mH, $\\omega=1000$ rad/s. $|Z_L|$ (en Ω) ?",
-     "ans": "10",
-     "sol": "$|Z_L|=L\\omega=10$ Ω.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 2,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
-     "copie": "Bobine : $\\underline Z_L=jL\\omega$, donc $|\\underline Z_L|=L\\omega$.\n$|\\underline Z_L|=10\\times10^{-3}\\times1000$, donc $\\boxed{|\\underline Z_L|=10\\ \\Omega}$.",
-     "type": "value"
-    },
-    {
-     "id": "ra2",
-     "enonce": "![Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-29035f720192.svg)\n\nCondensateur $C=100\\,\\mu$F, $\\omega=1000$ rad/s. $|Z_C|$ (en Ω) ?",
-     "ans": "10",
-     "sol": "$|Z_C|=\\dfrac1{C\\omega}=10$ Ω.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 2,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
-     "copie": "Condensateur : $\\underline Z_C=\\dfrac1{jC\\omega}$, donc $|\\underline Z_C|=\\dfrac1{C\\omega}$.\n$|\\underline Z_C|=\\dfrac1{100\\times10^{-6}\\times1000}=\\dfrac1{0{,}1}$, donc $\\boxed{|\\underline Z_C|=10\\ \\Omega}$.",
-     "type": "value"
-    },
-    {
-     "id": "ra3",
-     "enonce": "![Schéma : source u, R en série, L en parallèle](/static/schemas/elec-d245c824faff.svg)\n\n$R=10$ Ω en série avec la bobine ci-dessus ($Z_L=10j$). $|Z|$ (en Ω) ?",
-     "ans": "10*sqrt(2)",
-     "sol": "$|Z|=\\sqrt{10^2+10^2}=10\\sqrt2$ Ω.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 2,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
-     "copie": "$R$ et $L$ sont en série : $\\underline Z=R+jL\\omega=10+10j$.\n$|\\underline Z|=\\sqrt{R^2+(L\\omega)^2}=\\sqrt{10^2+10^2}$, donc $\\boxed{|\\underline Z|=10\\sqrt2\\ \\Omega}$.",
-     "type": "value"
-    },
-    {
-     "id": "ra4",
-     "enonce": "![Schéma : source u, R en série, L en parallèle](/static/schemas/elec-d245c824faff.svg)\n\nMême circuit RL : déphasage de la tension sur le courant (en degrés) ?",
-     "ans": "45",
-     "sol": "$\\arg Z=\\arctan(L\\omega/R)=\\arctan1=45°$.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 2,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$ · $\\arg Z=\\arctan(\\text{Im}/\\text{Re})$",
-     "copie": "$R$ et $L$ sont en série : $\\underline U=\\underline Z\\,\\underline I$ avec $\\underline Z=R+jL\\omega=10+10j$.\nLe déphasage de la tension sur le courant est $\\varphi=\\arg\\underline Z$.\n$\\text{Re}(\\underline Z)=10 > 0$, donc $\\varphi=\\arctan\\dfrac{L\\omega}{R}=\\arctan1$.\nDonc $\\boxed{\\varphi=45^\\circ}$ (la tension est en avance sur le courant).",
-     "type": "value"
-    },
-    {
-     "id": "ra5",
-     "enonce": "![Schéma : source u, R en série, L en série, C en parallèle](/static/schemas/elec-ec38b3bef8e2.svg)\n\nRLC série idéal : $L=10$ mH, $C=100\\,\\mu$F. Pulsation de résonance $\\omega_0$ (en rad/s) ?",
-     "ans": "1000",
-     "sol": "$\\omega_0=\\dfrac1{\\sqrt{LC}}=\\dfrac1{\\sqrt{10^{-6}}}=1000$ rad/s.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 3,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
-     "copie": "RLC série : $\\underline Z=R+j\\left(L\\omega-\\dfrac1{C\\omega}\\right)$. À la résonance, la partie imaginaire est nulle : $L\\omega_0=\\dfrac1{C\\omega_0}$.\nDonc $\\omega_0=\\dfrac1{\\sqrt{LC}}$.\n$LC=10\\times10^{-3}\\times100\\times10^{-6}=10^{-6}$, donc $\\omega_0=\\dfrac1{10^{-3}}$.\nDonc $\\boxed{\\omega_0=1000\\ \\text{rad/s}}$.",
-     "type": "value"
-    },
-    {
-     "id": "ra6",
-     "enonce": "![Schéma : source U, R en série, C en parallèle, sortie U_C](/static/schemas/elec-55bc3b01dd50.svg)\n\nFiltre RC (sortie sur $C$) avec $RC\\omega=1$. Rapport $|U_C/U|$ au carré ?",
-     "ans": "Rational(1,2)",
-     "sol": "$|U_C/U|=\\dfrac1{\\sqrt{1+(RC\\omega)^2}}=\\dfrac1{\\sqrt2}$, donc le carré vaut $\\tfrac12$.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 3,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
-     "copie": "$R$ et $C$ sont en série : pont diviseur de tension, $\\dfrac{\\underline U_C}{\\underline U}=\\dfrac{\\underline Z_C}{R+\\underline Z_C}=\\dfrac{\\frac1{jC\\omega}}{R+\\frac1{jC\\omega}}=\\dfrac1{1+jRC\\omega}$.\nModule au carré : $\\left|\\dfrac{\\underline U_C}{\\underline U}\\right|^2=\\dfrac1{1+(RC\\omega)^2}$.\nAvec $RC\\omega=1$ : $\\boxed{\\left|\\dfrac{\\underline U_C}{\\underline U}\\right|^2=\\dfrac12}$ (sans unité).",
-     "type": "value"
-    },
-    {
-     "id": "ra7",
-     "enonce": "Donner l'impédance complexe d'une résistance, d'une bobine et d'un condensateur, et le comportement limite à $\\omega\\to0$ et $\\omega\\to\\infty$.",
-     "sol": "$Z_R=R$, $Z_L=jL\\omega$, $Z_C=\\dfrac1{jC\\omega}$. À $\\omega\\to0$ (continu) : bobine $\\to$ fil ($Z_L\\to0$), condensateur $\\to$ circuit ouvert ($Z_C\\to\\infty$). À $\\omega\\to\\infty$ : bobine $\\to$ circuit ouvert, condensateur $\\to$ fil.",
-     "src": "TD 4 d'électronique (régime sinusoïdal)",
-     "duree": 5,
-     "formules": "$Z_L=jL\\omega$ · $Z_C=1/(jC\\omega)$ · $\\omega_0=1/\\sqrt{LC}$ · $|Z|=\\sqrt{\\text{Re}^2+\\text{Im}^2}$",
-     "copie": "$\\underline Z_R=R$, $\\underline Z_L=jL\\omega$, $\\underline Z_C=\\dfrac1{jC\\omega}$.\nRésistance : $R$ ne dépend pas de $\\omega$, elle reste inchangée.\nQuand $\\omega\\to0$ : $|\\underline Z_L|=L\\omega\\to0$, la bobine est un fil ; $|\\underline Z_C|=\\dfrac1{C\\omega}\\to+\\infty$, le condensateur est un circuit ouvert.\nQuand $\\omega\\to+\\infty$ : $|\\underline Z_L|\\to+\\infty$, la bobine est un circuit ouvert ; $|\\underline Z_C|\\to0$, le condensateur est un fil.",
-     "type": "open"
-    }
-   ]
-  },
-  {
-   "n": 11,
    "titre": "Niveau examen : sujet B1 octobre 2025",
    "notions": [
-    "grandeurs",
     "association",
     "diviseurs",
-    "kirchhoff"
+    "mailles",
+    "noeuds"
    ],
-   "examen": true,
    "exos": [
     {
      "id": "rx1",
@@ -1209,7 +955,7 @@
      "sol": "$U'=E-U=5$ V aux bornes de $R_3\\parallel R_4$ ; $I_4=U'/R_4=5$ mA.",
      "src": "Examen B1 d'électronique, octobre 2025, ex. 2",
      "duree": 5,
-     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$",
      "copie": "On note $U'$ la tension aux bornes de $R_4$.\nLoi des mailles : $U'=E-U=15-10=5\\ \\text{V}$.\nLoi d'Ohm : $I_4=\\dfrac{U'}{R_4}=\\dfrac{5\\ \\text{V}}{1\\ \\text{k}\\Omega}$, donc $\\boxed{I_4=5\\ \\text{mA}}$.",
      "type": "value"
     },
@@ -1233,18 +979,28 @@
      "copie": "On redessine le circuit dans chaque cas (interrupteur ouvert : pas de courant ; fermé : fil). Colonne du milieu : $6R$ ($U_1$) puis $2R$ ($U_3$). Colonne de droite : $6R$ ($U_2$).\n$K_1$ ouvert, $K_2$ ouvert : aucun courant dans la branche de droite, donc $U_2=0$. $6R$ et $2R$ en série, pont diviseur : $U_1=\\dfrac{6R}{8R}E=\\dfrac34E$ et $U_3=\\dfrac{2R}{8R}E=\\dfrac14E$.\n$K_1$ ouvert, $K_2$ fermé : les deux $6R$ sont en parallèle, soit $3R$, en série avec $2R$. Pont diviseur : $U_1=U_2=\\dfrac{3R}{5R}E=\\dfrac35E$ et $U_3=\\dfrac25E$.\n$K_1$ fermé, $K_2$ ouvert : la branche de droite est directement sous $E$, donc $U_2=E$. Au milieu, $6R$ et $2R$ en série : $U_1=\\dfrac34E$ et $U_3=\\dfrac14E$.\n$K_1$ fermé, $K_2$ fermé : $2R$ est court-circuitée, donc $U_3=0$, et $U_1=U_2=E$.\n$$\\begin{array}{c|c|c|c|c} K_1 & K_2 & U_1 & U_2 & U_3 \\\\ \\hline O & O & \\frac34E & 0 & \\frac14E \\\\ O & F & \\frac35E & \\frac35E & \\frac25E \\\\ F & O & \\frac34E & E & \\frac14E \\\\ F & F & E & E & 0 \\end{array}$$",
      "type": "open"
     }
-   ]
+   ],
+   "examen": true
   },
   {
-   "n": 12,
-   "titre": "Niveau examen : sujet B1 octobre 2024",
+   "n": 10,
+   "titre": "Niveau examen : sujet B1 octobre 2024, ex. 2",
    "notions": [
-    "kirchhoff",
-    "equivalences",
-    "diviseurs"
+    "noeuds",
+    "mailles",
+    "ohm"
    ],
-   "examen": true,
    "exos": [
+    {
+     "id": "ry0",
+     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nCombien de nœuds, de branches et de mailles dans ce circuit ?",
+     "sol": "Nœuds (au moins $3$ fils) : $4$. Branches (d'un nœud au suivant) : $6$. Mailles (chemins fermés) : $7$.",
+     "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
+     "duree": 3,
+     "formules": "nœud : au moins $3$ branches · branche : entre deux nœuds · maille : chemin fermé",
+     "copie": "$\\boxed{4\\text{ nœuds, }6\\text{ branches, }7\\text{ mailles}}$.",
+     "type": "open"
+    },
     {
      "id": "ry1",
      "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nExercice 2 : $I_3=2$ mA, $U_3=4$ V. $R_3$ (en kΩ) ?",
@@ -1252,7 +1008,7 @@
      "sol": "$R_3=U_3/I_3=2$ kΩ.",
      "src": "Examen B1 d'électronique, octobre 2024, ex. 2 (6,5 points)",
      "duree": 3,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U=RI$ · $P=RI^2$",
      "copie": "Loi d'Ohm (convention récepteur) : $U_3=R_3\\,I_3$, donc $R_3=\\dfrac{U_3}{I_3}$.\n$R_3=\\dfrac{4\\ \\text{V}}{2\\ \\text{mA}}$, donc $\\boxed{R_3=2\\ \\text{k}\\Omega}$.",
      "type": "value"
     },
@@ -1274,7 +1030,7 @@
      "sol": "$U_2=R_2I_2=-10$ V.",
      "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
      "duree": 3,
-     "formules": "$U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
+     "formules": "$U=RI$ · $P=RI^2$",
      "copie": "Loi d'Ohm (convention récepteur) : $U_2=R_2\\,I_2$.\n$U_2=2\\ \\text{k}\\Omega\\times(-5\\ \\text{mA})$, donc $\\boxed{U_2=-10\\ \\text{V}}$.",
      "type": "value"
     },
@@ -1288,28 +1044,9 @@
      "formules": "nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$",
      "copie": "Loi des mailles : $U_4+U_3-E=0$, donc $U_4=E-U_3$.\n$U_4=6-4$, donc $\\boxed{U_4=2\\ \\text{V}}$.",
      "type": "value"
-    },
-    {
-     "id": "ry5",
-     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-56d830ba90fc.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-6231b9f3a9a7.svg)\n\nExercice 3.1 (schéma du sujet : source $2E$ avec $4R$, $2R$ et $R$, source de courant $I$ ; $U$ aux bornes de $2R$) : donner l'équivalent de Thévenin $(E_{th},R_{th})$ puis $U$.",
-     "sol": "Norton/Thévenin enchaînés : $E_{th}=2RI-2E$ et $R_{th}=5R$. Diviseur de tension : $U=\\dfrac{2R}{2R+5R}E_{th}=\\dfrac27(2RI-2E)=\\dfrac47(RI-E)$.",
-     "src": "Examen B1 d'électronique, octobre 2024, ex. 3 (11 points)",
-     "duree": 15,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
-     "copie": "On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape. Le dipôle $AB$ est isolé : $2R$ est retirée.\nBranche $2E$ en série avec $4R$ : Norton, source de courant $\\dfrac{2E}{4R}=\\dfrac{E}{2R}$ en parallèle avec $4R$.\nEn parallèle avec la source $I$ : source de courant $I-\\dfrac{E}{2R}$ en parallèle avec $4R$.\nRetour en Thévenin : $4R\\left(I-\\dfrac{E}{2R}\\right)=4RI-2E$ en série avec $4R$.\nSource $2I$ en parallèle avec $R$ : Thévenin, $2RI$ en série avec $R$, en sens opposé.\nEn série : $E_{th}=4RI-2E-2RI$ et $R_{th}=4R+R$, donc $\\boxed{E_{th}=2RI-2E}$ et $\\boxed{R_{th}=5R}$.\nOn remet $2R$, en série avec $R_{th}$ : pont diviseur de tension, $U=\\dfrac{2R}{2R+5R}\\,E_{th}=\\dfrac27(2RI-2E)$.\nDonc $\\boxed{U=\\dfrac47(RI-E)}$.",
-     "type": "open"
-    },
-    {
-     "id": "ry6",
-     "enonce": "![Schéma : source E en série avec 4R, 4R vers le bas, R vers A, R sur le fil du bas vers B, 2R entre A et B (tension U), source de courant I de A vers B](/static/schemas/elec-5828b103956e.svg)\n\nExercice 3.2 (schéma du sujet : $E$ avec $4R$, $2R$, $4R$, $R$ et source de courant $I$) : donner $U$ en fonction de $E$, $I$ et $R$.",
-     "sol": "On transforme $E,4R$ en source de courant $E/(4R)$ en parallèle avec $4R$, on associe les résistances en parallèle, on revient en Thévenin puis un diviseur donne $U=\\dfrac{E-8RI}{6}$.",
-     "src": "Examen B1 d'électronique, octobre 2024, ex. 3",
-     "duree": 15,
-     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
-     "copie": "On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape.\n$E$ en série avec $4R$ : Norton, source de courant $\\dfrac{E}{4R}$ en parallèle avec $4R$.\nLes deux $4R$ sont en parallèle : $2R$. Retour en Thévenin : $2R\\times\\dfrac{E}{4R}=\\dfrac E2$ en série avec $2R$.\nEn série avec les deux $R$ : $\\dfrac E2$ en série avec $2R+R+R=4R$.\nNorton : source de courant $\\dfrac{E/2}{4R}=\\dfrac{E}{8R}$ en parallèle avec $4R$ et avec $2R$.\n$4R$ et $2R$ en parallèle : $\\dfrac{4R\\times2R}{4R+2R}=\\dfrac{4R}3$. La source $I$ sort de $A$ : le courant total entrant en $A$ est $\\dfrac{E}{8R}-I$.\nLoi d'Ohm : $U=\\dfrac{4R}3\\left(\\dfrac{E}{8R}-I\\right)$, donc $\\boxed{U=\\dfrac{E-8RI}{6}}$.",
-     "type": "open"
     }
-   ]
+   ],
+   "examen": true
   }
  ]
 }

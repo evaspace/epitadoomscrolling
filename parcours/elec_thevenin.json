@@ -1,0 +1,470 @@
+{
+ "subject": {
+  "id": "elec-s1-thevenin",
+  "ordre": 505,
+  "matiere": "electronique",
+  "semestre": "S1",
+  "ecue": "Outils d'analyse de circuits",
+  "titre": "2e partiel : Thévenin, Norton, Millman",
+  "chapitres_moodle": [
+   "01_Outils d'analyse de circuits - Définitions, Lois et Théorèmes [2526_I_INF_FISE_S01_CN_OAC]",
+   "02_Documents de cours",
+   "05_Travaux Dirigés"
+  ],
+  "td": "TD 2 et 3 d'électronique S1 (équivalences Thévenin/Norton, Millman)",
+  "examens": [
+   "Deuxième partiel d'électronique"
+  ]
+ },
+ "notions": [
+  {
+   "id": "equivalences",
+   "titre": "Générateurs réels, Thévenin et Norton",
+   "formule": "Thévenin : $E_{th}$ en série avec $R_{th}$ · Norton : $I_N$ en parallèle avec $R_N$ · $R_N=R_{th}$ · $E_{th}=R_{th}I_N$ · réel : $U=E-R\\,I$ · $E_{th}$ : tension à vide · $I_N$ : courant de court-circuit",
+   "exemple": "$E=12$ V, $R=4$ Ω : $I_N=3$ A en parallèle avec $4$ Ω",
+   "cours": "![Schéma du TD 2 : E en série avec R, 2R vers le bas, R en série, puis R de sortie (tension U)](/static/schemas/elec-d25814b90500.svg)\n\nIdée : deux boîtes différentes qui se comportent pareil vues de leurs deux bornes.\n\nThévenin : une source de tension $E$ en série avec $R$. Norton : une source de courant $I_N=\\frac ER$ en parallèle avec le même $R$.\n\n1. Je repère la source et la résistance collée à elle.\n2. Série gênante : je passe en Norton. Parallèle gênant : je passe en Thévenin.\n3. Je redessine le circuit.\n4. J'associe : en parallèle, les courants s'additionnent (avec leur sens) ; en série, les tensions s'additionnent (avec leur sens).\n5. Je recommence jusqu'à une seule maille, puis pont diviseur ou loi d'Ohm.\n\nDirectement : $E_{th}$ est la tension à vide (charge retirée). $R_{th}$ se calcule sources éteintes : source de tension remplacée par un fil, source de courant par un circuit ouvert. La résistance dont on cherche la tension ne se transforme jamais."
+  },
+  {
+   "id": "millman",
+   "titre": "Théorème de Millman",
+   "formule": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum \\eta_i}{\\sum 1/R_i}$ · branches $(E_i,R_i)$ ou résistances seules entre le nœud $A$ et la masse · $\\eta_i$ : sources de courant entrant en $A$",
+   "exemple": "$E_1=12$ V, $R_1=2$ kΩ, $E_2=6$ V, $R_2=3$ kΩ, $R_3=6$ kΩ : $V_A=8$ V",
+   "cours": "Pour des branches en parallèle entre un nœud $A$ et une référence, la loi des nœuds donne le potentiel de $A$. Une branche sans source contribue seulement au dénominateur."
+  }
+ ],
+ "quiz": [
+  {
+   "notion": "equivalences",
+   "type": "qcm",
+   "q": "Pour éteindre une source de courant idéale, on la remplace par :",
+   "choix": [
+    "un circuit ouvert",
+    "un fil",
+    "une résistance de $1$ Ω",
+    "une source de tension"
+   ],
+   "bonne": 0
+  },
+  {
+   "notion": "equivalences",
+   "type": "vf",
+   "q": "$R_N=R_{th}$ pour un même réseau.",
+   "bonne": true
+  },
+  {
+   "notion": "millman",
+   "type": "qcm",
+   "q": "Le théorème de Millman donne :",
+   "choix": [
+    "le potentiel d'un nœud commun à des branches en parallèle",
+    "la résistance équivalente",
+    "la fréquence de coupure",
+    "la puissance dissipée"
+   ],
+   "bonne": 0
+  },
+  {
+   "notion": "millman",
+   "type": "vf",
+   "q": "Une branche sans source contribue seulement au dénominateur de Millman.",
+   "bonne": true
+  }
+ ],
+ "levels": [
+  {
+   "n": 1,
+   "titre": "Générateurs réels, passer de Thévenin à Norton",
+   "notions": [
+    "equivalences"
+   ],
+   "exos": [
+    {
+     "id": "r61",
+     "enonce": "![Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B](/static/schemas/elec-1c097dddb04f.svg)\n\nGénérateur réel : $E=12$ V, $r=2$ Ω, courant débité $3$ A. Tension de sortie (en V) ?",
+     "ans": "6",
+     "sol": "$U=E-rI=6$ V.",
+     "duree": 1,
+     "variants": [
+      {
+       "enonce": "![Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B](/static/schemas/elec-1c097dddb04f.svg)\n\nGénérateur réel : $E=10$ V, $r=1$ Ω, courant $4$ A. Tension de sortie (en V) ?",
+       "ans": "6",
+       "sol": "$U=E-rI=6$ V."
+      }
+     ],
+     "formules": "réel : $U=E-rI$",
+     "copie": "Générateur réel (loi des mailles) : $U=E-r\\,I$.\n$U=12-2\\times3$, donc $\\boxed{U=6\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r62",
+     "enonce": "![Schéma : générateur de Thévenin, E en série avec R, bornes A et B](/static/schemas/elec-15f4b5e0c7df.svg)\n\nThévenin $E=12$ V, $R=4$ Ω. Courant de Norton $I_N$ (en A) ?",
+     "ans": "3",
+     "sol": "$I_N=E/R=3$ A (avec $R_N=4$ Ω en parallèle).",
+     "duree": 1,
+     "variants": [
+      {
+       "enonce": "![Schéma : générateur de Thévenin, E en série avec R, bornes A et B](/static/schemas/elec-15f4b5e0c7df.svg)\n\nThévenin $E=20$ V, $R=5$ Ω. Courant de Norton (en A) ?",
+       "ans": "4",
+       "sol": "$I_N=4$ A."
+      }
+     ],
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
+     "copie": "Équivalence Thévenin/Norton : $I_N=\\dfrac{E}{R}$, avec la même résistance $R=4\\ \\Omega$ en parallèle.\n$I_N=\\dfrac{12}{4}$, donc $\\boxed{I_N=3\\ \\text{A}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r63",
+     "enonce": "![Schéma : générateur de Norton, source de courant IN en parallèle avec R, bornes A et B](/static/schemas/elec-1175912b97b9.svg)\n\nNorton $I_N=2$ A, $R=5$ Ω. Tension de Thévenin (en V) ?",
+     "ans": "10",
+     "sol": "$E_{th}=R\\,I_N=10$ V.",
+     "duree": 1,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
+     "copie": "Équivalence Thévenin/Norton : $E_{th}=R\\,I_N$, avec la même résistance $R=5\\ \\Omega$ en série.\n$E_{th}=5\\times2$, donc $\\boxed{E_{th}=10\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r75",
+     "enonce": "![Schéma : source de courant I en parallèle avec R1, bornes A et B](/static/schemas/elec-67d58ccad7e1.svg)\n\nSource de courant $I=3$ A en parallèle avec $R_1=4$ Ω. Tension $E$ de son équivalent de Thévenin (en V) ?",
+     "ans": "12",
+     "sol": "$E=R_1I=12$ V en série avec $R_1=4$ Ω.",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
+     "copie": "Équivalence Norton/Thévenin : $E=R_1\\,I$, avec $R_1=4\\ \\Omega$ en série.\n$E=4\\times3$, donc $\\boxed{E=12\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r67",
+     "enonce": "Indiquer comment « éteindre » une source de tension idéale et une source de courant idéale pour calculer $R_{th}$.",
+     "sol": "Source de tension idéale éteinte : remplacée par un fil (court-circuit, $E=0$). Source de courant idéale éteinte : remplacée par un circuit ouvert ($\\eta=0$).",
+     "src": "TD 2 d'électronique (Thévenin / Norton)",
+     "duree": 3,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
+     "copie": "Source de tension idéale éteinte : $E=0$, donc on la remplace par un fil.\nSource de courant idéale éteinte : $\\eta=0$, donc on la remplace par un circuit ouvert.",
+     "type": "open"
+    },
+    {
+     "id": "r64",
+     "enonce": "![Schéma : E en série avec R, chargé par Rc entre A et B, tension U](/static/schemas/elec-70e04d39e980.svg)\n\nThévenin $E=10$ V, $R=5$ Ω, chargé par $R_c=5$ Ω. Tension aux bornes de la charge (en V) ?",
+     "ans": "5",
+     "sol": "Diviseur de tension : $U=\\dfrac{R_c}{R+R_c}E=5$ V.",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "$R$ et $R_c$ sont en série : pont diviseur de tension, $U=\\dfrac{R_c}{R+R_c}\\,E$.\n$U=\\dfrac{5}{5+5}\\times10$, donc $\\boxed{U=5\\ \\text{V}}$.",
+     "type": "value"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titre": "Trouver Thévenin et Norton d'un montage",
+   "notions": [
+    "equivalences"
+   ],
+   "exos": [
+    {
+     "id": "r65",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nGénérateur de tension $E=6$ V avec $R_1=3$ Ω en série ; $R_2=6$ Ω en parallèle sur la sortie. Tension de Thévenin vue de la sortie (en V) ?",
+     "ans": "4",
+     "sol": "Tension à vide : diviseur $\\dfrac{R_2}{R_1+R_2}E=4$ V.",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "$E_{th}$ est la tension à vide : rien n'est branché en sortie, donc $R_1$ et $R_2$ sont en série.\nPont diviseur de tension : $E_{th}=\\dfrac{R_2}{R_1+R_2}\\,E=\\dfrac{6}{3+6}\\times6$.\nDonc $\\boxed{E_{th}=4\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r66",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : résistance de Thévenin (source éteinte) (en Ω) ?",
+     "ans": "2",
+     "sol": "$R_{th}=R_1\\parallel R_2=2$ Ω.",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "On éteint la source de tension : on la remplace par un fil.\nVues de la sortie, $R_1$ et $R_2$ sont en parallèle : $R_{th}=\\dfrac{R_1R_2}{R_1+R_2}=\\dfrac{3\\times6}{3+6}$.\nDonc $\\boxed{R_{th}=2\\ \\Omega}$.",
+     "type": "value"
+    },
+    {
+     "id": "r71",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nSource $E=12$ V, $R_1=6$ Ω en série, $R_2=3$ Ω entre les bornes $A$ et $B$. Tension de Thévenin $E_{th}$ de $AB$ (en V) ?",
+     "ans": "4",
+     "sol": "$E_{th}=\\dfrac{R_2}{R_1+R_2}E=4$ V.",
+     "src": "TD 2 d'électronique (Thévenin / Norton)",
+     "duree": 3,
+     "variants": [
+      {
+       "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nSource $E=18$ V, $R_1=3$ Ω en série, $R_2=6$ Ω entre $A$ et $B$. $E_{th}$ (en V) ?",
+       "ans": "12",
+       "sol": "$\\tfrac{6}{9}\\times18=12$ V."
+      }
+     ],
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "$E_{th}$ est la tension à vide entre $A$ et $B$ : $R_1$ et $R_2$ sont alors en série.\nPont diviseur de tension : $E_{th}=\\dfrac{R_2}{R_1+R_2}\\,E=\\dfrac{3}{6+3}\\times12$.\nDonc $\\boxed{E_{th}=4\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r72",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : $R_{th}$ de $AB$ (en Ω) ?",
+     "ans": "2",
+     "sol": "$R_{th}=R_1\\parallel R_2=2$ Ω.",
+     "src": "TD 2 d'électronique (Thévenin / Norton)",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "On éteint la source de tension : on la remplace par un fil.\nVues de $AB$, $R_1$ et $R_2$ sont en parallèle : $R_{th}=\\dfrac{R_1R_2}{R_1+R_2}=\\dfrac{6\\times3}{6+3}$.\nDonc $\\boxed{R_{th}=2\\ \\Omega}$.",
+     "type": "value"
+    },
+    {
+     "id": "r73",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : courant de Norton $I_N$ (en A) ?",
+     "ans": "2",
+     "sol": "$I_N=E_{th}/R_{th}=2$ A (on retrouve $E/R_1=2$ A).",
+     "src": "TD 2 d'électronique (Thévenin / Norton)",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert",
+     "copie": "Équivalence Thévenin/Norton : $I_N=\\dfrac{E_{th}}{R_{th}}$.\n$I_N=\\dfrac{4}{2}$, donc $\\boxed{I_N=2\\ \\text{A}}$.\nVérification : en court-circuit $R_2$ est court-circuitée, $I_N=\\dfrac{E}{R_1}=\\dfrac{12}{6}=2\\ \\text{A}$.",
+     "type": "value"
+    },
+    {
+     "id": "r74",
+     "enonce": "![Schéma : source E, R1 en série, R2 puis RL entre A et B, courant I dans RL](/static/schemas/elec-e9e689098edf.svg)\n\nMême montage chargé par $R_L=2$ Ω entre $A$ et $B$. Courant dans $R_L$ (en A) ?",
+     "ans": "1",
+     "sol": "$I=\\dfrac{E_{th}}{R_{th}+R_L}=1$ A.",
+     "src": "TD 2 d'électronique (Thévenin / Norton)",
+     "duree": 2,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U=RI$ · $P=RI^2$",
+     "copie": "On remplace le montage par son générateur de Thévenin : $R_{th}$ et $R_L$ sont en série.\nLoi d'Ohm : $I=\\dfrac{E_{th}}{R_{th}+R_L}=\\dfrac{4}{2+2}$.\nDonc $\\boxed{I=1\\ \\text{A}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r76",
+     "enonce": "![Schéma : E en série avec R1 puis R2, bornes A et B](/static/schemas/elec-bd44448f3c30.svg)\n\nOn place $R_2=4$ Ω en série avec cet équivalent de Thévenin. Résistance de Thévenin totale (en Ω) ?",
+     "ans": "8",
+     "sol": "$R_1+R_2=8$ Ω.",
+     "duree": 1,
+     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "$R_1$ et $R_2$ sont en série : $R_{th}=R_1+R_2$.\n$R_{th}=4+4$, donc $\\boxed{R_{th}=8\\ \\Omega}$.",
+     "type": "value"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titre": "Enchaîner les équivalences, pas à pas",
+   "notions": [
+    "equivalences"
+   ],
+   "exos": [
+    {
+     "id": "t1",
+     "enonce": "![Schéma du TD 2 : E en série avec R, 2R vers le bas, R en série, puis R de sortie (tension U)](/static/schemas/elec-d25814b90500.svg)\n\nBut : trouver $U$. Étape 1 : je transforme $E$ en série avec $R$ en Norton. $I_N$ (en nombre de $\\frac ER$) ?",
+     "ans": "1",
+     "sol": "Source de tension en série avec une résistance : c'est un Thévenin. Norton : $I_N=E/R$, et $R$ passe en parallèle. Je redessine.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 1",
+     "duree": 3,
+     "formules": "Thévenin $(E,R)$ série $\\leftrightarrow$ Norton $I_N=\\dfrac ER$ parallèle avec le même $R$",
+     "copie": "Équivalence Thévenin/Norton : $E$ en série avec $R$ devient $I_N$ en parallèle avec $R$.\n$\\boxed{I_N=\\dfrac ER}$.",
+     "type": "value"
+    },
+    {
+     "id": "t2",
+     "enonce": "![Schéma : source de courant IN en parallèle avec R et 2R, puis R en série et R de sortie (tension U)](/static/schemas/elec-29435278279c.svg)\n\nÉtape 2 : $R$ et $2R$ sont maintenant en parallèle. Résistance équivalente (en nombre de $R$) ?",
+     "ans": "Rational(2,3)",
+     "sol": "$\\dfrac{R\\times2R}{R+2R}=\\dfrac{2R}3$. C'était impossible avant l'étape 1 : $R$ n'était pas en parallèle avec $2R$.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 1",
+     "duree": 3,
+     "formules": "série : $\\sum R$ · parallèle : $\\dfrac{R_1R_2}{R_1+R_2}$",
+     "copie": "$R$ et $2R$ sont en parallèle : $R'=\\dfrac{R\\times2R}{R+2R}$.\nDonc $\\boxed{R'=\\dfrac{2R}3}$.",
+     "type": "value"
+    },
+    {
+     "id": "t3",
+     "enonce": "![Schéma : source de courant IN en parallèle avec 2R/3, puis R en série et R de sortie (tension U)](/static/schemas/elec-69ea05ac6e33.svg)\n\nÉtape 3 : je repasse en Thévenin, avec $I_N=\\frac ER$. $E'$ (en nombre de $E$) ?",
+     "ans": "Rational(2,3)",
+     "sol": "$E'=R'I_N=\\dfrac{2R}3\\times\\dfrac ER=\\dfrac23E$, en série avec $R'=\\dfrac{2R}3$.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 1",
+     "duree": 3,
+     "formules": "Thévenin $(E,R)$ série $\\leftrightarrow$ Norton $I_N=\\dfrac ER$ parallèle avec le même $R$",
+     "copie": "Équivalence Norton/Thévenin : $E'=R'\\,I_N=\\dfrac{2R}3\\times\\dfrac ER$.\nDonc $\\boxed{E'=\\dfrac23E}$, en série avec $\\dfrac{2R}3$.",
+     "type": "value"
+    },
+    {
+     "id": "t4",
+     "enonce": "![Schéma : source E' en série avec 2R/3 puis R, et R de sortie (tension U)](/static/schemas/elec-988e8d28f7bf.svg)\n\nÉtape 4 : $E'=\\frac23E$. $U$ (en nombre de $E$) ?",
+     "ans": "Rational(1,4)",
+     "sol": "Tout est en série : pont diviseur, $U=\\dfrac{R}{\\frac23R+R+R}\\times\\dfrac23E=\\dfrac38\\times\\dfrac23E=\\dfrac E4$.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 1",
+     "duree": 3,
+     "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "Les trois résistances sont en série : pont diviseur de tension, $U=\\dfrac{R}{\\frac23R+R+R}\\,E'=\\dfrac38\\times\\dfrac23E$.\nDonc $\\boxed{U=\\dfrac E4}$.",
+     "type": "value"
+    },
+    {
+     "id": "t5",
+     "enonce": "![Schéma du TD 2 : E en série avec R, source de courant I vers le bas, 3R, puis 5R (tension U)](/static/schemas/elec-ce8220f78f5a.svg)\n\nBut : trouver $U$. Tout se met en parallèle : quel générateur transformes-tu, en quoi ?",
+     "sol": "$E$ en série avec $R$ : Thévenin. Je le transforme en Norton, $I_N=\\dfrac ER$ en parallèle avec $R$. La source $I$ est déjà une source de courant : je n'y touche pas.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 2",
+     "duree": 3,
+     "formules": "Thévenin $(E,R)$ série $\\leftrightarrow$ Norton $I_N=\\dfrac ER$ parallèle avec le même $R$",
+     "copie": "Équivalence Thévenin/Norton : $E$ en série avec $R$ devient $\\boxed{I_N=\\dfrac ER}$ en parallèle avec $R$.\nLa source $I$ reste telle quelle.",
+     "type": "open"
+    },
+    {
+     "id": "t6",
+     "enonce": "![Schéma : source IN vers le haut, R, source I vers le bas, 3R et 5R (tension U), tous en parallèle](/static/schemas/elec-1ed2a21dafbb.svg)\n\nÉtape 2 : $R$, $3R$ et $5R$ en parallèle. Résistance équivalente (en nombre de $R$) ?",
+     "ans": "Rational(15,23)",
+     "sol": "$\\dfrac1{R'}=\\dfrac1R+\\dfrac1{3R}+\\dfrac1{5R}=\\dfrac{15+5+3}{15R}=\\dfrac{23}{15R}$, donc $R'=\\dfrac{15}{23}R$.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 2",
+     "duree": 4,
+     "formules": "$\\dfrac1{R_{eq}}=\\sum\\dfrac1{R_i}$",
+     "copie": "$R$, $3R$ et $5R$ sont en parallèle : $\\dfrac1{R'}=\\dfrac1R+\\dfrac1{3R}+\\dfrac1{5R}=\\dfrac{23}{15R}$.\nDonc $\\boxed{R'=\\dfrac{15}{23}R}$.",
+     "type": "value"
+    },
+    {
+     "id": "t7",
+     "enonce": "![Schéma : source IN vers le haut, R, source I vers le bas, 3R et 5R (tension U), tous en parallèle](/static/schemas/elec-1ed2a21dafbb.svg)\n\nÉtape 3 : donner $U$ en fonction de $E$, $I$ et $R$, avec $R'=\\frac{15}{23}R$ et $I_N=\\frac ER$.",
+     "sol": "$I_N$ monte vers le haut du circuit, $I$ en descend : courant total $\\dfrac ER-I$. Loi d'Ohm : $U=R'\\left(\\dfrac ER-I\\right)=\\dfrac{15}{23}(E-RI)$.",
+     "src": "TD 2 d'électronique (Thévenin / Norton), montage 2",
+     "duree": 5,
+     "formules": "Thévenin $(E,R)$ série $\\leftrightarrow$ Norton $I_N=\\dfrac ER$ parallèle avec le même $R$ · $U=RI$",
+     "copie": "Sources de courant en parallèle, de sens opposés : courant total $\\dfrac ER-I$ dans $R'$.\nLoi d'Ohm : $U=R'\\left(\\dfrac ER-I\\right)=\\dfrac{15}{23}R\\left(\\dfrac ER-I\\right)$.\nDonc $\\boxed{U=\\dfrac{15}{23}(E-RI)}$.",
+     "type": "open"
+    },
+    {
+     "id": "r77",
+     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-56d830ba90fc.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-6231b9f3a9a7.svg)\n\nExpliquer la méthode générale d'enchaînement des équivalences Thévenin/Norton sur un circuit à plusieurs branches (exemple du sujet d'octobre 2024).",
+     "sol": "1. Transformer chaque générateur de Thévenin en Norton (ou l'inverse) pour obtenir des branches de même type. 2. Regrouper les résistances en parallèle et additionner les sources de courant en parallèle (en tenant compte du sens). 3. Revenir en Thévenin : $E_{th}=R_{eq}\\,I_{eq}$. 4. Terminer avec un diviseur de tension. Dans le sujet : $E_{th}=2RI-2E$, $R_{th}=5R$, puis $U=\\dfrac47(RI-E)$.",
+     "src": "Examen B1 d'électronique, octobre 2024, ex. 3",
+     "duree": 12,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "But : arriver à un seul générateur de Thévenin $(E_{th},R_{th})$, en refaisant le schéma à chaque étape.\n1. Générateur de Thévenin $(E,R)$ en parallèle avec une autre branche : on le transforme en Norton ($I_N=\\frac ER$, même $R$).\n2. En parallèle : on additionne les sources de courant (avec leur sens) et on associe les résistances.\n3. Norton en série avec une autre branche : on le transforme en Thévenin ($E_{th}=R\\,I_N$, même $R$), puis on additionne les tensions (avec leur sens) et les résistances.\n4. On termine par un pont diviseur de tension.\nSujet d'octobre 2024 : $E_{th}=2RI-2E$, $R_{th}=5R$, donc $\\boxed{U=\\dfrac{2R}{2R+5R}\\,E_{th}=\\dfrac47(RI-E)}$.",
+     "type": "open"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titre": "Théorème de Millman",
+   "notions": [
+    "millman"
+   ],
+   "exos": [
+    {
+     "id": "r81",
+     "enonce": "![Schéma : branches E1-R1, E2-R2 et R3 entre A et la masse](/static/schemas/elec-bd4f665ffdcd.svg)\n\nEntre $A$ et la masse : $(E_1=12$ V, $R_1=2$ kΩ$)$, $(E_2=6$ V, $R_2=3$ kΩ$)$ et $R_3=6$ kΩ. $V_A$ (en V) ?",
+     "ans": "8",
+     "sol": "Numérateur : $6+2=8$ mA ; dénominateur : $\\tfrac12+\\tfrac13+\\tfrac16=1$ mS ; $V_A=8$ V.",
+     "src": "TD 3 d'électronique (théorème de Millman)",
+     "duree": 4,
+     "variants": [
+      {
+       "enonce": "![Schéma : branches E1-R1 et E2-R2 entre A et la masse](/static/schemas/elec-a42dd72726f7.svg)\n\nEntre $A$ et la masse : $(E_1=10$ V, $R_1=1$ kΩ$)$, $(E_2=5$ V, $R_2=1$ kΩ$)$, $R_3=\\infty$ (absente). $V_A$ (en V) ?",
+       "ans": "Rational(15,2)",
+       "sol": "$V_A=\\dfrac{10+5}{1+1}=7{,}5$ V."
+      }
+     ],
+     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
+     "copie": "Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\\dfrac{\\frac{E_1}{R_1}+\\frac{E_2}{R_2}+\\frac{0}{R_3}}{\\frac1{R_1}+\\frac1{R_2}+\\frac1{R_3}}$.\n$V_A=\\dfrac{\\frac{12}2+\\frac63}{\\frac12+\\frac13+\\frac16}=\\dfrac{6+2}{1}$ (en mA et mS), donc $\\boxed{V_A=8\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r82",
+     "enonce": "![Schéma : branche E-R, R3 et source de courant de 2 mA entrant en A, entre A et la masse](/static/schemas/elec-8032ea741ef6.svg)\n\nEntre $A$ et la masse : $(E=10$ V, $R=5$ kΩ$)$, $R_3=5$ kΩ et une source de courant de $2$ mA entrant en $A$. $V_A$ (en V) ?",
+     "ans": "10",
+     "sol": "Numérateur : $2+2=4$ mA ; dénominateur : $0{,}4$ mS ; $V_A=10$ V.",
+     "src": "TD 3 d'électronique (théorème de Millman)",
+     "duree": 4,
+     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
+     "copie": "Théorème de Millman au nœud $A$ (référence : la masse), source de courant $\\eta$ entrant en $A$ : $V_A=\\dfrac{\\frac{E}{R}+\\frac{0}{R_3}+\\eta}{\\frac1R+\\frac1{R_3}}$.\n$V_A=\\dfrac{\\frac{10}5+2}{\\frac15+\\frac15}=\\dfrac{4}{0{,}4}$ (en mA et mS), donc $\\boxed{V_A=10\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r83",
+     "enonce": "![Schéma : deux branches E-R identiques entre A et la masse](/static/schemas/elec-8a2a0528bd91.svg)\n\nDeux branches $(E,R)$ identiques entre $A$ et la masse. $V_A$ avec $E=9$ V (en V) ?",
+     "ans": "9",
+     "sol": "Deux sources identiques en parallèle : $V_A=E=9$ V.",
+     "duree": 2,
+     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
+     "copie": "Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\\dfrac{\\frac ER+\\frac ER}{\\frac1R+\\frac1R}=\\dfrac{2E/R}{2/R}=E$.\nDonc $\\boxed{V_A=9\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r84",
+     "enonce": "![Schéma : branches E-R et E'-R' entre A et la masse](/static/schemas/elec-1cd664be0600.svg)\n\nEntre $A$ et la masse : $(E=10$ V, $R=1$ kΩ$)$ et $(E'=-10$ V, $R'=1$ kΩ$)$. $V_A$ (en V) ?",
+     "ans": "0",
+     "sol": "Les courants se compensent : $V_A=0$.",
+     "duree": 2,
+     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
+     "copie": "Théorème de Millman au nœud $A$ (référence : la masse) : $V_A=\\dfrac{\\frac ER+\\frac{E'}{R'}}{\\frac1R+\\frac1{R'}}$.\n$V_A=\\dfrac{\\frac{10}1+\\frac{-10}1}{\\frac11+\\frac11}=\\dfrac{0}{2}$ (en mA et mS), donc $\\boxed{V_A=0\\ \\text{V}}$.",
+     "type": "value"
+    },
+    {
+     "id": "r85",
+     "enonce": "![Schéma : une seule branche E-R entre A et la masse](/static/schemas/elec-93a5d81266e1.svg)\n\nEntre $A$ et la masse : $(E=12$ V, $R=4$ kΩ$)$ seule. $V_A$ (en V) ?",
+     "ans": "12",
+     "sol": "Aucun courant ne circule (rien d'autre) : $V_A=E$.",
+     "duree": 2,
+     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$",
+     "copie": "Théorème de Millman au nœud $A$ (référence : la masse), une seule branche : $V_A=\\dfrac{E/R}{1/R}=E$.\nDonc $\\boxed{V_A=12\\ \\text{V}}$.\nVérification : aucun courant ne circule, donc la tension aux bornes de $R$ est nulle.",
+     "type": "value"
+    },
+    {
+     "id": "r86",
+     "enonce": "![Schéma : branches E1-R1 et E2-R2 entre A et la masse](/static/schemas/elec-a42dd72726f7.svg)\n\nDémontrer la formule de Millman pour deux branches $(E_1,R_1)$ et $(E_2,R_2)$ entre $A$ et la masse.",
+     "sol": "Loi des nœuds en $A$ : $\\dfrac{E_1-V_A}{R_1}+\\dfrac{E_2-V_A}{R_2}=0$. On regroupe : $V_A\\left(\\dfrac1{R_1}+\\dfrac1{R_2}\\right)=\\dfrac{E_1}{R_1}+\\dfrac{E_2}{R_2}$, d'où $V_A=\\dfrac{E_1/R_1+E_2/R_2}{1/R_1+1/R_2}$.",
+     "src": "TD 3 d'électronique (théorème de Millman)",
+     "duree": 6,
+     "formules": "$V_A=\\dfrac{\\sum E_i/R_i+\\sum\\eta_i}{\\sum1/R_i}$ · nœuds : $\\sum I_e=\\sum I_s$ · mailles : $\\sum U=0$ · indépendantes $=b-n+1$",
+     "copie": "On prend la masse comme référence des potentiels. On note $I_1$ et $I_2$ les courants entrant en $A$.\nLoi d'Ohm dans chaque branche : $I_1=\\dfrac{E_1-V_A}{R_1}$ et $I_2=\\dfrac{E_2-V_A}{R_2}$.\nLoi des nœuds en $A$ : $I_1+I_2=0$, donc $\\dfrac{E_1-V_A}{R_1}+\\dfrac{E_2-V_A}{R_2}=0$.\nOn regroupe : $V_A\\left(\\dfrac1{R_1}+\\dfrac1{R_2}\\right)=\\dfrac{E_1}{R_1}+\\dfrac{E_2}{R_2}$.\nDonc $\\boxed{V_A=\\dfrac{\\frac{E_1}{R_1}+\\frac{E_2}{R_2}}{\\frac1{R_1}+\\frac1{R_2}}}$.",
+     "type": "open"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titre": "Niveau examen : octobre 2024 ex. 3, janvier 2026 ex. 2",
+   "notions": [
+    "equivalences"
+   ],
+   "exos": [
+    {
+     "id": "ry5",
+     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-56d830ba90fc.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-6231b9f3a9a7.svg)\n\nExercice 3.1 (schéma du sujet : source $2E$ avec $4R$, $2R$ et $R$, source de courant $I$ ; $U$ aux bornes de $2R$) : donner l'équivalent de Thévenin $(E_{th},R_{th})$ puis $U$.",
+     "sol": "Norton/Thévenin enchaînés : $E_{th}=2RI-2E$ et $R_{th}=5R$. Diviseur de tension : $U=\\dfrac{2R}{2R+5R}E_{th}=\\dfrac27(2RI-2E)=\\dfrac47(RI-E)$.",
+     "src": "Examen B1 d'électronique, octobre 2024, ex. 3 (11 points)",
+     "duree": 15,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape. Le dipôle $AB$ est isolé : $2R$ est retirée.\nBranche $2E$ en série avec $4R$ : Norton, source de courant $\\dfrac{2E}{4R}=\\dfrac{E}{2R}$ en parallèle avec $4R$.\nEn parallèle avec la source $I$ : source de courant $I-\\dfrac{E}{2R}$ en parallèle avec $4R$.\nRetour en Thévenin : $4R\\left(I-\\dfrac{E}{2R}\\right)=4RI-2E$ en série avec $4R$.\nSource $2I$ en parallèle avec $R$ : Thévenin, $2RI$ en série avec $R$, en sens opposé.\nEn série : $E_{th}=4RI-2E-2RI$ et $R_{th}=4R+R$, donc $\\boxed{E_{th}=2RI-2E}$ et $\\boxed{R_{th}=5R}$.\nOn remet $2R$, en série avec $R_{th}$ : pont diviseur de tension, $U=\\dfrac{2R}{2R+5R}\\,E_{th}=\\dfrac27(2RI-2E)$.\nDonc $\\boxed{U=\\dfrac47(RI-E)}$.",
+     "type": "open"
+    },
+    {
+     "id": "ry6",
+     "enonce": "![Schéma : source E en série avec 4R, 4R vers le bas, R vers A, R sur le fil du bas vers B, 2R entre A et B (tension U), source de courant I de A vers B](/static/schemas/elec-5828b103956e.svg)\n\nExercice 3.2 (schéma du sujet : $E$ avec $4R$, $2R$, $4R$, $R$ et source de courant $I$) : donner $U$ en fonction de $E$, $I$ et $R$.",
+     "sol": "On transforme $E,4R$ en source de courant $E/(4R)$ en parallèle avec $4R$, on associe les résistances en parallèle, on revient en Thévenin puis un diviseur donne $U=\\dfrac{E-8RI}{6}$.",
+     "src": "Examen B1 d'électronique, octobre 2024, ex. 3",
+     "duree": 15,
+     "formules": "$E_{th}=R_{th}I_N$ · $R_N=R_{th}$ · éteindre : tension $\\to$ fil, courant $\\to$ ouvert · $U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$",
+     "copie": "On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape.\n$E$ en série avec $4R$ : Norton, source de courant $\\dfrac{E}{4R}$ en parallèle avec $4R$.\nLes deux $4R$ sont en parallèle : $2R$. Retour en Thévenin : $2R\\times\\dfrac{E}{4R}=\\dfrac E2$ en série avec $2R$.\nEn série avec les deux $R$ : $\\dfrac E2$ en série avec $2R+R+R=4R$.\nNorton : source de courant $\\dfrac{E/2}{4R}=\\dfrac{E}{8R}$ en parallèle avec $4R$ et avec $2R$.\n$4R$ et $2R$ en parallèle : $\\dfrac{4R\\times2R}{4R+2R}=\\dfrac{4R}3$. La source $I$ sort de $A$ : le courant total entrant en $A$ est $\\dfrac{E}{8R}-I$.\nLoi d'Ohm : $U=\\dfrac{4R}3\\left(\\dfrac{E}{8R}-I\\right)$, donc $\\boxed{U=\\dfrac{E-8RI}{6}}$.",
+     "type": "open"
+    },
+    {
+     "id": "jz1",
+     "enonce": "![Schéma : R en parallèle avec I0 (vers le haut), puis R et source E (flèche vers la gauche) en série, puis 6R, source I0 (vers le bas) et 4R entre A et B (tension U)](/static/schemas/elec-830a13a73f1e.svg)\n\nCombien de nœuds, de branches et de mailles dans ce circuit ?",
+     "sol": "$3$ nœuds, $6$ branches, $10$ mailles.",
+     "src": "Examen 2 d'électronique, janvier 2026, ex. 2",
+     "duree": 5,
+     "formules": "nœud : au moins $3$ branches · branche : entre deux nœuds · maille : chemin fermé",
+     "copie": "$\\boxed{3\\text{ nœuds, }6\\text{ branches, }10\\text{ mailles}}$.",
+     "type": "open"
+    },
+    {
+     "id": "jz2",
+     "enonce": "![Schéma : R en parallèle avec I0 (vers le haut), puis R et source E (flèche vers la gauche) en série, puis 6R, source I0 (vers le bas) et 4R entre A et B (tension U)](/static/schemas/elec-830a13a73f1e.svg)\n\nExprimer $U$ en fonction de $E$, $I_0$ et $R$.",
+     "sol": "Norton vers Thévenin à gauche, somme des tensions et des résistances en série, retour en Norton, somme des courants et des résistances en parallèle, loi d'Ohm : $U=-\\dfrac6{11}(RI_0+E)$.",
+     "src": "Examen 2 d'électronique, janvier 2026, ex. 2 (7,5 points)",
+     "duree": 20,
+     "formules": "Thévenin $(E,R)$ série $\\leftrightarrow$ Norton $I_N=\\dfrac ER$ parallèle avec le même $R$ · $U=RI$",
+     "copie": "On utilise les équivalences Thévenin/Norton, en refaisant le schéma à chaque étape.\n$I_0$ en parallèle avec $R$ : Thévenin, $RI_0$ en série avec $R$.\nEn série avec $R$ et $E$ (sens opposé) : $RI_0-E$ en série avec $2R$.\nNorton : source de courant $\\dfrac{RI_0-E}{2R}$ en parallèle avec $2R$.\nLa deuxième source $I_0$ est de sens opposé : courant total $\\dfrac{RI_0-E}{2R}-I_0=-\\dfrac{RI_0+E}{2R}$.\n$2R$, $6R$ et $4R$ sont en parallèle : $\\dfrac1{R'}=\\dfrac1{2R}+\\dfrac1{6R}+\\dfrac1{4R}=\\dfrac{11}{12R}$, donc $R'=\\dfrac{12R}{11}$.\nLoi d'Ohm : $U=\\dfrac{12R}{11}\\times\\left(-\\dfrac{RI_0+E}{2R}\\right)$, donc $\\boxed{U=-\\dfrac6{11}(RI_0+E)}$.",
+     "type": "open"
+    }
+   ],
+   "examen": true
+  }
+ ]
+}

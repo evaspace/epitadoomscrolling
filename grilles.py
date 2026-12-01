@@ -1415,10 +1415,11 @@ NIVEAUX = {
     **_niveaux('archi-s3-assembleur-68000', 'ar_complement', 'as_memoire', 'as_memoire', 'as_move', 'as_flags', 'as_adressage',
                'as_adressage', 'as_move', 'as_arith', 'as_arith', 'as_flags', 'as_programme', 'as_programme', 'as_programme',
                'as_programme', 'as_examen', 'as_examen', 'as_examen', 'as_examen'),
-    **_niveaux('elec-s1-circuits', 'el_grandeurs', 'el_kirchhoff', 'el_kirchhoff', 'el_resistances', 'el_resistances', 'el_thevenin',
-               'el_thevenin', 'el_millman', 'el_complexe', 'el_complexe', 'el_probleme', 'el_probleme'),
-    **_niveaux('elec-s1-sinus', 'el_complexe', 'el_complexe', 'el_complexe', 'el_complexe', 'el_complexe', 'el_thevenin',
-               'el_filtre_qual', 'el_transfert', 'el_transfert', 'el_transfert', 'el_probleme', 'el_probleme'),
+    **_niveaux('elec-s1-circuits', 'el_grandeurs', 'el_base', 'el_base', 'el_base', 'el_base', 'el_base', 'el_base', 'el_base',
+               'el_probleme', 'el_base'),
+    **_niveaux('elec-s1-thevenin', 'el_base', 'el_base', 'el_base', 'el_millman', 'el_thevenin'),
+    **_niveaux('elec-s1-sinus', 'el_base', 'el_base', 'el_base', 'el_complexe', 'el_complexe', 'el_complexe', 'el_complexe', 'el_complexe',
+               'el_thevenin', 'el_filtre_qual', 'el_transfert', 'el_transfert', 'el_transfert', 'el_probleme', 'el_probleme'),
     **_niveaux('elec-s2-filtres', 'el_transfert', 'el_filtre_qual', 'el_filtre_qual', 'el_transfert', 'el_transfert', 'el_transfert',
                'el_transfert', 'el_transfert', 'el_transfert', 'el_transfert', 'el_transfert', 'el_probleme'),
     **_niveaux('elec-s2-transitoires', 'el_transitoire', 'el_transitoire', 'el_transitoire', 'el_transitoire', 'el_transitoire',
@@ -1501,14 +1502,13 @@ EXOS = {
     },
     # one-formula exercises: the method grid of the level asks for steps they do not have
     'elec-s1-circuits': {
-        **dict.fromkeys(('r11', 'r12', 'r13', 'r14', 'r15', 'r16', 'r21', 'r22', 'r23', 'r24', 'r25', 'r26', 'r31', 'r32', 'r33',
-                         'r34', 'r35', 'r36', 'r41', 'r42', 'r43', 'r44', 'r45', 'r46', 'r51', 'r52', 'r53', 'r61', 'r62', 'r63',
-                         'r64', 'r65', 'r66', 'r71', 'r72', 'r73', 'r74', 'r75', 'r76', 'r83', 'r84', 'r85', 'r91', 'r92', 'r93',
-                         'r94', 'r95', 'r96', 'r97', 'ra1', 'ra2', 'ra3', 'ra4', 'ra5', 'ra6', 'r54', 'r55', 'r56', 'rx2', 'rx3',
-                         'ry1', 'ry2', 'ry3', 'ry4', 'rx4'), 'el_base'),
-        **dict.fromkeys(('r17', 'r27', 'r37', 'r47', 'r57', 'r67', 'r77', 'r86', 'ra7', 'rx1', 'rx5'), 'el_cours'),
-        'ry5': 'el_thevenin', 'ry6': 'el_thevenin',
+        **dict.fromkeys(('r11', 'r12', 'r13', 'r14', 'r15', 'r16', 'rx2', 'rx3', 'rx4'), 'el_base'),
+        **dict.fromkeys(('r17', 'r37', 'r47', 'r57', 'rx1', 'rx5', 'ry0', 'n1', 'm1'), 'el_cours'),
     },
+    'elec-s1-thevenin': {
+        **dict.fromkeys(('r67', 'r77', 'r86', 'jz1', 't5', 't7'), 'el_cours'), **dict.fromkeys(('r83', 'r84', 'r85'), 'el_base'),
+    },
+    'elec-s1-sinus': dict.fromkeys(('r27', 'ra7'), 'el_cours'),
 }
 
 

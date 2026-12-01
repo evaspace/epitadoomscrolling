@@ -436,3 +436,8 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - « Le mode 20/20 n'est pas disponible pour l'électricité, je fais vraiment la base. C'est le plus simple, pour la meilleure note possible. » Fait : barèmes sur toute l'électronique ; parcours « Outils d'analyse de circuits » (S1) : barème court de 4 lignes sur les exercices à une formule et copie modèle pour les 80 exercices. Les copies des autres parcours d'électronique restent à écrire.
 - « Rajoute l'option pour dire que les gens ne trichent pas : c'est moi, en tant qu'admin, qui dis triche ou pas sur les élèves signalés. » Fait : boutons « Triche » et « Pas triche » dans « Triche possible » de `/admin/stats`.
 - « Je vois pour l'instant aucun schéma sur l'élec. » Fait : 75 exercices sur 80 du parcours « Outils d'analyse de circuits » ont leur schéma (les 5 autres sont des questions de cours). Reste : les niveaux sans schéma des autres parcours d'électronique.
+
+## Électronique S1 découpée par partiel (2026-12-01)
+- « Le premier partiel, c'est l'électricité simple : loi de Kirchhoff, loi des mailles et des nœuds, résistance équivalente. Le deuxième, c'est Thévenin, Norton. Les exercices me demandent des condensateurs et des dérivées, alors que ça n'apparaît qu'après Noël. Je n'arrive pas à comprendre les lois des mailles et des nœuds, encore moins à les mettre en place. »
+- Fait : `elec-s1-circuits` (1er partiel, 10 niveaux), `elec-s1-thevenin` (2e partiel, 5 niveaux) ; condensateur, bobine, sinus et impédances passés au début de `elec-s1-sinus`. Aucun exercice ni aucune formule d'une période plus tardive dans un parcours. Nœuds et mailles : une méthode numérotée, une image simple, des exercices qui ne demandent qu'une étape à la fois.
+
