@@ -232,6 +232,7 @@
       }
      ],
      "formules": "$y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'-3y=0$. $\\dfrac ba=-3$, de primitive $B(x)=-3x$.\n$S=\\{x\\mapsto ke^{3x},\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     },
     {
@@ -246,6 +247,7 @@
       }
      ],
      "formules": "$y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+2y=0$. $\\dfrac ba=2$, de primitive $B(x)=2x$.\n$S=\\{x\\mapsto ke^{-2x},\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     },
     {
@@ -260,6 +262,7 @@
       }
      ],
      "formules": "$y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $2y'-y=0$. $\\dfrac ba=-\\dfrac12$, de primitive $B(x)=-\\dfrac x2$.\n$S=\\{x\\mapsto ke^{x/2},\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     },
     {
@@ -274,6 +277,7 @@
       }
      ],
      "formules": "$y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $4y'+y=0$. $\\dfrac ba=\\dfrac14$, de primitive $B(x)=\\dfrac x4$.\n$S=\\{x\\mapsto ke^{-x/4},\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     }
    ]
@@ -298,6 +302,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+2y=0$, $\\dfrac ba=2$, de primitive $2x$ : $y_0(x)=ke^{-2x}$, $k\\in\\mathbb R$.\nSolution particulière constante : $y_p=3$, car $0+2\\times3=6$.\n$S=\\{x\\mapsto ke^{-2x}+3,\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     },
     {
@@ -313,6 +318,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\nSolution particulière constante : $y_p=-\\dfrac12$, car $2\\times0+6\\times\\left(-\\dfrac12\\right)=-3$.\n$(E_0)$ : $2y'+6y=0$, $\\dfrac ba=3$, de primitive $3x$ : $y_0(x)=ke^{-3x}$, $k\\in\\mathbb R$.\n$S=\\left\\{x\\mapsto ke^{-3x}-\\dfrac12,\\ k\\in\\mathbb R\\right\\}$.",
      "type": "ode"
     },
     {
@@ -327,6 +333,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'-y=0$, $\\dfrac ba=-1$, de primitive $-x$ : $y_0(x)=ke^{x}$, $k\\in\\mathbb R$.\nSolution particulière constante : $y_p=-5$, car $0-(-5)=5$.\n$S=\\{x\\mapsto ke^x-5,\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     }
    ]
@@ -349,6 +356,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre polynôme : chercher $y_p$ polynôme de même degré · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\\in\\mathbb R$.\nSecond membre polynôme de degré 1 : $y_p(x)=ax+b$, $y_p'+y_p=ax+(a+b)=x$, donc $a=1$, $b=-1$.\nVérification : $y_p(x)=x-1$ donne $1+x-1=x$.\n$S=\\{x\\mapsto ke^{-x}+x-1,\\ k\\in\\mathbb R\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -364,6 +372,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\\in\\mathbb R$.\n$e^x$ n'est pas solution de $(E_0)$ : $y_p(x)=\\lambda e^x$, $y_p'+y_p=2\\lambda e^x=e^x$, donc $\\lambda=\\dfrac12$.\nVérification : $\\dfrac{e^x}2+\\dfrac{e^x}2=e^x$.\n$S=\\left\\{x\\mapsto ke^{-x}+\\dfrac{e^x}2,\\ k\\in\\mathbb R\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -378,6 +387,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'-2y=0$ : $y_0(x)=ke^{2x}$, $k\\in\\mathbb R$.\n$e^{2x}$ est solution de $(E_0)$ : on cherche $y_p(x)=\\lambda xe^{2x}$, $y_p'(x)=\\lambda(1+2x)e^{2x}$.\n$y_p'-2y_p=\\lambda e^{2x}=e^{2x}$, donc $\\lambda=1$ : $y_p(x)=xe^{2x}$.\n$S=\\{x\\mapsto(k+x)e^{2x},\\ k\\in\\mathbb R\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -392,6 +402,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre polynôme : chercher $y_p$ polynôme de même degré · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\\in\\mathbb R$.\nSecond membre polynôme de degré 2 : $y_p(x)=ax^2+bx+c$, $y_p'+y_p=ax^2+(2a+b)x+(b+c)=2x^2$.\nPar identification : $a=2$, $2a+b=0$ donc $b=-4$, $b+c=0$ donc $c=4$.\n$S=\\{x\\mapsto ke^{-x}+2x^2-4x+4,\\ k\\in\\mathbb R\\}$.",
      "duree": 6,
      "type": "ode"
     }
@@ -416,6 +427,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$",
+     "copie": "Forme $ay'+by=0$ avec $a=1$, sur $\\mathbb R$.\n$(E_0)$ : $\\dfrac ba=2x$, de primitive $B(x)=x^2$.\n$S=\\{x\\mapsto ke^{-x^2},\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     },
     {
@@ -430,6 +442,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · $\\int\\frac{dx}x=\\ln x$ ($x>0$)",
+     "copie": "Forme $ay'+by=0$ avec $a=1$, sur $I=]0,+\\infty[$.\n$(E_0)$ : $\\dfrac ba=-\\dfrac1x$, de primitive $B(x)=-\\ln x$ ($x > 0$).\n$y_0(x)=ke^{\\ln x}=kx$.\n$S=\\{x\\mapsto kx,\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     },
     {
@@ -444,6 +457,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · $\\int\\frac{u'}u=\\ln|u|$",
+     "copie": "Forme $ay'+by=0$ avec $a(x)=1+x^2$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $\\dfrac ba=\\dfrac{2x}{1+x^2}$, de primitive $B(x)=\\ln(1+x^2)$.\n$y_0(x)=ke^{-\\ln(1+x^2)}=\\dfrac k{1+x^2}$.\n$S=\\left\\{x\\mapsto\\dfrac k{1+x^2},\\ k\\in\\mathbb R\\right\\}$.",
      "type": "ode"
     },
     {
@@ -458,6 +472,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · $\\int\\tan x\\,dx=-\\ln|\\cos x|$",
+     "copie": "Forme $ay'+by=0$ avec $a=1$, sur $I=\\left]-\\frac\\pi2,\\frac\\pi2\\right[$.\n$(E_0)$ : $\\dfrac ba=\\tan x$, de primitive $B(x)=-\\ln(\\cos x)$ ($\\cos x > 0$ sur $I$).\n$y_0(x)=ke^{\\ln(\\cos x)}=k\\cos x$.\n$S=\\{x\\mapsto k\\cos x,\\ k\\in\\mathbb R\\}$.",
      "type": "ode"
     }
    ]
@@ -481,6 +496,7 @@
       }
      ],
      "formules": "$y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$ · variation de la constante : $y=C(x)\\,y_h(x)$, on trouve $C'(x)\\,y_h(x)=$ second membre (équation mise sous la forme $y'+a(x)y=b(x)$)",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\\in\\mathbb R$.\n$e^{-x}$ est solution de $(E_0)$ : variation de la constante, $y_p(x)=k(x)e^{-x}$, $y_p'(x)=k'(x)e^{-x}-k(x)e^{-x}$.\nEn reportant : $k'(x)e^{-x}=e^{-x}$, donc $k'(x)=1$, $k(x)=x$ : $y_p(x)=xe^{-x}$.\n$S=\\{x\\mapsto(x+k)e^{-x},\\ k\\in\\mathbb R\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -495,6 +511,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · variation de la constante : $y=C(x)\\,y_h(x)$, on trouve $C'(x)\\,y_h(x)=$ second membre (équation mise sous la forme $y'+a(x)y=b(x)$)",
+     "copie": "Forme $ay'+by=c$ avec $a(x)=x$ qui ne s'annule pas sur $I=]0,+\\infty[$.\n$(E_0)$ : $\\dfrac ba=-\\dfrac1x$, de primitive $-\\ln x$ : $y_0(x)=ke^{\\ln x}=kx$, $k\\in\\mathbb R$.\nVariation de la constante : $y_p(x)=k(x)x$, $y_p'(x)=k'(x)x+k(x)$.\nEn reportant : $x\\big(k'(x)x+k(x)\\big)-k(x)x=x^2k'(x)=x^2$, donc $k'(x)=1$, $k(x)=x$ : $y_p(x)=x^2$.\n$S=\\{x\\mapsto x^2+kx,\\ k\\in\\mathbb R\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -509,6 +526,7 @@
       }
      ],
      "formules": "reconnaître $(uy)'=u'y+uy'$ à gauche, puis intégrer",
+     "copie": "Forme $ay'+by=c$ avec $a(x)=1+x^2$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $\\dfrac ba=\\dfrac{2x}{1+x^2}$, de primitive $\\ln(1+x^2)$ : $y_0(x)=\\dfrac k{1+x^2}$, $k\\in\\mathbb R$.\nVariation de la constante : $y_p(x)=\\dfrac{k(x)}{1+x^2}$, $y_p'(x)=\\dfrac{k'(x)}{1+x^2}-\\dfrac{2xk(x)}{(1+x^2)^2}$.\nEn reportant : $k'(x)-\\dfrac{2xk(x)}{1+x^2}+\\dfrac{2xk(x)}{1+x^2}=k'(x)=1$, donc $k(x)=x$ : $y_p(x)=\\dfrac x{1+x^2}$.\n$S=\\left\\{x\\mapsto\\dfrac{x+k}{1+x^2},\\ k\\in\\mathbb R\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -525,6 +543,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · variation de la constante : $y=C(x)\\,y_h(x)$, on trouve $C'(x)\\,y_h(x)=$ second membre (équation mise sous la forme $y'+a(x)y=b(x)$) · IPP : $\\int u'v=uv-\\int uv'$",
+     "copie": "Forme $ay'+by=c$ avec $a(x)=\\sin x$ qui ne s'annule pas sur $I=]0,\\pi[$.\n$(E_0)$ : $\\dfrac ba=-\\dfrac{\\cos x}{\\sin x}$, de primitive $-\\ln(\\sin x)$ ($\\sin x > 0$ sur $I$) : $y_0(x)=ke^{\\ln(\\sin x)}=k\\sin x$, $k\\in\\mathbb R$.\nVariation de la constante : $y_p(x)=k(x)\\sin x$, $y_p'(x)=k'(x)\\sin x+k(x)\\cos x$.\nEn reportant : $\\sin x\\big(k'(x)\\sin x+k(x)\\cos x\\big)-\\cos x\\,k(x)\\sin x=k'(x)\\sin^2x=x\\sin^2(x)e^{-x}$, donc $k'(x)=xe^{-x}$.\nIPP ($u=x$, $v'=e^{-x}$, $u'=1$, $v=-e^{-x}$) : $k(x)=-xe^{-x}+\\displaystyle\\int e^{-x}\\,dx=-(x+1)e^{-x}$.\n$S=\\big\\{x\\mapsto\\big(k-(x+1)e^{-x}\\big)\\sin x,\\ k\\in\\mathbb R\\big\\}$.",
      "type": "ode"
     },
     {
@@ -540,6 +559,7 @@
       }
      ],
      "formules": "reconnaître $(uy)'=u'y+uy'$ à gauche, puis intégrer · $\\int\\cos(ax)\\,dx=\\frac{\\sin(ax)}a$",
+     "copie": "Forme $ay'+by=c$ avec $a(x)=e^x+1 > 0$ sur $\\mathbb R$.\n$(E_0)$ : $\\dfrac ba=\\dfrac{e^x}{e^x+1}$, de primitive $\\ln(e^x+1)$ : $y_0(x)=\\dfrac k{e^x+1}$, $k\\in\\mathbb R$.\nVariation de la constante : $y_p(x)=\\dfrac{k(x)}{e^x+1}$, $y_p'(x)=\\dfrac{k'(x)}{e^x+1}-\\dfrac{e^xk(x)}{(e^x+1)^2}$.\nEn reportant : $k'(x)-\\dfrac{e^xk(x)}{e^x+1}+\\dfrac{e^xk(x)}{e^x+1}=k'(x)=\\cos(3x)$, donc $k(x)=\\dfrac{\\sin(3x)}3$.\n$S=\\left\\{x\\mapsto\\dfrac{\\frac13\\sin(3x)+k}{e^x+1},\\ k\\in\\mathbb R\\right\\}$.",
      "type": "ode"
     }
    ]
@@ -566,6 +586,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · les conditions initiales fixent les constantes : $y(x_0)=y_0$",
+     "copie": "Solution générale : $y(x)=ke^{-2x}+3$, $k\\in\\mathbb R$ ($y_0=ke^{-2x}$, $y_p=3$).\nCondition : $y(0)=k+3=1\\iff k=-2$.\nUnique solution : $y(x)=3-2e^{-2x}$.\n$y(\\ln2)=3-2e^{-2\\ln2}=3-\\dfrac24=\\boxed{\\dfrac52}$.",
      "type": "value"
     },
     {
@@ -582,6 +603,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre polynôme : chercher $y_p$ polynôme de même degré · les conditions initiales fixent les constantes : $y(x_0)=y_0$",
+     "copie": "Solution générale : $y(x)=ke^{-x}+x-1$, $k\\in\\mathbb R$ ($y_0=ke^{-x}$, $y_p=x-1$).\nCondition : $y(0)=k-1=0\\iff k=1$.\nUnique solution : $y(x)=e^{-x}+x-1$.\n$y(1)=e^{-1}+0=\\boxed{e^{-1}}$.",
      "type": "value"
     },
     {
@@ -598,6 +620,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · les conditions initiales fixent les constantes : $y(x_0)=y_0$",
+     "copie": "Solution générale : $\\dfrac ba=2x$, de primitive $x^2$ : $y(x)=ke^{-x^2}$, $k\\in\\mathbb R$.\nCondition : $y(0)=k=5$.\nUnique solution : $y(x)=5e^{-x^2}$.\n$y(1)=\\boxed{\\dfrac5e}$.",
      "type": "value"
     },
     {
@@ -614,6 +637,7 @@
       }
      ],
      "formules": "$y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$ · les conditions initiales fixent les constantes : $y(x_0)=y_0$",
+     "copie": "Solution générale : $y(x)=ke^{3x}$, $k\\in\\mathbb R$.\nCondition : $y(1)=ke^3=2\\iff k=2e^{-3}$.\nUnique solution : $y(x)=2e^{3x-3}$.\n$y(0)=\\boxed{2e^{-3}}$.",
      "type": "value"
     }
    ]
@@ -637,6 +661,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$",
+     "copie": "Équation caractéristique : $r^2-3r+2=0$, $\\Delta=9-8=1 > 0$.\nRacines réelles : $r_1=1$, $r_2=2$.\n$S=\\{x\\mapsto k_1e^x+k_2e^{2x},\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "type": "ode"
     },
     {
@@ -651,6 +676,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$",
+     "copie": "Équation caractéristique : $r^2-1=0$, $\\Delta=4 > 0$.\nRacines réelles : $r_1=1$, $r_2=-1$.\n$S=\\{x\\mapsto k_1e^x+k_2e^{-x},\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "type": "ode"
     },
     {
@@ -665,6 +691,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$",
+     "copie": "Équation caractéristique : $r^2+r-6=0$, $\\Delta=1+24=25 > 0$.\nRacines réelles : $r=\\dfrac{-1\\pm5}2$, soit $r_1=2$, $r_2=-3$.\n$S=\\{x\\mapsto k_1e^{2x}+k_2e^{-3x},\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "type": "ode"
     },
     {
@@ -679,6 +706,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$",
+     "copie": "Équation caractéristique : $r^2-4r=r(r-4)=0$, $\\Delta=16 > 0$.\nRacines réelles : $r_1=0$, $r_2=4$.\n$S=\\{x\\mapsto k_1+k_2e^{4x},\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "type": "ode"
     }
    ]
@@ -702,6 +730,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta=0$ : $y=(C_1+C_2x)e^{rx}$",
+     "copie": "Équation caractéristique : $r^2-4r+4=(r-2)^2=0$, $\\Delta=0$.\nRacine double : $r=2$.\n$S=\\{x\\mapsto(k_1+k_2x)e^{2x},\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "type": "ode"
     },
     {
@@ -716,6 +745,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+     "copie": "Équation caractéristique : $r^2+4=0$, $\\Delta=-16 < 0$.\nRacines complexes : $r=\\pm2i$ ($\\alpha=0$, $\\beta=2$).\n$S=\\{x\\mapsto k_1\\cos(2x)+k_2\\sin(2x),\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "type": "ode"
     },
     {
@@ -729,6 +759,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+     "copie": "Équation caractéristique : $r^2+2r+5=0$, $\\Delta=4-20=-16 < 0$.\nRacines complexes : $r=\\dfrac{-2\\pm4i}2=-1\\pm2i$ ($\\alpha=-1$, $\\beta=2$).\n$S=\\{x\\mapsto e^{-x}\\big(k_1\\cos(2x)+k_2\\sin(2x)\\big),\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -743,6 +774,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+     "copie": "Équation caractéristique : $r^2+r+1=0$, $\\Delta=1-4=-3 < 0$.\nRacines complexes : $r=-\\dfrac12\\pm i\\dfrac{\\sqrt3}2$ ($\\alpha=-\\frac12$, $\\beta=\\frac{\\sqrt3}2$).\n$S=\\left\\{x\\mapsto e^{-x/2}\\left(k_1\\cos\\dfrac{\\sqrt3x}2+k_2\\sin\\dfrac{\\sqrt3x}2\\right),\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     }
@@ -768,6 +800,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · équation caractéristique $ar^2+br+c=0$ · $\\Delta=0$ : $y=(C_1+C_2x)e^{rx}$",
+     "copie": "Solution particulière évidente (constante) : $y_p=\\dfrac13$, car $0-0+9\\times\\dfrac13=3$.\nÉquation caractéristique : $r^2-6r+9=(r-3)^2=0$, $\\Delta=0$, racine double $r=3$.\n$y_0(x)=(k_1+k_2x)e^{3x}$.\n$S=\\left\\{x\\mapsto(k_1+k_2x)e^{3x}+\\dfrac13,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -783,6 +816,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre polynôme : chercher $y_p$ polynôme de même degré · équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+     "copie": "Solution particulière : $y_p(x)=x$, car $y_p''+y_p'+y_p=0+1+x=x+1$.\nÉquation caractéristique : $r^2+r+1=0$, $\\Delta=-3 < 0$, racines $-\\dfrac12\\pm i\\dfrac{\\sqrt3}2$.\n$y_0(x)=e^{-x/2}\\left(k_1\\cos\\dfrac{\\sqrt3x}2+k_2\\sin\\dfrac{\\sqrt3x}2\\right)$.\n$S=\\left\\{x\\mapsto e^{-x/2}\\left(k_1\\cos\\dfrac{\\sqrt3x}2+k_2\\sin\\dfrac{\\sqrt3x}2\\right)+x,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -797,6 +831,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$",
+     "copie": "Équation caractéristique : $r^2-3r+2=0$, $\\Delta=1$, racines $1$ et $2$ : $y_0(x)=k_1e^x+k_2e^{2x}$.\n$3$ n'est pas racine : $y_p(x)=\\lambda e^{3x}$, $y_p''-3y_p'+2y_p=(9-9+2)\\lambda e^{3x}=e^{3x}$, donc $\\lambda=\\dfrac12$.\n$S=\\left\\{x\\mapsto k_1e^x+k_2e^{2x}+\\dfrac{e^{3x}}2,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -811,6 +846,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre polynôme : chercher $y_p$ polynôme de même degré · équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$",
+     "copie": "Équation caractéristique : $r^2+1=0$, $\\Delta=-4 < 0$, racines $\\pm i$ : $y_0(x)=k_1\\cos x+k_2\\sin x$.\nSecond membre polynôme de degré 2 : $y_p(x)=ax^2+bx+c$, $y_p''+y_p=ax^2+bx+(2a+c)=x^2$.\nPar identification : $a=1$, $b=0$, $c=-2$ ; vérification : $2+x^2-2=x^2$.\n$S=\\{x\\mapsto k_1\\cos x+k_2\\sin x+x^2-2,\\ (k_1,k_2)\\in\\mathbb R^2\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -825,6 +861,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$",
+     "copie": "Équation caractéristique : $r^2-1=0$, $\\Delta=4$, racines $1$ et $-1$ : $y_0(x)=k_1e^x+k_2e^{-x}$.\n$1$ est racine simple : $y_p(x)=\\lambda xe^x$, $y_p'(x)=\\lambda(1+x)e^x$, $y_p''(x)=\\lambda(2+x)e^x$.\n$y_p''-y_p=2\\lambda e^x=e^x$, donc $\\lambda=\\dfrac12$.\n$S=\\left\\{x\\mapsto k_1e^x+k_2e^{-x}+\\dfrac{xe^x}2,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -839,6 +876,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · équation caractéristique $ar^2+br+c=0$ · $\\Delta=0$ : $y=(C_1+C_2x)e^{rx}$",
+     "copie": "Équation caractéristique : $r^2+4r+4=(r+2)^2=0$, $\\Delta=0$, racine double $-2$ : $y_0(x)=(k_1+k_2x)e^{-2x}$.\nOn cherche $y_p(x)=Q(x)e^{-2x}$ : $y_p'=(Q'-2Q)e^{-2x}$, $y_p''=(Q''-4Q'+4Q)e^{-2x}$.\nEn reportant : $Q''(x)=1$. On choisit $Q(x)=\\dfrac{x^2}2$ : $y_p(x)=\\dfrac{x^2}2e^{-2x}$.\n$S=\\left\\{x\\mapsto\\left(k_1+k_2x+\\dfrac{x^2}2\\right)e^{-2x},\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     }
@@ -865,6 +903,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$ · les conditions initiales fixent les constantes : $y(0)$ et $y'(0)$ donnent un système en $C_1$, $C_2$",
+     "copie": "Racines $\\pm1$ : $y(x)=k_1e^x+k_2e^{-x}$, $y'(x)=k_1e^x-k_2e^{-x}$.\nConditions : $y(0)=k_1+k_2=1$ et $y'(0)=k_1-k_2=0$, donc $k_1=k_2=\\dfrac12$.\nUnique solution : $y(x)=\\dfrac{e^x+e^{-x}}2$.\n$y(\\ln2)=\\dfrac{2+\\frac12}2=\\boxed{\\dfrac54}$.",
      "duree": 4,
      "type": "value"
     },
@@ -882,6 +921,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$ · les conditions initiales fixent les constantes : $y(0)$ et $y'(0)$ donnent un système en $C_1$, $C_2$",
+     "copie": "Racines $\\pm2i$ : $y(x)=k_1\\cos(2x)+k_2\\sin(2x)$, $y'(x)=-2k_1\\sin(2x)+2k_2\\cos(2x)$.\nConditions : $y(0)=k_1=0$ et $y'(0)=2k_2=2$, donc $k_2=1$.\nUnique solution : $y(x)=\\sin(2x)$.\n$y\\left(\\dfrac\\pi4\\right)=\\sin\\dfrac\\pi2=\\boxed{1}$.",
      "type": "value"
     },
     {
@@ -897,6 +937,7 @@
       }
      ],
      "formules": "équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$ · les conditions initiales fixent les constantes : $y(0)$ et $y'(0)$ donnent un système en $C_1$, $C_2$",
+     "copie": "Racines $1$ et $2$ : $y(x)=k_1e^x+k_2e^{2x}$, $y'(x)=k_1e^x+2k_2e^{2x}$.\nConditions : $y(0)=k_1+k_2=0$ et $y'(0)=k_1+2k_2=1$, donc $k_2=1$, $k_1=-1$.\nUnique solution : $y(x)=e^{2x}-e^x$.\n$y(\\ln3)=9-3=\\boxed{6}$.",
      "duree": 4,
      "type": "value"
     }
@@ -917,6 +958,7 @@
      "enonce": "1. $(E)$ : $y''-6y'+9y=3$. (a) Solution particulière évidente. (b) Résoudre dans $\\mathbb R$.\n2. Résoudre dans $]0,\\pi[$ : $\\sin(x)y'-\\cos(x)y=x\\sin^2(x)e^{-x}$.",
      "sol": "**1.** $y_p=\\frac13$ (constante : $9y_p=3$). $r^2-6r+9=(r-3)^2$ : $y=(C_1+C_2x)e^{3x}+\\frac13$.\n\n**2.** Homogène : $y'=\\frac{\\cos x}{\\sin x}y$, $y=C\\sin x$. Variation : $C'\\sin^2x=x\\sin^2x\\,e^{-x}$, $C'=xe^{-x}$. IPP : $C=-(x+1)e^{-x}+K$. $y=\\left(K-(x+1)e^{-x}\\right)\\sin x$.",
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · équation caractéristique $ar^2+br+c=0$ · $\\Delta=0$ : $y=(C_1+C_2x)e^{rx}$ · $y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · variation de la constante : $y=C(x)\\,y_h(x)$, on trouve $C'(x)\\,y_h(x)=$ second membre (équation mise sous la forme $y'+a(x)y=b(x)$) · IPP : $\\int u'v=uv-\\int uv'$",
+     "copie": "**1.** Solution particulière évidente (constante) : $y_p=\\dfrac13$, car $0-0+9\\times\\dfrac13=3$.\nÉquation caractéristique : $r^2-6r+9=(r-3)^2=0$, $\\Delta=0$, racine double $r=3$.\n$y_0(x)=(k_1+k_2x)e^{3x}$.\n$S=\\left\\{x\\mapsto(k_1+k_2x)e^{3x}+\\dfrac13,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.\n**2.** Forme $ay'+by=c$ avec $a(x)=\\sin x$ qui ne s'annule pas sur $I=]0,\\pi[$.\n$(E_0)$ : $\\dfrac ba=-\\dfrac{\\cos x}{\\sin x}$, de primitive $-\\ln(\\sin x)$ ($\\sin x > 0$ sur $I$) : $y_0(x)=ke^{\\ln(\\sin x)}=k\\sin x$, $k\\in\\mathbb R$.\nVariation de la constante : $y_p(x)=k(x)\\sin x$, $y_p'(x)=k'(x)\\sin x+k(x)\\cos x$.\nEn reportant : $\\sin x\\big(k'(x)\\sin x+k(x)\\cos x\\big)-\\cos x\\,k(x)\\sin x=k'(x)\\sin^2x=x\\sin^2(x)e^{-x}$, donc $k'(x)=xe^{-x}$.\nIPP ($u=x$, $v'=e^{-x}$, $u'=1$, $v=-e^{-x}$) : $k(x)=-xe^{-x}+\\displaystyle\\int e^{-x}\\,dx=-(x+1)e^{-x}$.\n$S=\\big\\{x\\mapsto\\big(k-(x+1)e^{-x}\\big)\\sin x,\\ k\\in\\mathbb R\\big\\}$.",
      "duree": 10,
      "type": "multi"
     },
@@ -926,6 +968,7 @@
      "enonce": "1. Solution particulière de : (a) $2y'+6y=-3$ ; (b) $y'+y=e^x$ ; (c) $y''+y'+y=x+1$.\n2. Résoudre $y''+y'+y=x+1$ dans $\\mathbb R$.\n3. Résoudre $(e^x+1)y'+e^xy=\\cos(3x)$ dans $\\mathbb R$.",
      "sol": "**1.** Constante : $6y_p=-3$, $y_p=-\\frac12$. Homogène $y'=-3y$. $y=Ce^{-3x}-\\frac12$.\n\n**2.** $y_p=\\lambda e^x$ : $2\\lambda=1$, $y_p=\\frac{e^x}2$. $y=Ce^{-x}+\\frac{e^x}2$.\n\n**3.** $y_p=x$ : $0+1+x=x+1$. $y=e^{-x/2}\\left(C_1\\cos\\frac{\\sqrt3x}2+C_2\\sin\\frac{\\sqrt3x}2\\right)+x$.\n\n**4.** $\\left((e^x+1)y\\right)'=\\cos3x$, donc $(e^x+1)y=\\frac{\\sin3x}3+C$, $y=\\frac{\\sin(3x)/3+C}{e^x+1}$ (même résultat par variation de la constante, $y_h=\\frac C{e^x+1}$).",
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · second membre polynôme : chercher $y_p$ polynôme de même degré · équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$ · reconnaître $(uy)'=u'y+uy'$ à gauche, puis intégrer · $\\int\\cos(ax)\\,dx=\\frac{\\sin(ax)}a$",
+     "copie": "**1.** Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\nSolution particulière constante : $y_p=-\\dfrac12$, car $2\\times0+6\\times\\left(-\\dfrac12\\right)=-3$.\n$(E_0)$ : $2y'+6y=0$, $\\dfrac ba=3$, de primitive $3x$ : $y_0(x)=ke^{-3x}$, $k\\in\\mathbb R$.\n$S=\\left\\{x\\mapsto ke^{-3x}-\\dfrac12,\\ k\\in\\mathbb R\\right\\}$.\n**2.** Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\\in\\mathbb R$.\n$e^x$ n'est pas solution de $(E_0)$ : $y_p(x)=\\lambda e^x$, $y_p'+y_p=2\\lambda e^x=e^x$, donc $\\lambda=\\dfrac12$.\nVérification : $\\dfrac{e^x}2+\\dfrac{e^x}2=e^x$.\n$S=\\left\\{x\\mapsto ke^{-x}+\\dfrac{e^x}2,\\ k\\in\\mathbb R\\right\\}$.\n**3.** Solution particulière : $y_p(x)=x$, car $y_p''+y_p'+y_p=0+1+x=x+1$.\nÉquation caractéristique : $r^2+r+1=0$, $\\Delta=-3 < 0$, racines $-\\dfrac12\\pm i\\dfrac{\\sqrt3}2$.\n$y_0(x)=e^{-x/2}\\left(k_1\\cos\\dfrac{\\sqrt3x}2+k_2\\sin\\dfrac{\\sqrt3x}2\\right)$.\n$S=\\left\\{x\\mapsto e^{-x/2}\\left(k_1\\cos\\dfrac{\\sqrt3x}2+k_2\\sin\\dfrac{\\sqrt3x}2\\right)+x,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.\n**4.** Forme $ay'+by=c$ avec $a(x)=e^x+1 > 0$ sur $\\mathbb R$.\n$(E_0)$ : $\\dfrac ba=\\dfrac{e^x}{e^x+1}$, de primitive $\\ln(e^x+1)$ : $y_0(x)=\\dfrac k{e^x+1}$, $k\\in\\mathbb R$.\nVariation de la constante : $y_p(x)=\\dfrac{k(x)}{e^x+1}$, $y_p'(x)=\\dfrac{k'(x)}{e^x+1}-\\dfrac{e^xk(x)}{(e^x+1)^2}$.\nEn reportant : $k'(x)-\\dfrac{e^xk(x)}{e^x+1}+\\dfrac{e^xk(x)}{e^x+1}=k'(x)=\\cos(3x)$, donc $k(x)=\\dfrac{\\sin(3x)}3$.\n$S=\\left\\{x\\mapsto\\dfrac{\\frac13\\sin(3x)+k}{e^x+1},\\ k\\in\\mathbb R\\right\\}$.",
      "duree": 20,
      "type": "multi"
     },
@@ -935,6 +978,7 @@
      "enonce": "1. Résoudre $y'-2y=e^{2x}$. 2. Résoudre $y''-y=e^x$. 3. $y''-3y'+2y=0$, $y(0)=0$, $y'(0)=1$ : $y(\\ln3)$ ?",
      "sol": "**1.** $2$ est la solution de l'homogène (résonance) : $y_p=\\lambda xe^{2x}$, $y_p'-2y_p=\\lambda e^{2x}$, $\\lambda=1$. $y=(C+x)e^{2x}$.\n\n**2.** $1$ est racine simple : $y_p=\\lambda xe^x$, $y_p''-y_p=2\\lambda e^x$, $\\lambda=\\frac12$.\n\n**3.** $C_1+C_2=0$, $C_1+2C_2=1$ : $C_2=1$, $C_1=-1$, $y=e^{2x}-e^x$, $y(\\ln3)=9-3=6$.",
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$ · équation caractéristique $ar^2+br+c=0$ · $\\Delta>0$ : $y=C_1e^{r_1x}+C_2e^{r_2x}$ · les conditions initiales fixent les constantes : $y(0)$ et $y'(0)$ donnent un système en $C_1$, $C_2$",
+     "copie": "**1.** Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'-2y=0$ : $y_0(x)=ke^{2x}$, $k\\in\\mathbb R$.\n$e^{2x}$ est solution de $(E_0)$ : on cherche $y_p(x)=\\lambda xe^{2x}$, $y_p'(x)=\\lambda(1+2x)e^{2x}$.\n$y_p'-2y_p=\\lambda e^{2x}=e^{2x}$, donc $\\lambda=1$ : $y_p(x)=xe^{2x}$.\n$S=\\{x\\mapsto(k+x)e^{2x},\\ k\\in\\mathbb R\\}$.\n**2.** Équation caractéristique : $r^2-1=0$, $\\Delta=4$, racines $1$ et $-1$ : $y_0(x)=k_1e^x+k_2e^{-x}$.\n$1$ est racine simple : $y_p(x)=\\lambda xe^x$, $y_p'(x)=\\lambda(1+x)e^x$, $y_p''(x)=\\lambda(2+x)e^x$.\n$y_p''-y_p=2\\lambda e^x=e^x$, donc $\\lambda=\\dfrac12$.\n$S=\\left\\{x\\mapsto k_1e^x+k_2e^{-x}+\\dfrac{xe^x}2,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.\n**3.** Racines $1$ et $2$ : $y(x)=k_1e^x+k_2e^{2x}$, $y'(x)=k_1e^x+2k_2e^{2x}$.\nConditions : $y(0)=k_1+k_2=0$ et $y'(0)=k_1+2k_2=1$, donc $k_2=1$, $k_1=-1$.\nUnique solution : $y(x)=e^{2x}-e^x$.\n$y(\\ln3)=9-3=\\boxed{6}$.",
      "duree": 15,
      "type": "multi"
     }
@@ -960,6 +1004,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre $e^{mx}$ : $y_p=\\lambda e^{mx}$ si $m$ n'est pas racine, $\\lambda xe^{mx}$ si racine simple, $\\lambda x^2e^{mx}$ si racine double · équation caractéristique $ar^2+br+c=0$ · $\\Delta=0$ : $y=(C_1+C_2x)e^{rx}$",
+     "copie": "Équation caractéristique : $r^2-2r+1=(r-1)^2=0$, $\\Delta=0$, racine double $1$ : $y_0(x)=(k_1+k_2x)e^x$.\nOn cherche $y_p(x)=Q(x)e^x$ : $y_p'=(Q'+Q)e^x$, $y_p''=(Q''+2Q'+Q)e^x$.\nEn reportant : $Q''(x)=1$. On choisit $Q(x)=\\dfrac{x^2}2$ : $y_p(x)=\\dfrac{x^2}2e^x$.\n$S=\\left\\{x\\mapsto\\left(k_1+k_2x+\\dfrac{x^2}2\\right)e^x,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -974,6 +1019,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · équation caractéristique $ar^2+br+c=0$ · $\\Delta<0$, $r=\\alpha\\pm i\\beta$ : $y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$ · second membre $\\cos\\beta x$ avec $\\pm i\\beta$ racines : $y_p=x(a\\cos\\beta x+b\\sin\\beta x)$",
+     "copie": "Équation caractéristique : $r^2+1=0$, $\\Delta=-4 < 0$, racines $\\pm i$ : $y_0(x)=k_1\\cos x+k_2\\sin x$.\n$i$ est racine : $y_p(x)=x(a\\cos x+b\\sin x)$, $y_p''+y_p=-2a\\sin x+2b\\cos x$.\nPar identification avec $\\cos x$ : $a=0$, $b=\\dfrac12$ : $y_p(x)=\\dfrac{x\\sin x}2$.\n$S=\\left\\{x\\mapsto k_1\\cos x+k_2\\sin x+\\dfrac{x\\sin x}2,\\ (k_1,k_2)\\in\\mathbb R^2\\right\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -988,6 +1034,7 @@
       }
      ],
      "formules": "$y'+a(x)y=0\\iff y=Ce^{-A(x)}$, $A$ primitive de $a$ · solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · second membre constant : chercher $y_p$ constante",
+     "copie": "Forme $ay'+by=c$ avec $a(x)=x^2$ qui ne s'annule pas sur $I=]0,+\\infty[$.\n$(E_0)$ : $\\dfrac ba=\\dfrac1{x^2}$, de primitive $-\\dfrac1x$ : $y_0(x)=ke^{1/x}$, $k\\in\\mathbb R$.\nSolution particulière évidente : $y_p=1$, car $x^2\\times0+1=1$.\n$S=\\{x\\mapsto1+ke^{1/x},\\ k\\in\\mathbb R\\}$.",
      "duree": 6,
      "type": "ode"
     },
@@ -1002,6 +1049,7 @@
       }
      ],
      "formules": "solution générale = solution de l'homogène + une solution particulière : $y=y_h+y_p$ · $y'=ay\\iff y=Ce^{ax}$, $C\\in\\mathbb R$ · second membre $\\sin x$ : $y_p=a\\cos x+b\\sin x$",
+     "copie": "Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\\mathbb R$.\n$(E_0)$ : $y'-y=0$ : $y_0(x)=ke^x$, $k\\in\\mathbb R$.\nForme du second membre : $y_p(x)=a\\cos x+b\\sin x$, $y_p'-y_p=(-a-b)\\sin x+(b-a)\\cos x=\\sin x$.\nPar identification : $b-a=0$ et $-a-b=1$, donc $a=b=-\\dfrac12$.\n$S=\\left\\{x\\mapsto ke^x-\\dfrac{\\cos x+\\sin x}2,\\ k\\in\\mathbb R\\right\\}$.",
      "duree": 6,
      "type": "ode"
     }

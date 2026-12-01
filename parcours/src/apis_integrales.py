@@ -416,7 +416,7 @@ LEVELS = [
          "enonce": r"1. Donner une primitive de : $\ln 2$, $x^4+2x$, $\frac{e^{\sqrt x}}{\sqrt x}$, $\sin x$, $1+\tan^2x$, $\frac1{x^2}$, $\sqrt x$, $\frac{x^5}{x^6+1}$." "\n"
                    r"2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\int_0^1(3x+1)e^{2x}\,dx$." "\n"
                    r"3. Calculer $K=\int_0^{\ln\sqrt3}\frac{dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
-         "parts": ["x5a", "x5b", "x5c", "p1", "p4", "p2", "p3", "ie4", "cr4"]},
+         "parts": ["x5c", "p1", "x5a", "p9", "p4", "p2", "p3", "x5b", "ie4", "cr4"]},
         {"id": "x6", "kind": "multi", "src": "Partiel S1 janv. 2023, ex. 1 (3 points)",
          "enonce": r"1. Sans IPP ni changement de variable, calculer $I=\int_1^2(x-1)\sqrt{x-1}\,dx$." "\n"
                    r"2. Sans IPP ni changement de variable, calculer $J=\int_0^1\frac{x^2+2}{x^3+6x+1}\,dx$.",
@@ -753,4 +753,403 @@ FORMULES = {
     "h4": _IPP + r" deux fois : l'intégrale de départ réapparaît, on résout l'équation en $I$",
     "h5": _CV + r" · $t=\sqrt{x+1}$ : $x=t^2-1$, $dx=2t\,dt$",
     "h6": _CV + r" · $t=\sqrt{e^x-1}$ : $dx=\frac{2t\,dt}{t^2+1}$ · $\frac{t^2}{1+t^2}=1-\frac1{1+t^2}$ · " + _ATAN,
+}
+
+# Copie 20/20, one per exercise (same rules as apis_suites.COPIES): one step per line, form or theorem named before
+# use, u, u', v, v' written, bounds changed, brackets evaluated, result boxed, primitives checked by derivation.
+# Order = the skeletons `derivee`, `primitive`, `ipp`, `changement_variable` of squelettes.py, taken from the
+# official corrections (B1 FCT oct. 2023, B2 janv. 2024, TD1 2021, B4 juin 2024). Always `a < b` with spaces.
+COPIES = {
+    # level 1: derivatives of composites
+    "d1": r"""$f=e^u$ avec $u(x)=x^2+1$, $u'(x)=2x$.
+Formule : $(e^u)'=u'e^u$.
+$f'(x)=\boxed{2x\,e^{x^2+1}}$.""",
+    "d2": r"""$f=\ln u$ avec $u(x)=x^2+1 > 0$ sur $\mathbb R$, $u'(x)=2x$.
+Formule : $(\ln u)'=\dfrac{u'}{u}$.
+$f'(x)=\boxed{\dfrac{2x}{x^2+1}}$.""",
+    "d3": r"""$f=u^5$ avec $u(x)=3x^2+1$, $u'(x)=6x$.
+Formule : $(u^n)'=n\,u'u^{n-1}$.
+$f'(x)=5\times6x\,(3x^2+1)^4=\boxed{30x(3x^2+1)^4}$.""",
+    "d4": r"""$f=\arctan u$ avec $u(x)=2x$, $u'(x)=2$.
+Formule : $(\arctan u)'=\dfrac{u'}{1+u^2}$.
+$f'(x)=\dfrac{2}{1+(2x)^2}=\boxed{\dfrac{2}{1+4x^2}}$.""",
+    "d5": r"""$f=\sin u$ avec $u(x)=e^{3x}+2$, $u'(x)=3e^{3x}$.
+Formule : $(\sin u)'=u'\cos u$.
+$f'(x)=\boxed{3e^{3x}\cos(e^{3x}+2)}$.""",
+    "d6": r"""$f=\sqrt u$ avec $u(x)=x^3+3x+1$, $u'(x)=3x^2+3$.
+Formule : $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$ (là où $u > 0$).
+$f'(x)=\boxed{\dfrac{3x^2+3}{2\sqrt{x^3+3x+1}}}$.""",
+    "d7": r"""$f=u^3$ avec $u(x)=\sin(x^2+3)$.
+$u=\sin w$ avec $w(x)=x^2+3$, $w'(x)=2x$, donc $u'(x)=w'\cos w=2x\cos(x^2+3)$.
+Formule : $(u^3)'=3u'u^2$.
+$f'(x)=3\times2x\cos(x^2+3)\sin^2(x^2+3)=\boxed{6x\sin^2(x^2+3)\cos(x^2+3)}$.""",
+    "d8": r"""$f=\cos u$ avec $u(x)=x^3$, $u'(x)=3x^2$.
+Formule : $(\cos u)'=-u'\sin u$.
+$f'(x)=\boxed{-3x^2\sin(x^3)}$.""",
+    "d9": r"""$f=\dfrac1u$ avec $u(x)=x^2+3 > 0$, $u'(x)=2x$.
+Formule : $\left(\dfrac1u\right)'=-\dfrac{u'}{u^2}$.
+$f'(x)=\boxed{-\dfrac{2x}{(x^2+3)^2}}$.""",
+    "d10": r"""$f=\tan u$ avec $u(x)=x^2$, $u'(x)=2x$.
+Formule : $(\tan u)'=u'(1+\tan^2u)$.
+$f'(x)=\boxed{2x\big(1+\tan^2(x^2)\big)}$.""",
+    # level 2: usual primitives
+    "p1": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $x^n\to\dfrac{x^{n+1}}{n+1}$ ($n\neq-1$), terme à terme.
+$F(x)=\dfrac{x^5}5+2\times\dfrac{x^2}2=\boxed{\dfrac{x^5}5+x^2}$ (à une constante près).
+Vérification : $F'(x)=x^4+2x=f(x)$.""",
+    "p2": r"""Sur $]0,+\infty[$ (ou $]-\infty,0[$), $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $f(x)=x^{-2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$ avec $n=-2\neq-1$.
+$F(x)=\dfrac{x^{-1}}{-1}=\boxed{-\dfrac1x}$.
+Vérification : $F'(x)=\dfrac1{x^2}=f(x)$.""",
+    "p3": r"""Sur $[0,+\infty[$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $f(x)=x^{1/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$F(x)=\dfrac{x^{3/2}}{3/2}=\boxed{\dfrac23x\sqrt x}$.
+Vérification : $F'(x)=\dfrac23\times\dfrac32x^{1/2}=\sqrt x=f(x)$.""",
+    "p4": r"""Sur $\left]-\frac\pi2,\frac\pi2\right[$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\tan'=1+\tan^2$.
+$F(x)=\boxed{\tan x}$.
+Vérification : $F'(x)=1+\tan^2x=f(x)$.""",
+    "p5": r"""Sur $]0,+\infty[$, $g$ est continue, donc elle admet des primitives.
+Formes reconnues : $\dfrac1x\to\ln|x|=\ln x$ car $x > 0$ ; $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$G(x)=\boxed{3\ln x-\dfrac52x^2+\dfrac65x^5}$.
+Vérification : $G'(x)=\dfrac3x-5x+6x^4=g(x)$.""",
+    "p6": r"""Sur $[0,+\infty[$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $x\sqrt x=x^{3/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$F(x)=\dfrac{x^{5/2}}{5/2}=\boxed{\dfrac25x^2\sqrt x}$.
+Vérification : $F'(x)=\dfrac25\times\dfrac52x^{3/2}=x\sqrt x=f(x)$.""",
+    "p7": r"""Sur $\mathbb R$, $h$ est continue, donc elle admet des primitives.
+Formes reconnues : $\sin\to-\cos$ ; $e^x\to e^x$.
+$H(x)=-3\times(-\cos x)+2e^x=\boxed{3\cos x+2e^x}$.
+Vérification : $H'(x)=-3\sin x+2e^x=h(x)$.""",
+    "p8": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\sin'=\cos$.
+$F(x)=\boxed{\sin x}$.
+Vérification : $F'(x)=\cos x=f(x)$.""",
+    "p9": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $(-\cos)'=\sin$.
+$F(x)=\boxed{-\cos x}$.
+Vérification : $F'(x)=-(-\sin x)=\sin x=f(x)$.""",
+    "p10": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $e^x\to e^x$, la constante $5$ reste en facteur.
+$F(x)=\boxed{5e^x}$.
+Vérification : $F'(x)=5e^x=f(x)$.""",
+    "p11": r"""Sur $]0,+\infty[$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\dfrac1x\to\ln|x|=\ln x$ car $x > 0$.
+$F(x)=\boxed{2\ln x}$.
+Vérification : $F'(x)=\dfrac2x=f(x)$.""",
+    "p12": r"""Sur $]0,+\infty[$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $f(x)=x^{-1/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$F(x)=\dfrac{x^{1/2}}{1/2}=\boxed{2\sqrt x}$.
+Vérification : $F'(x)=2\times\dfrac1{2\sqrt x}=f(x)$.""",
+    "p13": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\arctan'(x)=\dfrac1{1+x^2}$.
+$F(x)=\boxed{\arctan x}$.
+Vérification : $F'(x)=\dfrac1{1+x^2}=f(x)$.""",
+    "p14": r"""Sur $\left]-\frac\pi2,\frac\pi2\right[$, $\cos x\neq0$ et $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\tan'=\dfrac1{\cos^2}$.
+$F(x)=\boxed{3\tan x}$.
+Vérification : $F'(x)=\dfrac3{\cos^2x}=f(x)$.""",
+    # level 3: primitive of f(ax+b) = (1/a) F(ax+b)
+    "a1": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=2$, et $\sin\to-\cos$.
+$F(x)=\boxed{-\dfrac12\cos(2x)}$.
+Vérification : $F'(x)=-\dfrac12\times(-2\sin(2x))=\sin(2x)=f(x)$.""",
+    "a2": r"""Sur $\mathbb R$, $g$ est continue, donc elle admet des primitives.
+Forme reconnue : $h(ax+b)\to\dfrac1aH(ax+b)$ avec $a=\dfrac12$, et $\cos\to\sin$.
+$G(x)=\dfrac1{1/2}\sin\dfrac x2=\boxed{2\sin\dfrac x2}$.
+Vérification : $G'(x)=2\times\dfrac12\cos\dfrac x2=g(x)$.""",
+    "a3": r"""Sur $\mathbb R$, $h$ est continue, donc elle admet des primitives.
+Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=6$, et $e^x\to e^x$.
+$H(x)=\boxed{\dfrac16e^{6x-7}}$.
+Vérification : $H'(x)=\dfrac16\times6e^{6x-7}=h(x)$.""",
+    "a4": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=-3$, et $e^x\to e^x$.
+$F(x)=\boxed{-\dfrac13e^{-3x}}$.
+Vérification : $F'(x)=-\dfrac13\times(-3)e^{-3x}=f(x)$.""",
+    "a5": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $u'u^4$ avec $u(x)=3x-1$, $u'(x)=3$, donc $f=\dfrac13u'u^4$ et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
+$F(x)=\dfrac13\times\dfrac{(3x-1)^5}5=\boxed{\dfrac{(3x-1)^5}{15}}$.
+Vérification : $F'(x)=\dfrac{5\times3(3x-1)^4}{15}=f(x)$.""",
+    "a6": r"""Sur $\left]-\frac\pi6,\frac\pi6\right[$, $\cos(3x)\neq0$ et $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=3$, et $\dfrac1{\cos^2}\to\tan$.
+$F(x)=\boxed{\dfrac13\tan(3x)}$.
+Vérification : $F'(x)=\dfrac13\times\dfrac3{\cos^2(3x)}=f(x)$.""",
+    "a7": r"""$x\mapsto e^{2x}$ est continue sur $[0,1]$.
+Forme reconnue : $e^{ax}\to\dfrac1ae^{ax}$ avec $a=2$ (dérivée de $\frac12e^{2x}$ : $e^{2x}$).
+$\displaystyle\int_0^1e^{2x}\,dx=\left[\frac12e^{2x}\right]_0^1=\frac12e^2-\frac12=\boxed{\frac{e^2-1}2}$.""",
+    "a8": r"""Sur $\left]-\frac12,+\infty\right[$, $2x+1 > 0$ et $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\dfrac{u'}u$ avec $u(x)=2x+1$, $u'(x)=2$, donc $f=\dfrac12\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
+$F(x)=\dfrac12\ln|2x+1|=\boxed{\dfrac12\ln(2x+1)}$ car $2x+1 > 0$.
+Vérification : $F'(x)=\dfrac12\times\dfrac2{2x+1}=f(x)$.""",
+    "a9": r"""Sur $\left]-\frac14,+\infty\right[$, $4x+1 > 0$ et $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $\dfrac{u'}{\sqrt u}$ avec $u(x)=4x+1$, $u'(x)=4$, donc $f=\dfrac14\cdot\dfrac{u'}{\sqrt u}$ et $\dfrac{u'}{\sqrt u}\to2\sqrt u$.
+$F(x)=\dfrac14\times2\sqrt{4x+1}=\boxed{\dfrac12\sqrt{4x+1}}$.
+Vérification : $F'(x)=\dfrac12\times\dfrac4{2\sqrt{4x+1}}=f(x)$.""",
+    # level 4: u' u^n
+    "u1": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $u'u^3$ avec $u(x)=x^2+1$, $u'(x)=2x$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
+$F(x)=\boxed{\dfrac{(x^2+1)^4}4}$.
+Vérification : $F'(x)=\dfrac{4\times2x(x^2+1)^3}4=f(x)$.""",
+    "u2": r"""Sur $\mathbb R$, $f_2$ est continue, donc elle admet des primitives.
+Forme reconnue : $u(x)=x^3+x+1$, $u'(x)=3x^2+1$, donc $9x^2+3=3u'$ et $f_2=12u'u^2$.
+$u'u^2\to\dfrac{u^3}3$, donc $F(x)=12\times\dfrac{(x^3+x+1)^3}3=\boxed{4(x^3+x+1)^3}$.
+Vérification : $F'(x)=12(3x^2+1)(x^3+x+1)^2=4(9x^2+3)(x^3+x+1)^2=f_2(x)$.""",
+    "u3": r"""$t\mapsto4t(2t^2+1)^4$ est continue sur $[0,1]$.
+Forme reconnue : $u'u^4$ avec $u(t)=2t^2+1$, $u'(t)=4t$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
+$I_2=\left[\dfrac{(2t^2+1)^5}5\right]_0^1=\dfrac{3^5}5-\dfrac15=\boxed{\dfrac{242}5}$.
+Vérification : $\left(\dfrac{u^5}5\right)'=u'u^4=4t(2t^2+1)^4$.""",
+    "u4": r"""$x\mapsto x\sqrt{x^2+1}$ est continue sur $[0,1]$.
+Forme reconnue : $u(x)=x^2+1 > 0$, $u'(x)=2x$, donc $x\sqrt{x^2+1}=\dfrac12u'u^{1/2}$ et $u'u^{1/2}\to\dfrac23u^{3/2}$.
+$I_9=\left[\dfrac13(x^2+1)^{3/2}\right]_0^1=\dfrac{2^{3/2}-1}3=\boxed{\dfrac{2\sqrt2-1}3}$.
+Vérification : $\left(\dfrac13u^{3/2}\right)'=\dfrac12u'u^{1/2}=x\sqrt{x^2+1}$.""",
+    "u5": r"""Sur $[1,2]$, $x-1\geqslant0$, donc $(x-1)\sqrt{x-1}=(x-1)^{3/2}$, continue.
+Forme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
+$I=\left[\dfrac25(x-1)^{5/2}\right]_1^2=\dfrac25\times1-0=\boxed{\dfrac25}$.
+Vérification : $\left(\dfrac25u^{5/2}\right)'=u'u^{3/2}=(x-1)\sqrt{x-1}$.""",
+    "u6": r"""Sur $[0,1]$, $u(x)=x^3+3x+1\geqslant1 > 0$, donc l'intégrande est continue.
+Forme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\sqrt{u}=\dfrac13u'u^{1/2}$ et $u'u^{1/2}\to\dfrac23u^{3/2}$.
+$I=\dfrac13\left[\dfrac23(x^3+3x+1)^{3/2}\right]_0^1=\dfrac29\left(5^{3/2}-1\right)=\boxed{\dfrac29(5\sqrt5-1)}$.
+Vérification : $\left(\dfrac29u^{3/2}\right)'=\dfrac13u'u^{1/2}=(x^2+1)\sqrt{x^3+3x+1}$.""",
+    "u7": r"""Sur $[0,1]$, $u(x)=x^4+2x+1\geqslant1 > 0$, donc l'intégrande est continue.
+Forme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\dfrac12u'u^{-3}$ et $u'u^{-3}\to-\dfrac1{2u^2}$.
+$I=\dfrac12\left[-\dfrac1{2(x^4+2x+1)^2}\right]_0^1=\dfrac12\left(-\dfrac1{32}+\dfrac12\right)=-\dfrac1{64}+\dfrac14=\boxed{\dfrac{15}{64}}$.
+Vérification : $\left(-\dfrac1{4u^2}\right)'=\dfrac{u'}{2u^3}=\dfrac{2x^3+1}{(x^4+2x+1)^3}$.""",
+    "u8": r"""Sur $[0,1]$, $u(x)=x^2+1 > 0$, donc l'intégrande est continue.
+Forme reconnue : $\dfrac{u'}{u^2}$ avec $u'(x)=2x$, et $\dfrac{u'}{u^2}\to-\dfrac1u$.
+$I=\left[-\dfrac1{x^2+1}\right]_0^1=-\dfrac12+1=\boxed{\dfrac12}$.
+Vérification : $\left(-\dfrac1u\right)'=\dfrac{u'}{u^2}=\dfrac{2x}{(x^2+1)^2}$.""",
+    "u9": r"""Sur $\mathbb R$, $x^2+4 > 0$ et $f$ est continue, donc elle admet des primitives.
+Forme reconnue : $u(x)=x^2+4$, $u'(x)=2x$, $f=\dfrac12\cdot\dfrac{u'}{\sqrt u}$ et $\dfrac{u'}{\sqrt u}\to2\sqrt u$.
+$F(x)=\dfrac12\times2\sqrt{x^2+4}=\boxed{\sqrt{x^2+4}}$.
+Vérification : $F'(x)=\dfrac{2x}{2\sqrt{x^2+4}}=f(x)$.""",
+    # level 5: u'/u, u'e^u, u'/sqrt(u), arctan
+    "l1": r"""$t\mapsto3te^{-t^2}$ est continue sur $[0,2]$.
+Forme reconnue : $u'e^u$ avec $u(t)=-t^2$, $u'(t)=-2t$, donc $3te^{-t^2}=-\dfrac32u'e^u$ et $u'e^u\to e^u$.
+$I_1=\left[-\dfrac32e^{-t^2}\right]_0^2=-\dfrac32e^{-4}+\dfrac32=\boxed{\dfrac32(1-e^{-4})}$.
+Vérification : $\left(-\dfrac32e^{-t^2}\right)'=-\dfrac32\times(-2t)e^{-t^2}=3te^{-t^2}$.""",
+    "l2": r"""$t\mapsto\dfrac{(\ln t)^2}t$ est continue sur $[1,e]$.
+Forme reconnue : $u'u^2$ avec $u(t)=\ln t$, $u'(t)=\dfrac1t$, et $u'u^2\to\dfrac{u^3}3$.
+$I_3=\left[\dfrac{(\ln t)^3}3\right]_1^e=\dfrac13-0=\boxed{\dfrac13}$.
+Vérification : $\left(\dfrac{u^3}3\right)'=u'u^2=\dfrac{(\ln t)^2}t$.""",
+    "l3": r"""Sur $[0,1]$, $u(x)=2x^2+4x+1\geqslant1 > 0$, donc l'intégrande est continue.
+Forme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\dfrac12\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
+$I=\dfrac12\big[\ln(2x^2+4x+1)\big]_0^1=\dfrac12(\ln7-\ln1)=\boxed{\dfrac{\ln7}2}$.
+Vérification : $\left(\dfrac12\ln u\right)'=\dfrac{u'}{2u}=\dfrac{2x+2}{2x^2+4x+1}$.""",
+    "l4": r"""Sur $[0,1]$, $u(x)=x^3+6x+1\geqslant1 > 0$, donc l'intégrande est continue.
+Forme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\dfrac13\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
+$J=\dfrac13\big[\ln(x^3+6x+1)\big]_0^1=\dfrac13(\ln8-\ln1)=\dfrac{3\ln2}3=\boxed{\ln2}$.
+Vérification : $\left(\dfrac13\ln u\right)'=\dfrac{u'}{3u}=\dfrac{x^2+2}{x^3+6x+1}$.""",
+    "l5": r"""Sur $\left[\frac\pi6,\frac\pi3\right]$, $\cos x > 0$, donc $\tan$ est continue.
+Forme reconnue : $\tan x=\dfrac{\sin x}{\cos x}=-\dfrac{u'}u$ avec $u(x)=\cos x$, et $\dfrac{u'}u\to\ln|u|$.
+$I_4=\big[-\ln(\cos x)\big]_{\pi/6}^{\pi/3}=-\ln\dfrac12+\ln\dfrac{\sqrt3}2=\ln\sqrt3=\boxed{\dfrac{\ln3}2}$.
+Vérification : $(-\ln\cos x)'=\dfrac{\sin x}{\cos x}=\tan x$.""",
+    "l6": r"""Sur $]0,1]$, $u(t)=t^3+3t > 0$.
+Forme reconnue : $u'(t)=3t^2+3=3(t^2+1)$, donc l'intégrande vaut $\dfrac13\cdot\dfrac{u'}{2\sqrt u}$ et $\dfrac{u'}{2\sqrt u}\to\sqrt u$.
+$I_5=\dfrac13\big[\sqrt{t^3+3t}\big]_0^1=\dfrac13(2-0)=\boxed{\dfrac23}$.
+Vérification : $\left(\dfrac13\sqrt u\right)'=\dfrac{u'}{6\sqrt u}=\dfrac{t^2+1}{2\sqrt{t^3+3t}}$.""",
+    "l7": r"""$x\mapsto\dfrac{\arctan x}{1+x^2}$ est continue sur $[0,1]$.
+Forme reconnue : $u'u$ avec $u(x)=\arctan x$, $u'(x)=\dfrac1{1+x^2}$, et $u'u\to\dfrac{u^2}2$.
+$I_8=\left[\dfrac{\arctan^2x}2\right]_0^1=\dfrac12\left(\dfrac\pi4\right)^2=\boxed{\dfrac{\pi^2}{32}}$.
+Vérification : $\left(\dfrac{u^2}2\right)'=u'u=\dfrac{\arctan x}{1+x^2}$.""",
+    "l8": r"""Sur $\left[0,\frac\pi4\right]$, $u(x)=\cos x > 0$, donc l'intégrande est continue.
+Forme reconnue : $u'(x)=-\sin x$, donc $\dfrac{\sin x}{\sqrt{\cos x}}=-2\cdot\dfrac{u'}{2\sqrt u}$ et $\dfrac{u'}{2\sqrt u}\to\sqrt u$.
+$I_6=\big[-2\sqrt{\cos x}\big]_0^{\pi/4}=-2\sqrt{\dfrac{\sqrt2}2}+2=-2\times2^{-1/4}+2=\boxed{2-2^{3/4}}$.
+Vérification : $\left(-2\sqrt{\cos x}\right)'=-2\times\dfrac{-\sin x}{2\sqrt{\cos x}}=\dfrac{\sin x}{\sqrt{\cos x}}$.""",
+    "l9": r"""Sur $\left[-\frac\pi4,\frac\pi4\right]$, $\cos x\neq0$, donc l'intégrande est continue.
+Forme reconnue : $u'u$ avec $u(x)=\tan x$, $u'(x)=1+\tan^2x$, et $u'u\to\dfrac{u^2}2$.
+$I_7=\left[\dfrac{\tan^2x}2\right]_{-\pi/4}^{\pi/4}=\dfrac12-\dfrac12=\boxed{0}$.
+Vérification : $\left(\dfrac{\tan^2x}2\right)'=\tan x\,(1+\tan^2x)$.""",
+    "l10": r"""$x\mapsto\dfrac{2x}{1+x^4}$ est continue sur $[0,1]$.
+Forme reconnue : $\dfrac{u'}{1+u^2}$ avec $u(x)=x^2$, $u'(x)=2x$, et $\dfrac{u'}{1+u^2}\to\arctan u$.
+$I=\big[\arctan(x^2)\big]_0^1=\arctan1-\arctan0=\boxed{\dfrac\pi4}$.
+Vérification : $\big(\arctan(x^2)\big)'=\dfrac{2x}{1+x^4}$.""",
+    "l11": r"""$x\mapsto2x\cos(x^2)$ est continue sur $\left[0,\sqrt{\pi/2}\right]$.
+Forme reconnue : $u'\cos u$ avec $u(x)=x^2$, $u'(x)=2x$, et $u'\cos u\to\sin u$.
+$I=\big[\sin(x^2)\big]_0^{\sqrt{\pi/2}}=\sin\dfrac\pi2-\sin0=\boxed{1}$.
+Vérification : $\big(\sin(x^2)\big)'=2x\cos(x^2)$.""",
+    "l12": r"""$x\mapsto x\sin(x^2)$ est continue sur $[0,\sqrt\pi]$.
+Forme reconnue : $u(x)=x^2$, $u'(x)=2x$, donc $x\sin(x^2)=\dfrac12u'\sin u$ et $u'\sin u\to-\cos u$.
+$I=\left[-\dfrac12\cos(x^2)\right]_0^{\sqrt\pi}=-\dfrac12\cos\pi+\dfrac12\cos0=\dfrac12+\dfrac12=\boxed{1}$.
+Vérification : $\left(-\dfrac12\cos(x^2)\right)'=\dfrac12\times2x\sin(x^2)=x\sin(x^2)$.""",
+    # level 6: IPP polynomial x exponential
+    "ie1": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=x$, $u'(x)=1$, $v'(x)=e^x$, $v(x)=e^x$.
+$I=\big[xe^x\big]_0^1-\displaystyle\int_0^1e^x\,dx$.
+Crochet : $e-0=e$ ; intégrale restante : $[e^x]_0^1=e-1$.
+$I=e-(e-1)=\boxed{1}$.""",
+    "ie2": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=x$, $u'(x)=1$, $v'(x)=e^{-x}$, $v(x)=-e^{-x}$.
+$I=\big[-xe^{-x}\big]_0^1+\displaystyle\int_0^1e^{-x}\,dx$.
+Crochet : $-e^{-1}$ ; intégrale restante : $\big[-e^{-x}\big]_0^1=1-e^{-1}$.
+$I=-e^{-1}+1-e^{-1}=\boxed{1-\dfrac2e}$.""",
+    "ie3": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=e^{2x}$, $v(x)=\dfrac12e^{2x}$.
+$J=\left[\dfrac{(2x+1)e^{2x}}2\right]_0^1-\displaystyle\int_0^1e^{2x}\,dx$.
+Crochet : $\dfrac{3e^2-1}2$ ; intégrale restante : $\left[\dfrac12e^{2x}\right]_0^1=\dfrac{e^2-1}2$.
+$J=\dfrac{3e^2-1}2-\dfrac{e^2-1}2=\boxed{e^2}$.""",
+    "ie4": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu(x)v'(x)\,dx=[u(x)v(x)]_a^b-\int_a^bu'(x)v(x)\,dx$.
+On dérive le polynôme : $u(x)=3x+1$, $u'(x)=3$, $v'(x)=e^{2x}$, $v(x)=\dfrac12e^{2x}$.
+$J=\left[\dfrac{(3x+1)e^{2x}}2\right]_0^1-\dfrac32\displaystyle\int_0^1e^{2x}\,dx$.
+Crochet : $\dfrac{4e^2-1}2$ ; intégrale restante : $\left[\dfrac12e^{2x}\right]_0^1=\dfrac{e^2-1}2$.
+$J=\dfrac{4e^2-1}2-\dfrac32\times\dfrac{e^2-1}2=\dfrac{8e^2-2-3e^2+3}4=\boxed{\dfrac{5e^2+1}4}$.""",
+    "ie5": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=2x+3$, $u'(x)=2$, $v'(x)=e^{3x}$, $v(x)=\dfrac13e^{3x}$.
+$I=\left[\dfrac{(2x+3)e^{3x}}3\right]_0^1-\dfrac23\displaystyle\int_0^1e^{3x}\,dx$.
+Crochet : $\dfrac{5e^3-3}3$ ; intégrale restante : $\left[\dfrac13e^{3x}\right]_0^1=\dfrac{e^3-1}3$.
+$I=\dfrac{5e^3-3}3-\dfrac23\times\dfrac{e^3-1}3=\dfrac{15e^3-9-2e^3+2}9=\boxed{\dfrac{13e^3-7}9}$.""",
+    # level 7: IPP polynomial x sin/cos
+    "it1": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=x$, $u'(x)=1$, $v'(x)=\sin x$, $v(x)=-\cos x$.
+$I=\big[-x\cos x\big]_0^\pi+\displaystyle\int_0^\pi\cos x\,dx$.
+Crochet : $-\pi\cos\pi-0=\pi$ ; intégrale restante : $[\sin x]_0^\pi=0$.
+$I=\pi+0=\boxed{\pi}$.""",
+    "it2": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=x$, $u'(x)=1$, $v'(x)=\cos\dfrac x2$, $v(x)=2\sin\dfrac x2$.
+$J=\left[2x\sin\dfrac x2\right]_0^{\pi/2}-\displaystyle\int_0^{\pi/2}2\sin\frac x2\,dx$.
+Crochet : $\pi\sin\dfrac\pi4=\dfrac{\pi\sqrt2}2$ ; intégrale restante : $\left[-4\cos\dfrac x2\right]_0^{\pi/2}=-2\sqrt2+4$.
+$J=\dfrac{\pi\sqrt2}2-(4-2\sqrt2)=\boxed{\dfrac{\pi\sqrt2}2+2\sqrt2-4}$.""",
+    "it3": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=\sin(2x)$, $v(x)=-\dfrac12\cos(2x)$.
+$J=\left[-\dfrac{(2x+1)\cos(2x)}2\right]_0^{\pi/4}+\displaystyle\int_0^{\pi/4}\cos(2x)\,dx$.
+Crochet : $0-\left(-\dfrac12\right)=\dfrac12$ ; intégrale restante : $\left[\dfrac12\sin(2x)\right]_0^{\pi/4}=\dfrac12$.
+$J=\dfrac12+\dfrac12=\boxed{1}$.""",
+    "it4": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu(x)v'(x)\,dx=[u(x)v(x)]_a^b-\int_a^bu'(x)v(x)\,dx$.
+On dérive le polynôme : $u(x)=x+1$, $u'(x)=1$, $v'(x)=\cos\dfrac x3$, $v(x)=3\sin\dfrac x3$.
+$J=\left[3(x+1)\sin\dfrac x3\right]_0^\pi-3\displaystyle\int_0^\pi\sin\frac x3\,dx$.
+Crochet : $3(\pi+1)\sin\dfrac\pi3=\dfrac{3\sqrt3}2(\pi+1)$ ; intégrale restante : $\left[-3\cos\dfrac x3\right]_0^\pi=-\dfrac32+3=\dfrac32$.
+$J=\boxed{\dfrac{3\sqrt3}2(\pi+1)-\dfrac92}$.""",
+    # level 8: IPP with ln
+    "il1": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+$\ln$ n'a pas de primitive usuelle, on le dérive : $u(x)=\ln x$, $u'(x)=\dfrac1x$, $v'(x)=1$, $v(x)=x$.
+$K=\big[x\ln x\big]_1^e-\displaystyle\int_1^e1\,dx$.
+Crochet : $e\ln e-1\ln1=e$ ; intégrale restante : $e-1$.
+$K=e-(e-1)=\boxed{1}$.""",
+    "il2": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le $\ln$ : $u(x)=\ln x$, $u'(x)=\dfrac1x$, $v'(x)=x$, $v(x)=\dfrac{x^2}2$.
+$I=\left[\dfrac{x^2\ln x}2\right]_1^e-\displaystyle\int_1^e\frac x2\,dx$.
+Crochet : $\dfrac{e^2}2$ ; intégrale restante : $\left[\dfrac{x^2}4\right]_1^e=\dfrac{e^2-1}4$.
+$I=\dfrac{e^2}2-\dfrac{e^2-1}4=\boxed{\dfrac{e^2+1}4}$.""",
+    "il3": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le $\ln$ : $u(x)=\ln x$, $u'(x)=\dfrac1x$, $v'(x)=\dfrac1{\sqrt x}$, $v(x)=2\sqrt x$.
+$K=\big[2\sqrt x\ln x\big]_1^e-\displaystyle\int_1^e\frac2{\sqrt x}\,dx$.
+Crochet : $2\sqrt e$ ; intégrale restante : $\big[4\sqrt x\big]_1^e=4\sqrt e-4$.
+$K=2\sqrt e-(4\sqrt e-4)=\boxed{4-2\sqrt e}$.""",
+    "il4": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le $\ln$ : $u(x)=\ln x$, $u'(x)=\dfrac1x$, $v'(x)=\dfrac1{x^2}$, $v(x)=-\dfrac1x$.
+$N=\left[-\dfrac{\ln x}x\right]_1^e+\displaystyle\int_1^e\frac{dx}{x^2}$.
+Crochet : $-\dfrac1e$ ; intégrale restante : $\left[-\dfrac1x\right]_1^e=1-\dfrac1e$.
+$N=-\dfrac1e+1-\dfrac1e=\boxed{1-\dfrac2e}$.""",
+    # level 9: double IPP
+    "dd1": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+1re IPP, on dérive le polynôme : $u(x)=x^2$, $u'(x)=2x$, $v'(x)=e^x$, $v(x)=e^x$.
+$I=\big[x^2e^x\big]_0^1-2\displaystyle\int_0^1xe^x\,dx=e-2\int_0^1xe^x\,dx$.
+2e IPP : $u(x)=x$, $u'(x)=1$, $v'(x)=e^x$, $v(x)=e^x$ : $\displaystyle\int_0^1xe^x\,dx=[xe^x]_0^1-\int_0^1e^x\,dx=e-(e-1)=1$.
+$I=e-2\times1=\boxed{e-2}$.""",
+    "dd2": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+1re IPP, on dérive le polynôme : $u(x)=x^2$, $u'(x)=2x$, $v'(x)=\sin x$, $v(x)=-\cos x$.
+$L=\big[-x^2\cos x\big]_0^\pi+2\displaystyle\int_0^\pi x\cos x\,dx=\pi^2+2\int_0^\pi x\cos x\,dx$.
+2e IPP : $u(x)=x$, $u'(x)=1$, $v'(x)=\cos x$, $v(x)=\sin x$ : $\displaystyle\int_0^\pi x\cos x\,dx=[x\sin x]_0^\pi-\int_0^\pi\sin x\,dx=0-2=-2$.
+$L=\pi^2+2\times(-2)=\boxed{\pi^2-4}$.""",
+    "dd3": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+1re IPP : $u(x)=\sin x$, $u'(x)=\cos x$, $v'(x)=e^x$, $v(x)=e^x$.
+$M=\big[e^x\sin x\big]_0^\pi-\displaystyle\int_0^\pi e^x\cos x\,dx=0-\int_0^\pi e^x\cos x\,dx$.
+2e IPP : $u(x)=\cos x$, $u'(x)=-\sin x$, $v'(x)=e^x$, $v(x)=e^x$ : $\displaystyle\int_0^\pi e^x\cos x\,dx=\big[e^x\cos x\big]_0^\pi+M=-e^\pi-1+M$.
+Donc $M=e^\pi+1-M$, soit $2M=e^\pi+1$.
+$M=\boxed{\dfrac{e^\pi+1}2}$.""",
+    "dd4": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le polynôme : $u(x)=x$, $u'(x)=1$, $v'(x)=\dfrac1{\cos^2x}$, $v(x)=\tan x$.
+$O=\big[x\tan x\big]_0^{\pi/4}-\displaystyle\int_0^{\pi/4}\tan x\,dx$.
+Crochet : $\dfrac\pi4$ ; intégrale restante ($\cos x > 0$) : $\big[-\ln(\cos x)\big]_0^{\pi/4}=-\ln\dfrac{\sqrt2}2=\dfrac{\ln2}2$.
+$O=\boxed{\dfrac\pi4-\dfrac{\ln2}2}$.""",
+    # level 10: affine change of variable
+    "ca1": r"""Changement de variable ($C^1$) : $t=1-x\iff x=1-t$, $dx=-dt$.
+Bornes : $x=0\to t=1$ ; $x=1\to t=0$.
+$\displaystyle\int_0^1x\sqrt{1-x}\,dx=\int_1^0(1-t)\sqrt t\,(-dt)=\int_0^1\left(t^{1/2}-t^{3/2}\right)dt$.
+$=\left[\dfrac23t^{3/2}-\dfrac25t^{5/2}\right]_0^1=\dfrac23-\dfrac25=\boxed{\dfrac4{15}}$.""",
+    "ca2": r"""Changement de variable ($C^1$) : $x=2t+1\iff t=\dfrac{x-1}2$, $dx=2\,dt$.
+Bornes : $x=1\to t=0$ ; $x=2\sqrt3+1\to t=\sqrt3$.
+$(x-1)^2+4=4t^2+4=4(t^2+1)$, donc $K=\displaystyle\int_0^{\sqrt3}\frac{2\,dt}{4(t^2+1)}=\frac12\int_0^{\sqrt3}\frac{dt}{1+t^2}$.
+$K=\dfrac12\big[\arctan t\big]_0^{\sqrt3}=\dfrac12\times\dfrac\pi3=\boxed{\dfrac\pi6}$.""",
+    "ca3": r"""Changement de variable ($C^1$) : $t=2x+1\iff x=\dfrac{t-1}2$, $dx=\dfrac{dt}2$.
+Bornes : $x=0\to t=1$ ; $x=\dfrac12\to t=2$.
+$4x^2=(t-1)^2$, donc $I=\displaystyle\int_1^2\frac{(t-1)^2}{t^2}\cdot\frac{dt}2=\frac12\int_1^2\left(1-\frac2t+\frac1{t^2}\right)dt$.
+$I=\dfrac12\left[t-2\ln t-\dfrac1t\right]_1^2=\dfrac12\left(\dfrac32-2\ln2\right)=\boxed{\dfrac34-\ln2}$.""",
+    # level 11: change of variable towards arctan
+    "cr1": r"""Changement de variable ($C^1$) : $t=\dfrac x2\iff x=2t$, $dx=2\,dt$.
+Bornes : $x=0\to t=0$ ; $x=2\to t=1$.
+$x^2+4=4(t^2+1)$, donc $\displaystyle\int_0^2\frac{dx}{x^2+4}=\int_0^1\frac{2\,dt}{4(t^2+1)}=\frac12\int_0^1\frac{dt}{1+t^2}$.
+$=\dfrac12\big[\arctan t\big]_0^1=\dfrac12\times\dfrac\pi4=\boxed{\dfrac\pi8}$.""",
+    "cr2": r"""Changement de variable ($C^1$) : $t=\dfrac x{\sqrt3}\iff x=\sqrt3\,t$, $dx=\sqrt3\,dt$.
+Bornes : $x=0\to t=0$ ; $x=1\to t=\dfrac1{\sqrt3}$.
+$x^2+3=3(t^2+1)$, donc $J=\displaystyle\int_0^{1/\sqrt3}\frac{\sqrt3\,dt}{3(t^2+1)}=\frac1{\sqrt3}\int_0^{1/\sqrt3}\frac{dt}{1+t^2}$.
+$J=\dfrac1{\sqrt3}\arctan\dfrac1{\sqrt3}=\dfrac1{\sqrt3}\times\dfrac\pi6=\boxed{\dfrac{\pi\sqrt3}{18}}$.""",
+    "cr3": r"""Changement de variable ($C^1$) : $t=\dfrac x{\sqrt3}\iff x=\sqrt3\,t$, $dx=\sqrt3\,dt$.
+Bornes : $x=0\to t=0$ ; $x=\sqrt3\to t=1$.
+$3+x^2=3(1+t^2)$, donc $K=\displaystyle\int_0^1\frac{\sqrt3\,dt}{3(1+t^2)}=\frac1{\sqrt3}\int_0^1\frac{dt}{1+t^2}$.
+$K=\dfrac1{\sqrt3}\arctan1=\dfrac{\pi}{4\sqrt3}=\boxed{\dfrac{\pi\sqrt3}{12}}$.""",
+    "cr4": r"""Changement de variable ($C^1$) : $x=e^t\iff t=\ln x$, $dt=\dfrac{dx}x$.
+Bornes : $t=0\to x=1$ ; $t=\ln\sqrt3\to x=\sqrt3$.
+$\dfrac1{e^{-t}+e^t}=\dfrac1{\frac1x+x}=\dfrac x{1+x^2}$, donc $K=\displaystyle\int_1^{\sqrt3}\frac x{1+x^2}\cdot\frac{dx}x=\int_1^{\sqrt3}\frac{dx}{1+x^2}$.
+$K=\arctan\sqrt3-\arctan1=\dfrac\pi3-\dfrac\pi4=\boxed{\dfrac\pi{12}}$.""",
+    # level 12: change of variable with a root, ln, tan
+    "cs1": r"""Changement de variable ($C^1$) : $t=\sqrt x\iff x=t^2$ ($t\geqslant0$), $dx=2t\,dt$.
+Bornes : $x=0\to t=0$ ; $x=4\to t=2$.
+$M=\displaystyle\int_0^22t\,e^t\,dt$.
+IPP : $u(t)=t$, $u'(t)=1$, $v'(t)=e^t$, $v(t)=e^t$ : $\displaystyle\int_0^2te^t\,dt=[te^t]_0^2-\int_0^2e^t\,dt=2e^2-(e^2-1)=e^2+1$.
+$M=2(e^2+1)=\boxed{2e^2+2}$.""",
+    "cs2": r"""Changement de variable ($C^1$) : $t=\ln x\iff x=e^t$, $dx=e^t\,dt$.
+Bornes : $x=1\to t=0$ ; $x=e\to t=1$.
+$\dfrac{\ln x}{\sqrt x}=te^{-t/2}$, donc $K=\displaystyle\int_0^1te^{-t/2}e^t\,dt=\int_0^1te^{t/2}\,dt$.
+IPP : $u(t)=t$, $u'(t)=1$, $v'(t)=e^{t/2}$, $v(t)=2e^{t/2}$ : $K=\big[2te^{t/2}\big]_0^1-2\displaystyle\int_0^1e^{t/2}\,dt=2\sqrt e-4(\sqrt e-1)$.
+$K=\boxed{4-2\sqrt e}$.""",
+    "cs3": r"""Changement de variable ($C^1$) : $t=\sqrt{x+2}\iff x=t^2-2$ ($t\geqslant0$), $dx=2t\,dt$.
+Bornes : $x=-1\to t=1$ ; $x=1\to t=\sqrt3$.
+$x+3=t^2+1$ et $\sqrt{x+2}=t$, donc $K=\displaystyle\int_1^{\sqrt3}\frac{2t\,dt}{(t^2+1)t}=2\int_1^{\sqrt3}\frac{dt}{1+t^2}$.
+$K=2\big[\arctan t\big]_1^{\sqrt3}=2\left(\dfrac\pi3-\dfrac\pi4\right)=\boxed{\dfrac\pi6}$.""",
+    "cs4": r"""Changement de variable ($C^1$) : $x=\tan t$, $dx=\dfrac{dt}{\cos^2t}$.
+Bornes : $t=\dfrac\pi6\to x=\dfrac1{\sqrt3}$ ; $t=\dfrac\pi3\to x=\sqrt3$.
+$\dfrac1{\sin t\cos t}=\dfrac1{\tan t\cos^2t}$, donc $\dfrac{dt}{\sin t\cos t}=\dfrac{dx}x$ et $N=\displaystyle\int_{1/\sqrt3}^{\sqrt3}\frac{dx}x$.
+$N=\big[\ln x\big]_{1/\sqrt3}^{\sqrt3}=\ln\sqrt3-\ln\dfrac1{\sqrt3}=\boxed{\ln3}$ ($x > 0$).""",
+    # level 14: exam + 20 %
+    "h1": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+$\arctan$ se dérive en fraction rationnelle, on le dérive : $u(x)=\arctan x$, $u'(x)=\dfrac1{1+x^2}$, $v'(x)=1$, $v(x)=x$.
+$I=\big[x\arctan x\big]_0^1-\displaystyle\int_0^1\frac x{1+x^2}\,dx$.
+Crochet : $\dfrac\pi4$ ; intégrale restante ($\frac12\cdot\frac{u'}u$, $u=1+x^2 > 0$) : $\left[\dfrac12\ln(1+x^2)\right]_0^1=\dfrac{\ln2}2$.
+$I=\boxed{\dfrac\pi4-\dfrac{\ln2}2}$.""",
+    "h2": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+On dérive le $\ln$ : $u(x)=(\ln x)^2$, $u'(x)=\dfrac{2\ln x}x$, $v'(x)=1$, $v(x)=x$.
+$I=\big[x(\ln x)^2\big]_1^e-2\displaystyle\int_1^e\ln x\,dx=e-2\int_1^e\ln x\,dx$.
+2e IPP : $u(x)=\ln x$, $v'(x)=1$, $v(x)=x$ : $\displaystyle\int_1^e\ln x\,dx=[x\ln x]_1^e-\int_1^e1\,dx=e-(e-1)=1$.
+$I=e-2\times1=\boxed{e-2}$.""",
+    "h3": r"""Forme canonique : $x^2+2x+2=(x+1)^2+1$.
+Changement de variable ($C^1$) : $t=x+1\iff x=t-1$, $dx=dt$.
+Bornes : $x=0\to t=1$ ; $x=1\to t=2$.
+$\displaystyle\int_0^1\frac{dx}{x^2+2x+2}=\int_1^2\frac{dt}{1+t^2}=\big[\arctan t\big]_1^2=\boxed{\arctan2-\frac\pi4}$.""",
+    "h4": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
+1re IPP : $u(x)=\cos x$, $u'(x)=-\sin x$, $v'(x)=e^{2x}$, $v(x)=\dfrac12e^{2x}$.
+$I=\left[\dfrac12e^{2x}\cos x\right]_0^{\pi/2}+\dfrac12\displaystyle\int_0^{\pi/2}e^{2x}\sin x\,dx=-\dfrac12+\dfrac12J$.
+2e IPP : $u(x)=\sin x$, $u'(x)=\cos x$, même $v$ : $J=\left[\dfrac12e^{2x}\sin x\right]_0^{\pi/2}-\dfrac12I=\dfrac{e^\pi}2-\dfrac12I$.
+Donc $I=-\dfrac12+\dfrac{e^\pi}4-\dfrac14I$, soit $\dfrac54I=\dfrac{e^\pi}4-\dfrac12$.
+$I=\boxed{\dfrac{e^\pi-2}5}$.""",
+    "h5": r"""Changement de variable ($C^1$) : $t=\sqrt{x+1}\iff x=t^2-1$ ($t\geqslant0$), $dx=2t\,dt$.
+Bornes : $x=0\to t=1$ ; $x=3\to t=2$.
+$\dfrac x{\sqrt{x+1}}=\dfrac{t^2-1}t$, donc $I=\displaystyle\int_1^2\frac{t^2-1}t\cdot2t\,dt=2\int_1^2(t^2-1)\,dt$.
+$I=2\left[\dfrac{t^3}3-t\right]_1^2=2\left(\dfrac23+\dfrac23\right)=\boxed{\dfrac83}$.""",
+    "h6": r"""Changement de variable ($C^1$) : $t=\sqrt{e^x-1}\iff x=\ln(t^2+1)$, $dx=\dfrac{2t\,dt}{t^2+1}$.
+Bornes : $x=0\to t=0$ ; $x=\ln2\to t=1$.
+$I=\displaystyle\int_0^1t\cdot\frac{2t\,dt}{t^2+1}=2\int_0^1\frac{t^2}{1+t^2}\,dt=2\int_0^1\left(1-\frac1{1+t^2}\right)dt$.
+$I=2\big[t-\arctan t\big]_0^1=2\left(1-\dfrac\pi4\right)=\boxed{2-\dfrac\pi2}$.""",
+    # exam parts only
+    "x5a": r"""Sur $]0,+\infty[$, la fonction est continue, donc elle admet des primitives.
+Forme reconnue : $u'e^u$ avec $u(x)=\sqrt x$, $u'(x)=\dfrac1{2\sqrt x}$, donc $\dfrac{e^{\sqrt x}}{\sqrt x}=2u'e^u$.
+$F(x)=\boxed{2e^{\sqrt x}}$.
+Vérification : $F'(x)=2\times\dfrac1{2\sqrt x}e^{\sqrt x}=\dfrac{e^{\sqrt x}}{\sqrt x}$.""",
+    "x5b": r"""Sur $\mathbb R$, $x^6+1 > 0$ et la fonction est continue, donc elle admet des primitives.
+Forme reconnue : $\dfrac{u'}u$ avec $u(x)=x^6+1$, $u'(x)=6x^5$, donc $\dfrac{x^5}{x^6+1}=\dfrac16\cdot\dfrac{u'}u$.
+$F(x)=\boxed{\dfrac16\ln(x^6+1)}$.
+Vérification : $F'(x)=\dfrac16\times\dfrac{6x^5}{x^6+1}=\dfrac{x^5}{x^6+1}$.""",
+    "x5c": r"""Sur $\mathbb R$, la fonction constante $\ln2$ est continue.
+Forme reconnue : constante $c\to cx$.
+$F(x)=\boxed{x\ln2}$.
+Vérification : $F'(x)=\ln2$.""",
 }

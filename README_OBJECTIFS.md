@@ -408,6 +408,7 @@ Retour : « c'est normal qu'il n'y ait que 2 niveaux ? il faut voir toutes les f
 - « Le but c'est que la correction soit simple, et type d'un élève qui aura obligatoirement 20 sans être superficielle. Surtout pour les suites de S1 en maths, ensuite le reste des maths, puis les autres matières. »
 
 Fait (suites S1) : chaque exercice du parcours « Suites numériques » a sa copie 20/20 (`COPIES` à la fin de `parcours/src/apis_suites.py`, 87 exercices + les 6 exercices d'annales qui les assemblent). Une étape par ligne, chaque signe ou inégalité justifié, théorème nommé, phrase de conclusion, résultat encadré. L'ordre suit le squelette du type (`squelettes.py`), lui-même tiré des corrigés officiels. Affichée dépliée sous la correction, « Copie 20/20 de cet exercice » (propriétaire seulement, comme le reste de la beta). Une variante (autres nombres) n'a pas de copie.
+Fait (2026-11-26) : « Primitives et intégrales » et « Équations différentielles » ont aussi leur copie 20/20 pour chaque exercice (`COPIES` de `parcours/src/apis_integrales.py`).
 Reste : les autres parcours de maths, puis les autres matières.
 
 ### Retour du 2026-11-25 : signaler un exercice
@@ -430,3 +431,7 @@ Dit par le propriétaire :
 Décisions (conseil du 2026-11-26) : pas de correcteur IA ; une grille de critères binaires par méthode, sur 20, cochée après la copie papier ; chaque case vide = faute notée et rappelée ; mode tryhard/méthode = un interrupteur.
 ## Accueil néo-brutaliste (2026-11-26)
 Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord générer tous les visuels (fond + 10 stickers) avec un outil gratuit, sans rien intégrer ; le chat existant est gardé. Liste, prompts et spécifications d'intégration : `docs/refonte-neobrutaliste.md`.
+
+## Mode 20/20 en électronique, verdict triche (2026-12-01)
+- « Le mode 20/20 n'est pas disponible pour l'électricité, je fais vraiment la base. C'est le plus simple, pour la meilleure note possible. » Fait : barèmes sur toute l'électronique ; parcours « Outils d'analyse de circuits » (S1) : barème court de 4 lignes sur les exercices à une formule et copie modèle pour les 80 exercices. Les copies des autres parcours d'électronique restent à écrire.
+- « Rajoute l'option pour dire que les gens ne trichent pas : c'est moi, en tant qu'admin, qui dis triche ou pas sur les élèves signalés. » Fait : boutons « Triche » et « Pas triche » dans « Triche possible » de `/admin/stats`.

@@ -360,3 +360,199 @@ FORMULES = {
     "x3": _VAR + " · " + _GEN + " · " + _PCST,
     "x4": _GEN + " · " + _H1 + r" · second membre $\sin x$ : $y_p=a\cos x+b\sin x$",
 }
+
+# Copie 20/20, one per exercise (same rules as apis_suites.COPIES). Order = the skeletons `edo1_homogene`,
+# `edo1_complete`, `edo1_ci`, `edo2` of squelettes.py, written like the official corrections (TD3 S2 2025,
+# midterms S2 2026-2030): (E_0) and b/a with its primitive, S_0, y_p checked by substitution, S written as a set
+# with its constants quantified, initial conditions solved. Values asked are boxed. Always `a < b` with spaces.
+_R = r"Forme $ay'+by=c$ avec $a$ qui ne s'annule pas sur $\mathbb R$."
+COPIES = {
+    # level 1: y' = ay
+    "e1": _R + r"""
+$(E_0)$ : $y'-3y=0$. $\dfrac ba=-3$, de primitive $B(x)=-3x$.
+$S=\{x\mapsto ke^{3x},\ k\in\mathbb R\}$.""",
+    "e2": _R + r"""
+$(E_0)$ : $y'+2y=0$. $\dfrac ba=2$, de primitive $B(x)=2x$.
+$S=\{x\mapsto ke^{-2x},\ k\in\mathbb R\}$.""",
+    "e3": _R + r"""
+$(E_0)$ : $2y'-y=0$. $\dfrac ba=-\dfrac12$, de primitive $B(x)=-\dfrac x2$.
+$S=\{x\mapsto ke^{x/2},\ k\in\mathbb R\}$.""",
+    "e4": _R + r"""
+$(E_0)$ : $4y'+y=0$. $\dfrac ba=\dfrac14$, de primitive $B(x)=\dfrac x4$.
+$S=\{x\mapsto ke^{-x/4},\ k\in\mathbb R\}$.""",
+    # level 2: constant right-hand side
+    "c1": _R + r"""
+$(E_0)$ : $y'+2y=0$, $\dfrac ba=2$, de primitive $2x$ : $y_0(x)=ke^{-2x}$, $k\in\mathbb R$.
+Solution particulière constante : $y_p=3$, car $0+2\times3=6$.
+$S=\{x\mapsto ke^{-2x}+3,\ k\in\mathbb R\}$.""",
+    "c2": _R + r"""
+Solution particulière constante : $y_p=-\dfrac12$, car $2\times0+6\times\left(-\dfrac12\right)=-3$.
+$(E_0)$ : $2y'+6y=0$, $\dfrac ba=3$, de primitive $3x$ : $y_0(x)=ke^{-3x}$, $k\in\mathbb R$.
+$S=\left\{x\mapsto ke^{-3x}-\dfrac12,\ k\in\mathbb R\right\}$.""",
+    "c3": _R + r"""
+$(E_0)$ : $y'-y=0$, $\dfrac ba=-1$, de primitive $-x$ : $y_0(x)=ke^{x}$, $k\in\mathbb R$.
+Solution particulière constante : $y_p=-5$, car $0-(-5)=5$.
+$S=\{x\mapsto ke^x-5,\ k\in\mathbb R\}$.""",
+    # level 3: polynomial or exponential right-hand side
+    "s1": _R + r"""
+$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\in\mathbb R$.
+Second membre polynôme de degré 1 : $y_p(x)=ax+b$, $y_p'+y_p=ax+(a+b)=x$, donc $a=1$, $b=-1$.
+Vérification : $y_p(x)=x-1$ donne $1+x-1=x$.
+$S=\{x\mapsto ke^{-x}+x-1,\ k\in\mathbb R\}$.""",
+    "s2": _R + r"""
+$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\in\mathbb R$.
+$e^x$ n'est pas solution de $(E_0)$ : $y_p(x)=\lambda e^x$, $y_p'+y_p=2\lambda e^x=e^x$, donc $\lambda=\dfrac12$.
+Vérification : $\dfrac{e^x}2+\dfrac{e^x}2=e^x$.
+$S=\left\{x\mapsto ke^{-x}+\dfrac{e^x}2,\ k\in\mathbb R\right\}$.""",
+    "s3": _R + r"""
+$(E_0)$ : $y'-2y=0$ : $y_0(x)=ke^{2x}$, $k\in\mathbb R$.
+$e^{2x}$ est solution de $(E_0)$ : on cherche $y_p(x)=\lambda xe^{2x}$, $y_p'(x)=\lambda(1+2x)e^{2x}$.
+$y_p'-2y_p=\lambda e^{2x}=e^{2x}$, donc $\lambda=1$ : $y_p(x)=xe^{2x}$.
+$S=\{x\mapsto(k+x)e^{2x},\ k\in\mathbb R\}$.""",
+    "s4": _R + r"""
+$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\in\mathbb R$.
+Second membre polynôme de degré 2 : $y_p(x)=ax^2+bx+c$, $y_p'+y_p=ax^2+(2a+b)x+(b+c)=2x^2$.
+Par identification : $a=2$, $2a+b=0$ donc $b=-4$, $b+c=0$ donc $c=4$.
+$S=\{x\mapsto ke^{-x}+2x^2-4x+4,\ k\in\mathbb R\}$.""",
+    # level 4: y' + a(x) y = 0
+    "a1": r"""Forme $ay'+by=0$ avec $a=1$, sur $\mathbb R$.
+$(E_0)$ : $\dfrac ba=2x$, de primitive $B(x)=x^2$.
+$S=\{x\mapsto ke^{-x^2},\ k\in\mathbb R\}$.""",
+    "a2": r"""Forme $ay'+by=0$ avec $a=1$, sur $I=]0,+\infty[$.
+$(E_0)$ : $\dfrac ba=-\dfrac1x$, de primitive $B(x)=-\ln x$ ($x > 0$).
+$y_0(x)=ke^{\ln x}=kx$.
+$S=\{x\mapsto kx,\ k\in\mathbb R\}$.""",
+    "a3": r"""Forme $ay'+by=0$ avec $a(x)=1+x^2$ qui ne s'annule pas sur $\mathbb R$.
+$(E_0)$ : $\dfrac ba=\dfrac{2x}{1+x^2}$, de primitive $B(x)=\ln(1+x^2)$.
+$y_0(x)=ke^{-\ln(1+x^2)}=\dfrac k{1+x^2}$.
+$S=\left\{x\mapsto\dfrac k{1+x^2},\ k\in\mathbb R\right\}$.""",
+    "a4": r"""Forme $ay'+by=0$ avec $a=1$, sur $I=\left]-\frac\pi2,\frac\pi2\right[$.
+$(E_0)$ : $\dfrac ba=\tan x$, de primitive $B(x)=-\ln(\cos x)$ ($\cos x > 0$ sur $I$).
+$y_0(x)=ke^{\ln(\cos x)}=k\cos x$.
+$S=\{x\mapsto k\cos x,\ k\in\mathbb R\}$.""",
+    # level 5: variation of the constant
+    "v1": _R + r"""
+$(E_0)$ : $y'+y=0$ : $y_0(x)=ke^{-x}$, $k\in\mathbb R$.
+$e^{-x}$ est solution de $(E_0)$ : variation de la constante, $y_p(x)=k(x)e^{-x}$, $y_p'(x)=k'(x)e^{-x}-k(x)e^{-x}$.
+En reportant : $k'(x)e^{-x}=e^{-x}$, donc $k'(x)=1$, $k(x)=x$ : $y_p(x)=xe^{-x}$.
+$S=\{x\mapsto(x+k)e^{-x},\ k\in\mathbb R\}$.""",
+    "v2": r"""Forme $ay'+by=c$ avec $a(x)=x$ qui ne s'annule pas sur $I=]0,+\infty[$.
+$(E_0)$ : $\dfrac ba=-\dfrac1x$, de primitive $-\ln x$ : $y_0(x)=ke^{\ln x}=kx$, $k\in\mathbb R$.
+Variation de la constante : $y_p(x)=k(x)x$, $y_p'(x)=k'(x)x+k(x)$.
+En reportant : $x\big(k'(x)x+k(x)\big)-k(x)x=x^2k'(x)=x^2$, donc $k'(x)=1$, $k(x)=x$ : $y_p(x)=x^2$.
+$S=\{x\mapsto x^2+kx,\ k\in\mathbb R\}$.""",
+    "v3": r"""Forme $ay'+by=c$ avec $a(x)=1+x^2$ qui ne s'annule pas sur $\mathbb R$.
+$(E_0)$ : $\dfrac ba=\dfrac{2x}{1+x^2}$, de primitive $\ln(1+x^2)$ : $y_0(x)=\dfrac k{1+x^2}$, $k\in\mathbb R$.
+Variation de la constante : $y_p(x)=\dfrac{k(x)}{1+x^2}$, $y_p'(x)=\dfrac{k'(x)}{1+x^2}-\dfrac{2xk(x)}{(1+x^2)^2}$.
+En reportant : $k'(x)-\dfrac{2xk(x)}{1+x^2}+\dfrac{2xk(x)}{1+x^2}=k'(x)=1$, donc $k(x)=x$ : $y_p(x)=\dfrac x{1+x^2}$.
+$S=\left\{x\mapsto\dfrac{x+k}{1+x^2},\ k\in\mathbb R\right\}$.""",
+    "v4": r"""Forme $ay'+by=c$ avec $a(x)=\sin x$ qui ne s'annule pas sur $I=]0,\pi[$.
+$(E_0)$ : $\dfrac ba=-\dfrac{\cos x}{\sin x}$, de primitive $-\ln(\sin x)$ ($\sin x > 0$ sur $I$) : $y_0(x)=ke^{\ln(\sin x)}=k\sin x$, $k\in\mathbb R$.
+Variation de la constante : $y_p(x)=k(x)\sin x$, $y_p'(x)=k'(x)\sin x+k(x)\cos x$.
+En reportant : $\sin x\big(k'(x)\sin x+k(x)\cos x\big)-\cos x\,k(x)\sin x=k'(x)\sin^2x=x\sin^2(x)e^{-x}$, donc $k'(x)=xe^{-x}$.
+IPP ($u=x$, $v'=e^{-x}$, $u'=1$, $v=-e^{-x}$) : $k(x)=-xe^{-x}+\displaystyle\int e^{-x}\,dx=-(x+1)e^{-x}$.
+$S=\big\{x\mapsto\big(k-(x+1)e^{-x}\big)\sin x,\ k\in\mathbb R\big\}$.""",
+    "v5": r"""Forme $ay'+by=c$ avec $a(x)=e^x+1 > 0$ sur $\mathbb R$.
+$(E_0)$ : $\dfrac ba=\dfrac{e^x}{e^x+1}$, de primitive $\ln(e^x+1)$ : $y_0(x)=\dfrac k{e^x+1}$, $k\in\mathbb R$.
+Variation de la constante : $y_p(x)=\dfrac{k(x)}{e^x+1}$, $y_p'(x)=\dfrac{k'(x)}{e^x+1}-\dfrac{e^xk(x)}{(e^x+1)^2}$.
+En reportant : $k'(x)-\dfrac{e^xk(x)}{e^x+1}+\dfrac{e^xk(x)}{e^x+1}=k'(x)=\cos(3x)$, donc $k(x)=\dfrac{\sin(3x)}3$.
+$S=\left\{x\mapsto\dfrac{\frac13\sin(3x)+k}{e^x+1},\ k\in\mathbb R\right\}$.""",
+    # level 6: initial condition, first order
+    "k1": r"""Solution générale : $y(x)=ke^{-2x}+3$, $k\in\mathbb R$ ($y_0=ke^{-2x}$, $y_p=3$).
+Condition : $y(0)=k+3=1\iff k=-2$.
+Unique solution : $y(x)=3-2e^{-2x}$.
+$y(\ln2)=3-2e^{-2\ln2}=3-\dfrac24=\boxed{\dfrac52}$.""",
+    "k2": r"""Solution générale : $y(x)=ke^{-x}+x-1$, $k\in\mathbb R$ ($y_0=ke^{-x}$, $y_p=x-1$).
+Condition : $y(0)=k-1=0\iff k=1$.
+Unique solution : $y(x)=e^{-x}+x-1$.
+$y(1)=e^{-1}+0=\boxed{e^{-1}}$.""",
+    "k3": r"""Solution générale : $\dfrac ba=2x$, de primitive $x^2$ : $y(x)=ke^{-x^2}$, $k\in\mathbb R$.
+Condition : $y(0)=k=5$.
+Unique solution : $y(x)=5e^{-x^2}$.
+$y(1)=\boxed{\dfrac5e}$.""",
+    "k4": r"""Solution générale : $y(x)=ke^{3x}$, $k\in\mathbb R$.
+Condition : $y(1)=ke^3=2\iff k=2e^{-3}$.
+Unique solution : $y(x)=2e^{3x-3}$.
+$y(0)=\boxed{2e^{-3}}$.""",
+    # level 7: second order, two real roots
+    "h1": r"""Équation caractéristique : $r^2-3r+2=0$, $\Delta=9-8=1 > 0$.
+Racines réelles : $r_1=1$, $r_2=2$.
+$S=\{x\mapsto k_1e^x+k_2e^{2x},\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "h2": r"""Équation caractéristique : $r^2-1=0$, $\Delta=4 > 0$.
+Racines réelles : $r_1=1$, $r_2=-1$.
+$S=\{x\mapsto k_1e^x+k_2e^{-x},\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "h3": r"""Équation caractéristique : $r^2+r-6=0$, $\Delta=1+24=25 > 0$.
+Racines réelles : $r=\dfrac{-1\pm5}2$, soit $r_1=2$, $r_2=-3$.
+$S=\{x\mapsto k_1e^{2x}+k_2e^{-3x},\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "h4": r"""Équation caractéristique : $r^2-4r=r(r-4)=0$, $\Delta=16 > 0$.
+Racines réelles : $r_1=0$, $r_2=4$.
+$S=\{x\mapsto k_1+k_2e^{4x},\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    # level 8: double or complex roots
+    "d1": r"""Équation caractéristique : $r^2-4r+4=(r-2)^2=0$, $\Delta=0$.
+Racine double : $r=2$.
+$S=\{x\mapsto(k_1+k_2x)e^{2x},\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "d2": r"""Équation caractéristique : $r^2+4=0$, $\Delta=-16 < 0$.
+Racines complexes : $r=\pm2i$ ($\alpha=0$, $\beta=2$).
+$S=\{x\mapsto k_1\cos(2x)+k_2\sin(2x),\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "d3": r"""Équation caractéristique : $r^2+2r+5=0$, $\Delta=4-20=-16 < 0$.
+Racines complexes : $r=\dfrac{-2\pm4i}2=-1\pm2i$ ($\alpha=-1$, $\beta=2$).
+$S=\{x\mapsto e^{-x}\big(k_1\cos(2x)+k_2\sin(2x)\big),\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "d4": r"""Équation caractéristique : $r^2+r+1=0$, $\Delta=1-4=-3 < 0$.
+Racines complexes : $r=-\dfrac12\pm i\dfrac{\sqrt3}2$ ($\alpha=-\frac12$, $\beta=\frac{\sqrt3}2$).
+$S=\left\{x\mapsto e^{-x/2}\left(k_1\cos\dfrac{\sqrt3x}2+k_2\sin\dfrac{\sqrt3x}2\right),\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    # level 9: second order with a right-hand side
+    "p1": r"""Solution particulière évidente (constante) : $y_p=\dfrac13$, car $0-0+9\times\dfrac13=3$.
+Équation caractéristique : $r^2-6r+9=(r-3)^2=0$, $\Delta=0$, racine double $r=3$.
+$y_0(x)=(k_1+k_2x)e^{3x}$.
+$S=\left\{x\mapsto(k_1+k_2x)e^{3x}+\dfrac13,\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    "p2": r"""Solution particulière : $y_p(x)=x$, car $y_p''+y_p'+y_p=0+1+x=x+1$.
+Équation caractéristique : $r^2+r+1=0$, $\Delta=-3 < 0$, racines $-\dfrac12\pm i\dfrac{\sqrt3}2$.
+$y_0(x)=e^{-x/2}\left(k_1\cos\dfrac{\sqrt3x}2+k_2\sin\dfrac{\sqrt3x}2\right)$.
+$S=\left\{x\mapsto e^{-x/2}\left(k_1\cos\dfrac{\sqrt3x}2+k_2\sin\dfrac{\sqrt3x}2\right)+x,\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    "p3": r"""Équation caractéristique : $r^2-3r+2=0$, $\Delta=1$, racines $1$ et $2$ : $y_0(x)=k_1e^x+k_2e^{2x}$.
+$3$ n'est pas racine : $y_p(x)=\lambda e^{3x}$, $y_p''-3y_p'+2y_p=(9-9+2)\lambda e^{3x}=e^{3x}$, donc $\lambda=\dfrac12$.
+$S=\left\{x\mapsto k_1e^x+k_2e^{2x}+\dfrac{e^{3x}}2,\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    "p4": r"""Équation caractéristique : $r^2+1=0$, $\Delta=-4 < 0$, racines $\pm i$ : $y_0(x)=k_1\cos x+k_2\sin x$.
+Second membre polynôme de degré 2 : $y_p(x)=ax^2+bx+c$, $y_p''+y_p=ax^2+bx+(2a+c)=x^2$.
+Par identification : $a=1$, $b=0$, $c=-2$ ; vérification : $2+x^2-2=x^2$.
+$S=\{x\mapsto k_1\cos x+k_2\sin x+x^2-2,\ (k_1,k_2)\in\mathbb R^2\}$.""",
+    "p5": r"""Équation caractéristique : $r^2-1=0$, $\Delta=4$, racines $1$ et $-1$ : $y_0(x)=k_1e^x+k_2e^{-x}$.
+$1$ est racine simple : $y_p(x)=\lambda xe^x$, $y_p'(x)=\lambda(1+x)e^x$, $y_p''(x)=\lambda(2+x)e^x$.
+$y_p''-y_p=2\lambda e^x=e^x$, donc $\lambda=\dfrac12$.
+$S=\left\{x\mapsto k_1e^x+k_2e^{-x}+\dfrac{xe^x}2,\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    "p6": r"""Équation caractéristique : $r^2+4r+4=(r+2)^2=0$, $\Delta=0$, racine double $-2$ : $y_0(x)=(k_1+k_2x)e^{-2x}$.
+On cherche $y_p(x)=Q(x)e^{-2x}$ : $y_p'=(Q'-2Q)e^{-2x}$, $y_p''=(Q''-4Q'+4Q)e^{-2x}$.
+En reportant : $Q''(x)=1$. On choisit $Q(x)=\dfrac{x^2}2$ : $y_p(x)=\dfrac{x^2}2e^{-2x}$.
+$S=\left\{x\mapsto\left(k_1+k_2x+\dfrac{x^2}2\right)e^{-2x},\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    # level 10: initial conditions, second order
+    "q1": r"""Racines $\pm1$ : $y(x)=k_1e^x+k_2e^{-x}$, $y'(x)=k_1e^x-k_2e^{-x}$.
+Conditions : $y(0)=k_1+k_2=1$ et $y'(0)=k_1-k_2=0$, donc $k_1=k_2=\dfrac12$.
+Unique solution : $y(x)=\dfrac{e^x+e^{-x}}2$.
+$y(\ln2)=\dfrac{2+\frac12}2=\boxed{\dfrac54}$.""",
+    "q2": r"""Racines $\pm2i$ : $y(x)=k_1\cos(2x)+k_2\sin(2x)$, $y'(x)=-2k_1\sin(2x)+2k_2\cos(2x)$.
+Conditions : $y(0)=k_1=0$ et $y'(0)=2k_2=2$, donc $k_2=1$.
+Unique solution : $y(x)=\sin(2x)$.
+$y\left(\dfrac\pi4\right)=\sin\dfrac\pi2=\boxed{1}$.""",
+    "q3": r"""Racines $1$ et $2$ : $y(x)=k_1e^x+k_2e^{2x}$, $y'(x)=k_1e^x+2k_2e^{2x}$.
+Conditions : $y(0)=k_1+k_2=0$ et $y'(0)=k_1+2k_2=1$, donc $k_2=1$, $k_1=-1$.
+Unique solution : $y(x)=e^{2x}-e^x$.
+$y(\ln3)=9-3=\boxed{6}$.""",
+    # level 12: exam + 20 %
+    "x1": r"""Équation caractéristique : $r^2-2r+1=(r-1)^2=0$, $\Delta=0$, racine double $1$ : $y_0(x)=(k_1+k_2x)e^x$.
+On cherche $y_p(x)=Q(x)e^x$ : $y_p'=(Q'+Q)e^x$, $y_p''=(Q''+2Q'+Q)e^x$.
+En reportant : $Q''(x)=1$. On choisit $Q(x)=\dfrac{x^2}2$ : $y_p(x)=\dfrac{x^2}2e^x$.
+$S=\left\{x\mapsto\left(k_1+k_2x+\dfrac{x^2}2\right)e^x,\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    "x2": r"""Équation caractéristique : $r^2+1=0$, $\Delta=-4 < 0$, racines $\pm i$ : $y_0(x)=k_1\cos x+k_2\sin x$.
+$i$ est racine : $y_p(x)=x(a\cos x+b\sin x)$, $y_p''+y_p=-2a\sin x+2b\cos x$.
+Par identification avec $\cos x$ : $a=0$, $b=\dfrac12$ : $y_p(x)=\dfrac{x\sin x}2$.
+$S=\left\{x\mapsto k_1\cos x+k_2\sin x+\dfrac{x\sin x}2,\ (k_1,k_2)\in\mathbb R^2\right\}$.""",
+    "x3": r"""Forme $ay'+by=c$ avec $a(x)=x^2$ qui ne s'annule pas sur $I=]0,+\infty[$.
+$(E_0)$ : $\dfrac ba=\dfrac1{x^2}$, de primitive $-\dfrac1x$ : $y_0(x)=ke^{1/x}$, $k\in\mathbb R$.
+Solution particulière évidente : $y_p=1$, car $x^2\times0+1=1$.
+$S=\{x\mapsto1+ke^{1/x},\ k\in\mathbb R\}$.""",
+    "x4": _R + r"""
+$(E_0)$ : $y'-y=0$ : $y_0(x)=ke^x$, $k\in\mathbb R$.
+Forme du second membre : $y_p(x)=a\cos x+b\sin x$, $y_p'-y_p=(-a-b)\sin x+(b-a)\cos x=\sin x$.
+Par identification : $b-a=0$ et $-a-b=1$, donc $a=b=-\dfrac12$.
+$S=\left\{x\mapsto ke^x-\dfrac{\cos x+\sin x}2,\ k\in\mathbb R\right\}$.""",
+}
