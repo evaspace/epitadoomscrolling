@@ -6,6 +6,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 - Mode copie 20/20 : disponible en électronique, en physique, en archi, en algo, en C et sur tout le reste des maths.
 - Circuits S1 : chaque exercice a sa copie modèle, avec un barème court de 4 lignes sur les exercices de base.
+- Circuits S1 : un schéma sur 75 des 80 exercices (dipôles, associations, ponts diviseurs, Thévenin, Norton, Millman, sinusoïdes).
 - Copies modèles aussi sur les intégrales et les équations différentielles.
 - Avertissement « Triche suspectée » : il disparaît quand l'admin a vérifié que tu ne triches pas.
 

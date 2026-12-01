@@ -6,7 +6,12 @@ TD1-4 and the B1 exams of October 2024 and October 2025 (`Examen1 Elec - InfoS1`
 answer can be computed and the copy-for-AI text stays complete.
 Units: V, A, Ω; k = 10^3 and m = 10^-3 are written inside the numbers (answers in the stated unit).
 """
-from .schema import Fil, Inter, Point, R, SrcI, SrcU, ajoute, courant, fig, tension
+import math
+
+import schemdraw.elements as elm
+from schemdraw.segments import Segment
+
+from .schema import C, Fil, Inter, L, Point, R, SrcI, SrcU, ajoute, courant, fig, schema_echelle, tension
 
 SUBJECT = {
     "id": "elec-s1-circuits",
@@ -120,7 +125,7 @@ def _x24e31(d):
     d += R().endpoints((2.5, 2.5), (2.5, 0)).label("$4R$", loc="bottom")
     d += Point().at((10, 5)).label("$A$", loc="right")
     d += (r := R().endpoints((10, 5), (10, 0)).label("$2R$", loc="bottom"))
-    tension(d, r, "$U$", sens=-1)
+    tension(d, r, "$U$", sens=-1, ofst=1)
     d += Point().at((10, 0)).label("$B$", loc="right")
     d += Fil().endpoints((0, 0), (4.5, 0))
     d += (s := SrcI().endpoints((4.5, 0), (7.5, 0)).label("$2I$", loc="bottom"))
@@ -137,7 +142,7 @@ def _x24e31_th(d):
     d += R().endpoints((13, 4.5), (17, 4.5)).label("$R_{th}$")
     d += Point().at((17, 4.5)).label("$A$", loc="right")
     d += (r := R().endpoints((17, 4.5), (17, 0.5)).label("$2R$", loc="bottom"))
-    tension(d, r, "$U$", sens=-1)
+    tension(d, r, "$U$", sens=-1, ofst=1)
     d += Point().at((17, 0.5)).label("$B$", loc="right")
     d += Fil().endpoints((17, 0.5), (13, 0.5))
 
@@ -197,6 +202,235 @@ FIG_X24E31 = (fig(_x24e31, "Schéma : source de courant I, branche 2E en série 
 FIG_X24E32 = fig(_x24e32, "Schéma : source E en série avec 4R, 4R vers le bas, R vers A, R sur le fil du bas vers B, 2R entre A et B (tension U), source de courant I de A vers B")
 FIG_X25E2 = fig(_x25e2, "Schéma : source E, R1 et R2 en parallèle (tension U), puis R3 et R4 en parallèle vers la masse ; courant I4 dans R4")
 FIG_X25E3 = fig(_x25e3, "Schéma : source E ; colonne du milieu 6R (U1) puis 2R (U3) ; colonne de droite 6R (U2) ; interrupteur K2 entre les milieux des colonnes, K1 entre les bas des colonnes")
+
+# ---------------------------------------------------------------- simple circuits (literal labels: also valid for the variants)
+
+def _dipole(make, u="U", i="I", nom="", bornes=("A", "B")):
+    """One dipole between two terminals, receiver convention."""
+    def draw(d):
+        d += Point(open=True).at((0, 0)).label(f"${bornes[0]}$" if bornes else "", loc="left")
+        d += (w := Fil().endpoints((0, 0), (1.5, 0)))
+        if i:
+            courant(d, w, f"${i}$", debut=False)
+        d += (e := make().endpoints((1.5, 0), (4.5, 0)).label(f"${nom}$" if nom else "", loc="top"))
+        if u:
+            tension(d, e, f"${u}$", sens=-1, cote=False, ofst=0.7)
+        d += Fil().endpoints((4.5, 0), (6, 0))
+        d += Point(open=True).at((6, 0)).label(f"${bornes[1]}$" if bornes else "", loc="right")
+    return draw
+
+
+def _uab(sens, nom):
+    def draw(d):
+        d += Point(open=True).at((0, 0)).label("$A$", loc="left")
+        d += (e := R().endpoints((0, 0), (4, 0)))
+        tension(d, e, f"${nom}$", sens=sens, cote=False, ofst=0.7)
+        d += Point(open=True).at((4, 0)).label("$B$", loc="right")
+    return draw
+
+
+def _ferme(d):
+    d += Point(open=True).at((0, 0)).label("$A$", loc="left")
+    d += Fil().endpoints((0, 0), (1.5, 0))
+    d += Point().at((1.5, 0))
+    d += (e := Fil().endpoints((1.5, 0), (3.5, 0)).label("$K$", loc="top"))
+    d += Point().at((3.5, 0))
+    tension(d, e, "$U$", sens=-1, cote=False, ofst=0.5)
+    d += Fil().endpoints((3.5, 0), (5, 0))
+    d += Point(open=True).at((5, 0)).label("$B$", loc="right")
+
+
+def _noeud(d):
+    for a, lab in (((-2.5, 0), "5 mA"), ((0, 2.5), "3 mA"), ((0, -2.5), "$I$")):
+        d += (w := Fil().endpoints(a, (0, 0)))
+        courant(d, w, lab)
+    d += Point().at((0, 0))
+    d += (w := Fil().endpoints((0, 0), (2.5, 0)))
+    courant(d, w, "12 mA", debut=False)
+
+
+def _serie(noms):
+    def draw(d):
+        d += Point(open=True).at((0, 0)).label("$A$", loc="left")
+        for k, n in enumerate(noms):
+            d += R().endpoints((3 * k, 0), (3 * k + 3, 0)).label(f"${n}$")
+        d += Point(open=True).at((3 * len(noms), 0)).label("$B$", loc="right")
+    return draw
+
+
+def _parallele(noms):
+    def draw(d):
+        h = 1.7 * (len(noms) - 1)
+        d += Point(open=True).at((-1, h / 2)).label("$A$", loc="left")
+        d += Fil().endpoints((-1, h / 2), (0, h / 2))
+        d += Fil().endpoints((0, 0), (0, h))
+        d += Fil().endpoints((4, 0), (4, h))
+        for k, n in enumerate(noms):
+            d += R().endpoints((0, h - 1.7 * k), (4, h - 1.7 * k)).label(f"${n}$")
+        d += Fil().endpoints((4, h / 2), (5, h / 2))
+        d += Point(open=True).at((5, h / 2)).label("$B$", loc="right")
+    return draw
+
+
+def _r46(d):
+    d += Point(open=True).at((-1, 1)).label("$A$", loc="left")
+    d += Fil().endpoints((-1, 1), (0, 1))
+    d += Fil().endpoints((0, 0), (0, 2))
+    for k in range(4):
+        d += R().endpoints((2.5 * k, 2), (2.5 * k + 2.5, 2)).label("10 Ω")
+    d += R().endpoints((0, 0), (10, 0)).label("40 Ω")
+    d += Fil().endpoints((10, 0), (10, 2))
+    d += Fil().endpoints((10, 1), (11, 1))
+    d += Point(open=True).at((11, 1)).label("$B$", loc="right")
+
+
+def _div_courant(d):
+    d += (s := SrcI().endpoints((0, 0), (0, 3)))
+    courant(d, s, "$I$", debut=False)
+    d += Fil().endpoints((0, 3), (6, 3))
+    d += Fil().endpoints((0, 0), (6, 0))
+    for x, k in ((3, 1), (6, 2)):
+        d += (r := R().endpoints((x, 3), (x, 0)).label(f"$R_{k}$", loc="bottom"))
+        courant(d, r, f"$I_{k}$")
+
+
+def _thevenin(charge=None, e="E", r="R", u="U", courant_nom=None, r2=None):
+    """Voltage source in series with a resistor, open terminals AB or a load between them."""
+    def draw(d):
+        d += (s := SrcU().endpoints((0, 0), (0, 3)))
+        tension(d, s, f"${e}$")
+        d += (z := R().endpoints((0, 3), (4, 3)).label(f"${r}$"))
+        if courant_nom:
+            courant(d, z, f"${courant_nom}$", debut=False)
+        x = 4
+        if r2:
+            d += R().endpoints((4, 3), (7, 3)).label(f"${r2}$")
+            x = 7
+        d += Fil().endpoints((0, 0), (x, 0))
+        d += Point(open=not charge).at((x, 3)).label("$A$", loc="top")
+        d += Point(open=not charge).at((x, 0)).label("$B$", loc="bottom")
+        d += (c := (R().label(f"${charge}$", loc="bottom") if charge else elm.Gap()).endpoints((x, 3), (x, 0)))
+        if u:
+            tension(d, c, f"${u}$", sens=-1, cote=False if not charge else True, ofst=0.7)
+    return draw
+
+
+def _ab(charge=None):
+    """E, R1 in series, R2 between A and B, optional load R_L."""
+    def draw(d):
+        d += (s := SrcU().endpoints((0, 0), (0, 3)))
+        tension(d, s, "$E$")
+        d += R().endpoints((0, 3), (4, 3)).label("$R_1$")
+        d += R().endpoints((4, 3), (4, 0)).label("$R_2$", loc="bottom")
+        d += Fil().endpoints((4, 3), (6.5, 3))
+        d += Fil().endpoints((0, 0), (6.5, 0))
+        d += Point(open=not charge).at((6.5, 3)).label("$A$", loc="right")
+        d += Point(open=not charge).at((6.5, 0)).label("$B$", loc="right")
+        if charge:
+            d += (r := R().endpoints((6.5, 3), (6.5, 0)).label(f"${charge}$", loc="bottom"))
+            courant(d, r, "$I$")
+    return draw
+
+
+def _norton(i, r):
+    def draw(d):
+        d += (s := SrcI().endpoints((0, 0), (0, 3)))
+        courant(d, s, f"${i}$", debut=False, loc="bottom")
+        d += Fil().endpoints((0, 3), (5.5, 3))
+        d += Fil().endpoints((0, 0), (5.5, 0))
+        d += R().endpoints((3, 3), (3, 0)).label(f"${r}$", loc="bottom")
+        d += Point(open=True).at((5.5, 3)).label("$A$", loc="right")
+        d += Point(open=True).at((5.5, 0)).label("$B$", loc="right")
+    return draw
+
+
+def _millman(branches):
+    """Branches between A (top rail) and the ground (bottom rail): (E, R), (None, R) or ('I', name) entering A."""
+    def draw(d):
+        for k, (e, r) in enumerate(branches):
+            x = 3.2 * k
+            if e == "I":
+                d += (s := SrcI().endpoints((x, 0), (x, 5)))
+                courant(d, s, f"${r}$", debut=False, loc="bottom")
+            elif e is None:
+                d += R().endpoints((x, 5), (x, 0)).label(f"${r}$", loc="bottom")
+            else:
+                d += (s := SrcU().endpoints((x, 0), (x, 2.4)))
+                tension(d, s, f"${e}$")
+                d += R().endpoints((x, 5), (x, 2.4)).label(f"${r}$", loc="bottom")
+        w = 3.2 * (len(branches) - 1)
+        fin = w + 1.5
+        d += Fil().endpoints((0, 5), (fin, 5))
+        d += Fil().endpoints((0, 0), (fin, 0))
+        d += Point(open=True).at((fin, 5)).label("$A$", loc="right")
+        d += elm.Ground().at((w / 2, 0))
+    return draw
+
+
+class _Courbe(elm.Element):
+    def __init__(self, pts, ls="-", **kw):
+        super().__init__(**kw)
+        self.segments.append(Segment(pts, ls=ls))
+
+
+def _sinusoide(dec=None):
+    """u(t) over 1.5 period with T and U_m; with `dec`, a second curve i(t) late by dec periods."""
+    def draw(d):
+        P, A = 6, 1.6
+        f = lambda x, x0: A * math.sin(2 * math.pi * (x - x0) / P)
+        xs = [k * 0.06 for k in range(151)]
+        d += elm.Line(arrow="->").endpoints((-0.5, 0), (10, 0)).label("$t$", loc="right")
+        d += elm.Line(arrow="->").endpoints((0, -2.1), (0, 2.6))
+        d += _Courbe([(x, f(x, 0)) for x in xs]).at((0, 0)).theta(0)
+        d += elm.Label().at((2.6, 1.75)).label("$u(t)$")
+        if dec:
+            x0 = dec * P
+            d += _Courbe([(x, 0.6 * f(x, x0)) for x in xs], ls="--").at((0, 0)).theta(0)
+            d += elm.Label().at((4.3, 0.75)).label("$i(t)$")
+            d += elm.Line(arrow="<->").endpoints((P, -0.35), (P + x0, -0.35)).label("$\\Delta t$", loc="bottom")
+        else:
+            d += elm.Line(arrow="<->").endpoints((1.5, 0), (1.5, A)).label("$U_m$", loc="bottom")
+            d += elm.Line(arrow="<->").endpoints((0, -2.2), (P, -2.2)).label("$T$", loc="bottom")
+            d += elm.Line(ls=":").endpoints((P, 0), (P, -2.2))
+    return draw
+
+
+def _x25e1(d):
+    d += (s := SrcU().endpoints((0, 0), (0, 4)))
+    tension(d, s, "$E$")
+    d += (w := R().endpoints((0, 4), (4, 4)).label("$R_1$"))
+    courant(d, w, "$I_1$", debut=False)
+    d += Point().at((0, 4)).label("$A$", loc="top")
+    d += Point().at((4, 4)).label("$B$", loc="bottom")
+    d += Fil().endpoints((4, 4), (4, 6))
+    d += (r := R().endpoints((8, 6), (4, 6)).label("$R_4$", loc="bottom"))
+    courant(d, r, "$I_4$", debut=False)
+    d += Fil().endpoints((8, 6), (8, 4))
+    d += (r := R().endpoints((4, 4), (8, 4)).label("$R_5$", loc="bottom"))
+    courant(d, r, "$I_5$", debut=False)
+    d += Point().at((8, 4)).label("$C$", loc="right")
+    d += (r := R().endpoints((4, 4), (4, 0)).label("$R_3$", loc="top"))
+    courant(d, r, "$I_3$", debut=False)
+    d += R().endpoints((8, 4), (8, 0)).label("$R_6$", loc="bottom")
+    d += R().endpoints((0, 0), (4, 0)).label("$R_2$", loc="bottom")
+    d += (w := Fil().endpoints((4, 0), (8, 0)))
+    courant(d, w, "$I_6$", debut=False)
+    d += Point().at((0, 0)).label("$G$", loc="bottom")
+    d += Point().at((4, 0)).label("$F$", loc="bottom")
+    d += Point().at((8, 0)).label("$D$", loc="bottom")
+
+
+_DIP = "Schéma : dipôle entre A et B, courant I et tension U en convention récepteur"
+FIG_R = fig(_dipole(R, nom="R"), "Schéma : résistance R entre A et B, courant I, tension U en convention récepteur")
+FIG_C = fig(_dipole(C, u="u", i="i", nom="C"), "Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur")
+FIG_L = fig(_dipole(L, u="u", i="i", nom="L"), "Schéma : bobine L entre A et B, courant i, tension u en convention récepteur")
+FIG_2P = fig(_parallele(["R_1", "R_2"]), "Schéma : R1 et R2 en parallèle entre A et B")
+FIG_PDT = schema_echelle("E", [("s", "R", "R_1"), ("p", "R", "R_2")], "U_2")
+FIG_PDC = fig(_div_courant, "Schéma : source de courant I qui alimente R1 (courant I1) et R2 (courant I2) en parallèle")
+FIG_AB = fig(_ab(), "Schéma : source E, R1 en série, R2 entre les bornes A et B")
+FIG_M2 = fig(_millman([("E_1", "R_1"), ("E_2", "R_2")]), "Schéma : branches E1-R1 et E2-R2 entre A et la masse")
+FIG_SIN = fig(_sinusoide(), "Courbe : u(t) sinusoïdale, amplitude Um, période T")
+FIG_RL = schema_echelle("u", [("s", "R", "R"), ("p", "L", "L")])
 
 LEVELS = [
     {"n": 1, "titre": "Courant, tension, puissance", "notions": ["grandeurs"], "exos": [
@@ -323,7 +557,40 @@ LEVELS = [
 # statements that refer to an exam figure show it first
 FIGS = {**dict.fromkeys(["r31", "r32", "r33", "r34", "ry1", "ry2", "ry3", "ry4"], FIG_X24E2),
         "ry5": FIG_X24E31, "ry6": FIG_X24E32, "rx5": FIG_X25E3,
-        **dict.fromkeys(["r45", "r54", "r55", "rx2", "rx3", "rx4"], FIG_X25E2)}
+        **dict.fromkeys(["r45", "r54", "r55", "rx2", "rx3", "rx4"], FIG_X25E2),
+        **dict.fromkeys(["r11", "r12"], fig(_dipole(R, u=None), "Schéma : dipôle entre A et B traversé par le courant I")),
+        **dict.fromkeys(["r13", "r14"], fig(_dipole(R), _DIP)),
+        "r15": fig(_uab(-1, "U_{AB}"), "Schéma : dipôle entre A et B, flèche de la tension UAB vers A"),
+        "r16": fig(_uab(1, "U_{BA}"), "Schéma : dipôle entre A et B, flèche de la tension UBA vers B"),
+        **dict.fromkeys(["r21", "r22", "r23"], FIG_R), "r24": FIG_C, "r25": FIG_L,
+        "r26": fig(_ferme, "Schéma : interrupteur K fermé entre A et B, tension U"),
+        "r35": fig(_noeud, "Schéma : nœud où entrent 5 mA, 3 mA et I, et d'où sort 12 mA"),
+        "r36": FIG_X24E2, "r37": schema_echelle("E", [("s", "R", "R_1"), ("p", "R", "R_2")]),
+        "r41": fig(_serie(["R_1", "R_2"]), "Schéma : R1 et R2 en série entre A et B"),
+        **dict.fromkeys(["r42", "r43"], FIG_2P),
+        "r44": fig(_parallele(["R_1", "R_2", "R_3"]), "Schéma : R1, R2 et R3 en parallèle entre A et B"),
+        "r46": fig(_r46, "Schéma : quatre résistances de 10 Ω en série, l'ensemble en parallèle avec 40 Ω entre A et B"),
+        **dict.fromkeys(["r51", "r57"], FIG_PDT), **dict.fromkeys(["r52", "r53"], FIG_PDC),
+        "r56": schema_echelle("E", [("s", "R", "R_1"), ("p", "R", "R_2"), ("p", "R", "R_c")], "U"),
+        "r61": fig(_thevenin(r="r", courant_nom="I"), "Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B"),
+        "r62": fig(_thevenin(u=None), "Schéma : générateur de Thévenin, E en série avec R, bornes A et B"),
+        "r63": fig(_norton("I_N", "R"), "Schéma : générateur de Norton, source de courant IN en parallèle avec R, bornes A et B"),
+        "r64": fig(_thevenin(charge="R_c"), "Schéma : E en série avec R, chargé par Rc entre A et B, tension U"),
+        **dict.fromkeys(["r65", "r66", "r71", "r72", "r73"], FIG_AB),
+        "r74": fig(_ab("R_L"), "Schéma : source E, R1 en série, R2 puis RL entre A et B, courant I dans RL"),
+        "r75": fig(_norton("I", "R_1"), "Schéma : source de courant I en parallèle avec R1, bornes A et B"),
+        "r76": fig(_thevenin(u=None, r="R_1", r2="R_2"), "Schéma : E en série avec R1 puis R2, bornes A et B"),
+        "r77": FIG_X24E31,
+        "r82": fig(_millman([("E", "R"), (None, "R_3"), ("I", "2\\ mA")]), "Schéma : branche E-R, R3 et source de courant de 2 mA entrant en A, entre A et la masse"),
+        "r83": fig(_millman([("E", "R"), ("E", "R")]), "Schéma : deux branches E-R identiques entre A et la masse"),
+        "r84": fig(_millman([("E", "R"), ("E'", "R'")]), "Schéma : branches E-R et E'-R' entre A et la masse"),
+        "r85": fig(_millman([("E", "R")]), "Schéma : une seule branche E-R entre A et la masse"), "r86": FIG_M2,
+        **dict.fromkeys(["r91", "r92", "r93", "r94", "r95", "r97"], FIG_SIN),
+        "r96": fig(_sinusoide(0.1), "Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt"),
+        "ra1": FIG_L, "ra2": FIG_C, **dict.fromkeys(["ra3", "ra4"], FIG_RL),
+        "ra5": schema_echelle("u", [("s", "R", "R"), ("s", "L", "L"), ("p", "C", "C")]),
+        "ra6": schema_echelle("U", [("s", "R", "R"), ("p", "C", "C")], "U_C"),
+        "rx1": fig(_x25e1, "Schéma : E, R1 de A vers B, R4 et R5 entre B et C, R3 de B vers F, R6 de C vers D, R2 entre G et F ; courants I1, I3, I4, I5, I6")}
 
 def _v(enonce, calc, ans, sol):
     return {"enonce": enonce, "calc": calc, "ans": ans, "sol": sol}
@@ -402,6 +669,13 @@ FORMULES = {
 }
 
 ajoute(LEVELS, FIGS)
+# the variant of r81 has no R3: one figure each
+for _e in LEVELS[7]["exos"]:
+    if _e["id"] == "r81":
+        _e["enonce"] = fig(_millman([("E_1", "R_1"), ("E_2", "R_2"), (None, "R_3")]),
+                           "Schéma : branches E1-R1, E2-R2 et R3 entre A et la masse") + "\n\n" + _e["enonce"]
+        for _v81 in _e["variants"]:
+            _v81["enonce"] = FIG_M2 + "\n\n" + _v81["enonce"]
 
 # 20/20 student copies: law named, literal expression, numbers, boxed result with its unit (style of the official B1 corrections)
 COPIES = {

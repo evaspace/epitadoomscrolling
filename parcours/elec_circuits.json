@@ -256,13 +256,13 @@
    "exos": [
     {
      "id": "r11",
-     "enonce": "Un courant de $2$ A traverse un fil pendant $5$ s. Charge transportée (en C) ?",
+     "enonce": "![Schéma : dipôle entre A et B traversé par le courant I](/static/schemas/elec-01b1dda500bb.svg)\n\nUn courant de $2$ A traverse un fil pendant $5$ s. Charge transportée (en C) ?",
      "ans": "10",
      "sol": "$Q=It=10$ C.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Un courant de $4$ A traverse un fil pendant $3$ s. Charge (en C) ?",
+       "enonce": "![Schéma : dipôle entre A et B traversé par le courant I](/static/schemas/elec-01b1dda500bb.svg)\n\nUn courant de $4$ A traverse un fil pendant $3$ s. Charge (en C) ?",
        "ans": "12",
        "sol": "$Q=It=12$ C."
       }
@@ -273,7 +273,7 @@
     },
     {
      "id": "r12",
-     "enonce": "Un courant de $3$ mA circule pendant $2$ s. Charge en mC ?",
+     "enonce": "![Schéma : dipôle entre A et B traversé par le courant I](/static/schemas/elec-01b1dda500bb.svg)\n\nUn courant de $3$ mA circule pendant $2$ s. Charge en mC ?",
      "ans": "6",
      "sol": "$Q=It=6$ mC.",
      "duree": 1,
@@ -283,13 +283,13 @@
     },
     {
      "id": "r13",
-     "enonce": "Une tension de $12$ V et un courant de $0{,}5$ A. Puissance reçue (en W) ?",
+     "enonce": "![Schéma : dipôle entre A et B, courant I et tension U en convention récepteur](/static/schemas/elec-0fe361936634.svg)\n\nUne tension de $12$ V et un courant de $0{,}5$ A. Puissance reçue (en W) ?",
      "ans": "6",
      "sol": "$P=UI=6$ W.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Une tension de $5$ V et un courant de $2$ A. Puissance reçue (en W) ?",
+       "enonce": "![Schéma : dipôle entre A et B, courant I et tension U en convention récepteur](/static/schemas/elec-0fe361936634.svg)\n\nUne tension de $5$ V et un courant de $2$ A. Puissance reçue (en W) ?",
        "ans": "10",
        "sol": "$P=UI=10$ W."
       }
@@ -300,7 +300,7 @@
     },
     {
      "id": "r14",
-     "enonce": "Puissance de $6$ W pendant $10$ s. Énergie (en J) ?",
+     "enonce": "![Schéma : dipôle entre A et B, courant I et tension U en convention récepteur](/static/schemas/elec-0fe361936634.svg)\n\nPuissance de $6$ W pendant $10$ s. Énergie (en J) ?",
      "ans": "60",
      "sol": "$W=Pt=60$ J.",
      "duree": 1,
@@ -310,7 +310,7 @@
     },
     {
      "id": "r15",
-     "enonce": "$V_A=5$ V et $V_B=2$ V. Tension $U_{AB}$ (en V) ?",
+     "enonce": "![Schéma : dipôle entre A et B, flèche de la tension UAB vers A](/static/schemas/elec-35a4b6051642.svg)\n\n$V_A=5$ V et $V_B=2$ V. Tension $U_{AB}$ (en V) ?",
      "ans": "3",
      "sol": "$U_{AB}=V_A-V_B=3$ V.",
      "duree": 1,
@@ -320,7 +320,7 @@
     },
     {
      "id": "r16",
-     "enonce": "$V_A=1$ V et $V_B=4$ V. Tension $U_{BA}$ (en V) ?",
+     "enonce": "![Schéma : dipôle entre A et B, flèche de la tension UBA vers B](/static/schemas/elec-534c88f07ef3.svg)\n\n$V_A=1$ V et $V_B=4$ V. Tension $U_{BA}$ (en V) ?",
      "ans": "3",
      "sol": "$U_{BA}=V_B-V_A=3$ V.",
      "duree": 1,
@@ -350,13 +350,13 @@
    "exos": [
     {
      "id": "r21",
-     "enonce": "Une résistance de $2$ kΩ est traversée par $3$ mA. Tension (en V) ?",
+     "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance de $2$ kΩ est traversée par $3$ mA. Tension (en V) ?",
      "ans": "6",
      "sol": "$U=RI=2\\,\\text{kΩ}\\times3\\,\\text{mA}=6$ V.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Une résistance de $3$ kΩ est traversée par $4$ mA. Tension (en V) ?",
+       "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance de $3$ kΩ est traversée par $4$ mA. Tension (en V) ?",
        "ans": "12",
        "sol": "$U=RI=12$ V."
       }
@@ -367,13 +367,13 @@
     },
     {
      "id": "r22",
-     "enonce": "Une résistance de $5$ kΩ sous $10$ V. Courant (en mA) ?",
+     "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance de $5$ kΩ sous $10$ V. Courant (en mA) ?",
      "ans": "2",
      "sol": "$I=U/R=2$ mA.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Une résistance de $4$ kΩ sous $20$ V. Courant (en mA) ?",
+       "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance de $4$ kΩ sous $20$ V. Courant (en mA) ?",
        "ans": "5",
        "sol": "$I=U/R=5$ mA."
       }
@@ -384,13 +384,13 @@
     },
     {
      "id": "r23",
-     "enonce": "Une résistance de $100$ Ω parcourue par $0{,}1$ A. Puissance dissipée (en W) ?",
+     "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance de $100$ Ω parcourue par $0{,}1$ A. Puissance dissipée (en W) ?",
      "ans": "1",
      "sol": "$P=RI^2=100\\times0{,}01=1$ W.",
      "duree": 2,
      "variants": [
       {
-       "enonce": "Une résistance de $50$ Ω parcourue par $0{,}2$ A. Puissance (en W) ?",
+       "enonce": "![Schéma : résistance R entre A et B, courant I, tension U en convention récepteur](/static/schemas/elec-ca681ff874d1.svg)\n\nUne résistance de $50$ Ω parcourue par $0{,}2$ A. Puissance (en W) ?",
        "ans": "2",
        "sol": "$P=RI^2=2$ W."
       }
@@ -401,7 +401,7 @@
     },
     {
      "id": "r24",
-     "enonce": "Condensateur de $1\\,\\mu$F : $du/dt=1000$ V/s. Courant (en mA) ?",
+     "enonce": "![Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-29035f720192.svg)\n\nCondensateur de $1\\,\\mu$F : $du/dt=1000$ V/s. Courant (en mA) ?",
      "ans": "1",
      "sol": "$i=C\\,du/dt=10^{-6}\\times10^3=10^{-3}$ A $=1$ mA.",
      "duree": 2,
@@ -411,7 +411,7 @@
     },
     {
      "id": "r25",
-     "enonce": "Bobine de $10$ mH : $di/dt=200$ A/s. Tension (en V) ?",
+     "enonce": "![Schéma : bobine L entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-834870f03d0b.svg)\n\nBobine de $10$ mH : $di/dt=200$ A/s. Tension (en V) ?",
      "ans": "2",
      "sol": "$u=L\\,di/dt=0{,}01\\times200=2$ V.",
      "duree": 2,
@@ -421,7 +421,7 @@
     },
     {
      "id": "r26",
-     "enonce": "Tension aux bornes d'un interrupteur fermé (en V) ?",
+     "enonce": "![Schéma : interrupteur K fermé entre A et B, tension U](/static/schemas/elec-c1977f25ad5b.svg)\n\nTension aux bornes d'un interrupteur fermé (en V) ?",
      "ans": "0",
      "sol": "Un interrupteur fermé est un fil : $U=0$.",
      "duree": 1,
@@ -494,7 +494,7 @@
     },
     {
      "id": "r35",
-     "enonce": "Trois courants arrivent à un nœud : $5$ mA, $3$ mA et $I$ ; un seul sort : $12$ mA. $I$ (en mA) ?",
+     "enonce": "![Schéma : nœud où entrent 5 mA, 3 mA et I, et d'où sort 12 mA](/static/schemas/elec-e9b0029c612b.svg)\n\nTrois courants arrivent à un nœud : $5$ mA, $3$ mA et $I$ ; un seul sort : $12$ mA. $I$ (en mA) ?",
      "ans": "4",
      "sol": "$5+3+I=12$ donc $I=4$ mA.",
      "duree": 2,
@@ -504,7 +504,7 @@
     },
     {
      "id": "r36",
-     "enonce": "Circuit à $4$ nœuds et $6$ branches. Nombre de mailles indépendantes ?",
+     "enonce": "![Schéma : source 2E à gauche, R1 en haut vers le nœud A, R3 de A vers B, R2 de B vers la gauche, R4 de B vers le bas, source E à droite ; courants I, I1, I2, I3, I4, I'](/static/schemas/elec-f14ee00a5275.svg)\n\nCircuit à $4$ nœuds et $6$ branches. Nombre de mailles indépendantes ?",
      "ans": "3",
      "sol": "$b-n+1=6-4+1=3$.",
      "src": "Examen B1 d'électronique, octobre 2024, ex. 2",
@@ -515,7 +515,7 @@
     },
     {
      "id": "r37",
-     "enonce": "Dans le montage $E$, $R_1$, $R_2$ en série, deux dipôles appartiennent à la même maille : sont-ils forcément en série ? Justifier.",
+     "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle](/static/schemas/elec-1a520f4385ca.svg)\n\nDans le montage $E$, $R_1$, $R_2$ en série, deux dipôles appartiennent à la même maille : sont-ils forcément en série ? Justifier.",
      "sol": "Non. Deux dipôles sont en série s'ils sont traversés par le même courant, c'est-à-dire sans nœud entre eux. Appartenir à la même maille ne suffit pas : si un nœud sépare les deux, les courants peuvent différer.",
      "src": "Examen B1 d'électronique, octobre 2025, ex. 1",
      "duree": 4,
@@ -535,13 +535,13 @@
    "exos": [
     {
      "id": "r41",
-     "enonce": "$R_1=2$ kΩ en série avec $R_2=3$ kΩ. $R_{eq}$ (en kΩ) ?",
+     "enonce": "![Schéma : R1 et R2 en série entre A et B](/static/schemas/elec-a50383fe6b17.svg)\n\n$R_1=2$ kΩ en série avec $R_2=3$ kΩ. $R_{eq}$ (en kΩ) ?",
      "ans": "5",
      "sol": "$R_{eq}=R_1+R_2=5$ kΩ.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "$R_1=4$ kΩ en série avec $R_2=6$ kΩ. $R_{eq}$ (en kΩ) ?",
+       "enonce": "![Schéma : R1 et R2 en série entre A et B](/static/schemas/elec-a50383fe6b17.svg)\n\n$R_1=4$ kΩ en série avec $R_2=6$ kΩ. $R_{eq}$ (en kΩ) ?",
        "ans": "10",
        "sol": "$10$ kΩ."
       }
@@ -552,13 +552,13 @@
     },
     {
      "id": "r42",
-     "enonce": "$2$ kΩ en parallèle avec $2$ kΩ. $R_{eq}$ (en kΩ) ?",
+     "enonce": "![Schéma : R1 et R2 en parallèle entre A et B](/static/schemas/elec-0cf1c556c5ab.svg)\n\n$2$ kΩ en parallèle avec $2$ kΩ. $R_{eq}$ (en kΩ) ?",
      "ans": "1",
      "sol": "$\\dfrac{R_1R_2}{R_1+R_2}=1$ kΩ.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "$6$ kΩ en parallèle avec $6$ kΩ. $R_{eq}$ (en kΩ) ?",
+       "enonce": "![Schéma : R1 et R2 en parallèle entre A et B](/static/schemas/elec-0cf1c556c5ab.svg)\n\n$6$ kΩ en parallèle avec $6$ kΩ. $R_{eq}$ (en kΩ) ?",
        "ans": "3",
        "sol": "$3$ kΩ."
       }
@@ -569,13 +569,13 @@
     },
     {
      "id": "r43",
-     "enonce": "$6$ kΩ en parallèle avec $3$ kΩ. $R_{eq}$ (en kΩ) ?",
+     "enonce": "![Schéma : R1 et R2 en parallèle entre A et B](/static/schemas/elec-0cf1c556c5ab.svg)\n\n$6$ kΩ en parallèle avec $3$ kΩ. $R_{eq}$ (en kΩ) ?",
      "ans": "2",
      "sol": "$\\dfrac{18}{9}=2$ kΩ.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "$12$ kΩ en parallèle avec $4$ kΩ. $R_{eq}$ (en kΩ) ?",
+       "enonce": "![Schéma : R1 et R2 en parallèle entre A et B](/static/schemas/elec-0cf1c556c5ab.svg)\n\n$12$ kΩ en parallèle avec $4$ kΩ. $R_{eq}$ (en kΩ) ?",
        "ans": "3",
        "sol": "$48/16=3$ kΩ."
       }
@@ -586,7 +586,7 @@
     },
     {
      "id": "r44",
-     "enonce": "Trois résistances de $6$ Ω, $3$ Ω et $2$ Ω en parallèle. $R_{eq}$ (en Ω) ?",
+     "enonce": "![Schéma : R1, R2 et R3 en parallèle entre A et B](/static/schemas/elec-b86449ea962d.svg)\n\nTrois résistances de $6$ Ω, $3$ Ω et $2$ Ω en parallèle. $R_{eq}$ (en Ω) ?",
      "ans": "1",
      "sol": "$1/R_{eq}=\\tfrac16+\\tfrac13+\\tfrac12=1$ donc $R_{eq}=1$ Ω.",
      "duree": 2,
@@ -607,7 +607,7 @@
     },
     {
      "id": "r46",
-     "enonce": "Quatre résistances de $10$ Ω en série, l'ensemble en parallèle avec $40$ Ω. $R_{eq}$ (en Ω) ?",
+     "enonce": "![Schéma : quatre résistances de 10 Ω en série, l'ensemble en parallèle avec 40 Ω entre A et B](/static/schemas/elec-cd83301cb073.svg)\n\nQuatre résistances de $10$ Ω en série, l'ensemble en parallèle avec $40$ Ω. $R_{eq}$ (en Ω) ?",
      "ans": "20",
      "sol": "Série : $40$ Ω ; parallèle avec $40$ Ω : $20$ Ω.",
      "duree": 2,
@@ -637,13 +637,13 @@
    "exos": [
     {
      "id": "r51",
-     "enonce": "$E=15$ V, $R_1=1$ kΩ en série avec $R_2=2$ kΩ. Tension aux bornes de $R_2$ (en V) ?",
+     "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle, sortie U_2](/static/schemas/elec-9ceec4907556.svg)\n\n$E=15$ V, $R_1=1$ kΩ en série avec $R_2=2$ kΩ. Tension aux bornes de $R_2$ (en V) ?",
      "ans": "10",
      "sol": "$U_2=\\dfrac{R_2}{R_1+R_2}E=10$ V.",
      "duree": 2,
      "variants": [
       {
-       "enonce": "$E=12$ V, $R_1=1$ kΩ en série avec $R_2=3$ kΩ. Tension aux bornes de $R_2$ (en V) ?",
+       "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle, sortie U_2](/static/schemas/elec-9ceec4907556.svg)\n\n$E=12$ V, $R_1=1$ kΩ en série avec $R_2=3$ kΩ. Tension aux bornes de $R_2$ (en V) ?",
        "ans": "9",
        "sol": "$U_2=\\tfrac34\\times12=9$ V."
       }
@@ -654,13 +654,13 @@
     },
     {
      "id": "r52",
-     "enonce": "Un courant $I=9$ mA se partage entre $R_1=1$ kΩ et $R_2=2$ kΩ en parallèle. Courant dans $R_1$ (en mA) ?",
+     "enonce": "![Schéma : source de courant I qui alimente R1 (courant I1) et R2 (courant I2) en parallèle](/static/schemas/elec-5eda25f46c61.svg)\n\nUn courant $I=9$ mA se partage entre $R_1=1$ kΩ et $R_2=2$ kΩ en parallèle. Courant dans $R_1$ (en mA) ?",
      "ans": "6",
      "sol": "$I_1=\\dfrac{R_2}{R_1+R_2}I=6$ mA.",
      "duree": 2,
      "variants": [
       {
-       "enonce": "Un courant $I=12$ mA se partage entre $R_1=1$ kΩ et $R_2=3$ kΩ en parallèle. Courant dans $R_1$ (en mA) ?",
+       "enonce": "![Schéma : source de courant I qui alimente R1 (courant I1) et R2 (courant I2) en parallèle](/static/schemas/elec-5eda25f46c61.svg)\n\nUn courant $I=12$ mA se partage entre $R_1=1$ kΩ et $R_2=3$ kΩ en parallèle. Courant dans $R_1$ (en mA) ?",
        "ans": "9",
        "sol": "$I_1=\\tfrac{3}{4}\\times12=9$ mA."
       }
@@ -671,7 +671,7 @@
     },
     {
      "id": "r53",
-     "enonce": "Même montage : courant dans $R_2$ (en mA) ?",
+     "enonce": "![Schéma : source de courant I qui alimente R1 (courant I1) et R2 (courant I2) en parallèle](/static/schemas/elec-5eda25f46c61.svg)\n\nMême montage : courant dans $R_2$ (en mA) ?",
      "ans": "3",
      "sol": "$I_2=\\dfrac{R_1}{R_1+R_2}I=3$ mA.",
      "duree": 2,
@@ -703,7 +703,7 @@
     },
     {
      "id": "r56",
-     "enonce": "Diviseur $E=12$ V, $R_1=R_2=1$ kΩ (sortie sur $R_2$, à vide : $6$ V). On branche une charge de $1$ kΩ en parallèle sur $R_2$. Nouvelle tension de sortie (en V) ?",
+     "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle, R_c en parallèle, sortie U](/static/schemas/elec-371acf340fcf.svg)\n\nDiviseur $E=12$ V, $R_1=R_2=1$ kΩ (sortie sur $R_2$, à vide : $6$ V). On branche une charge de $1$ kΩ en parallèle sur $R_2$. Nouvelle tension de sortie (en V) ?",
      "ans": "4",
      "sol": "$R_2\\parallel R_c=0{,}5$ kΩ : $U=\\dfrac{0{,}5}{1+0{,}5}\\times12=4$ V au lieu de $6$ V.",
      "duree": 3,
@@ -713,7 +713,7 @@
     },
     {
      "id": "r57",
-     "enonce": "Établir la formule du diviseur de tension pour deux résistances en série sous $E$.",
+     "enonce": "![Schéma : source E, R_1 en série, R_2 en parallèle, sortie U_2](/static/schemas/elec-9ceec4907556.svg)\n\nÉtablir la formule du diviseur de tension pour deux résistances en série sous $E$.",
      "sol": "Même courant $I=\\dfrac{E}{R_1+R_2}$ dans les deux résistances (association série). Loi d'Ohm : $U_2=R_2I=\\dfrac{R_2}{R_1+R_2}E$.",
      "duree": 4,
      "formules": "$U_2=\\dfrac{R_2}{R_1+R_2}E$ · $I_1=\\dfrac{R_2}{R_1+R_2}I$ · $U=RI$ · $P=RI^2$ · $i=C\\,du/dt$ · $u=L\\,di/dt$",
@@ -732,13 +732,13 @@
    "exos": [
     {
      "id": "r61",
-     "enonce": "Générateur réel : $E=12$ V, $r=2$ Ω, courant débité $3$ A. Tension de sortie (en V) ?",
+     "enonce": "![Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B](/static/schemas/elec-1c097dddb04f.svg)\n\nGénérateur réel : $E=12$ V, $r=2$ Ω, courant débité $3$ A. Tension de sortie (en V) ?",
      "ans": "6",
      "sol": "$U=E-rI=6$ V.",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Générateur réel : $E=10$ V, $r=1$ Ω, courant $4$ A. Tension de sortie (en V) ?",
+       "enonce": "![Schéma : générateur réel, E en série avec r, courant I, tension de sortie U entre A et B](/static/schemas/elec-1c097dddb04f.svg)\n\nGénérateur réel : $E=10$ V, $r=1$ Ω, courant $4$ A. Tension de sortie (en V) ?",
        "ans": "6",
        "sol": "$U=E-rI=6$ V."
       }
@@ -749,13 +749,13 @@
     },
     {
      "id": "r62",
-     "enonce": "Thévenin $E=12$ V, $R=4$ Ω. Courant de Norton $I_N$ (en A) ?",
+     "enonce": "![Schéma : générateur de Thévenin, E en série avec R, bornes A et B](/static/schemas/elec-15f4b5e0c7df.svg)\n\nThévenin $E=12$ V, $R=4$ Ω. Courant de Norton $I_N$ (en A) ?",
      "ans": "3",
      "sol": "$I_N=E/R=3$ A (avec $R_N=4$ Ω en parallèle).",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Thévenin $E=20$ V, $R=5$ Ω. Courant de Norton (en A) ?",
+       "enonce": "![Schéma : générateur de Thévenin, E en série avec R, bornes A et B](/static/schemas/elec-15f4b5e0c7df.svg)\n\nThévenin $E=20$ V, $R=5$ Ω. Courant de Norton (en A) ?",
        "ans": "4",
        "sol": "$I_N=4$ A."
       }
@@ -766,7 +766,7 @@
     },
     {
      "id": "r63",
-     "enonce": "Norton $I_N=2$ A, $R=5$ Ω. Tension de Thévenin (en V) ?",
+     "enonce": "![Schéma : générateur de Norton, source de courant IN en parallèle avec R, bornes A et B](/static/schemas/elec-1175912b97b9.svg)\n\nNorton $I_N=2$ A, $R=5$ Ω. Tension de Thévenin (en V) ?",
      "ans": "10",
      "sol": "$E_{th}=R\\,I_N=10$ V.",
      "duree": 1,
@@ -776,7 +776,7 @@
     },
     {
      "id": "r64",
-     "enonce": "Thévenin $E=10$ V, $R=5$ Ω, chargé par $R_c=5$ Ω. Tension aux bornes de la charge (en V) ?",
+     "enonce": "![Schéma : E en série avec R, chargé par Rc entre A et B, tension U](/static/schemas/elec-70e04d39e980.svg)\n\nThévenin $E=10$ V, $R=5$ Ω, chargé par $R_c=5$ Ω. Tension aux bornes de la charge (en V) ?",
      "ans": "5",
      "sol": "Diviseur de tension : $U=\\dfrac{R_c}{R+R_c}E=5$ V.",
      "duree": 2,
@@ -786,7 +786,7 @@
     },
     {
      "id": "r65",
-     "enonce": "Générateur de tension $E=6$ V avec $R_1=3$ Ω en série ; $R_2=6$ Ω en parallèle sur la sortie. Tension de Thévenin vue de la sortie (en V) ?",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nGénérateur de tension $E=6$ V avec $R_1=3$ Ω en série ; $R_2=6$ Ω en parallèle sur la sortie. Tension de Thévenin vue de la sortie (en V) ?",
      "ans": "4",
      "sol": "Tension à vide : diviseur $\\dfrac{R_2}{R_1+R_2}E=4$ V.",
      "duree": 2,
@@ -796,7 +796,7 @@
     },
     {
      "id": "r66",
-     "enonce": "Même montage : résistance de Thévenin (source éteinte) (en Ω) ?",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : résistance de Thévenin (source éteinte) (en Ω) ?",
      "ans": "2",
      "sol": "$R_{th}=R_1\\parallel R_2=2$ Ω.",
      "duree": 2,
@@ -826,14 +826,14 @@
    "exos": [
     {
      "id": "r71",
-     "enonce": "Source $E=12$ V, $R_1=6$ Ω en série, $R_2=3$ Ω entre les bornes $A$ et $B$. Tension de Thévenin $E_{th}$ de $AB$ (en V) ?",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nSource $E=12$ V, $R_1=6$ Ω en série, $R_2=3$ Ω entre les bornes $A$ et $B$. Tension de Thévenin $E_{th}$ de $AB$ (en V) ?",
      "ans": "4",
      "sol": "$E_{th}=\\dfrac{R_2}{R_1+R_2}E=4$ V.",
      "src": "TD 2 d'électronique (Thévenin / Norton)",
      "duree": 3,
      "variants": [
       {
-       "enonce": "Source $E=18$ V, $R_1=3$ Ω en série, $R_2=6$ Ω entre $A$ et $B$. $E_{th}$ (en V) ?",
+       "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nSource $E=18$ V, $R_1=3$ Ω en série, $R_2=6$ Ω entre $A$ et $B$. $E_{th}$ (en V) ?",
        "ans": "12",
        "sol": "$\\tfrac{6}{9}\\times18=12$ V."
       }
@@ -844,7 +844,7 @@
     },
     {
      "id": "r72",
-     "enonce": "Même montage : $R_{th}$ de $AB$ (en Ω) ?",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : $R_{th}$ de $AB$ (en Ω) ?",
      "ans": "2",
      "sol": "$R_{th}=R_1\\parallel R_2=2$ Ω.",
      "src": "TD 2 d'électronique (Thévenin / Norton)",
@@ -855,7 +855,7 @@
     },
     {
      "id": "r73",
-     "enonce": "Même montage : courant de Norton $I_N$ (en A) ?",
+     "enonce": "![Schéma : source E, R1 en série, R2 entre les bornes A et B](/static/schemas/elec-5c571d43910b.svg)\n\nMême montage : courant de Norton $I_N$ (en A) ?",
      "ans": "2",
      "sol": "$I_N=E_{th}/R_{th}=2$ A (on retrouve $E/R_1=2$ A).",
      "src": "TD 2 d'électronique (Thévenin / Norton)",
@@ -866,7 +866,7 @@
     },
     {
      "id": "r74",
-     "enonce": "Même montage chargé par $R_L=2$ Ω entre $A$ et $B$. Courant dans $R_L$ (en A) ?",
+     "enonce": "![Schéma : source E, R1 en série, R2 puis RL entre A et B, courant I dans RL](/static/schemas/elec-e9e689098edf.svg)\n\nMême montage chargé par $R_L=2$ Ω entre $A$ et $B$. Courant dans $R_L$ (en A) ?",
      "ans": "1",
      "sol": "$I=\\dfrac{E_{th}}{R_{th}+R_L}=1$ A.",
      "src": "TD 2 d'électronique (Thévenin / Norton)",
@@ -877,7 +877,7 @@
     },
     {
      "id": "r75",
-     "enonce": "Source de courant $I=3$ A en parallèle avec $R_1=4$ Ω. Tension $E$ de son équivalent de Thévenin (en V) ?",
+     "enonce": "![Schéma : source de courant I en parallèle avec R1, bornes A et B](/static/schemas/elec-67d58ccad7e1.svg)\n\nSource de courant $I=3$ A en parallèle avec $R_1=4$ Ω. Tension $E$ de son équivalent de Thévenin (en V) ?",
      "ans": "12",
      "sol": "$E=R_1I=12$ V en série avec $R_1=4$ Ω.",
      "duree": 2,
@@ -887,7 +887,7 @@
     },
     {
      "id": "r76",
-     "enonce": "On place $R_2=4$ Ω en série avec cet équivalent de Thévenin. Résistance de Thévenin totale (en Ω) ?",
+     "enonce": "![Schéma : E en série avec R1 puis R2, bornes A et B](/static/schemas/elec-bd44448f3c30.svg)\n\nOn place $R_2=4$ Ω en série avec cet équivalent de Thévenin. Résistance de Thévenin totale (en Ω) ?",
      "ans": "8",
      "sol": "$R_1+R_2=8$ Ω.",
      "duree": 1,
@@ -897,7 +897,7 @@
     },
     {
      "id": "r77",
-     "enonce": "Expliquer la méthode générale d'enchaînement des équivalences Thévenin/Norton sur un circuit à plusieurs branches (exemple du sujet d'octobre 2024).",
+     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-56d830ba90fc.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-6231b9f3a9a7.svg)\n\nExpliquer la méthode générale d'enchaînement des équivalences Thévenin/Norton sur un circuit à plusieurs branches (exemple du sujet d'octobre 2024).",
      "sol": "1. Transformer chaque générateur de Thévenin en Norton (ou l'inverse) pour obtenir des branches de même type. 2. Regrouper les résistances en parallèle et additionner les sources de courant en parallèle (en tenant compte du sens). 3. Revenir en Thévenin : $E_{th}=R_{eq}\\,I_{eq}$. 4. Terminer avec un diviseur de tension. Dans le sujet : $E_{th}=2RI-2E$, $R_{th}=5R$, puis $U=\\dfrac47(RI-E)$.",
      "src": "Examen B1 d'électronique, octobre 2024, ex. 3",
      "duree": 12,
@@ -917,14 +917,14 @@
    "exos": [
     {
      "id": "r81",
-     "enonce": "Entre $A$ et la masse : $(E_1=12$ V, $R_1=2$ kΩ$)$, $(E_2=6$ V, $R_2=3$ kΩ$)$ et $R_3=6$ kΩ. $V_A$ (en V) ?",
+     "enonce": "![Schéma : branches E1-R1, E2-R2 et R3 entre A et la masse](/static/schemas/elec-bd4f665ffdcd.svg)\n\nEntre $A$ et la masse : $(E_1=12$ V, $R_1=2$ kΩ$)$, $(E_2=6$ V, $R_2=3$ kΩ$)$ et $R_3=6$ kΩ. $V_A$ (en V) ?",
      "ans": "8",
      "sol": "Numérateur : $6+2=8$ mA ; dénominateur : $\\tfrac12+\\tfrac13+\\tfrac16=1$ mS ; $V_A=8$ V.",
      "src": "TD 3 d'électronique (théorème de Millman)",
      "duree": 4,
      "variants": [
       {
-       "enonce": "Entre $A$ et la masse : $(E_1=10$ V, $R_1=1$ kΩ$)$, $(E_2=5$ V, $R_2=1$ kΩ$)$, $R_3=\\infty$ (absente). $V_A$ (en V) ?",
+       "enonce": "![Schéma : branches E1-R1 et E2-R2 entre A et la masse](/static/schemas/elec-a42dd72726f7.svg)\n\nEntre $A$ et la masse : $(E_1=10$ V, $R_1=1$ kΩ$)$, $(E_2=5$ V, $R_2=1$ kΩ$)$, $R_3=\\infty$ (absente). $V_A$ (en V) ?",
        "ans": "Rational(15,2)",
        "sol": "$V_A=\\dfrac{10+5}{1+1}=7{,}5$ V."
       }
@@ -935,7 +935,7 @@
     },
     {
      "id": "r82",
-     "enonce": "Entre $A$ et la masse : $(E=10$ V, $R=5$ kΩ$)$, $R_3=5$ kΩ et une source de courant de $2$ mA entrant en $A$. $V_A$ (en V) ?",
+     "enonce": "![Schéma : branche E-R, R3 et source de courant de 2 mA entrant en A, entre A et la masse](/static/schemas/elec-8032ea741ef6.svg)\n\nEntre $A$ et la masse : $(E=10$ V, $R=5$ kΩ$)$, $R_3=5$ kΩ et une source de courant de $2$ mA entrant en $A$. $V_A$ (en V) ?",
      "ans": "10",
      "sol": "Numérateur : $2+2=4$ mA ; dénominateur : $0{,}4$ mS ; $V_A=10$ V.",
      "src": "TD 3 d'électronique (théorème de Millman)",
@@ -946,7 +946,7 @@
     },
     {
      "id": "r83",
-     "enonce": "Deux branches $(E,R)$ identiques entre $A$ et la masse. $V_A$ avec $E=9$ V (en V) ?",
+     "enonce": "![Schéma : deux branches E-R identiques entre A et la masse](/static/schemas/elec-8a2a0528bd91.svg)\n\nDeux branches $(E,R)$ identiques entre $A$ et la masse. $V_A$ avec $E=9$ V (en V) ?",
      "ans": "9",
      "sol": "Deux sources identiques en parallèle : $V_A=E=9$ V.",
      "duree": 2,
@@ -956,7 +956,7 @@
     },
     {
      "id": "r84",
-     "enonce": "Entre $A$ et la masse : $(E=10$ V, $R=1$ kΩ$)$ et $(E'=-10$ V, $R'=1$ kΩ$)$. $V_A$ (en V) ?",
+     "enonce": "![Schéma : branches E-R et E'-R' entre A et la masse](/static/schemas/elec-1cd664be0600.svg)\n\nEntre $A$ et la masse : $(E=10$ V, $R=1$ kΩ$)$ et $(E'=-10$ V, $R'=1$ kΩ$)$. $V_A$ (en V) ?",
      "ans": "0",
      "sol": "Les courants se compensent : $V_A=0$.",
      "duree": 2,
@@ -966,7 +966,7 @@
     },
     {
      "id": "r85",
-     "enonce": "Entre $A$ et la masse : $(E=12$ V, $R=4$ kΩ$)$ seule. $V_A$ (en V) ?",
+     "enonce": "![Schéma : une seule branche E-R entre A et la masse](/static/schemas/elec-93a5d81266e1.svg)\n\nEntre $A$ et la masse : $(E=12$ V, $R=4$ kΩ$)$ seule. $V_A$ (en V) ?",
      "ans": "12",
      "sol": "Aucun courant ne circule (rien d'autre) : $V_A=E$.",
      "duree": 2,
@@ -976,7 +976,7 @@
     },
     {
      "id": "r86",
-     "enonce": "Démontrer la formule de Millman pour deux branches $(E_1,R_1)$ et $(E_2,R_2)$ entre $A$ et la masse.",
+     "enonce": "![Schéma : branches E1-R1 et E2-R2 entre A et la masse](/static/schemas/elec-a42dd72726f7.svg)\n\nDémontrer la formule de Millman pour deux branches $(E_1,R_1)$ et $(E_2,R_2)$ entre $A$ et la masse.",
      "sol": "Loi des nœuds en $A$ : $\\dfrac{E_1-V_A}{R_1}+\\dfrac{E_2-V_A}{R_2}=0$. On regroupe : $V_A\\left(\\dfrac1{R_1}+\\dfrac1{R_2}\\right)=\\dfrac{E_1}{R_1}+\\dfrac{E_2}{R_2}$, d'où $V_A=\\dfrac{E_1/R_1+E_2/R_2}{1/R_1+1/R_2}$.",
      "src": "TD 3 d'électronique (théorème de Millman)",
      "duree": 6,
@@ -995,14 +995,14 @@
    "exos": [
     {
      "id": "r91",
-     "enonce": "Fréquence $50$ Hz. Période (en ms) ?",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $50$ Hz. Période (en ms) ?",
      "ans": "20",
      "sol": "$T=1/f=20$ ms.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
      "duree": 1,
      "variants": [
       {
-       "enonce": "Fréquence $100$ Hz. Période (en ms) ?",
+       "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $100$ Hz. Période (en ms) ?",
        "ans": "10",
        "sol": "$T=10$ ms."
       }
@@ -1013,7 +1013,7 @@
     },
     {
      "id": "r92",
-     "enonce": "Période $2$ ms. Fréquence (en Hz) ?",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nPériode $2$ ms. Fréquence (en Hz) ?",
      "ans": "500",
      "sol": "$f=1/T=500$ Hz.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1024,7 +1024,7 @@
     },
     {
      "id": "r93",
-     "enonce": "Fréquence $50$ Hz. Pulsation en unités de $\\pi$ rad/s ?",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nFréquence $50$ Hz. Pulsation en unités de $\\pi$ rad/s ?",
      "ans": "100",
      "sol": "$\\omega=2\\pi f=100\\pi$ rad/s.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1035,7 +1035,7 @@
     },
     {
      "id": "r94",
-     "enonce": "Amplitude $U_m=10\\sqrt2$ V. Valeur efficace (en V) ?",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nAmplitude $U_m=10\\sqrt2$ V. Valeur efficace (en V) ?",
      "ans": "10",
      "sol": "$U_{eff}=U_m/\\sqrt2=10$ V.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1046,7 +1046,7 @@
     },
     {
      "id": "r95",
-     "enonce": "Valeur efficace $230$ V. Amplitude $U_m$ (en V) ?",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nValeur efficace $230$ V. Amplitude $U_m$ (en V) ?",
      "ans": "230*sqrt(2)",
      "sol": "$U_m=U_{eff}\\sqrt2=230\\sqrt2\\approx325$ V.",
      "duree": 2,
@@ -1056,14 +1056,14 @@
     },
     {
      "id": "r96",
-     "enonce": "Période $20$ ms, retard $2$ ms entre $u$ et $i$. Déphasage (en degrés) ?",
+     "enonce": "![Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt](/static/schemas/elec-79098061d3f1.svg)\n\nPériode $20$ ms, retard $2$ ms entre $u$ et $i$. Déphasage (en degrés) ?",
      "ans": "36",
      "sol": "$\\varphi=360°\\times\\Delta t/T=36°$.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
      "duree": 2,
      "variants": [
       {
-       "enonce": "Période $10$ ms, retard $1$ ms. Déphasage (en degrés) ?",
+       "enonce": "![Courbes : u(t) et i(t) sinusoïdales, i(t) en retard de Δt](/static/schemas/elec-79098061d3f1.svg)\n\nPériode $10$ ms, retard $1$ ms. Déphasage (en degrés) ?",
        "ans": "36",
        "sol": "$36°$."
       }
@@ -1074,7 +1074,7 @@
     },
     {
      "id": "r97",
-     "enonce": "Valeur moyenne d'une tension sinusoïdale de période $T$ sur une période (en V) ?",
+     "enonce": "![Courbe : u(t) sinusoïdale, amplitude Um, période T](/static/schemas/elec-161105da48ad.svg)\n\nValeur moyenne d'une tension sinusoïdale de période $T$ sur une période (en V) ?",
      "ans": "0",
      "sol": "Les alternances positive et négative se compensent.",
      "duree": 1,
@@ -1094,7 +1094,7 @@
    "exos": [
     {
      "id": "ra1",
-     "enonce": "Bobine $L=10$ mH, $\\omega=1000$ rad/s. $|Z_L|$ (en Ω) ?",
+     "enonce": "![Schéma : bobine L entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-834870f03d0b.svg)\n\nBobine $L=10$ mH, $\\omega=1000$ rad/s. $|Z_L|$ (en Ω) ?",
      "ans": "10",
      "sol": "$|Z_L|=L\\omega=10$ Ω.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1105,7 +1105,7 @@
     },
     {
      "id": "ra2",
-     "enonce": "Condensateur $C=100\\,\\mu$F, $\\omega=1000$ rad/s. $|Z_C|$ (en Ω) ?",
+     "enonce": "![Schéma : condensateur C entre A et B, courant i, tension u en convention récepteur](/static/schemas/elec-29035f720192.svg)\n\nCondensateur $C=100\\,\\mu$F, $\\omega=1000$ rad/s. $|Z_C|$ (en Ω) ?",
      "ans": "10",
      "sol": "$|Z_C|=\\dfrac1{C\\omega}=10$ Ω.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1116,7 +1116,7 @@
     },
     {
      "id": "ra3",
-     "enonce": "$R=10$ Ω en série avec la bobine ci-dessus ($Z_L=10j$). $|Z|$ (en Ω) ?",
+     "enonce": "![Schéma : source u, R en série, L en parallèle](/static/schemas/elec-d245c824faff.svg)\n\n$R=10$ Ω en série avec la bobine ci-dessus ($Z_L=10j$). $|Z|$ (en Ω) ?",
      "ans": "10*sqrt(2)",
      "sol": "$|Z|=\\sqrt{10^2+10^2}=10\\sqrt2$ Ω.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1127,7 +1127,7 @@
     },
     {
      "id": "ra4",
-     "enonce": "Même circuit RL : déphasage de la tension sur le courant (en degrés) ?",
+     "enonce": "![Schéma : source u, R en série, L en parallèle](/static/schemas/elec-d245c824faff.svg)\n\nMême circuit RL : déphasage de la tension sur le courant (en degrés) ?",
      "ans": "45",
      "sol": "$\\arg Z=\\arctan(L\\omega/R)=\\arctan1=45°$.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1138,7 +1138,7 @@
     },
     {
      "id": "ra5",
-     "enonce": "RLC série idéal : $L=10$ mH, $C=100\\,\\mu$F. Pulsation de résonance $\\omega_0$ (en rad/s) ?",
+     "enonce": "![Schéma : source u, R en série, L en série, C en parallèle](/static/schemas/elec-ec38b3bef8e2.svg)\n\nRLC série idéal : $L=10$ mH, $C=100\\,\\mu$F. Pulsation de résonance $\\omega_0$ (en rad/s) ?",
      "ans": "1000",
      "sol": "$\\omega_0=\\dfrac1{\\sqrt{LC}}=\\dfrac1{\\sqrt{10^{-6}}}=1000$ rad/s.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1149,7 +1149,7 @@
     },
     {
      "id": "ra6",
-     "enonce": "Filtre RC (sortie sur $C$) avec $RC\\omega=1$. Rapport $|U_C/U|$ au carré ?",
+     "enonce": "![Schéma : source U, R en série, C en parallèle, sortie U_C](/static/schemas/elec-55bc3b01dd50.svg)\n\nFiltre RC (sortie sur $C$) avec $RC\\omega=1$. Rapport $|U_C/U|$ au carré ?",
      "ans": "Rational(1,2)",
      "sol": "$|U_C/U|=\\dfrac1{\\sqrt{1+(RC\\omega)^2}}=\\dfrac1{\\sqrt2}$, donc le carré vaut $\\tfrac12$.",
      "src": "TD 4 d'électronique (régime sinusoïdal)",
@@ -1183,7 +1183,7 @@
    "exos": [
     {
      "id": "rx1",
-     "enonce": "Exercice 1 : questions de cours (courant, tension, générateur, dipôles en série, mailles, associations dans un circuit à 6 résistances).",
+     "enonce": "![Schéma : E, R1 de A vers B, R4 et R5 entre B et C, R3 de B vers F, R6 de C vers D, R2 entre G et F ; courants I1, I3, I4, I5, I6](/static/schemas/elec-e0dfc423ae2a.svg)\n\nExercice 1 : questions de cours (courant, tension, générateur, dipôles en série, mailles, associations dans un circuit à 6 résistances).",
      "sol": "Courant : déplacement ordonné de charges. Tension : différence de potentiels. Le courant sortant d'un générateur est égal au courant entrant (vrai). Deux dipôles parcourus par le même courant sont en série. Appartenir à la même maille ne permet rien de conclure sur série ou parallèle.",
      "src": "Examen B1 d'électronique, octobre 2025, ex. 1 (3 points)",
      "duree": 10,
@@ -1291,7 +1291,7 @@
     },
     {
      "id": "ry5",
-     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-7dc6dcbbf86c.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-16fb69855fa1.svg)\n\nExercice 3.1 (schéma du sujet : source $2E$ avec $4R$, $2R$ et $R$, source de courant $I$ ; $U$ aux bornes de $2R$) : donner l'équivalent de Thévenin $(E_{th},R_{th})$ puis $U$.",
+     "enonce": "![Schéma : source de courant I, branche 2E en série avec 4R, R en parallèle avec la source de courant 2I sur le fil du bas, 2R entre A et B (tension U)](/static/schemas/elec-56d830ba90fc.svg)\n\n![Schéma équivalent demandé : source Eth en série avec Rth, chargée par 2R entre A et B (tension U)](/static/schemas/elec-6231b9f3a9a7.svg)\n\nExercice 3.1 (schéma du sujet : source $2E$ avec $4R$, $2R$ et $R$, source de courant $I$ ; $U$ aux bornes de $2R$) : donner l'équivalent de Thévenin $(E_{th},R_{th})$ puis $U$.",
      "sol": "Norton/Thévenin enchaînés : $E_{th}=2RI-2E$ et $R_{th}=5R$. Diviseur de tension : $U=\\dfrac{2R}{2R+5R}E_{th}=\\dfrac27(2RI-2E)=\\dfrac47(RI-E)$.",
      "src": "Examen B1 d'électronique, octobre 2024, ex. 3 (11 points)",
      "duree": 15,
