@@ -2,6 +2,12 @@
 
 Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse un avis en bas de page : il est lu.
 
+## 4 décembre 2026
+
+- Barème 20/20 à la souris : passer sur une ligne la coche, repasser dessus la décoche.
+- Mode copie 20/20 relâché : plus aucun bloc 20/20 sur la page. Enfoncé : la copie modèle de l'exercice, puis le barème, et le squelette seulement quand l'exercice n'a pas de copie modèle.
+- Barème « Sens de variation » plus précis : développer $u_{n+1}-u_n$ sur un seul dénominateur.
+
 ## 1er décembre 2026
 
 - Électronique S1 découpée comme les partiels : « 1er partiel » (nœuds, mailles, résistance équivalente), « 2e partiel » (Thévenin, Norton, Millman), puis condensateur, bobine et sinus à part, après Noël.

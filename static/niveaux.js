@@ -392,9 +392,10 @@
     boxes.forEach(b => {
       b.onchange = () => { $('note').textContent = note(); };
       const li = b.closest('li');
-      // mouse: passing over a line ticks it; a click right after must not untick it again
-      dwell(li, () => { if (!b.checked) { b.checked = true; b.onchange(); li.dataset.t = Date.now(); } }, 0);
-      li.addEventListener('click', (e) => { if (Date.now() - (+li.dataset.t || 0) < 800) e.preventDefault(); });
+      // mouse: each pass over a line flips it, so a mouse click is ignored; touch and keyboard still click
+      dwell(li, () => { if (!b.disabled) { b.checked = !b.checked; b.onchange(); } }, 0);
+      li.addEventListener('pointerdown', (e) => { li.dataset.m = e.pointerType === 'mouse' ? '1' : ''; });
+      li.addEventListener('click', (e) => { if (li.dataset.m) e.preventDefault(); li.dataset.m = ''; });
     });
     if (grille) {
       dwell($('btn-note'), () => $('btn-note').click(), 700);

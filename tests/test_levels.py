@@ -221,16 +221,19 @@ class Api(unittest.TestCase):
         owner = sorted(levels.ADMIN_USERS)[0]
         self.register(owner)
         self.c.post('/api/login', json={'username': owner, 'password': 'secret1'})
-        url = '/niveaux/maths-s1-apis-edo?n=7'  # type edo2: levels 7-10, no official copy on 7
+        url = '/niveaux/maths-s1-obm?n=4&exo=qt1'  # a skeleton, and no copy of this exercise to replace it
         with levels.db() as conn:
             uid = conn.execute('SELECT id FROM account WHERE username=?', (owner,)).fetchone()[0]
-            conn.execute('DELETE FROM exo_log WHERE account_id=? AND subject=?', (uid, 'maths-s1-apis-edo'))
+            conn.execute('DELETE FROM exo_log WHERE account_id=? AND subject=?', (uid, 'maths-s1-obm'))
+        self.c.post('/api/methodo', json={'on': False})
+        self.assertNotIn('squelette', self.c.get(url).get_data(as_text=True))  # 20/20 blocks only in 20/20 mode
+        self.c.post('/api/methodo', json={'on': True})
         html = self.c.get(url).get_data(as_text=True)
         self.assertIn('rédige avec ce squelette', html)  # stage 1 needs an official copy: starts at holes
         self.assertIn('lv-trou', html)
         with levels.db() as conn:
             conn.executemany('INSERT INTO exo_log (account_id, subject, level, exo_id, ok) VALUES (?, ?, ?, ?, 1)',
-                             [(uid, 'maths-s1-apis-edo', 9, f'x{i}') for i in range(6)])
+                             [(uid, 'maths-s1-obm', 4, f'x{i}') for i in range(6)])
         html = self.c.get(url).get_data(as_text=True)
         self.assertIn('vérifie ta copie', html)
         self.assertNotIn('lv-trou', html)
