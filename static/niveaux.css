@@ -568,6 +568,9 @@ a.bt-card:hover, a.bt-card:focus-visible { transform: translateY(-2px); backgrou
 .lv-grille li:has(input:checked) { background: var(--success-bg); }
 .lv-grille li.ok { background: var(--success-bg); box-shadow: inset 4px 0 var(--success-color); }
 .lv-grille li.ko { background: var(--error-bg); box-shadow: inset 4px 0 var(--error-color); }
+.lv-lignes li label { align-items: flex-start; }
+.lv-lignes li .katex-display { overflow-x: auto; overflow-y: hidden; margin: 4px 0; }
+.lv-pourquoi { font-size: 14px; padding: 0 0 8px 26px; }
 /* copy-rule reflex (Bases maths, rendu de copie): one line per button, verdict in colour */
 .lv-choix { list-style: none; margin: 12px 0; display: grid; gap: 8px; }
 .lv-choix-btn { width: 100%; text-align: left; font: inherit; font-size: 16px; padding: 12px 14px; background: var(--surface-2); border: 0; cursor: pointer; color: var(--text-color); overflow-x: auto; }
@@ -586,3 +589,6 @@ a.bt-card:hover, a.bt-card:focus-visible { transform: translateY(-2px); backgrou
 @keyframes lv-dwell { to { background-size: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { .lv-dwell { animation: none; background-size: 100% 100%; } }
 #pari-row .lv-btn[aria-pressed="true"] { background: var(--text-color); color: var(--on-ink); }
+.st-copie { list-style: none; }
+.st-copie li { margin-bottom: 18px; }
+.st-copie .katex-display { overflow-x: auto; overflow-y: hidden; margin: 4px 0; }

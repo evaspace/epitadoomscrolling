@@ -5,6 +5,7 @@ Exit code 1 if any answer is wrong.
 """
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -256,6 +257,11 @@ def public(e):
     return out
 
 
+def lignes(copie):
+    """Lines of a copy to be written one by one; a $$...$$ block belongs to the line before it (same rule: levels.py)."""
+    return re.split(r"\n(?!\$\$)", copie)
+
+
 def build(name):
     mod = importlib.import_module(f"src.{name}")
     by_id = {e["id"]: e for lvl in mod.LEVELS for e in lvl["exos"] if e["kind"] != "multi"}
@@ -266,6 +272,8 @@ def build(name):
     formules = getattr(mod, "FORMULES", {})  # per exercise: the formulas its solution uses
     errors += [f"FORMULES: unknown exercise {i}" for i in formules if i not in by_id]
     copies = getattr(mod, "COPIES", {})  # per exercise: the 20/20 student copy (optional, path by path)
+    pourquoi = getattr(mod, "POURQUOI", {})  # per exercise: why each line of the copy, one line each
+    errors += [f"POURQUOI: unknown exercise {i}" for i in pourquoi if i not in by_id]
     errors += [f"COPIES: unknown exercise {i}" for i in copies if i not in by_id]
     for e in by_id.values():
         if e["id"] not in formules:
@@ -273,6 +281,11 @@ def build(name):
         e["formules"] = formules.get(e["id"], "")
         if e["id"] in copies:
             e["copie"] = copies[e["id"]]
+        if e["id"] in pourquoi:
+            e["pourquoi"] = pourquoi[e["id"]]
+        for x in [e] + e.get("variants", []):  # one explanation per line of the copy; same line count in every variant
+            if x.get("pourquoi") and not len(x["pourquoi"].split("\n")) == len(lignes(x["copie"])) == len(lignes(e["copie"])):
+                errors.append(f"{e['id']}: {len(x['pourquoi'].splitlines())} explanations for {len(lignes(x['copie']))} lines")
         # variants: same formula, other numbers; each one is checked like the exercise itself
         for i, x in enumerate([e] + [e | v for v in e.get("variants", [])]):
             err = check(x)
@@ -291,6 +304,8 @@ def build(name):
                 e["formules"] = " · ".join(dict.fromkeys(parts))  # union of the parts, first occurrence order
                 if all("copie" in by_id[p] for p in e["parts"]):
                     e["copie"] = "\n".join(f"**{i}.** {by_id[p]['copie']}" for i, p in enumerate(e["parts"], 1))
+                if all("pourquoi" in by_id[p] for p in e["parts"]):
+                    e["pourquoi"] = "\n".join(by_id[p]["pourquoi"] for p in e["parts"])
     notion_ids = {n["id"] for n in mod.NOTIONS}
     for lvl in mod.LEVELS:
         errors += [f"level {lvl['n']}: unknown notion {n}" for n in lvl["notions"] if n not in notion_ids]

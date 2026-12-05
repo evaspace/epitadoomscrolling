@@ -855,25 +855,26 @@ $\varepsilon=0{,}01$ : $3n^2\geqslant100\iff n\geqslant6$. $u_6=\frac{173}{600}\
     # level 10
     "re1": r"""Notons $P(n)$ : « $0\leqslant u_n\leqslant2$ ».
 Initialisation : $u_0=0\in[0,2]$.
-Hérédité : si $0\leqslant u_n\leqslant2$, alors $2\leqslant2+u_n\leqslant4$ et, la racine étant croissante, $\sqrt2\leqslant u_{n+1}\leqslant2$ : $P(n+1)$.
+Hérédité : soit $n\in\mathbb N$ tel que $0\leqslant u_n\leqslant2$. Alors $2\leqslant2+u_n\leqslant4$ et, la racine étant croissante, $\sqrt2\leqslant u_{n+1}\leqslant2$ : $P(n+1)$.
 Conclusion : $\forall n\in\mathbb N,\ 0\leqslant u_n\leqslant2$.
 Monotonie : $u_{n+1}^2-u_n^2=2+u_n-u_n^2=(2-u_n)(1+u_n)\geqslant0$ car $0\leqslant u_n\leqslant2$. Comme $u_n,u_{n+1}\geqslant0$, on en déduit $u_{n+1}\geqslant u_n$ : $(u_n)$ est croissante.
 Croissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\ell\in[0,2]$.
 $f:x\mapsto\sqrt{2+x}$ est continue sur $[0,2]$, donc $\ell=\sqrt{2+\ell}$, d'où $\ell^2-\ell-2=0$, soit $(\ell-2)(\ell+1)=0$.
 $\ell\geqslant0$, donc $\boxed{\ell=2}$.""",
-    "re2": r"""(a) Notons $P(n)$ : « $u_n > 0$ ». Initialisation : $u_0=1 > 0$. Hérédité : si $u_n > 0$, alors $u_n+8 > 0$ et $u_{n+1}=\frac{u_n}{u_n+8} > 0$. Donc $\forall n,\ u_n > 0$.
+    "re2": r"""(a) Notons $P(n)$ : « $u_n > 0$ ». Initialisation : $u_0=1 > 0$. Hérédité : soit $n\in\mathbb N$ tel que $u_n > 0$. Alors $u_n+8 > 0$ et $u_{n+1}=\frac{u_n}{u_n+8} > 0$. Donc $\forall n,\ u_n > 0$.
 (b) Si $u_n\to\ell$ : $u_n > 0$ donne $\ell\geqslant0$, et $f:x\mapsto\frac{x}{x+8}$ est continue sur $[0,+\infty[$, donc $\ell=f(\ell)$.
 $\ell=\dfrac{\ell}{\ell+8}\iff\ell(\ell+8)=\ell\iff\ell(\ell+7)=0\iff\ell\in\{0,-7\}$. Comme $\ell\geqslant0$ : $\ell=0$.
 (c) $u_n > 0$, donc on compare $\frac{u_{n+1}}{u_n}$ à $1$ : $\dfrac{u_{n+1}}{u_n}=\dfrac1{u_n+8} < 1$ car $u_n+8 > 8$. Donc $(u_n)$ est strictement décroissante.
 (d) Décroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge, et d'après (b) sa limite est $\boxed{0}$.""",
     "re3": r"""(1) $u_{n+1}-u_n=\dfrac{u_n^2}4-u_n+1=\dfrac{u_n^2-4u_n+4}4=\dfrac{(u_n-2)^2}4\geqslant0$ : $(u_n)$ est croissante.
 (2) Notons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \frac32 < 2$.
-Hérédité : si $1 < u_n < 2$, alors $1 < u_n^2 < 4$ (carré croissant sur $\mathbb R_+$), donc $\frac14 < \frac{u_n^2}4 < 1$ et $\frac54 < u_{n+1} < 2$ : $P(n+1)$.
+Hérédité : soit $n\in\mathbb N$ tel que $1 < u_n < 2$. Alors $1 < u_n^2 < 4$ (carré croissant sur $\mathbb R_+$), donc $\frac14 < \frac{u_n^2}4 < 1$ et $\frac54 < u_{n+1} < 2$ : $P(n+1)$.
 Conclusion : $\forall n,\ 1 < u_n < 2$.
 (3) Croissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\ell\in[1,2]$.
 $f:x\mapsto1+\frac{x^2}4$ est continue, donc $\ell=1+\frac{\ell^2}4\iff\ell^2-4\ell+4=0\iff(\ell-2)^2=0$, donc $\boxed{\ell=2}$.""",
     "re4": r"""Notons $P(n)$ : « $0 < u_n\leqslant\frac12$ ». Initialisation : $u_0=\frac12$.
-Hérédité : si $0 < u_n\leqslant\frac12$, alors $\frac12\leqslant1-u_n < 1$, donc $u_{n+1}=u_n(1-u_n)$ vérifie $0 < u_{n+1} < u_n\leqslant\frac12$ : $P(n+1)$.
+Hérédité : soit $n\in\mathbb N$ tel que $0 < u_n\leqslant\frac12$. Alors $\frac12\leqslant1-u_n < 1$, donc $u_{n+1}=u_n(1-u_n)$ vérifie $0 < u_{n+1} < u_n\leqslant\frac12$ : $P(n+1)$.
+Conclusion : $\forall n\in\mathbb N,\ 0 < u_n\leqslant\frac12$.
 Monotonie : $u_{n+1}-u_n=-u_n^2 < 0$ : $(u_n)$ est strictement décroissante.
 Décroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\ell\in\left[0,\frac12\right]$.
 $f:x\mapsto x-x^2$ est continue, donc $\ell=\ell-\ell^2$, d'où $\boxed{\ell=0}$.""",
@@ -947,7 +948,8 @@ La somme a $n$ termes et, pour $1\leqslant k\leqslant n$, $\frac1{2n}\leqslant\f
 Croissante et majorée par $1$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\ell$, et par passage à la limite $\frac12\leqslant\ell\leqslant1$.""",
     "sh2": r"""Points fixes de $f:x\mapsto\frac{x^2+2}3$ : $\ell=\frac{\ell^2+2}3\iff\ell^2-3\ell+2=0\iff(\ell-1)(\ell-2)=0$.
 Notons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \frac32 < 2$.
-Hérédité : si $1 < u_n < 2$, alors $1 < u_n^2 < 4$, $3 < u_n^2+2 < 6$, donc $1 < u_{n+1} < 2$ : $P(n+1)$.
+Hérédité : soit $n\in\mathbb N$ tel que $1 < u_n < 2$. Alors $1 < u_n^2 < 4$, $3 < u_n^2+2 < 6$, donc $1 < u_{n+1} < 2$ : $P(n+1)$.
+Conclusion : $\forall n\in\mathbb N,\ 1 < u_n < 2$.
 Monotonie : $u_{n+1}-u_n=\dfrac{u_n^2-3u_n+2}3=\dfrac{(u_n-1)(u_n-2)}3 < 0$ car $u_n-1 > 0$ et $u_n-2 < 0$ : $(u_n)$ est strictement décroissante.
 Décroissante et minorée par $1$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\ell$, avec $1\leqslant\ell\leqslant u_0=\frac32$.
 $f$ est continue, donc $\ell\in\{1,2\}$ ; avec $\ell\leqslant\frac32$ : $\boxed{\ell=1}$.""",
@@ -966,3 +968,10 @@ $\sqrt{n^2+3n}-\sqrt{n^2+n}=\dfrac{(n^2+3n)-(n^2+n)}{\sqrt{n^2+3n}+\sqrt{n^2+n}}
 Pour $n\geqslant1$, en factorisant par $n$ : $=\dfrac{2}{\sqrt{1+\frac3n}+\sqrt{1+\frac1n}}$.
 Les deux racines tendent vers $1$, donc la limite vaut $\dfrac2{1+1}=\boxed{1}$.""",
 }
+
+from .apis_suites_pourquoi import COPIES_VARIANTES, POURQUOI, POURQUOI_VARIANTES  # noqa: E402
+
+for _e in (e for lvl in LEVELS for e in lvl["exos"]):
+    for _x in _e.get("variants", []):  # each path of sequences has one variant per exercise
+        _x["copie"] = COPIES_VARIANTES[_e["id"]]
+        _x["pourquoi"] = POURQUOI_VARIANTES.get(_e["id"], POURQUOI[_e["id"]])

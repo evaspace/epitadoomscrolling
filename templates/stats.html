@@ -9,7 +9,11 @@
   <link rel="stylesheet" href="/static/style.css?v=20261126n">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=46">
+  <link rel="stylesheet" href="/static/niveaux.css?v=47">
+  {% if s.copie.lignes %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.st-copie'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>{% endif %}
 </head>
 <body class="lv-page">
 {% if admin_view %}{% set tab = 'users' %}{% include 'admin_nav.html' %}{% else %}{% set active = 'stats' %}{% include 'nav.html' %}{% endif %}
@@ -87,6 +91,17 @@
   <ul class="st-subjects">
     {% for w in s.weak %}<li><a href="/niveaux/{{ w.id }}">{{ w.subject }}, niveau {{ w.level }}</a><span class="lv-muted">{{ w.rate }} % réussis sur {{ w.n }} essais</span></li>{% endfor %}
   </ul>{% endif %}
+
+  {% if s.copie.total %}<h2>Copie 20/20</h2>
+  <p class="lv-muted">{{ s.copie.rate }} % des lignes de copie écrites, sur {{ s.copie.total }} lignes cochées en mode copie 20/20.</p>
+  <ul class="st-subjects">
+    {% for x in s.copie.niveaux %}<li><a href="/niveaux/{{ x.id }}?n={{ x.n }}">{{ x.titre }}</a><span class="lv-muted">{{ x.rate }} % des lignes écrites · {{ x.chemin }}</span></li>{% endfor %}
+  </ul>
+  {% if s.copie.lignes %}<h3>Les lignes que tu oublies le plus</h3>
+  <ul class="st-copie">
+    {% for l in s.copie.lignes %}<li><div>{{ l.ligne|safe }}</div><div class="lv-muted">{{ l.pourquoi|safe }}</div>
+      <a href="/niveaux/{{ l.id }}?n={{ l.n }}&amp;exo={{ l.exo }}">Refaire cet exercice</a> <span class="lv-muted">oubliée {{ l.ko }} fois sur {{ l.vus }}</span></li>{% endfor %}
+  </ul>{% endif %}{% endif %}
 
   <h2>Ton année</h2>
   <p class="lv-muted">{{ s.active_days }} jour{{ 's' if s.active_days > 1 }} de travail. Vert : journée réussie, rouge : journée ratée.</p>

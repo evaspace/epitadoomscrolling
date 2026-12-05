@@ -43,6 +43,7 @@ HINTS = {'solution': (1, 1 / 3, 1.0),   # the formulas used in the solution
          'temps': (0, 1, 1.0)}          # more time only: no division, the speed factor already lowers the points
 PEEK_FACTOR = {0: 1, 1: 1 / 3, 2: 1 / 2}
 SPEED_CAP = 1.5           # max speed multiplier: a higher one pays for clicking « Réussi » without checking
+COPIE_SHARE = 0.5         # copy with every line written: this share of the exercise's base points, on top of a success
 CALIB_POINTS = 10         # confidence bet right: « Sûr » and success, or « Au hasard » and miss
 DOUBLE_ODDS = 1 / 6       # « Coup double »: chance of x2 on a success without any help
 # path id -> section of annales/FORMULES.md shown in the chapter sheet
@@ -349,10 +350,29 @@ def review_queue(conn, uid, today):
     return sorted(known, key=lambda k: known[k])
 
 
+def versions(exo):
+    """The base exercise, then each variant (other numbers); a variant keeps no copy of the base: it has its own or none."""
+    return [exo] + [{**exo, 'src': None, 'copie': None, 'pourquoi': None, **v} for v in exo.get('variants', [])]
+
+
 def variant(exo, tries):
     """Version shown after `tries` previous attempts: the base, then each variant in turn (other numbers)."""
-    versions = [exo] + [{**exo, 'src': None, 'copie': None, **v} for v in exo.get('variants', [])]  # copy fits the base numbers only
-    return versions[tries % len(versions)]
+    vs = versions(exo)
+    return vs[tries % len(vs)]
+
+
+def copie_lignes(exo):
+    """[(line, why)] of the 20/20 copy of exactly this version, ticked one by one, or None.
+    A $$...$$ block belongs to the line before it (same rule: parcours/build.py lignes)."""
+    if not (exo.get('copie') and exo.get('pourquoi')):
+        return None
+    lines, why = re.split(r'\n(?!\$\$)', exo['copie']), exo['pourquoi'].split('\n')
+    return list(zip(lines, why)) if len(lines) == len(why) else None
+
+
+def copie_bonus(n, written, total):
+    """Extra points of a success for the copy lines written (level n)."""
+    return round(BASE_POINTS * COPIE_SHARE * (1 + (n - 1) / 4) * written / total) if total else 0
 
 
 def score(ok, secs, ref, peek, level):
@@ -861,19 +881,21 @@ def level_page(subject):
         exo = asked or pick_exo(others, status, last[0] if last else None, last[1] if last else 0)
         tries = conn.execute('SELECT COUNT(*) FROM exo_log WHERE account_id=? AND subject=? AND level=? AND exo_id=?',
                              (uid, subject, n, exo['id'])).fetchone()[0]
+        version = tries % len(versions(exo))
         exo = variant(exo, tries)
+        lignes = copie_lignes(exo) if methodo_on(conn, uid) else None
         ref, limit = timing(conn, subject, lvl, exo)
         bonus = time_bonus(conn, uid, subject, n, exo['id'])
         limit = round(limit * bonus)  # the reference (points) does not move: slower still means fewer points
         total_xp = xp(conn, uid)
         streak_now = current_combo(conn, uid)
         pari = conn.execute('SELECT pari FROM account WHERE id=?', (uid,)).fetchone()
-        methodo = bool(conn.execute('SELECT methodo FROM account WHERE id=?', (uid,)).fetchone()[0])
-        grille = grilles.pour(subject, n, exo['id'])
+        methodo = methodo_on(conn, uid)
+        grille = None if lignes else grilles.pour(subject, n, exo['id'])  # the copy's own lines replace the generic grid
         rappel = recent_fautes(conn, uid, grille['cle']) if grille and methodo else []
         # 20/20 copies of this level, counted in every mode (validated level, free practice): exo ids
         copies20 = {r[0] for r in conn.execute("SELECT DISTINCT exo_id FROM event_log WHERE account_id=? AND kind='copie20' "
-                                                "AND subject=? AND level=?", (uid, subject, n))} if grille else set()
+                                                "AND subject=? AND level=?", (uid, subject, n))} if grille or lignes else set()
         sq = squelettes.pour(subject, n, 0) if is_admin() else None
         if sq:  # stage from the exercises already done on this type, all its levels together
             types = squelettes.niveaux_du_type(sq['cle'])
@@ -882,7 +904,7 @@ def level_page(subject):
                                  (uid, *[x for t in types for x in t])).fetchone()[0]
             sq = squelettes.pour(subject, n, faits)
     # server-side clock: the time spent is measured from here, not sent by the browser
-    session['exo_clock'] = [subject, n, exo['id'], time.time(), ref, limit, []]  # last: helps opened
+    session['exo_clock'] = [subject, n, exo['id'], time.time(), ref, limit, [], version]  # helps opened, version shown
     notions = {x['id']: x for x in data['notions']}
     md = render_markdown_with_math
     return render_template(
@@ -903,9 +925,10 @@ def level_page(subject):
                           'etapes': [(lab, md(t).replace('{}', '<span class="lv-trou"></span>')) for lab, t in sq['etapes']]},
         squares=squares(lvl, status), combo=streak_now, pari=bool(pari and pari[0]), calib=CALIB_POINTS,
         methodo=methodo, rappel=rappel,
-        copies20=grille and {'faites': len(copies20 & {e['id'] for e in lvl['exos']}), 'total': len(lvl['exos'])},
+        copies20=(grille or lignes) and {'faites': len(copies20 & {e['id'] for e in lvl['exos']}), 'total': len(lvl['exos'])},
         # copy-rule reflex: lines shuffled so the place of the right one is not learnt
         choix=random.sample([(md(t), i == 0) for i, t in enumerate(exo['choix'])], len(exo['choix'])) if exo.get('choix') else None,
+        lignes=lignes and [(md(t), md(w)) for t, w in lignes],
         grille=grille and {**grille, 'criteres': [(render_markdown_with_math_inline(t), p) for t, p, _ in grille['criteres']]},
         exo={'id': exo['id'], 'src': exo.get('src'), 'origine': exo.get('origine'), 'duree': limit, 'ref': ref, 'bonus': round((bonus - 1) * 100),
              'enonce': md(exo['enonce']), 'sol': md(exo['sol']),
@@ -934,7 +957,7 @@ def level_hint(subject):
     if new:
         with db() as conn:
             log_event(conn, session['uid'], 'aide_' + kind, subject, clock[1], clock[2])
-    session['exo_clock'] = clock[:6] + [clock[6] + [kind] if new else clock[6]]
+    session['exo_clock'] = clock[:6] + [clock[6] + [kind] if new else clock[6]] + clock[7:]
     return jsonify(extra=round(clock[5] * HINTS[kind][2]) if new else 0, div=round(1 / HINTS[kind][1]))
 
 
@@ -958,10 +981,15 @@ def level_result(subject):
     if exo_id not in {e['id'] for e in data['levels'][n - 1]['exos']}:
         return jsonify(error='exercice inconnu'), 400
     ok, peek = bool(body.get('ok')), int(bool(body.get('peek')))  # browser flag: fallback if the hint call failed
-    grille = grilles.cle(subject, n, exo_id)
-    fautes = grilles.fautes_valides(grille, body.get('fautes') or []) if grille and isinstance(body.get('fautes'), list) else []
-    ok = ok and not fautes  # method mode: one unticked criterion = not 20/20 = missed
     clock = session.pop('exo_clock', None)
+    lignes = None  # suites copies: the lines of the version shown, ticked or not; they never decide success
+    if clock and clock[:3] == [subject, n, exo_id] and len(clock) > 7 and isinstance(body.get('fautes'), list):
+        vs = versions(next(e for e in data['levels'][n - 1]['exos'] if e['id'] == exo_id))
+        lignes = copie_lignes(vs[clock[7]]) if isinstance(clock[7], int) and 0 <= clock[7] < len(vs) else None
+    grille = None if lignes else grilles.cle(subject, n, exo_id)
+    fautes = grilles.fautes_valides(grille, body.get('fautes') or []) if grille and isinstance(body.get('fautes'), list) else []
+    ok = ok and not fautes  # generic grid mode: one unticked criterion = not 20/20 = missed
+    manques = sorted({i for i in body['fautes'] if isinstance(i, int) and 0 <= i < len(lignes)}) if lignes else []
     secs = ref = None
     timeout = False
     if clock and clock[:3] == [subject, n, exo_id]:
@@ -984,19 +1012,24 @@ def level_result(subject):
         conf = body.get('conf') if body.get('conf') in (0, 1, 2) else None
         calib = CALIB_POINTS if secs and (conf, ok) in ((2, True), (0, False)) else 0
         pts += calib
+        bonus = copie_bonus(n, len(lignes) - len(manques), len(lignes)) if lignes and ok and secs else 0
+        pts += bonus
         conn.execute('''INSERT INTO exo_log (account_id, subject, level, exo_id, ok, secs, peek, points, practice, timeout, review, conf)
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
                      (uid, subject, n, exo_id, int(ok), secs, int(peek), pts, int(practice), int(timeout), int(review), conf))
         for i in fautes:  # flagged mistakes, recalled on the next exercise of the same grid
             log_event(conn, uid, 'faute', subject, n, f'{grille}:{i}')
-        if grille and isinstance(body.get('fautes'), list) and ok:
+        if grille and isinstance(body.get('fautes'), list) and ok or lignes and not manques:
             log_event(conn, uid, 'copie20', subject, n, exo_id)
+        for i in range(len(lignes or [])):  # one row per copy line, for the 20/20 stats: '<exo>:<version>:<line>'
+            log_event(conn, uid, 'ligne_ko' if i in manques else 'ligne_ok', subject, n, f'{exo_id}:{clock[7]}:{i}')
         total_xp = xp(conn, uid)
         combo_now = current_combo(conn, uid)
         st = statuses(conn, uid, subject)
         status = level_status(st, data['levels'][n - 1])
         green = sum(1 for v in status.values() if v == 1)
         extra = dict(note=20 - sum(grilles.GRILLES[grille][1][i][1] for i in fautes) if grille and isinstance(body.get('fautes'), list) else None,
+                     copie=lignes and {'ecrites': len(lignes) - len(manques), 'total': len(lignes), 'bonus': bonus},
                      combo=combo_now, points=pts, double=double, calib=calib, conf=conf, xp=total_xp, timeout=timeout, secs=secs, ref=ref, peek=peek, green=green, total=len(status),
                      percent=total_percent(st, data))
         fraud = fraud_reasons(conn, uid)
@@ -1404,6 +1437,8 @@ def user_stats(uid, username):
             s['path_groups'].append({'titre': m['titre'], 'paths': ps, 'best': sum(x['best'] for x in ps),
                                      'n': sum(x['n'] for x in ps),
                                      'percent': round(sum(x['percent'] * x['total'] for x in ps) / total) if total else 0})
+    with db() as conn:
+        s['copie'] = copie_stats(conn, uid)
     with db() as conn:  # home feed (session_log is per account since uid)
         n, answered, right, ms = conn.execute(
             'SELECT COUNT(*), COUNT(is_correct), COALESCE(SUM(is_correct), 0), COALESCE(SUM(time_spent_ms), 0)'
@@ -1497,6 +1532,48 @@ def pause_api():
             conn.execute('UPDATE account SET pause_forcee=? WHERE id=?',
                          (int(bool((request.get_json(silent=True) or {}).get('on'))), session['uid']))
         return jsonify(forced_break(conn, session['uid']))
+
+
+def methodo_on(conn, uid):
+    return bool(conn.execute('SELECT methodo FROM account WHERE id=?', (uid,)).fetchone()[0])
+
+
+def copie_stats(conn, uid):
+    """« Copie 20/20 » stats of one account, from the ticked copy lines: share written per level (weakest first)
+    and the lines most often forgotten, each with its why and a link to its exercise."""
+    from app import render_markdown_with_math
+    rows = conn.execute("SELECT kind, subject, level, exo_id FROM event_log WHERE account_id=? AND kind IN ('ligne_ok', 'ligne_ko')",
+                        (uid,)).fetchall()
+    par_niveau, oublis = {}, {}
+    for kind, sub, n, code in rows:
+        t = par_niveau.setdefault((sub, n), [0, 0])
+        t[0] += 1
+        t[1] += kind == 'ligne_ok'
+        o = oublis.setdefault((sub, n, code), [0, 0])
+        o[0] += 1
+        o[1] += kind == 'ligne_ko'
+    paths = load_parcours()
+    niveaux = []
+    for (sub, n), (tot, ok) in par_niveau.items():
+        if sub in paths and 1 <= n <= len(paths[sub]['levels']):
+            niveaux.append({'id': sub, 'n': n, 'titre': paths[sub]['levels'][n - 1]['titre'], 'chemin': paths[sub]['subject']['titre'],
+                            'lignes': tot, 'rate': round(100 * ok / tot)})
+    lignes = []
+    for (sub, n, code), (vus, ko) in sorted(oublis.items(), key=lambda kv: (-kv[1][1], -kv[1][1] / kv[1][0])):
+        exo_id, v, i = (code.split(':') + ['', ''])[:3]
+        exo = sub in paths and 1 <= n <= len(paths[sub]['levels']) and next(
+            (e for e in paths[sub]['levels'][n - 1]['exos'] if e['id'] == exo_id), None)
+        vs = versions(exo) if exo else []
+        cl = v.isdigit() and int(v) < len(vs) and copie_lignes(vs[int(v)])
+        if ko and cl and i.isdigit() and int(i) < len(cl):
+            t, w = cl[int(i)]
+            lignes.append({'id': sub, 'n': n, 'exo': exo_id, 'ligne': render_markdown_with_math(t),
+                           'pourquoi': render_markdown_with_math(w), 'ko': ko, 'vus': vus})
+        if len(lignes) == 8:
+            break
+    return {'niveaux': sorted(niveaux, key=lambda x: (x['rate'], -x['lignes'])), 'lignes': lignes,
+            'total': sum(x['lignes'] for x in niveaux),
+            'rate': round(100 * sum(v[1] for v in par_niveau.values()) / max(1, sum(v[0] for v in par_niveau.values())))}
 
 
 def recent_fautes(conn, uid, cle, days=30):

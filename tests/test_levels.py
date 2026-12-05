@@ -188,24 +188,32 @@ class Api(unittest.TestCase):
         self.c.post('/api/methodo', json={'on': True})
         html = self.c.get(url).get_data(as_text=True)
         self.assertIn('aria-pressed="true"', html)  # kept pressed
-        self.assertIn('Barème du prof : Sens de variation', html)
-        self.assertIn('Copie 20/20 de cet exercice', html)  # copy shown to every student, not only the owner
-        self.assertIn('Tableau de variations', html)
+        self.assertIn('Copie 20/20 de cet énoncé', html)  # suites: the copy of this very statement, line by line
+        self.assertNotIn('Barème du prof', html)  # no generic grid with steps the statement does not ask for
+        self.assertIn('Tableau de variations', html)  # nothing hidden: Réussi / Raté stays the verdict
+        exo = next(e for l in levels.get_parcours('maths-s1-apis-suites')['levels'] for e in l['exos'] if e['id'] == 'va1')
+        n_lignes = len(levels.copie_lignes(exo))
+        self.assertEqual(html.count('class="lv-pourquoi"'), n_lignes)
         r = self.c.post('/api/niveaux/maths-s1-apis-suites/result',
-                        json={'level': 2, 'exo_id': 'va1', 'ok': True, 'fautes': [5, 99]}).get_json()
-        self.assertFalse(r['ok'] if 'ok' in r else False)
-        self.assertEqual(r['note'], 17)  # criterion 5 (table) is 3 points; 99 does not exist
-        html = self.c.get(url).get_data(as_text=True)
-        self.assertIn('tableau de variations absent', html)  # recalled on the next exercise of the type
-        self.c.get(url)
+                        json={'level': 2, 'exo_id': 'va1', 'ok': True, 'fautes': [1, 99]}).get_json()
+        self.assertTrue(r['ok'])  # a forgotten line never makes the exercise fail
+        self.assertEqual(r['copie']['ecrites'], n_lignes - 1)  # 99 is not a line
+        self.assertGreater(r['copie']['bonus'], 0)
+        self.assertIsNone(r['note'])
+        stats = self.c.get('/stats').get_data(as_text=True)
+        self.assertIn('Les lignes que tu oublies le plus', stats)
+        self.assertIn('oubliée 1 fois sur 1', stats)
+        html = self.c.get(url).get_data(as_text=True)  # 2nd try: the variant, with its own copy
+        if exo.get('variants'):
+            v = levels.versions(exo)[1]
+            self.assertIn(levels.copie_lignes(v)[-1][0][:15].split('$')[0], html)
         r = self.c.post('/api/niveaux/maths-s1-apis-suites/result',
                         json={'level': 2, 'exo_id': 'va1', 'ok': True, 'fautes': []}).get_json()
-        self.assertEqual(r['note'], 20)
+        self.assertEqual(r['copie']['ecrites'], r['copie']['total'])
         self.assertIn('<strong>1</strong> sur', self.c.get(url).get_data(as_text=True))  # counted even in practice
         self.c.post('/api/methodo', json={'on': False})
         html = self.c.get(url).get_data(as_text=True)
-        self.assertNotIn('Barème du prof', html)
-        self.assertNotIn('Copie 20/20 de cet exercice', html)
+        self.assertNotIn('Copie 20/20 de cet énoncé', html)
         self.c.post('/api/methodo', json={'on': True})
         self.assertIn('Barème du prof : Probabilités', self.c.get('/niveaux/maths-s1-dp?n=9').get_data(as_text=True))
 
@@ -303,10 +311,10 @@ class Api(unittest.TestCase):
         self.c.post('/api/login', json={'username': 'mode_copie_eleve', 'password': 'secret1'})
         self.c.post('/api/methodo', json={'on': False})
         url = '/niveaux/maths-s1-apis-suites?n=2&exo=va1'
-        self.assertNotIn('Copie 20/20 de cet exercice', self.c.get(url).get_data(as_text=True))
+        self.assertNotIn('Copie 20/20 de cet énoncé', self.c.get(url).get_data(as_text=True))
         self.c.post('/api/methodo', json={'on': True})
         html = self.c.get(url).get_data(as_text=True)
-        self.assertIn('Copie 20/20 de cet exercice', html)
+        self.assertIn('Copie 20/20 de cet énoncé', html)
         self.assertIn('strictement croissante', html)
 
     def test_admin_only_for_owner_account(self):

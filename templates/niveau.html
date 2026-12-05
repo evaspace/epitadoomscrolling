@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/static/style.css?v=20261126n">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=46">
+  <link rel="stylesheet" href="/static/niveaux.css?v=47">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -63,7 +63,7 @@
   <details class="lv-rules"><summary aria-label="Règles des points">?</summary><p class="lv-muted">Cherche sur papier. Plus tu réponds vite, plus tu gagnes de points (temps moyen du niveau : {{ (exo.ref / 60)|round(1) }} min). Bloqué ? La fiche du chapitre (toutes ses formules) divise les points par {{ hints.fiche.div }} et ajoute {{ (hints.fiche.extra / 60)|round(1) }} min. Les formules de la solution divisent les points par {{ hints.solution.div }} et ajoutent {{ (hints.solution.extra / 60)|round(1) }} min. « Plus de temps » ajoute {{ (hints.temps.extra / 60)|round(1) }} min sans rien montrer : pas de division, tu perds seulement les points de vitesse. Sans réponse à la fin du chrono, c'est raté.</p>
     <label class="lv-pari-toggle"><input type="checkbox" id="pari-on"{% if pari %} checked{% endif %}> Parier ma confiance avant la correction (+{{ calib }} points si tu vois juste)</label>
     <div class="lv-mode"><button type="button" class="lv-toggle" id="methodo-on" aria-pressed="{{ 'true' if methodo else 'false' }}">Mode copie 20/20</button>
-      <span>Enfoncé : copie modèle et barème du prof à cocher, réussi seulement à 20/20. Relâché : tu compares seulement ta réponse.</span></div></details>
+      <span>Enfoncé : après la correction, la copie 20/20 de cet énoncé, ligne par ligne, à cocher : chaque ligne écrite rapporte des points en plus. Relâché : tu compares seulement ta réponse.</span></div></details>
   <p class="lv-muted" id="timer-note" role="status"></p>
 
   <section class="lv-notions lv-fiche" id="fiche" hidden>
@@ -93,14 +93,19 @@
     <div id="solution-body">{{ exo.sol|safe }}</div>
     {% if squelette and squelette.palier == 4 %}<details class="lv-squelette"><summary>Copie 20/20 : vérifie ta copie ({{ squelette.titre }})</summary>
       <ol>{% for lab, t in squelette.etapes %}<li>{{ lab }}</li>{% endfor %}</ol></details>{% endif %}
-    {% if exo.copie and methodo %}<details class="lv-copie" open><summary>Copie 20/20 de cet exercice</summary>
+    {% if exo.copie and methodo and not lignes %}<details class="lv-copie" open><summary>Copie 20/20 de cet exercice</summary>
       <p class="lv-muted">Ce qu'écrit un élève sûr d'avoir tous les points : chaque étape justifiée, le théorème nommé, une phrase de conclusion.</p>
       {{ exo.copie|safe }}</details>{% endif %}
     {% if copie %}<details class="lv-copie"{% if squelette and squelette.palier == 1 and not exo.copie %} open{% endif %}><summary>Copie 20/20 : corrigé officiel d'un exercice de ce niveau</summary>
       <p class="lv-muted">{{ copie.titre }}{% if copie.points %}, {{ ('%g' % copie.points)|replace('.', ',') }} points{% if copie.sur %} sur {{ copie.sur }}{% endif %}{% endif %}{% if copie.date %}, {{ copie.date }}{% endif %}. Rédige dans cet ordre et avec ces justifications.</p>
       {{ copie.texte|safe }}</details>{% endif %}
   </section>
-  {% if grille and methodo %}<section class="lv-grille" id="grille" hidden data-cle="{{ grille.cle }}">
+  {% if lignes %}<section class="lv-grille lv-lignes" id="grille" hidden data-mode="lignes">
+    <h2>Copie 20/20 de cet énoncé</h2>
+    <p class="lv-muted">Coche chaque ligne écrite sur ta copie, puis Réussi ou Raté. Une ligne oubliée ne fait pas rater : chaque ligne écrite rapporte des points en plus.</p>
+    <ul>{% for t, w in lignes %}<li><label><input type="checkbox" data-i="{{ loop.index0 }}"> <span>{{ t|safe }}</span></label>
+      <div class="lv-pourquoi" hidden>{{ w|safe }}</div></li>{% endfor %}</ul>
+  </section>{% elif grille and methodo %}<section class="lv-grille" id="grille" hidden data-cle="{{ grille.cle }}">
     <h2>Barème du prof : {{ grille.titre }}</h2>
     <p class="lv-muted">Coche seulement ce qui est écrit sur ta copie (à la souris, il suffit de s'arrêter sur la ligne). Chaque case vide est une faute notée, rappelée au prochain exercice de ce type.</p>
     <ul>{% for t, pts in grille.criteres %}<li><label><input type="checkbox" data-i="{{ loop.index0 }}" data-pts="{{ pts }}"> <span>{{ t|safe }}</span> <strong>{{ pts }} pt{{ 's' if pts > 1 }}</strong></label></li>{% endfor %}</ul>
@@ -139,7 +144,7 @@
 </div>
 {% include 'footer.html' %}
 <script src="/static/cat.js?v=20261122"></script>
-<script src="/static/niveaux.js?v=31"></script>
+<script src="/static/niveaux.js?v=32"></script>
 <script src="/static/copy-for-llm.js?v=1.0.0"></script>
 <script>CopyForLLM.config({ done: 'Copié', failed: 'Copie impossible' });</script>
 </body>

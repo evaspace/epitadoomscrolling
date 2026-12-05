@@ -283,14 +283,16 @@
       const res = await post('/api/pari', { on: pariOn.checked });
       if (!res.ok) pariOn.checked = !pariOn.checked;
     };
+    // suites: the grid is the copy of this very statement, line by line; it adds points, Réussi / Raté stays the verdict
+    const lignesMode = !!$('grille') && $('grille').dataset.mode === 'lignes';
     let revealed = false;
     const reveal = () => {
       if (revealed) return;
       revealed = true;
       showSolution();
-      $('timer').textContent = $('grille') ? 'Coche le barème selon ce qui est écrit sur ta copie.' : 'Compare ta réponse avec la correction.';
+      $('timer').textContent = lignesMode ? 'Coche les lignes écrites sur ta copie, puis Réussi ou Raté.' : $('grille') ? 'Coche le barème selon ce qui est écrit sur ta copie.' : 'Compare ta réponse avec la correction.';
       $('btn-ko').disabled = false;
-      if ($('grille')) { $('grille').hidden = false; setTimeout(() => { $('btn-note').disabled = $('btn-ko').disabled; }, 1500); }
+      if ($('grille')) { $('grille').hidden = false; if ($('btn-note')) setTimeout(() => { $('btn-note').disabled = $('btn-ko').disabled; }, 1500); }
       // « Réussi » only after 1.5 s: read the correction instead of a reflex click
       setTimeout(() => { if (!$('btn-ko').disabled) $('btn-ok').disabled = false; }, 1500);
     };
@@ -330,6 +332,8 @@
       fb.className = 'lv-feedback ' + (ok ? 'good' : 'bad');
       if (!ok && $('copie-tip')) $('copie-tip').hidden = false;  // the « copie 20/20 » trap, right after a miss
       const lines = [MESSAGES[d.event](d)];
+      if (d.copie) lines.unshift(d.copie.ecrites === d.copie.total ? `Copie 20/20 : les ${d.copie.total} lignes y sont.` : `Copie : ${d.copie.ecrites} lignes sur ${d.copie.total}. Les lignes en rouge disent pourquoi elles rapportent des points.`);
+      if (d.copie && d.copie.bonus) lines.push(`+${d.copie.bonus} points de copie (compris dans le total)`);
       if (d.note !== null && d.note !== undefined) lines.unshift(d.note === 20 ? 'Copie 20/20 : tous les critères du barème y sont.' : `Copie ${d.note}/20 : les cases vides sont notées comme fautes.`);
       if (d.timeout) lines.push('Temps écoulé : cet exercice reviendra avec plus de temps.');
       if (ok && d.points) {
@@ -384,7 +388,8 @@
       $('next').hidden = false;
       $('next').querySelector('a').focus();
     }
-    $('btn-ok').onclick = () => answer(true);
+    const manques = () => boxes.filter(b => !b.checked).map(b => +b.dataset.i);
+    $('btn-ok').onclick = () => answer(true, false, lignesMode ? manques() : null);
     // « copie 20/20 » mode: the grid replaces Réussi / Raté, success only when every criterion is ticked
     const grille = $('grille');
     const boxes = grille ? [...grille.querySelectorAll('input[data-i]')] : [];
@@ -396,7 +401,7 @@
       dwell(li, () => { if (!b.checked) { b.checked = true; b.onchange(); li.dataset.t = Date.now(); } }, 0);
       li.addEventListener('click', (e) => { if (Date.now() - (+li.dataset.t || 0) < 800) e.preventDefault(); });
     });
-    if (grille) {
+    if (grille && !lignesMode) {
       dwell($('btn-note'), () => $('btn-note').click(), 700);
       $('btn-grille-skip').onclick = () => {  // no self-grading: back to plain Réussi / Raté
         grille.hidden = true;
@@ -405,11 +410,16 @@
       };
     }
     function lockGrid() {  // colour code: green = on your copy, red = flagged mistake
-      boxes.forEach(b => { b.disabled = true; b.closest('li').className = b.checked ? 'ok' : 'ko'; });
-      if (grille) $('btn-note').disabled = true;
+      boxes.forEach(b => {
+        b.disabled = true;
+        const li = b.closest('li');
+        li.className = b.checked ? 'ok' : 'ko';
+        if (li.querySelector('.lv-pourquoi')) li.querySelector('.lv-pourquoi').hidden = b.checked;  // why only for the forgotten lines
+      });
+      if ($('btn-note')) $('btn-note').disabled = true;
     }
-    function unlockGrid() { boxes.forEach(b => { b.disabled = false; b.closest('li').className = ''; }); if (grille) $('btn-note').disabled = false; }
-    if (grille) $('btn-ok').parentElement.hidden = true;  // the grid's button is the answer
+    function unlockGrid() { boxes.forEach(b => { b.disabled = false; b.closest('li').className = ''; }); if ($('btn-note')) $('btn-note').disabled = false; }
+    if (grille && !lignesMode) $('btn-ok').parentElement.hidden = true;  // the generic grid's button is the answer
     // copy-rule reflex: one tap, verdict at once, the right line in green and the tapped wrong one in red
     if ($('choix')) {
       $('btn-ok').parentElement.hidden = true;
@@ -435,7 +445,7 @@
     if (grille) $('btn-note').onclick = () => {
       answer(note() === 20, false, boxes.filter(b => !b.checked).map(b => +b.dataset.i));
     };
-    $('btn-ko').onclick = () => answer(false);
+    $('btn-ko').onclick = () => answer(false, false, lignesMode ? manques() : null);
     if ($('btn-signal')) $('btn-signal').onclick = async () => {
       const b = $('btn-signal');
       b.disabled = true;

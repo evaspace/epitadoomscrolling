@@ -361,6 +361,7 @@
      "duree": 3,
      "formules": "constante : $\\forall n,\\ u_{n+1}=u_n$ · stationnaire : $\\exists N,\\ \\forall n\\ge N,\\ u_{n+1}=u_n$",
      "copie": "Suite constante : $\\forall n\\in\\mathbb N,\\ u_{n+1}=u_n$.\nSuite stationnaire : $\\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ u_{n+1}=u_n$.\nExemple : $u_n=\\max(3-n,\\,0)$, soit $u_0=3$, $u_1=2$, $u_2=1$, puis $u_n=0$ pour tout $n\\geqslant3$.\nElle est stationnaire ($N=3$) et non constante ($u_1\\neq u_0$).",
+     "pourquoi": "« Pour tout $n$ » : l'égalité est demandée à tous les rangs. L'écrire avec $u_{n+1}$ et $u_n$ évite d'introduire une constante.\n$\\exists N$ est écrit avant $\\forall n$ : le rang $N$ est choisi une fois, puis tout est figé. Dans l'autre ordre, la phrase serait toujours vraie.\nOn donne la formule et les premiers termes : le correcteur vérifie sans calculer. $\\max(3-n,0)$ descend, puis reste bloqué à $0$.\nDeux propriétés sont demandées, donc deux preuves : le rang $N=3$ pour « stationnaire », deux termes différents pour « non constante ».",
      "type": "open"
     },
     {
@@ -371,6 +372,7 @@
      "duree": 3,
      "formules": "$q^n\\to0$ si $|q|<1$, $\\to+\\infty$ si $q>1$, pas de limite si $q\\le-1$ · $\\sum_{k=0}^{n}q^k=\\frac{1-q^{n+1}}{1-q}$ ($q\\ne1$)",
      "copie": "Si $q > 1$ : $q^n\\to+\\infty$.\nSi $q=1$ : $q^n=1\\to1$.\nSi $-1 < q < 1$ : $q^n\\to0$.\nSi $q\\leqslant-1$ : $(q^n)$ n'a pas de limite.\nSomme : si $q\\neq1$, $\\displaystyle\\sum_{k=0}^{n}q^k=\\frac{1-q^{n+1}}{1-q}$ ; si $q=1$, $\\displaystyle\\sum_{k=0}^{n}q^k=n+1$.",
+     "pourquoi": "Si $q > 1$, chaque multiplication par $q$ augmente le terme sans plafond.\nLe cas $q=1$ est séparé : la suite est constante, sa limite est $1$ et non $0$.\nSi $|q| < 1$, la valeur absolue est multipliée à chaque fois par un nombre plus petit que $1$. C'est le seul cas de limite nulle.\nPour $q=-1$ les termes alternent entre $1$ et $-1$ ; pour $q < -1$ ils grandissent en changeant de signe. Oublier ce cas coûte des points.\nLa formule divise par $1-q$ : elle est interdite pour $q=1$. Ce cas donne $n+1$ termes égaux à $1$. L'exposant $n+1$ est le nombre de termes.",
      "type": "open"
     },
     {
@@ -381,6 +383,7 @@
      "duree": 2,
      "formules": "$v_n=v_0q^n$ · $q^n$ du signe de $(-1)^n$ si $q<0$",
      "copie": "Pour tout $n\\in\\mathbb N$, $u_n=u_0q^n$.\nSi $u_0=0$ : la suite est nulle.\nSi $q=0$ : $u_n=0$ pour tout $n\\geqslant1$.\nSi $q > 0$ : $q^n > 0$, donc tous les $u_n$ ont le signe de $u_0$.\nSi $q < 0$ et $u_0\\neq0$ : $q^n=(-1)^n|q|^n$ a le signe de $(-1)^n$, donc $u_n$ a le signe de $u_0$ pour $n$ pair et le signe contraire pour $n$ impair : les termes alternent.",
+     "pourquoi": "On part de la formule du terme général : tout le signe se lit dans $u_0$ et $q^n$.\nCas à isoler d'abord : un produit par $0$ est nul, la question du signe ne se pose plus.\n$q=0$ annule tout à partir de $n=1$, mais pas $u_0$ car $q^0=1$.\nMultiplier $u_0$ par un nombre strictement positif ne change pas son signe.\nOn écrit $q=-|q|$ : le signe ne vient que de $(-1)^n$, qui vaut $1$ si $n$ est pair et $-1$ si $n$ est impair.",
      "type": "open"
     },
     {
@@ -393,11 +396,14 @@
       {
        "enonce": "$(u_n)$ est arithmétique, $u_0=7$, raison $-2$. Calculer $u_{15}$.",
        "ans": "-23",
-       "sol": "$u_{15}=7-30=-23$."
+       "sol": "$u_{15}=7-30=-23$.",
+       "copie": "$(u_n)$ est arithmétique de raison $r=-2$, donc $\\forall n\\in\\mathbb N,\\ u_n=u_0+nr$.\n$u_{15}=7+15\\times(-2)=\\boxed{-23}$.",
+       "pourquoi": "On nomme la nature et la raison avant la formule : c'est elles qui donnent le droit d'écrire $u_n=u_0+nr$. Le premier terme est $u_0$, donc on ajoute $r$ exactement $n$ fois.\nOn remplace dans la formule avant de calculer, avec des parenthèses autour de $-2$ : $7-30=-23$."
       }
      ],
      "formules": "$u_n=u_0+nr$",
      "copie": "$(u_n)$ est arithmétique de raison $r=4$, donc $\\forall n\\in\\mathbb N,\\ u_n=u_0+nr$.\n$u_{20}=3+20\\times4=\\boxed{83}$.",
+     "pourquoi": "On nomme la nature et la raison avant la formule : c'est elles qui donnent le droit d'écrire $u_n=u_0+nr$. Le premier terme est $u_0$, donc on ajoute $r$ exactement $n$ fois.\nOn remplace dans la formule avant de calculer : le correcteur voit $n=20$, $u_0=3$ et $r=4$. Résultat encadré.",
      "type": "value"
     },
     {
@@ -410,11 +416,14 @@
       {
        "enonce": "$(v_n)$ est géométrique, $v_0=3$, raison $3$. Calculer $v_5$.",
        "ans": "729",
-       "sol": "$v_5=3\\times3^5=729$."
+       "sol": "$v_5=3\\times3^5=729$.",
+       "copie": "$(v_n)$ est géométrique de raison $q=3$, donc $\\forall n\\in\\mathbb N,\\ v_n=v_0q^n$.\n$v_5=3\\times3^5=3\\times243=\\boxed{729}$.",
+       "pourquoi": "Géométrique : on multiplie par $q$ à chaque rang. En partant de $v_0$, on a multiplié $n$ fois, d'où l'exposant $n$.\nLa puissance se calcule avant le produit : $3^5=243$."
       }
      ],
      "formules": "$v_n=v_0q^n$",
      "copie": "$(v_n)$ est géométrique de raison $q=2$, donc $\\forall n\\in\\mathbb N,\\ v_n=v_0q^n$.\n$v_6=5\\times2^6=5\\times64=\\boxed{320}$.",
+     "pourquoi": "Géométrique : on multiplie par $q$ à chaque rang. En partant de $v_0$, on a multiplié $n$ fois, d'où l'exposant $n$.\nLa puissance se calcule avant le produit. $2^6=64$ est écrit : une étape visible est une étape notée.",
      "type": "value"
     },
     {
@@ -427,11 +436,14 @@
       {
        "enonce": "Calculer $1+2+\\dots+50$.",
        "ans": "1275",
-       "sol": "$\\frac{50\\times51}2=1275$."
+       "sol": "$\\frac{50\\times51}2=1275$.",
+       "copie": "On utilise $\\displaystyle\\sum_{k=1}^{n}k=\\frac{n(n+1)}2$ avec $n=50$.\n$1+2+\\dots+50=\\dfrac{50\\times51}{2}=\\boxed{1275}$.",
+       "pourquoi": "La formule est citée avec ses bornes : elle commence à $k=1$ et finit à $n$. Ici le dernier terme est $50$, donc $n=50$.\nOn remplace $n$ par $50$ aux deux endroits, puis on encadre."
       }
      ],
      "formules": "$\\sum_{k=1}^{n}k=\\frac{n(n+1)}2$",
      "copie": "On utilise $\\displaystyle\\sum_{k=1}^{n}k=\\frac{n(n+1)}2$ avec $n=100$.\n$1+2+\\dots+100=\\dfrac{100\\times101}{2}=\\boxed{5050}$.",
+     "pourquoi": "La formule est citée avec ses bornes : elle commence à $k=1$ et finit à $n$. Ici le dernier terme est $100$, donc $n=100$.\nOn remplace $n$ par $100$ aux deux endroits, puis on encadre.",
      "type": "value"
     },
     {
@@ -444,11 +456,14 @@
       {
        "enonce": "Calculer $\\sum_{k=0}^{7}2^k$.",
        "ans": "255",
-       "sol": "8 termes de raison $2$ : $\\frac{2^8-1}{2-1}=255$."
+       "sol": "8 termes de raison $2$ : $\\frac{2^8-1}{2-1}=255$.",
+       "copie": "$(2^k)$ est géométrique de raison $2\\neq1$ ; la somme compte $8$ termes ($k=0$ à $7$).\n$\\displaystyle\\sum_{k=0}^{7}2^k=\\frac{1-2^{8}}{1-2}=2^{8}-1=\\boxed{255}$.",
+       "pourquoi": "La raison différente de $1$ autorise la formule. De $0$ à $7$ il y a $7-0+1=8$ termes : c'est l'exposant.\nL'exposant est $8$ et pas $7$. Le dénominateur vaut $-1$ : on change les deux signes, puis on encadre."
       }
      ],
      "formules": "$\\sum_{k=0}^{n}q^k=\\frac{1-q^{n+1}}{1-q}$ ($q\\ne1$)",
      "copie": "$(3^k)$ est géométrique de raison $3\\neq1$ ; la somme compte $10$ termes ($k=0$ à $9$).\n$\\displaystyle\\sum_{k=0}^{9}3^k=\\frac{1-3^{10}}{1-3}=\\frac{3^{10}-1}{2}=\\frac{59049-1}{2}=\\boxed{29524}$.",
+     "pourquoi": "La raison différente de $1$ autorise la formule. De $0$ à $9$ il y a $9-0+1=10$ termes : c'est l'exposant.\nL'exposant est $10$ et pas $9$. On change les deux signes pour finir avec des nombres positifs, puis on encadre.",
      "type": "value"
     },
     {
@@ -461,11 +476,14 @@
       {
        "enonce": "$(u_n)$ est arithmétique avec $u_2=5$ et $u_6=17$. Calculer $u_{40}$.",
        "ans": "119",
-       "sol": "$4r=12$ donc $r=3$ ; $u_{40}=u_2+38r=5+114=119$."
+       "sol": "$4r=12$ donc $r=3$ ; $u_{40}=u_2+38r=5+114=119$.",
+       "copie": "$(u_n)$ est arithmétique de raison $r$, donc $u_6=u_2+4r$.\n$4r=17-5=12$, donc $r=3$.\n$u_{40}=u_2+(40-2)r=5+38\\times3=\\boxed{119}$.",
+       "pourquoi": "On ne connaît pas $u_0$ : on part de $u_2$. Entre le rang $2$ et le rang $6$, on ajoute $r$ quatre fois.\nUne seule inconnue reste, on isole $r$ en montrant la soustraction.\nMême formule depuis $u_2$ : il reste $40-2=38$ pas. Inutile de chercher $u_0$."
       }
      ],
      "formules": "$u_n=u_p+(n-p)r$",
      "copie": "$(u_n)$ est arithmétique de raison $r$, donc $u_7=u_3+4r$.\n$4r=22-10=12$, donc $r=3$.\n$u_{50}=u_3+(50-3)r=10+47\\times3=\\boxed{151}$.",
+     "pourquoi": "On ne connaît pas $u_0$ : on part de $u_3$. Entre le rang $3$ et le rang $7$, on ajoute $r$ quatre fois.\nUne seule inconnue reste, on isole $r$ en montrant la soustraction.\nMême formule depuis $u_3$ : il reste $50-3=47$ pas. Inutile de chercher $u_0$, c'est là que l'on se trompe.",
      "type": "value"
     }
    ]
@@ -485,6 +503,7 @@
      "duree": 3,
      "formules": "croissante : $\\forall n,\\ u_{n+1}\\ge u_n$ · strictement : $u_{n+1}>u_n$",
      "copie": "Croissante : $\\forall n\\in\\mathbb N,\\ u_{n+1}\\geqslant u_n$.\nDécroissante : $\\forall n\\in\\mathbb N,\\ u_{n+1}\\leqslant u_n$.\nStrictement croissante : $\\forall n\\in\\mathbb N,\\ u_{n+1} > u_n$.\nStrictement décroissante : $\\forall n\\in\\mathbb N,\\ u_{n+1} < u_n$.\nExemple : $u_n=\\left\\lfloor\\frac n2\\right\\rfloor$ vaut $0,0,1,1,2,\\dots$ : $u_{n+1}\\geqslant u_n$ pour tout $n$, mais $u_1=u_0$. Croissante, pas strictement.",
+     "pourquoi": "Chaque terme est comparé au suivant, avec $\\geqslant$ : deux termes égaux sont permis.\nMême phrase, inégalité retournée : seule la comparaison change.\nStrictement : l'égalité est interdite, donc $ > $ et non $\\geqslant$.\nMême remarque avec $ < $. Le large et le strict sont les deux erreurs les plus sanctionnées ici.\nUn exemple se prouve : il monte au sens large, et l'égalité $u_1=u_0$ suffit à exclure « strictement ».",
      "type": "open"
     },
     {
@@ -494,6 +513,7 @@
      "duree": 3,
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante",
      "copie": "Méthode : signe de $u_{n+1}-u_n$.\nPour tout $n\\in\\mathbb N$ :\n$u_{n+1}-u_n=\\dfrac{n+1}{n+2}-\\dfrac{n}{n+1}=\\dfrac{(n+1)^2-n(n+2)}{(n+1)(n+2)}=\\dfrac{1}{(n+1)(n+2)}$.\nLe numérateur vaut $1 > 0$ et $(n+1)(n+2) > 0$, donc $u_{n+1}-u_n > 0$.\nTableau de variations :\n$$\\begin{array}{c|ccc} n & 0 &  & +\\infty \\\\ \\hline u_{n+1}-u_n &  & + &  \\\\ \\hline u_n & 0 & \\nearrow &  \\end{array}$$\nDonc $(u_n)$ est strictement croissante.",
+     "pourquoi": "Annoncer la méthode : le correcteur sait ce que la suite du calcul doit donner.\nLe calcul qui suit est vrai à tous les rangs, il faut le dire une fois.\nOn remplace $n$ par $n+1$ partout, on met au même dénominateur, on développe : $n^2+2n+1-n^2-2n=1$. La forme finale est une fraction dont le signe se lit.\nLe signe est justifié morceau par morceau : numérateur positif, dénominateur positif, donc fraction positive.\nLe tableau résume : différence positive, donc flèche montante, en partant de $u_0=0$.\nLe mot « strictement » est autorisé parce que la différence est $ > 0$ et jamais nulle.",
      "type": "open"
     },
     {
@@ -503,6 +523,7 @@
      "duree": 3,
      "formules": "si $u_n>0$ : $\\frac{u_{n+1}}{u_n}\\le1$ $\\Rightarrow$ décroissante · $(n+1)!=(n+1)\\,n!$",
      "copie": "Pour tout $n\\geqslant1$, $u_n > 0$ (quotient de deux nombres strictement positifs) : on compare $\\frac{u_{n+1}}{u_n}$ à $1$.\n$\\dfrac{u_{n+1}}{u_n}=\\dfrac{2^{n+1}}{(n+1)!}\\times\\dfrac{n!}{2^n}=\\dfrac{2}{n+1}$.\nPour $n\\geqslant1$, $n+1\\geqslant2$, donc $\\frac{2}{n+1}\\leqslant1$, d'où $u_{n+1}\\leqslant u_n$.\nTableau de variations :\n$$\\begin{array}{c|ccccc} n & 1 &  & 2 &  & +\\infty \\\\ \\hline u_{n+1}-u_n &  & 0 &  & - &  \\\\ \\hline u_n & 2 & \\longrightarrow & 2 & \\searrow &  \\end{array}$$\nDonc $(u_n)$ est décroissante (strictement à partir de $n=2$, car $u_1=u_2=2$).",
+     "pourquoi": "Produits et factorielles : on préfère le quotient. Il n'est comparable à $1$ que si $u_n > 0$, donc on le prouve avant.\nDiviser par une fraction, c'est multiplier par son inverse. $(n+1)!=(n+1)\\,n!$ et $2^{n+1}=2\\times2^n$ : tout se simplifie.\nOn part de $n\\geqslant1$ pour borner $n+1$, puis on multiplie par $u_n > 0$ : l'inégalité garde son sens.\nLe tableau montre le cas d'égalité : $u_1=u_2=2$, puis ça descend.\nLe quotient vaut $1$ en $n=1$ : on ne peut pas dire « strictement » dès le départ. Le préciser évite une phrase fausse.",
      "type": "open"
     },
     {
@@ -512,6 +533,7 @@
      "duree": 2,
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante",
      "copie": "Méthode : signe de $u_{n+1}-u_n$.\nPour tout $n\\geqslant1$ : $u_{n+1}-u_n=\\displaystyle\\sum_{k=1}^{n+1}\\frac1{k^2}-\\sum_{k=1}^{n}\\frac1{k^2}=\\frac{1}{(n+1)^2} > 0$.\nTableau de variations :\n$$\\begin{array}{c|ccc} n & 1 &  & +\\infty \\\\ \\hline u_{n+1}-u_n &  & + &  \\\\ \\hline u_n & 1 & \\nearrow &  \\end{array}$$\nDonc $(u_n)$ est strictement croissante.",
+     "pourquoi": "Une somme s'étudie par différence : presque tous les termes vont se simplifier.\nLa somme jusqu'à $n+1$ a un seul terme de plus, celui de $k=n+1$. C'est un carré inversé, donc positif.\nDifférence positive : flèche montante depuis $u_1=1$.\n$ > 0$ pour tout $n\\geqslant1$, donc strictement.",
      "type": "open"
     },
     {
@@ -521,6 +543,7 @@
      "duree": 3,
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante",
      "copie": "Méthode : signe de $u_{n+1}-u_n$.\nPour tout $n\\in\\mathbb N$ : $u_{n+1}-u_n=(n+1)^2-4(n+1)-(n^2-4n)=2n-3$.\n$2n-3 < 0$ pour $n\\leqslant1$ et $2n-3 > 0$ pour $n\\geqslant2$.\nTableau de variations :\n$$\\begin{array}{c|ccccc} n & 0 &  & 2 &  & +\\infty \\\\ \\hline u_{n+1}-u_n &  & - &  & + &  \\\\ \\hline u_n & 0 & \\searrow & -4 & \\nearrow &  \\end{array}$$\nDonc $u_0 > u_1 > u_2$ ($0 > -3 > -4$), puis $(u_n)$ est strictement croissante à partir du rang $2$.\n$(u_n)$ n'est pas monotone sur $\\mathbb N$.",
+     "pourquoi": "Un polynôme s'étudie par différence : les carrés s'annulent.\nOn développe $(n+1)^2=n^2+2n+1$ et on garde les parenthèses devant le signe moins. Il reste $2n-3$, dont le signe se lit.\n$n$ est entier : $2n-3$ s'annule en $\\frac32$, jamais atteint. Le signe change donc entre $n=1$ et $n=2$.\nLe tableau place le minimum au rang $2$, avec sa valeur $u_2=-4$.\nOn donne les valeurs du début pour prouver la descente, et le rang exact où la montée commence.\nRéponse à la question posée : elle descend puis monte, donc ni croissante ni décroissante.",
      "type": "open"
     },
     {
@@ -530,6 +553,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 2.1",
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante",
      "copie": "Méthode : signe de $u_{n+1}-u_n$.\nPour tout $n\\geqslant1$ : $u_{n+1}=\\displaystyle\\sum_{k=n+1}^{2n+1}\\frac1k$ et $u_n=\\sum_{k=n}^{2n-1}\\frac1k$.\nLes termes $k=n+1,\\dots,2n-1$ sont communs et se simplifient :\n$u_{n+1}-u_n=\\dfrac1{2n}+\\dfrac1{2n+1}-\\dfrac1n=\\dfrac1{2n+1}-\\dfrac1{2n}=\\dfrac{-1}{2n(2n+1)}$.\n$2n(2n+1) > 0$, donc $u_{n+1}-u_n < 0$.\nTableau de variations :\n$$\\begin{array}{c|ccc} n & 1 &  & +\\infty \\\\ \\hline u_{n+1}-u_n &  & - &  \\\\ \\hline u_n & 1 & \\searrow &  \\end{array}$$\nDonc $(u_n)$ est strictement décroissante.",
+     "pourquoi": "Une somme s'étudie par différence.\nOn écrit les deux sommes avec leurs bornes : $2(n+1)-1=2n+1$. Ici la borne du bas bouge aussi, c'est le piège.\nDire quels termes sont communs justifie leur disparition.\nRestent deux termes ajoutés ($2n$ et $2n+1$) et un terme perdu ($n$). Comme $\\frac1n=\\frac2{2n}$, on obtient une fraction de signe visible.\nLe dénominateur est positif et le numérateur vaut $-1$ : la fraction est négative.\nDifférence négative : flèche descendante depuis $u_1=1$.\nDifférence jamais nulle, donc strictement.",
      "duree": 5,
      "type": "open"
     }
@@ -550,6 +574,7 @@
      "duree": 3,
      "formules": "majorée : $\\exists M,\\ \\forall n,\\ u_n\\le M$ · minorée : $\\exists m,\\ \\forall n,\\ u_n\\ge m$ · bornée $\\iff\\exists M\\ge0,\\ \\forall n,\\ |u_n|\\le M$",
      "copie": "Majorée : $\\exists M\\in\\mathbb R,\\ \\forall n\\in\\mathbb N,\\ u_n\\leqslant M$.\nMinorée : $\\exists m\\in\\mathbb R,\\ \\forall n\\in\\mathbb N,\\ u_n\\geqslant m$.\nBornée : majorée et minorée, soit $\\exists M\\geqslant0,\\ \\forall n\\in\\mathbb N,\\ |u_n|\\leqslant M$.\n$u_n=n$ : $\\forall n,\\ u_n\\geqslant0$, donc minorée ; pour tout $M\\in\\mathbb R$, $n=\\lfloor|M|\\rfloor+1$ donne $u_n > M$, donc non majorée.\n$v_n=-n^2$ : $\\forall n,\\ v_n\\leqslant0$, donc majorée ; pour tout $m\\in\\mathbb R$, $n=\\lfloor|m|\\rfloor+1$ donne $v_n\\leqslant-n < -|m|\\leqslant m$, donc non minorée.",
+     "pourquoi": "Le majorant $M$ est choisi d'abord, une fois pour tous les rangs : $\\exists M$ vient avant $\\forall n$.\nMême phrase avec un minorant.\nMajorée et minorée à la fois. La version avec $|u_n|$ n'utilise qu'un nombre, elle sert dans les preuves.\nDeux preuves : $0$ minore ; et quel que soit le $M$ proposé, on donne un rang précis qui le dépasse.\nMême méthode à l'envers : $0$ majore, et le rang donné passe sous n'importe quel $m$ car $n^2\\geqslant n$.",
      "type": "open"
     },
     {
@@ -560,6 +585,7 @@
      "duree": 2,
      "formules": "$u_{2n}$ et $u_{2n+1}$ de limites différentes $\\Rightarrow$ pas de limite · signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante",
      "copie": "$u_n=(-1)^n$ : $|u_n|=1$, donc $(u_n)$ est bornée.\n$u_{2n}=1\\to1$ et $u_{2n+1}=-1\\to-1$ : deux suites extraites de limites différentes, donc $(u_n)$ diverge.\n$v_n=1-\\frac1{n+1}$ : $v_{n+1}-v_n=\\dfrac1{n+1}-\\dfrac1{n+2}=\\dfrac1{(n+1)(n+2)} > 0$, donc $(v_n)$ est strictement croissante.\n$0 < \\frac1{n+1}\\leqslant1$ donne $0\\leqslant v_n < 1$ : $(v_n)$ est bornée.",
+     "pourquoi": "$|u_n|=1$ est borné par $1$ : une ligne suffit.\nDeux suites extraites de limites différentes interdisent une limite commune. C'est la preuve standard de divergence.\nCalcul de la différence sur la formule, même dénominateur, résultat positif : « strictement » est prouvé.\nOn encadre le morceau variable, puis on prend $1$ moins ce morceau : les deux bornes sont explicites.",
      "type": "open"
     },
     {
@@ -569,6 +595,7 @@
      "duree": 2,
      "formules": "bornée $\\iff\\exists M\\ge0,\\ \\forall n,\\ |u_n|\\le M$ · $-1\\le(-1)^n\\le1$",
      "copie": "Pour tout $n\\in\\mathbb N$ : $-1\\leqslant(-1)^n\\leqslant1$ et $0 < \\frac1{n+1}\\leqslant1$.\nEn additionnant : $-1 < u_n\\leqslant2$, donc $|u_n|\\leqslant2$.\nDonc $(u_n)$ est bornée ($M=2$).",
+     "pourquoi": "On encadre chaque morceau séparément : $(-1)^n$ ne vaut que $1$ ou $-1$, et $n+1\\geqslant1$.\nOn additionne deux encadrements de même sens : c'est permis. $-1+0=-1$ et $1+1=2$.\nConclusion demandée avec un majorant de $|u_n|$ indépendant de $n$.",
      "type": "open"
     },
     {
@@ -578,6 +605,7 @@
      "duree": 3,
      "formules": "bornée : $\\exists m,M,\\ \\forall n,\\ m\\le u_n\\le M$ · écrire $\\frac{2n+1}{n+3}=2-\\frac5{n+3}$",
      "copie": "Pour tout $n\\in\\mathbb N$ : $u_n=\\dfrac{2(n+3)-5}{n+3}=2-\\dfrac{5}{n+3}$.\n$n+3\\geqslant3$, donc $0 < \\frac5{n+3}\\leqslant\\frac53$.\nDonc $2-\\frac53\\leqslant u_n < 2$, soit $\\frac13\\leqslant u_n < 2$.\n$(u_n)$ est minorée par $\\frac13$ et majorée par $2$ : elle est bornée.",
+     "pourquoi": "On fait apparaître le dénominateur au numérateur : $2n+1=2(n+3)-5$. Ainsi $n$ n'apparaît plus qu'une fois.\nLe plus petit dénominateur est $3$ (en $n=0$), donc la fraction est au plus $\\frac53$.\nLe signe moins retourne l'encadrement : on soustrait le plus grand pour la borne du bas.\nLa question demande un minorant et un majorant : on les nomme tous les deux.",
      "type": "open"
     },
     {
@@ -587,6 +615,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 4.1",
      "formules": "bornée : $\\exists m,M',\\ \\forall n,\\ m\\le u_n\\le M'$ · $|x|\\le M\\iff-M\\le x\\le M$",
      "copie": "Définition : $(u_n)$ est bornée si $\\exists m,M'\\in\\mathbb R,\\ \\forall n\\in\\mathbb N,\\ m\\leqslant u_n\\leqslant M'$.\n($\\Rightarrow$) Soient de tels $m,M'$. Posons $M=\\max(|m|,|M'|)\\geqslant0$. Pour tout $n$ : $-M\\leqslant-|m|\\leqslant m\\leqslant u_n\\leqslant M'\\leqslant|M'|\\leqslant M$, donc $|u_n|\\leqslant M$.\n($\\Leftarrow$) Si $\\forall n,\\ |u_n|\\leqslant M$, alors $-M\\leqslant u_n\\leqslant M$ : $m=-M$ et $M'=M$ conviennent.\nDonc les deux définitions sont équivalentes.",
+     "pourquoi": "On part de la définition : deux bornes qui ne dépendent pas de $n$.\nSens direct. On prend la plus grande des deux valeurs absolues : elle dépasse les deux bornes, d'où la chaîne d'inégalités.\nSens réciproque. $|u_n|\\leqslant M$ veut dire $-M\\leqslant u_n\\leqslant M$ : on lit directement $m$ et $M'$.\nUne équivalence se prouve dans les deux sens, puis se conclut.",
      "duree": 5,
      "type": "open"
     },
@@ -597,6 +626,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 2.2-2.3",
      "formules": "somme de $p$ termes : $p\\times\\min\\le\\sum\\le p\\times\\max$",
      "copie": "Pour $n\\geqslant1$, la somme compte $(2n-1)-n+1=n$ termes.\nPour $n\\leqslant k\\leqslant2n-1$ : $\\frac1{2n-1}\\leqslant\\frac1k\\leqslant\\frac1n$ (la fonction inverse est décroissante sur $]0,+\\infty[$).\nEn sommant ces $n$ inégalités : $\\dfrac{n}{2n-1}\\leqslant u_n\\leqslant n\\times\\dfrac1n=1$.\n$2n-1\\leqslant2n$ donne $\\frac{n}{2n-1}\\geqslant\\frac{n}{2n}=\\frac12$.\nDonc $\\frac12\\leqslant u_n\\leqslant1$ : $(u_n)$ est minorée par $\\frac12$, majorée par $1$, donc bornée.",
+     "pourquoi": "On compte les termes : dernier moins premier plus un. Sans ce nombre, on ne peut pas sommer.\nL'inverse renverse l'ordre : le plus grand $k$ donne la plus petite fraction. La raison est écrite entre parenthèses.\nOn additionne $n$ fois la même borne de chaque côté, donc on multiplie par $n$.\nLe minorant dépend encore de $n$ : on le remplace par un nombre fixe en majorant le dénominateur.\nLes deux bornes sont des nombres : la suite est bornée.",
      "duree": 5,
      "type": "open"
     },
@@ -607,6 +637,7 @@
      "duree": 2,
      "formules": "$|a+b|\\le|a|+|b|$ · $|\\cos|\\le1$, $|\\sin|\\le1$",
      "copie": "Pour tout $n\\in\\mathbb N$, par l'inégalité triangulaire : $|\\cos n+2\\sin(3n)|\\leqslant|\\cos n|+2|\\sin(3n)|\\leqslant1+2=3$.\n$n+1\\geqslant1$, donc $|u_n|=\\dfrac{|\\cos n+2\\sin(3n)|}{n+1}\\leqslant3$.\nDonc $(u_n)$ est bornée ($M=3$).",
+     "pourquoi": "On nomme l'inégalité triangulaire, puis $|\\cos|\\leqslant1$ et $|\\sin|\\leqslant1$ : $1+2\\times1=3$.\nDiviser par un nombre au moins égal à $1$ ne peut que diminuer.\n$M=3$ ne dépend pas de $n$ : c'est la définition de bornée.",
      "type": "open"
     }
    ]
@@ -626,6 +657,7 @@
      "duree": 4,
      "formules": "$u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$ · $u_n\\to+\\infty\\iff\\forall A,\\ \\exists N,\\ \\forall n\\ge N,\\ u_n\\ge A$",
      "copie": "$u_n\\to\\ell$ : $\\forall\\varepsilon > 0,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ |u_n-\\ell|\\leqslant\\varepsilon$.\n$(u_n)$ convergente : $\\exists\\ell\\in\\mathbb R$ tel que $u_n\\to\\ell$.\n$u_n\\to+\\infty$ : $\\forall A\\in\\mathbb R,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ u_n\\geqslant A$.\n$u_n\\to-\\infty$ : $\\forall A\\in\\mathbb R,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ u_n\\leqslant A$.\nSans limite : $u_n=(-1)^n$, car $u_{2n}\\to1$ et $u_{2n+1}\\to-1$.",
+     "pourquoi": "Aussi près que l'on veut ($\\forall\\varepsilon$), à partir d'un certain rang ($\\exists N$), pour tous les suivants ($\\forall n$). L'ordre est noté.\nConvergente : la limite existe et c'est un réel. On ajoute donc $\\exists\\ell\\in\\mathbb R$.\nIci le plafond $A$ remplace $\\varepsilon$ : la suite dépasse tout plafond à partir d'un rang.\nMême phrase, inégalité retournée : elle passe sous tout plancher.\nUn exemple se justifie : deux suites extraites, deux limites différentes.",
      "type": "open"
     },
     {
@@ -635,6 +667,7 @@
      "src": "TD4 Suites S1 2031, ex. 1.2.1-2",
      "formules": "$u_n\\ge v_n\\to+\\infty\\Rightarrow u_n\\to+\\infty$ · signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante",
      "copie": "$u_n=n+2(-1)^n$.\nLimite : $(-1)^n\\geqslant-1$ donne $u_n\\geqslant n-2$, et $n-2\\to+\\infty$ : par comparaison, $u_n\\to+\\infty$.\nMonotonie : $u_{n+1}-u_n=1+2(-1)^{n+1}-2(-1)^n=1-4(-1)^n$.\nSi $n$ est pair, $u_{n+1}-u_n=-3 < 0$.\nPour tout $n_0$, il existe un entier pair $n\\geqslant n_0$, et $u_{n+1} < u_n$ : $(u_n)$ n'est croissante sur aucun $[\\![n_0,+\\infty[\\![$.",
+     "pourquoi": "On donne la formule : $n$ force la montée, $2(-1)^n$ crée des reculs.\nMinorer par une suite qui tend vers $+\\infty$ suffit : c'est le théorème de comparaison, on le nomme.\nOn calcule la différence : $(-1)^{n+1}=-(-1)^n$, donc $-2-2=-4$ devant $(-1)^n$.\nUn seul cas suffit pour casser la croissance.\n« Sur aucun intervalle » : on montre qu'un recul arrive après n'importe quel rang $n_0$.",
      "duree": 5,
      "type": "open"
     },
@@ -645,6 +678,7 @@
      "src": "TD4 Suites S1 2031, ex. 1.2.3-4",
      "formules": "convergente $\\Rightarrow$ bornée · $u_n\\to+\\infty\\Rightarrow$ minorée · $u_n\\to-\\infty\\Rightarrow$ majorée",
      "copie": "$u_n=n$ si $n$ est pair, $u_n=0$ si $n$ est impair.\nNon majorée : pour tout $M$, il existe $n$ pair avec $n > M$, et $u_n=n > M$.\nNe tend pas vers $+\\infty$ : avec $A=1$, pour tout $N$, l'entier impair $n=2N+1\\geqslant N$ donne $u_n=0 < 1$.\n$v_n=(-1)^nn$ : $v_{2n}=2n\\to+\\infty$ et $v_{2n+1}=-(2n+1)\\to-\\infty$, donc $(v_n)$ n'est ni majorée ni minorée, même à partir d'un rang.\nUne suite convergente est bornée ; une suite de limite $+\\infty$ est minorée à partir d'un rang ; une suite de limite $-\\infty$ est majorée à partir d'un rang.\nAucun des trois cas n'est possible : $(v_n)$ n'a pas de limite.",
+     "pourquoi": "Deux formules selon la parité : les pairs montent, les impairs restent à $0$.\nPour tout $M$ on trouve un rang qui le dépasse : c'est la négation de « majorée ».\nOn nie la définition de $+\\infty$ : un plafond ($A=1$) qui est raté après tout rang $N$.\nLes pairs montent vers $+\\infty$, les impairs descendent vers $-\\infty$ : pas de borne d'un côté ni de l'autre.\nOn rappelle ce qu'imposerait chaque type de limite.\nChaque type est contredit : il ne reste rien, donc pas de limite.",
      "duree": 5,
      "type": "open"
     },
@@ -658,11 +692,14 @@
       {
        "enonce": "Limite de $\\frac{2n^2-1}{4n^2+n}$ ?",
        "ans": "Rational(1,2)",
-       "sol": "$\\frac{n^2(2-1/n^2)}{n^2(4+1/n)}\\to\\frac24=\\frac12$."
+       "sol": "$\\frac{n^2(2-1/n^2)}{n^2(4+1/n)}\\to\\frac24=\\frac12$.",
+       "copie": "Pour $n\\geqslant1$ : $\\dfrac{2n^2-1}{4n^2+n}=\\dfrac{n^2\\left(2-\\frac1{n^2}\\right)}{n^2\\left(4+\\frac1n\\right)}=\\dfrac{2-\\frac1{n^2}}{4+\\frac1n}$.\n$\\frac1{n^2}\\to0$ et $\\frac1n\\to0$, donc le numérateur tend vers $2$ et le dénominateur vers $4$.\nPar quotient, la limite vaut $\\boxed{\\frac12}$.",
+       "pourquoi": "Forme $\\frac\\infty\\infty$ : on met le terme dominant $n^2$ en facteur en haut et en bas, puis on simplifie. $n\\geqslant1$ autorise à diviser.\nChaque morceau a maintenant une limite connue.\nLe dénominateur tend vers $4\\neq0$ : la limite du quotient est le quotient des limites, $\\frac24$."
       }
      ],
      "formules": "factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré",
      "copie": "Pour $n\\geqslant1$ : $\\dfrac{3n^2+1}{n^2+5}=\\dfrac{n^2\\left(3+\\frac1{n^2}\\right)}{n^2\\left(1+\\frac5{n^2}\\right)}=\\dfrac{3+\\frac1{n^2}}{1+\\frac5{n^2}}$.\n$\\frac1{n^2}\\to0$, donc le numérateur tend vers $3$ et le dénominateur vers $1$.\nPar quotient, la limite vaut $\\boxed{3}$.",
+     "pourquoi": "Forme $\\frac\\infty\\infty$ : on met le terme dominant $n^2$ en facteur en haut et en bas, puis on simplifie. $n\\geqslant1$ autorise à diviser.\nChaque morceau a maintenant une limite connue.\nLe dénominateur tend vers $1\\neq0$ : la limite du quotient est le quotient des limites.",
      "type": "value"
     },
     {
@@ -675,11 +712,14 @@
       {
        "enonce": "Limite de $\\frac{3n+2}{n^3+1}$ ?",
        "ans": "0",
-       "sol": "$\\frac1{n^2}\\cdot\\frac{3+2/n}{1+1/n^3}\\to0$."
+       "sol": "$\\frac1{n^2}\\cdot\\frac{3+2/n}{1+1/n^3}\\to0$.",
+       "copie": "Pour $n\\geqslant1$ : $\\dfrac{3n+2}{n^3+1}=\\dfrac{n\\left(3+\\frac2n\\right)}{n^3\\left(1+\\frac1{n^3}\\right)}=\\dfrac1{n^2}\\times\\dfrac{3+\\frac2n}{1+\\frac1{n^3}}$.\n$\\frac1{n^2}\\to0$ et $\\dfrac{3+\\frac2n}{1+\\frac1{n^3}}\\to3$.\nPar produit, la limite vaut $\\boxed{0}$.",
+       "pourquoi": "Le plus grand exposant est $n$ en haut et $n^3$ en bas : on factorise chacun, il reste $\\frac1{n^2}$ devant.\nOn donne la limite des deux facteurs séparément : $\\frac{3+0}{1+0}=3$.\nProduit de deux limites finies : $0\\times3=0$, aucune indétermination."
       }
      ],
      "formules": "factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré",
      "copie": "Pour $n\\geqslant1$ : $\\dfrac{2n+1}{n^2+1}=\\dfrac{n\\left(2+\\frac1n\\right)}{n^2\\left(1+\\frac1{n^2}\\right)}=\\dfrac1n\\times\\dfrac{2+\\frac1n}{1+\\frac1{n^2}}$.\n$\\frac1n\\to0$ et $\\dfrac{2+\\frac1n}{1+\\frac1{n^2}}\\to2$.\nPar produit, la limite vaut $\\boxed{0}$.",
+     "pourquoi": "Le plus grand exposant est $n$ en haut et $n^2$ en bas : on factorise chacun, il reste $\\frac1n$ devant.\nOn donne la limite des deux facteurs séparément : $\\frac{2+0}{1+0}=2$.\nProduit de deux limites finies : $0\\times2=0$, aucune indétermination.",
      "type": "value"
     },
     {
@@ -692,11 +732,14 @@
       {
        "enonce": "Limite de $\\frac{n^4+1}{2n^2+3}$ ?",
        "ans": "oo",
-       "sol": "$n^2\\cdot\\frac{1+1/n^4}{2+3/n^2}\\to+\\infty$."
+       "sol": "$n^2\\cdot\\frac{1+1/n^4}{2+3/n^2}\\to+\\infty$.",
+       "copie": "Pour $n\\geqslant1$ : $\\dfrac{n^4+1}{2n^2+3}=n^2\\times\\dfrac{1+\\frac1{n^4}}{2+\\frac3{n^2}}$.\n$n^2\\to+\\infty$ et $\\dfrac{1+\\frac1{n^4}}{2+\\frac3{n^2}}\\to\\dfrac12 > 0$.\nPar produit, la limite vaut $\\boxed{+\\infty}$.",
+       "pourquoi": "$n^4$ en haut, $n^2$ en bas : il reste un facteur $n^2$.\nLe second facteur tend vers $\\frac12$ : préciser qu'il est strictement positif donne le signe de l'infini.\nInfini fois limite positive : $+\\infty$, ce n'est pas une forme indéterminée."
       }
      ],
      "formules": "factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré",
      "copie": "Pour $n\\geqslant1$ : $\\dfrac{n^3-2n}{5n^2+1}=n\\times\\dfrac{1-\\frac2{n^2}}{5+\\frac1{n^2}}$.\n$n\\to+\\infty$ et $\\dfrac{1-\\frac2{n^2}}{5+\\frac1{n^2}}\\to\\dfrac15 > 0$.\nPar produit, la limite vaut $\\boxed{+\\infty}$.",
+     "pourquoi": "$n^3$ en haut, $n^2$ en bas : il reste un facteur $n$.\nLe second facteur tend vers $\\frac15$ : préciser qu'il est strictement positif donne le signe de l'infini.\nInfini fois limite positive : $+\\infty$, ce n'est pas une forme indéterminée.",
      "type": "value"
     },
     {
@@ -709,11 +752,14 @@
       {
        "enonce": "Limite de $n^3e^{-n}$ ?",
        "ans": "0",
-       "sol": "Croissances comparées : $\\frac{n^3}{e^n}\\to0$."
+       "sol": "Croissances comparées : $\\frac{n^3}{e^n}\\to0$.",
+       "copie": "$n^3e^{-n}=\\dfrac{n^3}{e^n}$.\nPar croissances comparées ($\\frac{n^a}{q^n}\\to0$ pour $q > 1$, ici $q=e$), la limite vaut $\\boxed{0}$.",
+       "pourquoi": "$e^{-n}=\\frac1{e^n}$ : on met sous la forme du cours, puissance sur exponentielle.\nLe nom du théorème et sa condition ($q > 1$) donnent le point : l'exponentielle l'emporte sur toute puissance."
       }
      ],
      "formules": "$\\frac{n^a}{q^n}\\to0$ ($q>1$), avec $q=e$",
      "copie": "$n^2e^{-n}=\\dfrac{n^2}{e^n}$.\nPar croissances comparées ($\\frac{n^a}{q^n}\\to0$ pour $q > 1$, ici $q=e$), la limite vaut $\\boxed{0}$.",
+     "pourquoi": "$e^{-n}=\\frac1{e^n}$ : on met sous la forme du cours, puissance sur exponentielle.\nLe nom du théorème et sa condition ($q > 1$) donnent le point : l'exponentielle l'emporte sur toute puissance.",
      "type": "value"
     },
     {
@@ -726,11 +772,14 @@
       {
        "enonce": "Limite de $\\frac{5^n-4^n}{5^n}$ ?",
        "ans": "1",
-       "sol": "$1-\\left(\\frac45\\right)^n\\to1$."
+       "sol": "$1-\\left(\\frac45\\right)^n\\to1$.",
+       "copie": "$\\dfrac{5^n-4^n}{5^n}=1-\\left(\\dfrac45\\right)^n$.\n$-1 < \\frac45 < 1$, donc $\\left(\\frac45\\right)^n\\to0$.\nLa limite vaut $\\boxed{1}$.",
+       "pourquoi": "On coupe la fraction en deux : $\\frac{5^n}{5^n}=1$ et $\\frac{4^n}{5^n}=\\left(\\frac45\\right)^n$.\nLa condition $-1 < q < 1$ est ce qui prouve la limite nulle : on l'écrit.\nDifférence de limites : $1-0$."
       }
      ],
      "formules": "$q^n\\to0$ si $|q|<1$",
      "copie": "$\\dfrac{3^n+2^n}{3^n}=1+\\left(\\dfrac23\\right)^n$.\n$-1 < \\frac23 < 1$, donc $\\left(\\frac23\\right)^n\\to0$.\nLa limite vaut $\\boxed{1}$.",
+     "pourquoi": "On coupe la fraction en deux : $\\frac{3^n}{3^n}=1$ et $\\frac{2^n}{3^n}=\\left(\\frac23\\right)^n$.\nLa condition $-1 < q < 1$ est ce qui prouve la limite nulle : on l'écrit.\nSomme de limites : $1+0$.",
      "type": "value"
     },
     {
@@ -743,11 +792,14 @@
       {
        "enonce": "Limite de $n^3\\left(\\frac12\\right)^n$ ?",
        "ans": "0",
-       "sol": "$\\frac{n^3}{2^n}\\to0$ : l'exponentielle gagne."
+       "sol": "$\\frac{n^3}{2^n}\\to0$ : l'exponentielle gagne.",
+       "copie": "$n^3\\left(\\dfrac12\\right)^n=\\dfrac{n^3}{2^n}$.\nPar croissances comparées ($\\frac{n^a}{q^n}\\to0$ pour $q > 1$, ici $q=2$), la limite vaut $\\boxed{0}$.",
+       "pourquoi": "Multiplier par $\\left(\\frac12\\right)^n$, c'est diviser par $2^n$ : on obtient une exponentielle de base plus grande que $1$ en bas.\nThéorème nommé, base vérifiée : $2 > 1$."
       }
      ],
      "formules": "$\\frac{n^a}{q^n}\\to0$ ($q>1$)",
      "copie": "$n^5\\left(\\dfrac23\\right)^n=\\dfrac{n^5}{\\left(\\frac32\\right)^n}$.\nPar croissances comparées ($\\frac{n^a}{q^n}\\to0$ pour $q > 1$, ici $q=\\frac32$), la limite vaut $\\boxed{0}$.",
+     "pourquoi": "Multiplier par $\\left(\\frac23\\right)^n$, c'est diviser par $\\left(\\frac32\\right)^n$ : on obtient une exponentielle de base plus grande que $1$ en bas.\nThéorème nommé, base vérifiée : $\\frac32 > 1$.",
      "type": "value"
     },
     {
@@ -760,11 +812,14 @@
       {
        "enonce": "Limite de $\\frac{(\\ln n)^2}{n}$ ?",
        "ans": "0",
-       "sol": "$\\frac{(\\ln n)^a}{n^b}\\to0$ avec $a=2$, $b=1$."
+       "sol": "$\\frac{(\\ln n)^a}{n^b}\\to0$ avec $a=2$, $b=1$.",
+       "copie": "Par croissances comparées ($\\frac{(\\ln n)^a}{n^b}\\to0$ pour $a > 0$, $b > 0$), avec $a=2$ et $b=1$ : la limite vaut $\\boxed{0}$.",
+       "pourquoi": "Le théorème est nommé et les deux exposants, $2$ et $1$, sont positifs : toutes les conditions sont là."
       }
      ],
      "formules": "$\\frac{(\\ln n)^a}{n^b}\\to0$ ($b>0$)",
      "copie": "Par croissances comparées ($\\frac{(\\ln n)^a}{n^b}\\to0$ pour $a > 0$, $b > 0$), avec $a=3$ et $b=\\frac12$ : la limite vaut $\\boxed{0}$.",
+     "pourquoi": "Le théorème est nommé, la racine est écrite en puissance $\\frac12$, et les deux exposants sont positifs : toutes les conditions sont là.",
      "type": "value"
     },
     {
@@ -777,11 +832,14 @@
       {
        "enonce": "Limite de $\\frac{10^n}{n!}$ ?",
        "ans": "0",
-       "sol": "$\\frac{q^n}{n!}\\to0$ pour tout $q$."
+       "sol": "$\\frac{q^n}{n!}\\to0$ pour tout $q$.",
+       "copie": "Par croissances comparées ($\\frac{q^n}{n!}\\to0$ pour tout réel $q$), avec $q=10$ : la limite vaut $\\boxed{0}$.",
+       "pourquoi": "Le théorème est nommé avec sa condition : la factorielle l'emporte sur toute puissance $q^n$, même pour $q=10$."
       }
      ],
      "formules": "$\\frac{q^n}{n!}\\to0$",
      "copie": "Par croissances comparées ($\\frac{q^n}{n!}\\to0$ pour tout réel $q$), avec $q=5$ : la limite vaut $\\boxed{0}$.",
+     "pourquoi": "Le théorème est nommé avec sa condition : la factorielle l'emporte sur toute puissance $q^n$, même pour $q=5$.",
      "type": "value"
     }
    ]
@@ -804,11 +862,14 @@
       {
        "enonce": "Limite de $\\sqrt{n+3}-\\sqrt n$ ?",
        "ans": "0",
-       "sol": "Quantité conjuguée : $\\frac3{\\sqrt{n+3}+\\sqrt n}\\to0$."
+       "sol": "Quantité conjuguée : $\\frac3{\\sqrt{n+3}+\\sqrt n}\\to0$.",
+       "copie": "Forme indéterminée $\\infty-\\infty$ : on multiplie par la quantité conjuguée.\n$\\sqrt{n+3}-\\sqrt n=\\dfrac{(\\sqrt{n+3}-\\sqrt n)(\\sqrt{n+3}+\\sqrt n)}{\\sqrt{n+3}+\\sqrt n}=\\dfrac{(n+3)-n}{\\sqrt{n+3}+\\sqrt n}=\\dfrac3{\\sqrt{n+3}+\\sqrt n}$.\n$\\sqrt{n+3}+\\sqrt n\\to+\\infty$, donc par quotient la limite vaut $\\boxed{0}$.",
+       "pourquoi": "On nomme la forme indéterminée : cela justifie qu'un calcul est nécessaire.\n$(a-b)(a+b)=a^2-b^2$ fait disparaître les racines. On multiplie en haut et en bas par le même nombre non nul.\nLe dénominateur tend vers $+\\infty$, son inverse vers $0$."
       }
      ],
      "formules": "quantité conjuguée : $\\sqrt a-\\sqrt b=\\frac{a-b}{\\sqrt a+\\sqrt b}$",
      "copie": "Forme indéterminée $\\infty-\\infty$ : on multiplie par la quantité conjuguée.\n$\\sqrt{n+1}-\\sqrt n=\\dfrac{(\\sqrt{n+1}-\\sqrt n)(\\sqrt{n+1}+\\sqrt n)}{\\sqrt{n+1}+\\sqrt n}=\\dfrac{(n+1)-n}{\\sqrt{n+1}+\\sqrt n}=\\dfrac1{\\sqrt{n+1}+\\sqrt n}$.\n$\\sqrt{n+1}+\\sqrt n\\to+\\infty$, donc par inverse la limite vaut $\\boxed{0}$.",
+     "pourquoi": "On nomme la forme indéterminée : cela justifie qu'un calcul est nécessaire.\n$(a-b)(a+b)=a^2-b^2$ fait disparaître les racines. On multiplie en haut et en bas par le même nombre non nul.\nLe dénominateur tend vers $+\\infty$, son inverse vers $0$.",
      "type": "value"
     },
     {
@@ -821,11 +882,14 @@
       {
        "enonce": "Limite de $\\sqrt{n^2+4n}-n$ ?",
        "ans": "2",
-       "sol": "$\\frac{4n}{\\sqrt{n^2+4n}+n}=\\frac4{\\sqrt{1+4/n}+1}\\to2$."
+       "sol": "$\\frac{4n}{\\sqrt{n^2+4n}+n}=\\frac4{\\sqrt{1+4/n}+1}\\to2$.",
+       "copie": "Forme indéterminée $\\infty-\\infty$ : quantité conjuguée.\n$\\sqrt{n^2+4n}-n=\\dfrac{(n^2+4n)-n^2}{\\sqrt{n^2+4n}+n}=\\dfrac{4n}{\\sqrt{n^2+4n}+n}$.\nPour $n\\geqslant1$, $\\sqrt{n^2+4n}=n\\sqrt{1+\\frac4n}$, donc $\\sqrt{n^2+4n}-n=\\dfrac4{\\sqrt{1+\\frac4n}+1}$.\n$\\sqrt{1+\\frac4n}\\to1$ (continuité de la racine), donc la limite vaut $\\dfrac4{1+1}=\\boxed{2}$.",
+       "pourquoi": "On nomme la forme et la technique.\nEn haut, $a^2-b^2$ : les $n^2$ s'annulent, il reste $4n$.\n$\\sqrt{n^2}=n$ car $n$ est positif. On simplifie par $n$ en haut et en bas.\nLa racine est continue en $1$ : on a le droit de passer à la limite dedans. Il reste $\\frac4{1+1}$."
       }
      ],
      "formules": "quantité conjuguée : $\\sqrt a-\\sqrt b=\\frac{a-b}{\\sqrt a+\\sqrt b}$",
      "copie": "Forme indéterminée $\\infty-\\infty$ : quantité conjuguée.\n$\\sqrt{n^2+n}-n=\\dfrac{(n^2+n)-n^2}{\\sqrt{n^2+n}+n}=\\dfrac{n}{\\sqrt{n^2+n}+n}$.\nPour $n\\geqslant1$, $\\sqrt{n^2+n}=n\\sqrt{1+\\frac1n}$, donc $\\sqrt{n^2+n}-n=\\dfrac1{\\sqrt{1+\\frac1n}+1}$.\n$\\sqrt{1+\\frac1n}\\to1$ (continuité de la racine), donc la limite vaut $\\boxed{\\frac12}$.",
+     "pourquoi": "On nomme la forme et la technique.\nEn haut, $a^2-b^2$ : les $n^2$ s'annulent, il reste $n$.\n$\\sqrt{n^2}=n$ car $n$ est positif. On simplifie par $n$ en haut et en bas.\nLa racine est continue en $1$ : on a le droit de passer à la limite dedans. Il reste $\\frac1{1+1}$.",
      "type": "value"
     },
     {
@@ -837,11 +901,14 @@
       {
        "enonce": "Limite de $\\left(1+\\frac2n\\right)^n$ ?",
        "ans": "exp(2)",
-       "sol": "$e^{n\\ln(1+2/n)}$ et $n\\ln\\left(1+\\frac2n\\right)=2\\cdot\\frac{\\ln(1+x)}x$ avec $x=\\frac2n\\to0$ : limite $e^2$."
+       "sol": "$e^{n\\ln(1+2/n)}$ et $n\\ln\\left(1+\\frac2n\\right)=2\\cdot\\frac{\\ln(1+x)}x$ avec $x=\\frac2n\\to0$ : limite $e^2$.",
+       "copie": "Forme indéterminée $1^\\infty$ : pour $n\\geqslant1$, $\\left(1+\\frac2n\\right)^n=e^{n\\ln\\left(1+\\frac2n\\right)}$.\nAvec $x=\\frac2n\\to0$ : $n\\ln\\left(1+\\frac2n\\right)=2\\times\\dfrac{\\ln(1+x)}{x}\\to2$ (limite usuelle).\nPar continuité de l'exponentielle, la limite vaut $\\boxed{e^2}$.",
+       "pourquoi": "$n$ est à la fois en base et en exposant : on passe toujours par $a^n=e^{n\\ln a}$.\nAvec $x=\\frac2n$, $n=\\frac2x$ : on reconnaît $\\frac{\\ln(1+x)}x$ multiplié par $2$, et $x\\to0$ est vérifié.\nL'exposant tend vers $2$ et l'exponentielle est continue : $e^2$."
       }
      ],
      "formules": "$a^b=e^{b\\ln a}$ · $\\frac{\\ln(1+x)}{x}\\xrightarrow[x\\to0]{}1$",
      "copie": "Forme indéterminée $1^\\infty$ : pour $n\\geqslant1$, $\\left(1+\\frac1n\\right)^n=e^{n\\ln\\left(1+\\frac1n\\right)}$.\nAvec $x=\\frac1n\\to0$ : $n\\ln\\left(1+\\frac1n\\right)=\\dfrac{\\ln(1+x)}{x}\\to1$ (limite usuelle).\nPar continuité de l'exponentielle, la limite vaut $\\boxed{e}$.",
+     "pourquoi": "$n$ est à la fois en base et en exposant : on passe toujours par $a^n=e^{n\\ln a}$.\nOn reconnaît $\\frac{\\ln(1+x)}x$ : poser $x=\\frac1n$ le rend visible, et $x\\to0$ est vérifié.\nL'exposant tend vers $1$ et l'exponentielle est continue : $e^1=e$.",
      "duree": 4,
      "type": "value"
     },
@@ -855,11 +922,14 @@
       {
        "enonce": "Limite de $n\\sin\\frac3n$ ?",
        "ans": "3",
-       "sol": "$3\\cdot\\frac{\\sin x}x$ avec $x=\\frac3n\\to0$ : limite $3$."
+       "sol": "$3\\cdot\\frac{\\sin x}x$ avec $x=\\frac3n\\to0$ : limite $3$.",
+       "copie": "Forme indéterminée $\\infty\\times0$. Avec $x=\\frac3n\\to0$ : $n\\sin\\frac3n=3\\times\\dfrac{\\sin x}{x}$.\n$\\dfrac{\\sin x}{x}\\xrightarrow[x\\to0]{}1$ (limite usuelle), donc la limite vaut $\\boxed{3}$.",
+       "pourquoi": "On nomme la forme. Avec $x=\\frac3n$, $n=\\frac3x$ : le produit devient trois fois le quotient du cours.\n$x\\to0$ a été dit : la limite usuelle s'applique et on la cite."
       }
      ],
      "formules": "$\\frac{\\sin x}{x}\\xrightarrow[x\\to0]{}1$",
      "copie": "Forme indéterminée $\\infty\\times0$. Avec $x=\\frac1n\\to0$ : $n\\sin\\frac1n=\\dfrac{\\sin x}{x}$.\n$\\dfrac{\\sin x}{x}\\xrightarrow[x\\to0]{}1$ (limite usuelle), donc la limite vaut $\\boxed{1}$.",
+     "pourquoi": "On nomme la forme. Avec $x=\\frac1n$, $n=\\frac1x$ : le produit devient le quotient du cours.\n$x\\to0$ a été dit : la limite usuelle s'applique et on la cite.",
      "type": "value"
     },
     {
@@ -872,11 +942,14 @@
       {
        "enonce": "Limite de $\\frac{2\\cdot3^n+2^n}{3^n+1}$ ?",
        "ans": "2",
-       "sol": "Diviser par $3^n$ : $\\frac{2+(2/3)^n}{1+3^{-n}}\\to2$."
+       "sol": "Diviser par $3^n$ : $\\frac{2+(2/3)^n}{1+3^{-n}}\\to2$.",
+       "copie": "On factorise par le terme dominant $3^n$ :\n$\\dfrac{2\\times3^n+2^n}{3^n+1}=\\dfrac{3^n\\left(2+\\left(\\frac23\\right)^n\\right)}{3^n\\left(1+\\left(\\frac13\\right)^n\\right)}=\\dfrac{2+\\left(\\frac23\\right)^n}{1+\\left(\\frac13\\right)^n}$.\n$-1 < \\frac23 < 1$ et $-1 < \\frac13 < 1$, donc $\\left(\\frac23\\right)^n\\to0$ et $\\left(\\frac13\\right)^n\\to0$.\nPar quotient, la limite vaut $\\dfrac{2}{1}=\\boxed{2}$.",
+       "pourquoi": "$3^n$ grandit plus vite que $2^n$ : c'est lui qu'on factorise.\nOn met $3^n$ en facteur en haut et en bas, puis on simplifie.\nCondition $-1 < q < 1$ écrite : le terme restant tend vers $0$.\nLe dénominateur tend vers $1\\neq0$ : le quotient des limites est permis."
       }
      ],
      "formules": "factoriser par la plus grande puissance · $q^n\\to0$ si $|q|<1$",
      "copie": "On factorise par le terme dominant $3^n$ :\n$\\dfrac{2^n-3^n}{2^n+3^n}=\\dfrac{3^n\\left(\\left(\\frac23\\right)^n-1\\right)}{3^n\\left(\\left(\\frac23\\right)^n+1\\right)}=\\dfrac{\\left(\\frac23\\right)^n-1}{\\left(\\frac23\\right)^n+1}$.\n$-1 < \\frac23 < 1$, donc $\\left(\\frac23\\right)^n\\to0$.\nPar quotient, la limite vaut $\\dfrac{-1}{1}=\\boxed{-1}$.",
+     "pourquoi": "$3^n$ grandit plus vite que $2^n$ : c'est lui qu'on factorise.\nOn met $3^n$ en facteur en haut et en bas, puis on simplifie.\nCondition $-1 < q < 1$ écrite : le terme restant tend vers $0$.\nLe dénominateur tend vers $1\\neq0$ : le quotient des limites est permis.",
      "type": "value"
     }
    ]
@@ -897,6 +970,7 @@
      "duree": 3,
      "formules": "somme de $p$ termes : $p\\times\\min\\le\\sum\\le p\\times\\max$ · gendarmes : $v_n\\le u_n\\le w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$ $\\Rightarrow u_n\\to\\ell$",
      "copie": "Pour $n\\geqslant1$ et $1\\leqslant k\\leqslant n$ : $n^2+1\\leqslant n^2+k\\leqslant n^2+n$, donc $\\dfrac1{n^2+n}\\leqslant\\dfrac1{n^2+k}\\leqslant\\dfrac1{n^2+1}$.\nEn sommant les $n$ termes : $\\dfrac{n}{n^2+n}\\leqslant u_n\\leqslant\\dfrac{n}{n^2+1}$.\n$\\dfrac{n}{n^2+n}=\\dfrac1{n+1}\\to0$ et $\\dfrac{n}{n^2+1}=\\dfrac1n\\times\\dfrac1{1+\\frac1{n^2}}\\to0$.\nPar le théorème des gendarmes, $\\lim u_n=\\boxed{0}$.",
+     "pourquoi": "On encadre d'abord un seul terme : $k$ va de $1$ à $n$. L'inverse renverse l'ordre car tout est positif.\n$n$ termes : on additionne $n$ fois chaque borne, qui ne dépend pas de $k$.\nOn simplifie chaque borne et on montre qu'elles ont la même limite.\nThéorème nommé : même limite des deux côtés, donc $u_n$ la suit.",
      "type": "value"
     },
     {
@@ -906,6 +980,7 @@
      "duree": 2,
      "formules": "gendarmes : $v_n\\le u_n\\le w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$ $\\Rightarrow u_n\\to\\ell$ · $-1\\le\\sin n\\le1$",
      "copie": "Pour tout $n\\geqslant1$ : $-1\\leqslant\\sin n\\leqslant1$ et $n > 0$, donc $-\\dfrac1n\\leqslant\\dfrac{\\sin n}n\\leqslant\\dfrac1n$.\n$-\\frac1n\\to0$ et $\\frac1n\\to0$.\nPar le théorème des gendarmes, $\\dfrac{\\sin n}{n}\\to0$.",
+     "pourquoi": "On encadre $\\sin n$, puis on divise par $n$ : son signe positif est écrit, sinon l'inégalité pourrait se retourner.\nLes deux bornes ont la même limite.\nThéorème nommé, puis conclusion exactement dans les termes de la question.",
      "type": "open"
     },
     {
@@ -918,11 +993,14 @@
       {
        "enonce": "Limite de $\\frac{2n+\\sin n}{n}$ ? (justifier par encadrement)",
        "ans": "2",
-       "sol": "$2-\\frac1n\\le\\frac{2n+\\sin n}n\\le2+\\frac1n$ : limite $2$."
+       "sol": "$2-\\frac1n\\le\\frac{2n+\\sin n}n\\le2+\\frac1n$ : limite $2$.",
+       "copie": "Pour tout $n\\geqslant1$ : $-1\\leqslant\\sin n\\leqslant1$, donc $2n-1\\leqslant2n+\\sin n\\leqslant2n+1$.\nEn divisant par $n > 0$ : $2-\\dfrac1n\\leqslant\\dfrac{2n+\\sin n}n\\leqslant2+\\dfrac1n$.\n$2-\\frac1n\\to2$ et $2+\\frac1n\\to2$.\nPar le théorème des gendarmes, la limite vaut $\\boxed{2}$.",
+       "pourquoi": "$\\sin n$ est entre $-1$ et $1$ ; on ajoute $2n$ partout.\nOn divise par $n$, positif : le sens est conservé.\nMême limite $2$ des deux côtés.\nThéorème nommé, résultat encadré."
       }
      ],
      "formules": "gendarmes : $v_n\\le u_n\\le w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$ $\\Rightarrow u_n\\to\\ell$ · $-1\\le\\cos n\\le1$",
      "copie": "Pour tout $n\\geqslant1$ : $-1\\leqslant\\cos n\\leqslant1$, donc $n-1\\leqslant n+\\cos n\\leqslant n+1$.\nEn divisant par $n > 0$ : $1-\\dfrac1n\\leqslant\\dfrac{n+\\cos n}n\\leqslant1+\\dfrac1n$.\n$1-\\frac1n\\to1$ et $1+\\frac1n\\to1$.\nPar le théorème des gendarmes, la limite vaut $\\boxed{1}$.",
+     "pourquoi": "$\\cos n$ est entre $-1$ et $1$ ; on ajoute $n$ partout.\nOn divise par $n$, positif : le sens est conservé.\nMême limite $1$ des deux côtés.\nThéorème nommé, résultat encadré.",
      "type": "value"
     },
     {
@@ -932,6 +1010,7 @@
      "src": "TD4 Suites S1 2031, ex. 3.6.2",
      "formules": "somme de $p$ termes : $p\\times\\min\\le\\sum\\le p\\times\\max$ · gendarmes : $v_n\\le u_n\\le w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$ $\\Rightarrow u_n\\to\\ell$",
      "copie": "Pour $n\\geqslant1$ et $1\\leqslant k\\leqslant n$ : $n^2+1\\leqslant n^2+k\\leqslant n^2+n$, donc $\\dfrac{n}{n^2+n}\\leqslant\\dfrac{n}{n^2+k}\\leqslant\\dfrac{n}{n^2+1}$.\nEn sommant les $n$ termes : $\\dfrac{n^2}{n^2+n}\\leqslant u_n\\leqslant\\dfrac{n^2}{n^2+1}$.\n$\\dfrac{n^2}{n^2+n}=\\dfrac1{1+\\frac1n}\\to1$ et $\\dfrac{n^2}{n^2+1}=\\dfrac1{1+\\frac1{n^2}}\\to1$.\nPar le théorème des gendarmes, $u_n\\to\\boxed{1}$.",
+     "pourquoi": "On encadre un terme : seul $k$ varie, entre $1$ et $n$. Diviser le nombre positif $n$ par plus grand donne plus petit.\n$n$ termes, donc $n$ fois chaque borne : $n\\times n=n^2$.\nOn simplifie par $n^2$ : les deux bornes tendent vers $1$.\nThéorème nommé : la limite est $1$.",
      "duree": 5,
      "type": "open"
     },
@@ -942,6 +1021,7 @@
      "duree": 3,
      "formules": "comparaison : $u_n\\ge v_n$ et $v_n\\to+\\infty$ $\\Rightarrow u_n\\to+\\infty$ · $(-1)^n\\ge-1$",
      "copie": "Pour tout $n\\in\\mathbb N$ : $(-1)^n\\geqslant-1$, donc $u_n\\geqslant n-\\sqrt n=\\sqrt n\\,(\\sqrt n-1)$.\n$\\sqrt n\\to+\\infty$ et $\\sqrt n-1\\to+\\infty$, donc par produit $\\sqrt n\\,(\\sqrt n-1)\\to+\\infty$.\nPar comparaison (minorée par une suite de limite $+\\infty$), $u_n\\to+\\infty$.",
+     "pourquoi": "Le pire cas est $(-1)^n=-1$ : on minore, puis on factorise pour éviter la forme $\\infty-\\infty$.\nDeux facteurs tendent vers $+\\infty$ : leur produit aussi.\nThéorème de comparaison nommé : au-dessus d'une suite qui tend vers $+\\infty$.",
      "type": "open"
     },
     {
@@ -951,6 +1031,7 @@
      "duree": 3,
      "formules": "$x-1<\\lfloor x\\rfloor\\le x$ · gendarmes : $v_n\\le u_n\\le w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$ $\\Rightarrow u_n\\to\\ell$",
      "copie": "Pour tout réel $x$ : $x-1 < \\lfloor x\\rfloor\\leqslant x$. Avec $x=n\\sqrt2$ ($n\\geqslant1$) : $n\\sqrt2-1 < \\lfloor n\\sqrt2\\rfloor\\leqslant n\\sqrt2$.\nEn divisant par $n > 0$ : $\\sqrt2-\\dfrac1n < u_n\\leqslant\\sqrt2$.\n$\\sqrt2-\\frac1n\\to\\sqrt2$.\nPar le théorème des gendarmes, $u_n\\to\\sqrt2$.",
+     "pourquoi": "Encadrement de la partie entière, à savoir par cœur : stricte à gauche, large à droite.\nOn divise par $n$ positif : le sens est conservé.\nLa borne de droite est constante : seule celle de gauche demande une limite.\nThéorème nommé.",
      "type": "open"
     }
    ]
@@ -970,6 +1051,7 @@
      "src": "TD4 Suites S1 2031, ex. 2.3.3 a-c",
      "formules": "$u_{n+1}=au_n+b$ : point fixe $\\ell=a\\ell+b$, puis $u_n-\\ell=a^n(u_0-\\ell)$ · $q^n\\to0$ si $|q|<1$",
      "copie": "(a) Si $u_1=u_0$, par récurrence $u_{n+1}=f(u_n)=f(u_0)=u_0$ avec $f(x)=\\frac{x+4}5$ : la suite est constante $\\iff u_1=u_0$.\n$u_0=\\dfrac{u_0+4}5\\iff5u_0=u_0+4\\iff u_0=1$. On a résolu l'équation du point fixe $\\ell=f(\\ell)$.\n(b) $\\ell=1$. Pour tout $n$ : $v_{n+1}=u_{n+1}-1=\\dfrac{u_n+4}5-1=\\dfrac{u_n-1}5=\\dfrac15v_n$.\nDonc $(v_n)$ est géométrique de raison $\\frac15$.\n(c) $v_0=u_0-1=4$, donc $v_n=4\\left(\\frac15\\right)^n$ et $u_n=1+\\dfrac4{5^n}$.\n$-1 < \\frac15 < 1$, donc $\\left(\\frac15\\right)^n\\to0$ et $\\lim u_n=\\boxed{1}$.",
+     "pourquoi": "« Constante » revient à $u_1=u_0$ : si le premier pas ne bouge pas, les suivants non plus. La récurrence le justifie.\nOn résout en gardant des équivalences, puis on répond à la seconde question : c'est l'équation du point fixe.\nOn part de $v_{n+1}$, on remplace $u_{n+1}$, on réduit, on reconnaît $v_n$ : quatre égalités, rien d'affirmé.\nConclusion demandée, avec la raison.\nTerme général depuis $v_0$, puis retour à $u_n=v_n+1$.\nCondition $-1 < q < 1$ écrite, limite encadrée.",
      "duree": 5,
      "type": "open"
     },
@@ -981,6 +1063,7 @@
      "src": "TD4 Suites S1 2031, ex. 2.3.3 d",
      "formules": "$\\sum_{k=0}^{n}q^k=\\frac{1-q^{n+1}}{1-q}$ ($q\\ne1$)",
      "copie": "Pour tout $k$ : $u_k=1+4\\left(\\frac15\\right)^k$, donc par linéarité $S=\\displaystyle\\sum_{k=0}^{5}1+4\\sum_{k=0}^{5}\\left(\\frac15\\right)^k$.\n$\\displaystyle\\sum_{k=0}^{5}1=6$.\nSomme géométrique de raison $\\frac15\\neq1$, $6$ termes : $\\displaystyle\\sum_{k=0}^{5}\\left(\\frac15\\right)^k=\\frac{1-\\left(\\frac15\\right)^6}{1-\\frac15}=\\frac54\\left(1-\\frac1{5^6}\\right)$.\n$S=6+5\\left(1-\\dfrac1{15625}\\right)=11-\\dfrac1{3125}=\\boxed{\\dfrac{34374}{3125}}$.",
+     "pourquoi": "On remplace $u_k$ par sa formule, puis on sépare : la linéarité est nommée.\nDe $0$ à $5$ : six termes égaux à $1$.\nRaison différente de $1$ et nombre de termes écrits : c'est ce qui justifie l'exposant $6$. Diviser par $\\frac45$, c'est multiplier par $\\frac54$.\n$4\\times\\frac54=5$ ; $\\frac5{15625}=\\frac1{3125}$. Fraction exacte encadrée, pas d'arrondi.",
      "duree": 4,
      "type": "value"
     },
@@ -991,6 +1074,7 @@
      "src": "TD4 Suites S1 2031, ex. 2.4",
      "formules": "probabilités totales · $u_{n+1}=au_n+b$ : point fixe $\\ell=a\\ell+b$, puis $u_n-\\ell=a^n(u_0-\\ell)$ · $q^n\\to0$ si $|q|<1$",
      "copie": "Notons $B_n$ : « après $n$ transmissions, l'information est bonne », $\\pi_n=P(B_n)$.\n(1) $(B_n,\\overline{B_n})$ est un système complet d'événements. Formule des probabilités totales :\n$\\pi_{n+1}=P(B_n)\\,P_{B_n}(B_{n+1})+P(\\overline{B_n})\\,P_{\\overline{B_n}}(B_{n+1})=p\\,\\pi_n+(1-p)(1-\\pi_n)$.\nDonc $\\pi_{n+1}=(2p-1)\\pi_n+1-p$.\n(2) Suite arithmético-géométrique. Point fixe : $\\ell=(2p-1)\\ell+1-p\\iff(2-2p)\\ell=1-p\\iff\\ell=\\frac12$ (car $p\\neq1$).\n$\\pi_{n+1}-\\frac12=(2p-1)\\left(\\pi_n-\\frac12\\right)$ : $\\left(\\pi_n-\\frac12\\right)$ est géométrique de raison $2p-1$, de premier terme $\\pi_0-\\frac12=\\frac12$.\nDonc $\\pi_n=\\dfrac12+\\dfrac12(2p-1)^n$.\n(3) $0 < p < 1$ donne $-1 < 2p-1 < 1$, donc $(2p-1)^n\\to0$ et $\\pi_n\\to\\boxed{\\frac12}$.",
+     "pourquoi": "On nomme l'événement : sans lui, aucune probabilité n'a de sens.\nLe système complet est la condition de la formule des probabilités totales : on l'écrit avant de l'utiliser.\nDeux façons d'avoir la bonne information : la recevoir bonne et la garder ($p$), la recevoir fausse et l'inverser ($1-p$).\nOn développe : $p\\pi_n+1-p-\\pi_n+p\\pi_n$.\nMéthode nommée, équation du point fixe. La division par $2-2p$ est permise car $p\\neq1$.\nOn soustrait le point fixe : la suite devient géométrique. Le premier terme vient de $\\pi_0=1$.\nTerme général, puis on rajoute $\\frac12$.\nL'encadrement de $p$ donne celui de $2p-1$ : c'est la condition pour que la puissance tende vers $0$.",
      "duree": 5,
      "type": "open"
     },
@@ -1003,11 +1087,14 @@
       {
        "enonce": "$u_0=4$, $u_{n+1}=3u_n-4$. Trouver $u_n$ en fonction de $n$ puis calculer $u_4$.",
        "ans": "164",
-       "sol": "Point fixe $\\ell=2$ ; $v_n=u_n-2$ est géométrique de raison $3$, $v_0=2$ : $u_n=2+2\\cdot3^n$, $u_4=164$."
+       "sol": "Point fixe $\\ell=2$ ; $v_n=u_n-2$ est géométrique de raison $3$, $v_0=2$ : $u_n=2+2\\cdot3^n$, $u_4=164$.",
+       "copie": "Point fixe : $\\ell=3\\ell-4\\iff\\ell=2$.\nPosons $v_n=u_n-2$. Pour tout $n$ : $v_{n+1}=3u_n-4-2=3(u_n-2)=3v_n$.\n$(v_n)$ est géométrique de raison $3$, de premier terme $v_0=4-2=2$.\nDonc $v_n=2\\times3^n$ et $u_n=2+2\\times3^n$.\n$u_4=2+2\\times81=\\boxed{164}$.",
+       "pourquoi": "Le point fixe est le nombre à soustraire pour obtenir une suite géométrique.\nOn part de $v_{n+1}$ et on arrive à $3v_n$ : c'est la preuve. $-4-2=-6=3\\times(-2)$.\nLa raison vient du calcul, le premier terme de $u_0-2$.\nTerme général, puis on rajoute $2$. $2\\times3^n$ ne se simplifie pas en $6^n$.\nOn remplace $n$ par $4$ : $3^4=81$."
       }
      ],
      "formules": "$u_{n+1}=au_n+b$ : point fixe $\\ell=a\\ell+b$, puis $u_n-\\ell=a^n(u_0-\\ell)$",
      "copie": "Point fixe : $\\ell=2\\ell-3\\iff\\ell=3$.\nPosons $v_n=u_n-3$. Pour tout $n$ : $v_{n+1}=2u_n-3-3=2(u_n-3)=2v_n$.\n$(v_n)$ est géométrique de raison $2$, de premier terme $v_0=5-3=2$.\nDonc $v_n=2\\times2^n=2^{n+1}$ et $u_n=3+2^{n+1}$.\n$u_5=3+2^6=\\boxed{67}$.",
+     "pourquoi": "Le point fixe est le nombre à soustraire pour obtenir une suite géométrique.\nOn part de $v_{n+1}$ et on arrive à $2v_n$ : c'est la preuve. $-3-3=-6=2\\times(-3)$.\nLa raison vient du calcul, le premier terme de $u_0-3$.\n$2\\times2^n=2^{n+1}$, puis on rajoute $3$.\nOn remplace $n$ par $5$ : exposant $6$.",
      "duree": 4,
      "type": "value"
     },
@@ -1020,11 +1107,14 @@
       {
        "enonce": "$u_0=1$, $u_{n+1}=\\frac{u_n}3+2$. Limite de $(u_n)$ ?",
        "ans": "3",
-       "sol": "$\\ell=\\frac\\ell3+2$ donne $\\ell=3$ ; $u_n-3=-2\\left(\\frac13\\right)^n\\to0$, donc $u_n\\to3$."
+       "sol": "$\\ell=\\frac\\ell3+2$ donne $\\ell=3$ ; $u_n-3=-2\\left(\\frac13\\right)^n\\to0$, donc $u_n\\to3$.",
+       "copie": "Point fixe : $\\ell=\\frac\\ell3+2\\iff\\ell=3$.\nPosons $v_n=u_n-3$. Pour tout $n$ : $v_{n+1}=\\frac{u_n}3+2-3=\\frac13(u_n-3)=\\frac13v_n$.\n$(v_n)$ est géométrique de raison $\\frac13$, de premier terme $v_0=-2$, donc $u_n=3-2\\left(\\frac13\\right)^n$.\n$-1 < \\frac13 < 1$, donc $\\left(\\frac13\\right)^n\\to0$ et $\\lim u_n=\\boxed{3}$.",
+       "pourquoi": "Point fixe : l'équation est écrite et résolue.\nOn factorise par $\\frac13$ pour reconnaître $v_n$.\nRaison, premier terme $1-3=-2$, terme général, puis retour à $u_n$.\nCondition sur la raison écrite avant la limite."
       }
      ],
      "formules": "$u_{n+1}=au_n+b$ : point fixe $\\ell=a\\ell+b$, puis $u_n-\\ell=a^n(u_0-\\ell)$ · $q^n\\to0$ si $|q|<1$",
      "copie": "Point fixe : $\\ell=\\frac\\ell2+1\\iff\\ell=2$.\nPosons $v_n=u_n-2$. Pour tout $n$ : $v_{n+1}=\\frac{u_n}2+1-2=\\frac12(u_n-2)=\\frac12v_n$.\n$(v_n)$ est géométrique de raison $\\frac12$, de premier terme $v_0=-2$, donc $u_n=2-2\\left(\\frac12\\right)^n$.\n$-1 < \\frac12 < 1$, donc $\\left(\\frac12\\right)^n\\to0$ et $\\lim u_n=\\boxed{2}$.",
+     "pourquoi": "Point fixe : l'équation est écrite et résolue.\nOn factorise par $\\frac12$ pour reconnaître $v_n$.\nRaison, premier terme $0-2=-2$, terme général, puis retour à $u_n$.\nCondition sur la raison écrite avant la limite.",
      "duree": 4,
      "type": "value"
     },
@@ -1037,11 +1127,14 @@
       {
        "enonce": "$u_0=1$, $u_{n+1}=2u_n+1$. Exprimer $u_n$ puis calculer $u_5$.",
        "ans": "63",
-       "sol": "$\\ell=-1$ ; $u_n+1=2^n(u_0+1)=2^{n+1}$, donc $u_n=2^{n+1}-1$ et $u_5=63$."
+       "sol": "$\\ell=-1$ ; $u_n+1=2^n(u_0+1)=2^{n+1}$, donc $u_n=2^{n+1}-1$ et $u_5=63$.",
+       "copie": "Point fixe : $\\ell=2\\ell+1\\iff\\ell=-1$.\nPosons $v_n=u_n+1$. Pour tout $n$ : $v_{n+1}=2u_n+1+1=2(u_n+1)=2v_n$.\n$(v_n)$ est géométrique de raison $2$, de premier terme $v_0=2$, donc $v_n=2\\times2^n=2^{n+1}$ et $u_n=2^{n+1}-1$.\n$u_5=64-1=\\boxed{63}$.",
+       "pourquoi": "$\\ell-2\\ell=1$, donc $\\ell=-1$.\nSoustraire $-1$, c'est ajouter $1$. On factorise par $2$.\nRaison $2$, premier terme $1+1=2$, puis on retire $1$.\n$2^6=64$."
       }
      ],
      "formules": "$u_{n+1}=au_n+b$ : point fixe $\\ell=a\\ell+b$, puis $u_n-\\ell=a^n(u_0-\\ell)$",
      "copie": "Point fixe : $\\ell=3\\ell+2\\iff\\ell=-1$.\nPosons $v_n=u_n+1$. Pour tout $n$ : $v_{n+1}=3u_n+2+1=3(u_n+1)=3v_n$.\n$(v_n)$ est géométrique de raison $3$, de premier terme $v_0=1$, donc $v_n=3^n$ et $u_n=3^n-1$.\n$u_4=81-1=\\boxed{80}$.",
+     "pourquoi": "$\\ell-3\\ell=2$, donc $\\ell=-1$.\nSoustraire $-1$, c'est ajouter $1$. On factorise par $3$.\nRaison $3$, premier terme $0+1=1$, puis on retire $1$.\n$3^4=81$.",
      "duree": 4,
      "type": "value"
     },
@@ -1052,6 +1145,7 @@
      "src": "Examen B2-ASI janv. 2024, ex. 5.2",
      "formules": "géométrique : $v_{n+1}=q\\,v_n$, alors $v_n=v_0q^n$",
      "copie": "Pour tout $n$ ($u_n > 0$, admis) : $\\dfrac1{u_{n+1}}=\\dfrac{u_n+8}{u_n}=1+\\dfrac8{u_n}$.\n$v_{n+1}=1+\\dfrac7{u_{n+1}}=1+7+\\dfrac{56}{u_n}=8\\left(1+\\dfrac7{u_n}\\right)=8v_n$.\nDonc $(v_n)$ est géométrique de raison $8$, de premier terme $v_0=1+\\frac71=8$ : $v_n=8\\times8^n=8^{n+1}$.\n$v_n=1+\\dfrac7{u_n}\\iff u_n=\\dfrac7{v_n-1}$ (car $v_n\\neq1$), donc $u_n=\\boxed{\\dfrac{7}{8^{n+1}-1}}$.\nVérification : $u_0=\\frac77=1$.",
+     "pourquoi": "$u_n > 0$ donne le droit de prendre l'inverse. On coupe la fraction : $\\frac{u_n}{u_n}=1$.\nOn part de $v_{n+1}$, on remplace $\\frac1{u_{n+1}}$, on factorise par $8$ : $56=8\\times7$.\nRaison, premier terme, puis $8\\times8^n=8^{n+1}$.\nOn isole $u_n$. La condition $v_n\\neq1$ est vraie car $v_n=8^{n+1}\\geqslant8$.\nTester $n=0$ redonne l'énoncé : l'erreur d'indice est exclue.",
      "duree": 5,
      "type": "open"
     },
@@ -1063,6 +1157,7 @@
      "duree": 3,
      "formules": "calculer $x_{n+1}$ en fonction de $x_n$ · suite constante : $x_n=x_0$",
      "copie": "Pour tout $n$ : $x_{n+1}=u_{n+1}+v_{n+1}=\\dfrac{3u_n+2v_n+2u_n+3v_n}5=\\dfrac{5u_n+5v_n}5=x_n$.\nDonc $(x_n)$ est constante : $x_n=x_0=u_0+v_0=\\boxed{5}$.",
+     "pourquoi": "On additionne les deux relations de l'énoncé sur le même dénominateur : $3+2=5$ pour chaque suite.\n$x_{n+1}=x_n$ à tous les rangs : constante, donc égale à son premier terme.",
      "type": "open"
     }
    ]
@@ -1083,6 +1178,7 @@
      "src": "TD4 Suites S1 2031, ex. 3.5",
      "formules": "récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · $\\sum_{k=0}^{n}q^k=\\frac{1-q^{n+1}}{1-q}$ ($q\\ne1$) · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge",
      "copie": "(1) Pour $k\\geqslant1$, notons $P(k)$ : « $k!\\geqslant2^{k-1}$ ».\nInitialisation : $1!=1=2^0$, donc $P(1)$ est vraie.\nHérédité : soit $k\\geqslant1$ tel que $P(k)$. $(k+1)!=(k+1)\\,k!\\geqslant(k+1)\\,2^{k-1}\\geqslant2\\times2^{k-1}=2^k$ car $k+1\\geqslant2$. Donc $P(k+1)$.\nConclusion : $\\forall k\\geqslant1,\\ k!\\geqslant2^{k-1}$.\n(2) Donc $\\frac1{k!}\\leqslant\\frac1{2^{k-1}}$ pour $k\\geqslant1$, et pour tout $n\\geqslant1$ :\n$u_n=1+\\displaystyle\\sum_{k=1}^{n}\\frac1{k!}\\leqslant1+\\sum_{k=1}^{n}\\left(\\frac12\\right)^{k-1}=1+\\frac{1-\\left(\\frac12\\right)^n}{1-\\frac12}=3-\\frac1{2^{n-1}} < 3$ (et $u_0=1 < 3$).\n(3) $u_{n+1}-u_n=\\frac1{(n+1)!} > 0$ : $(u_n)$ est croissante. Croissante et majorée par $3$ : par le théorème de la limite monotone, elle converge vers un réel $\\ell$.\nPour $n\\geqslant2$ : $\\frac52=u_2\\leqslant u_n < 3$. Par passage à la limite : $\\boxed{\\frac52\\leqslant\\ell\\leqslant3}$.",
+     "pourquoi": "La propriété est nommée et écrite en entier, avec son domaine.\nOn vérifie le premier rang demandé, $k=1$, en calculant les deux côtés.\nOn prend un $k$ quelconque et on suppose $P(k)$. L'hypothèse sert à remplacer $k!$ ; $k+1\\geqslant2$ termine.\nLa conclusion reprend la propriété avec son quantificateur.\nL'inverse renverse l'ordre de deux nombres positifs.\nOn isole $k=0$, on majore chaque terme, on somme une géométrique de raison $\\frac12$ : $1+2-\\frac1{2^{n-1}}$.\nLes deux hypothèses sont citées : croissante (différence positive) et majorée. Puis le théorème est nommé.\nOn encadre pour tout $n\\geqslant2$ puis on passe à la limite : le strict devient large.",
      "duree": 5,
      "type": "open"
     },
@@ -1093,6 +1189,7 @@
      "src": "TD4 Suites S1 2031, ex. 3.7",
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante · somme de $p$ termes : $p\\times\\min\\le\\sum\\le p\\times\\max$ · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge",
      "copie": "Avec $j=n+k$ : $S_n=\\displaystyle\\sum_{j=n+1}^{2n}\\frac1j$ et $S_{n+1}=\\sum_{j=n+2}^{2n+2}\\frac1j$.\n$S_{n+1}-S_n=\\dfrac1{2n+1}+\\dfrac1{2n+2}-\\dfrac1{n+1}=\\dfrac1{2n+1}-\\dfrac1{2n+2}=\\dfrac1{(2n+1)(2n+2)} > 0$ : $(S_n)$ est croissante.\nPour $1\\leqslant k\\leqslant n$ : $\\frac1{n+k}\\leqslant\\frac1{n+1}$, donc $S_n\\leqslant\\dfrac{n}{n+1} < 1$.\nCroissante et majorée par $1$ : par le théorème de la limite monotone, $(S_n)$ converge.",
+     "pourquoi": "Changement d'indice : la somme de $n+1$ à $2n$ est plus simple à comparer à la suivante.\nOn gagne $2n+1$ et $2n+2$, on perd $n+1$. Comme $\\frac1{n+1}=\\frac2{2n+2}$, la différence est positive.\nChaque terme est au plus le premier, $\\frac1{n+1}$ ; il y en a $n$. Le majorant $1$ ne dépend pas de $n$.\nLes deux hypothèses sont rappelées, le théorème est nommé.",
      "duree": 5,
      "type": "open"
     },
@@ -1102,6 +1199,7 @@
      "sol": "$(u_n)$ est croissante ($u_{n+1}-u_n=\\frac1{(n+1)^2}>0$). Pour $n\\ge2$, par télescopage $u_n\\le1+\\sum_{k=2}^n\\left(\\frac1{k-1}-\\frac1k\\right)=2-\\frac1n<2$. Croissante et majorée : $(u_n)$ converge (vers une limite $\\le2$).",
      "formules": "limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · télescopage : $\\sum_{k=2}^{n}\\left(\\frac1{k-1}-\\frac1k\\right)=1-\\frac1n$",
      "copie": "Monotonie : $u_{n+1}-u_n=\\frac1{(n+1)^2} > 0$, donc $(u_n)$ est croissante.\nMajoration : pour $n\\geqslant2$, $u_n=1+\\displaystyle\\sum_{k=2}^{n}\\frac1{k^2}\\leqslant1+\\sum_{k=2}^{n}\\left(\\frac1{k-1}-\\frac1k\\right)$.\nPar télescopage, $\\displaystyle\\sum_{k=2}^{n}\\left(\\frac1{k-1}-\\frac1k\\right)=1-\\frac1n$, donc $u_n\\leqslant2-\\frac1n < 2$ (et $u_1=1 < 2$).\nCroissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge.",
+     "pourquoi": "Un terme positif de plus : la suite monte.\nOn garde $k=1$ à part, car l'inégalité donnée n'est valable que pour $k\\geqslant2$.\nLes termes se simplifient deux à deux : il reste le premier et le dernier. Le majorant $2$ est un nombre fixe.\nHypothèses rappelées, théorème nommé, conclusion.",
      "duree": 5,
      "type": "open"
     },
@@ -1112,6 +1210,7 @@
      "src": "TD4 Suites S1 2031, ex. 3.5",
      "formules": "limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · $\\sum_{k=0}^{n}q^k=\\frac{1-q^{n+1}}{1-q}$ ($q\\ne1$)",
      "copie": "Monotonie : $u_{n+1}-u_n=\\frac1{(n+1)!} > 0$, donc $(u_n)$ est croissante.\nMajoration : pour $k\\geqslant1$, $k!\\geqslant2^{k-1}$ donne $\\frac1{k!}\\leqslant\\frac1{2^{k-1}}$, donc\n$u_n\\leqslant1+\\displaystyle\\sum_{k=1}^{n}\\left(\\frac12\\right)^{k-1}=1+\\frac{1-\\left(\\frac12\\right)^n}{1-\\frac12}=3-\\frac1{2^{n-1}} < 3$.\nCroissante et majorée par $3$ : par le théorème de la limite monotone, $(u_n)$ converge.",
+     "pourquoi": "Un terme positif de plus à chaque rang.\nL'inégalité admise est inversée : l'ordre se retourne entre nombres positifs.\nOn isole $k=0$, puis somme géométrique de raison $\\frac12$ : $1+2-\\frac1{2^{n-1}}$, sous $3$.\nHypothèses rappelées, théorème nommé, conclusion.",
      "duree": 5,
      "type": "open"
     },
@@ -1123,6 +1222,7 @@
      "duree": 3,
      "formules": "limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · passage à la limite dans une inégalité large : $a\\le u_n\\le b\\Rightarrow a\\le\\ell\\le b$",
      "copie": "$(u_n)$ est décroissante et minorée par $\\frac12$ : par le théorème de la limite monotone, elle converge vers un réel $\\ell$.\nPassage à la limite dans les inégalités larges $\\frac{n}{2n-1}\\leqslant u_n\\leqslant1$, avec $\\frac{n}{2n-1}\\to\\frac12$ : $\\frac12\\leqslant\\ell\\leqslant1$.\nPlus fin : $(u_n)$ décroît vers $\\ell$, donc $\\ell\\leqslant u_n$ pour tout $n$ ; avec $u_2=\\frac12+\\frac13=\\frac56$ : $\\boxed{\\frac12\\leqslant\\ell\\leqslant\\frac56}$.",
+     "pourquoi": "Décroissante et minorée : les deux hypothèses sont dites avant le nom du théorème.\nOn passe à la limite dans des inégalités larges : elles restent larges.\nUne suite qui décroît reste au-dessus de sa limite : n'importe quel terme majore $\\ell$. $u_2$ donne mieux que $1$.",
      "type": "open"
     },
     {
@@ -1132,6 +1232,7 @@
      "duree": 2,
      "formules": "croissante et majorée $\\Rightarrow$ converge · croissante non majorée $\\Rightarrow+\\infty$",
      "copie": "Soit $(u_n)$ une suite croissante.\nSi $(u_n)$ est majorée, alors elle converge (vers la borne supérieure de $\\{u_n,\\ n\\in\\mathbb N\\}$).\nSi $(u_n)$ n'est pas majorée, alors $u_n\\to+\\infty$.",
+     "pourquoi": "L'hypothèse commune aux deux cas : croissante.\nCas majoré : elle converge. La limite est la borne supérieure, pas un majorant quelconque.\nCas non majoré : rien ne l'arrête, elle tend vers $+\\infty$.",
      "type": "open"
     }
    ]
@@ -1151,6 +1252,7 @@
      "src": "TD4 Suites S1 2031, ex. 3.9",
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$",
      "copie": "(1) $u_{n+1}-u_n=\\dfrac1{n^2(n+1)^2} > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac1{n^2(n+1)^2}+\\dfrac1{3(n+1)^2}-\\dfrac1{3n^2}=\\dfrac{3+n^2-(n+1)^2}{3n^2(n+1)^2}=\\dfrac{2-2n}{3n^2(n+1)^2} < 0$ pour $n\\geqslant2$ : $(v_n)$ est décroissante.\n$v_n-u_n=\\frac1{3n^2}\\to0$. Donc $(u_n)$ et $(v_n)$ sont adjacentes, de limite commune $\\ell$.\n(2) Pour tout $n\\geqslant2$ : $u_n\\leqslant\\ell\\leqslant v_n$, donc $0\\leqslant\\ell-u_n\\leqslant v_n-u_n=\\frac1{3n^2}$.\nIl suffit de prendre $n$ tel que $\\frac1{3n^2}\\leqslant\\varepsilon$ : $u_n$ est alors une valeur approchée de $\\ell$ à $\\varepsilon$ près.\n$\\varepsilon=0{,}01$ : $3n^2\\geqslant100\\iff n\\geqslant6$. $u_6=\\frac{173}{600}\\approx0{,}2883$ et $v_6\\approx0{,}2976$, donc $\\boxed{\\ell\\approx0{,}29}$ à $0{,}01$ près.",
+     "pourquoi": "Passer de $n$ à $n+1$ ajoute le terme $k=n$ : positif, donc croissante.\nOn ajoute la variation de $\\frac1{3n^2}$, même dénominateur, on développe : $3+n^2-n^2-2n-1=2-2n$, négatif dès $n\\geqslant2$.\nTroisième condition, calculée. Les trois réunies donnent « adjacentes » et une limite commune.\nLa limite est entre les deux suites : l'erreur est au plus leur écart.\nOn choisit $n$ pour que cet écart passe sous $\\varepsilon$.\n$100/3\\approx33{,}3$ et $6^2=36$ : $n=6$ est le premier rang. Les deux valeurs encadrent $\\ell$.",
      "duree": 5,
      "type": "open"
     },
@@ -1161,6 +1263,7 @@
      "duree": 3,
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$",
      "copie": "Définition : $(u_n)$ et $(v_n)$ sont adjacentes si $(u_n)$ est croissante, $(v_n)$ décroissante et $\\lim(v_n-u_n)=0$.\n$u_{n+1}-u_n=\\dfrac1n-\\dfrac1{n+1}=\\dfrac1{n(n+1)} > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac1{(n+1)^2}-\\dfrac1{n^2} < 0$ car $(n+1)^2 > n^2 > 0$ : $(v_n)$ est décroissante.\n$v_n-u_n=\\frac1n+\\frac1{n^2}\\to0$.\nDonc $(u_n)$ et $(v_n)$ sont adjacentes.",
+     "pourquoi": "La question demande la définition : trois conditions, aucune de moins.\nCondition 1, par différence réduite au même dénominateur.\nCondition 2 : le plus grand dénominateur donne la plus petite fraction, la différence est négative.\nCondition 3 : on soustrait puis on donne la limite.\nLes trois conditions sont vérifiées, on conclut par le mot demandé.",
      "type": "open"
     },
     {
@@ -1170,6 +1273,7 @@
      "src": "Examen B2-ASI janv. 2024, ex. 2",
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$",
      "copie": "Définition : $(u_n)$ et $(v_n)$ sont adjacentes si $(u_n)$ est croissante, $(v_n)$ décroissante et $\\lim(v_n-u_n)=0$.\n$u_{n+1}-u_n=\\frac1{(n+1)!} > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac1{(n+1)!}+\\dfrac1{(n+1)!}-\\dfrac1{n!}=\\dfrac{2-(n+1)}{(n+1)!}=\\dfrac{1-n}{(n+1)!} < 0$ pour $n\\geqslant2$ : $(v_n)$ est décroissante.\n$v_n-u_n=\\frac1{n!}\\to0$.\nDonc $(u_n)$ et $(v_n)$ sont adjacentes : elles convergent vers une même limite $\\ell$. En particulier $(u_n)$ converge.\n$(u_n)$ croît vers $\\ell$ et $(v_n)$ décroît vers $\\ell$, donc $u_n\\leqslant\\ell\\leqslant v_2=\\frac52+\\frac12=3$ : $(u_n)$ est majorée par $3$.",
+     "pourquoi": "Définition demandée : les trois conditions.\nCondition 1 : un terme positif de plus.\nCondition 2 : $\\frac1{n!}=\\frac{n+1}{(n+1)!}$ met tout au même dénominateur ; $1-n$ est négatif dès $n=2$.\nCondition 3 : l'écart tend vers $0$.\nLe théorème des suites adjacentes donne la convergence : réponse à la deuxième question.\nLa limite est sous tous les $v_n$, en particulier $v_2$ : réponse à la troisième question, avec un nombre.",
      "duree": 5,
      "type": "open"
     },
@@ -1180,6 +1284,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 1.1",
      "formules": "géométrique : $w_{n+1}=q\\,w_n$, alors $w_n=w_0q^n$",
      "copie": "Pour tout $n$ : $w_{n+1}=v_{n+1}-u_{n+1}=\\dfrac{2u_n+3v_n-3u_n-2v_n}5=\\dfrac{v_n-u_n}5=\\dfrac15w_n$.\n$(w_n)$ est géométrique de raison $\\frac15$, de premier terme $w_0=3-2=1$ : $w_n=\\left(\\frac15\\right)^n$.\n$\\left(\\frac15\\right)^n > 0$, donc $w_n > 0$ pour tout $n$, c'est-à-dire $u_n < v_n$.",
+     "pourquoi": "On soustrait les deux relations, dans l'ordre $v$ moins $u$, sans oublier le moins devant toute la parenthèse.\nRaison et premier terme, puis la formule.\nUne puissance d'un nombre positif est positive. On traduit : $u_n < v_n$, utile pour la suite.",
      "duree": 5,
      "type": "open"
     },
@@ -1190,6 +1295,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 1.2-1.4",
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$",
      "copie": "$u_{n+1}-u_n=\\dfrac{3u_n+2v_n-5u_n}5=\\dfrac25(v_n-u_n)=\\dfrac25w_n > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac{2u_n+3v_n-5v_n}5=-\\dfrac25w_n < 0$ : $(v_n)$ est décroissante.\n$v_n-u_n=w_n=\\left(\\frac15\\right)^n\\to0$ car $-1 < \\frac15 < 1$.\nDonc $(u_n)$ et $(v_n)$ sont adjacentes : elles convergent vers une même limite $\\ell$.\nPour tout $n$, $u_n+v_n=5$ ; par passage à la limite, $2\\ell=5$, donc $\\ell=\\boxed{\\frac52}$.",
+     "pourquoi": "On fait apparaître $w_n$ : $-2u_n+2v_n=2(v_n-u_n)$. Son signe est déjà connu.\nMême calcul pour $v_n$ : $2u_n-2v_n=-2w_n$.\nTroisième condition, avec la justification de la limite.\nThéorème des suites adjacentes : une seule limite pour les deux.\nOn passe à la limite dans une égalité vraie à tous les rangs : $\\ell+\\ell=5$.",
      "duree": 5,
      "type": "open"
     },
@@ -1200,6 +1306,7 @@
      "src": "TD4 Suites S1 2031, ex. 3.8",
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$",
      "copie": "$u_{n+1}-u_n=\\frac1{(n+1)^2} > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac1{(n+1)^2}+\\dfrac1{n+1}-\\dfrac1n=\\dfrac1{(n+1)^2}-\\dfrac1{n(n+1)}=\\dfrac{n-(n+1)}{n(n+1)^2}=\\dfrac{-1}{n(n+1)^2} < 0$ : $(v_n)$ est décroissante.\n$v_n-u_n=\\frac1n\\to0$.\nDonc $(u_n)$ et $(v_n)$ sont adjacentes.",
+     "pourquoi": "Condition 1 : un terme positif de plus.\nCondition 2 : $\\frac1{n+1}-\\frac1n=\\frac{-1}{n(n+1)}$, puis même dénominateur. Le résultat est négatif.\nCondition 3 : écart calculé et limite donnée.\nConclusion avec le mot de l'énoncé.",
      "duree": 5,
      "type": "open"
     }
@@ -1218,7 +1325,8 @@
      "enonce": "$u_0=0$, $u_{n+1}=\\sqrt{2+u_n}$. Montrer que $0\\le u_n\\le2$, que $(u_n)$ est croissante, puis trouver sa limite.",
      "sol": "Récurrence : $u_0=0\\in[0,2]$ ; si $0\\le u_n\\le2$ alors $\\sqrt2\\le u_{n+1}\\le2$. Monotonie : $u_{n+1}^2-u_n^2=2+u_n-u_n^2=(2-u_n)(1+u_n)\\ge0$ et les termes sont positifs, donc $u_{n+1}\\ge u_n$. Croissante majorée : converge vers $\\ell\\in[0,2]$ avec $\\ell=\\sqrt{2+\\ell}$, soit $\\ell^2-\\ell-2=0$, $\\ell=2$ ($\\ell=-1$ exclu).",
      "formules": "récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$",
-     "copie": "Notons $P(n)$ : « $0\\leqslant u_n\\leqslant2$ ».\nInitialisation : $u_0=0\\in[0,2]$.\nHérédité : si $0\\leqslant u_n\\leqslant2$, alors $2\\leqslant2+u_n\\leqslant4$ et, la racine étant croissante, $\\sqrt2\\leqslant u_{n+1}\\leqslant2$ : $P(n+1)$.\nConclusion : $\\forall n\\in\\mathbb N,\\ 0\\leqslant u_n\\leqslant2$.\nMonotonie : $u_{n+1}^2-u_n^2=2+u_n-u_n^2=(2-u_n)(1+u_n)\\geqslant0$ car $0\\leqslant u_n\\leqslant2$. Comme $u_n,u_{n+1}\\geqslant0$, on en déduit $u_{n+1}\\geqslant u_n$ : $(u_n)$ est croissante.\nCroissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in[0,2]$.\n$f:x\\mapsto\\sqrt{2+x}$ est continue sur $[0,2]$, donc $\\ell=\\sqrt{2+\\ell}$, d'où $\\ell^2-\\ell-2=0$, soit $(\\ell-2)(\\ell+1)=0$.\n$\\ell\\geqslant0$, donc $\\boxed{\\ell=2}$.",
+     "copie": "Notons $P(n)$ : « $0\\leqslant u_n\\leqslant2$ ».\nInitialisation : $u_0=0\\in[0,2]$.\nHérédité : soit $n\\in\\mathbb N$ tel que $0\\leqslant u_n\\leqslant2$. Alors $2\\leqslant2+u_n\\leqslant4$ et, la racine étant croissante, $\\sqrt2\\leqslant u_{n+1}\\leqslant2$ : $P(n+1)$.\nConclusion : $\\forall n\\in\\mathbb N,\\ 0\\leqslant u_n\\leqslant2$.\nMonotonie : $u_{n+1}^2-u_n^2=2+u_n-u_n^2=(2-u_n)(1+u_n)\\geqslant0$ car $0\\leqslant u_n\\leqslant2$. Comme $u_n,u_{n+1}\\geqslant0$, on en déduit $u_{n+1}\\geqslant u_n$ : $(u_n)$ est croissante.\nCroissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in[0,2]$.\n$f:x\\mapsto\\sqrt{2+x}$ est continue sur $[0,2]$, donc $\\ell=\\sqrt{2+\\ell}$, d'où $\\ell^2-\\ell-2=0$, soit $(\\ell-2)(\\ell+1)=0$.\n$\\ell\\geqslant0$, donc $\\boxed{\\ell=2}$.",
+     "pourquoi": "La propriété est nommée et écrite en entier avant de commencer.\nOn vérifie au premier rang, ici $0$.\nOn suppose $P(n)$ pour un $n$ quelconque, pas pour tous. On construit $u_{n+1}$ étape par étape ; la croissance de la racine garde le sens.\nLa conclusion ferme la récurrence.\nComparer les carrés évite la racine : pour deux nombres positifs, l'ordre des carrés est l'ordre des nombres. Les deux facteurs sont positifs.\nHypothèses rappelées, théorème nommé. L'encadrement passe à la limite, au sens large.\nLa continuité de $f$ est ce qui autorise à écrire $\\ell=f(\\ell)$. On élève au carré et on factorise.\n$\\ell=-1$ est exclu par le signe : on dit pourquoi on garde $2$.",
      "duree": 5,
      "type": "open"
     },
@@ -1228,7 +1336,8 @@
      "sol": "(a) $u_0=1>0$ ; si $u_n>0$, numérateur et dénominateur sont $>0$. (b) $\\ell=\\frac\\ell{\\ell+8}$ donne $\\ell^2+7\\ell=0$ : $\\ell\\in\\{0,-7\\}$ ; comme $u_n>0$, $\\ell\\ge0$ donc $\\ell=0$. (c) $\\frac{u_{n+1}}{u_n}=\\frac1{u_n+8}<1$ : strictement décroissante. (d) Décroissante, minorée par $0$ : converge, et la seule limite possible est $0$.",
      "src": "Examen B2-ASI janv. 2024, ex. 5.1",
      "formules": "récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$ · si $u_n>0$ : $\\frac{u_{n+1}}{u_n}<1$ $\\Rightarrow$ décroissante · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge",
-     "copie": "(a) Notons $P(n)$ : « $u_n > 0$ ». Initialisation : $u_0=1 > 0$. Hérédité : si $u_n > 0$, alors $u_n+8 > 0$ et $u_{n+1}=\\frac{u_n}{u_n+8} > 0$. Donc $\\forall n,\\ u_n > 0$.\n(b) Si $u_n\\to\\ell$ : $u_n > 0$ donne $\\ell\\geqslant0$, et $f:x\\mapsto\\frac{x}{x+8}$ est continue sur $[0,+\\infty[$, donc $\\ell=f(\\ell)$.\n$\\ell=\\dfrac{\\ell}{\\ell+8}\\iff\\ell(\\ell+8)=\\ell\\iff\\ell(\\ell+7)=0\\iff\\ell\\in\\{0,-7\\}$. Comme $\\ell\\geqslant0$ : $\\ell=0$.\n(c) $u_n > 0$, donc on compare $\\frac{u_{n+1}}{u_n}$ à $1$ : $\\dfrac{u_{n+1}}{u_n}=\\dfrac1{u_n+8} < 1$ car $u_n+8 > 8$. Donc $(u_n)$ est strictement décroissante.\n(d) Décroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge, et d'après (b) sa limite est $\\boxed{0}$.",
+     "copie": "(a) Notons $P(n)$ : « $u_n > 0$ ». Initialisation : $u_0=1 > 0$. Hérédité : soit $n\\in\\mathbb N$ tel que $u_n > 0$. Alors $u_n+8 > 0$ et $u_{n+1}=\\frac{u_n}{u_n+8} > 0$. Donc $\\forall n,\\ u_n > 0$.\n(b) Si $u_n\\to\\ell$ : $u_n > 0$ donne $\\ell\\geqslant0$, et $f:x\\mapsto\\frac{x}{x+8}$ est continue sur $[0,+\\infty[$, donc $\\ell=f(\\ell)$.\n$\\ell=\\dfrac{\\ell}{\\ell+8}\\iff\\ell(\\ell+8)=\\ell\\iff\\ell(\\ell+7)=0\\iff\\ell\\in\\{0,-7\\}$. Comme $\\ell\\geqslant0$ : $\\ell=0$.\n(c) $u_n > 0$, donc on compare $\\frac{u_{n+1}}{u_n}$ à $1$ : $\\dfrac{u_{n+1}}{u_n}=\\dfrac1{u_n+8} < 1$ car $u_n+8 > 8$. Donc $(u_n)$ est strictement décroissante.\n(d) Décroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge, et d'après (b) sa limite est $\\boxed{0}$.",
+     "pourquoi": "Récurrence complète : propriété, premier rang, passage de $n$ à $n+1$, conclusion. Quotient de deux positifs.\nDeux informations avant de résoudre : $\\ell\\geqslant0$ (le strict devient large) et $f$ continue, qui donne $\\ell=f(\\ell)$.\nOn ne divise pas par $\\ell$, qui peut être nul : on factorise. Le signe élimine $-7$.\n$u_n > 0$ est rappelé car il autorise le quotient. $u_n+8 > 8$ donc l'inverse est plus petit que $1$.\nHypothèses, nom du théorème, puis la seule valeur possible trouvée au (b).",
      "duree": 5,
      "type": "open"
     },
@@ -1238,7 +1347,8 @@
      "sol": "(1) $u_{n+1}-u_n=\\frac{u_n^2}4-u_n+1=\\left(\\frac{u_n}2-1\\right)^2=\\frac{(u_n-2)^2}4\\ge0$ : croissante. (2) $1<\\frac32<2$ ; si $1<u_n<2$ alors $\\frac14<\\frac{u_n^2}4<1$, donc $\\frac54<u_{n+1}<2$. (3) Croissante, majorée par $2$ : converge vers $\\ell\\in[1,2]$ et $\\ell=1+\\frac{\\ell^2}4$, $(\\ell-2)^2=0$, $\\ell=2$.",
      "src": "Examen S1B2-SR janv. 2025, ex. 5",
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante · récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$",
-     "copie": "(1) $u_{n+1}-u_n=\\dfrac{u_n^2}4-u_n+1=\\dfrac{u_n^2-4u_n+4}4=\\dfrac{(u_n-2)^2}4\\geqslant0$ : $(u_n)$ est croissante.\n(2) Notons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \\frac32 < 2$.\nHérédité : si $1 < u_n < 2$, alors $1 < u_n^2 < 4$ (carré croissant sur $\\mathbb R_+$), donc $\\frac14 < \\frac{u_n^2}4 < 1$ et $\\frac54 < u_{n+1} < 2$ : $P(n+1)$.\nConclusion : $\\forall n,\\ 1 < u_n < 2$.\n(3) Croissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in[1,2]$.\n$f:x\\mapsto1+\\frac{x^2}4$ est continue, donc $\\ell=1+\\frac{\\ell^2}4\\iff\\ell^2-4\\ell+4=0\\iff(\\ell-2)^2=0$, donc $\\boxed{\\ell=2}$.",
+     "copie": "(1) $u_{n+1}-u_n=\\dfrac{u_n^2}4-u_n+1=\\dfrac{u_n^2-4u_n+4}4=\\dfrac{(u_n-2)^2}4\\geqslant0$ : $(u_n)$ est croissante.\n(2) Notons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \\frac32 < 2$.\nHérédité : soit $n\\in\\mathbb N$ tel que $1 < u_n < 2$. Alors $1 < u_n^2 < 4$ (carré croissant sur $\\mathbb R_+$), donc $\\frac14 < \\frac{u_n^2}4 < 1$ et $\\frac54 < u_{n+1} < 2$ : $P(n+1)$.\nConclusion : $\\forall n,\\ 1 < u_n < 2$.\n(3) Croissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in[1,2]$.\n$f:x\\mapsto1+\\frac{x^2}4$ est continue, donc $\\ell=1+\\frac{\\ell^2}4\\iff\\ell^2-4\\ell+4=0\\iff(\\ell-2)^2=0$, donc $\\boxed{\\ell=2}$.",
+     "pourquoi": "Identité remarquable : $u_n^2-4u_n+4=(u_n-2)^2$. Un carré est toujours positif ou nul.\nPropriété écrite en entier, premier rang vérifié.\nOn suppose $P(n)$ pour un $n$ et on construit $u_{n+1}$ : carré (nombres positifs), divisé par $4$, plus $1$. $\\frac54 > 1$ termine.\nLa conclusion ferme la récurrence.\nCroissante vient du (1), majorée du (2) : on réunit, on nomme, on encadre $\\ell$.\nContinuité, donc $\\ell=f(\\ell)$ ; une seule solution, $2$.",
      "duree": 5,
      "type": "open"
     },
@@ -1247,7 +1357,8 @@
      "enonce": "$u_0=\\frac12$, $u_{n+1}=u_n-u_n^2$. Montrer que $0<u_n\\le\\frac12$, que $(u_n)$ décroît et trouver sa limite.",
      "sol": "Si $0<u_n\\le\\frac12$ : $u_{n+1}=u_n(1-u_n)$ avec $1-u_n\\in[\\frac12,1[$, donc $0<u_{n+1}<u_n\\le\\frac12$. Cela donne aussi la décroissance ($u_{n+1}-u_n=-u_n^2<0$). Minorée par $0$ : converge, $\\ell=\\ell-\\ell^2$, $\\ell=0$.",
      "formules": "récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$",
-     "copie": "Notons $P(n)$ : « $0 < u_n\\leqslant\\frac12$ ». Initialisation : $u_0=\\frac12$.\nHérédité : si $0 < u_n\\leqslant\\frac12$, alors $\\frac12\\leqslant1-u_n < 1$, donc $u_{n+1}=u_n(1-u_n)$ vérifie $0 < u_{n+1} < u_n\\leqslant\\frac12$ : $P(n+1)$.\nMonotonie : $u_{n+1}-u_n=-u_n^2 < 0$ : $(u_n)$ est strictement décroissante.\nDécroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in\\left[0,\\frac12\\right]$.\n$f:x\\mapsto x-x^2$ est continue, donc $\\ell=\\ell-\\ell^2$, d'où $\\boxed{\\ell=0}$.",
+     "copie": "Notons $P(n)$ : « $0 < u_n\\leqslant\\frac12$ ». Initialisation : $u_0=\\frac12$.\nHérédité : soit $n\\in\\mathbb N$ tel que $0 < u_n\\leqslant\\frac12$. Alors $\\frac12\\leqslant1-u_n < 1$, donc $u_{n+1}=u_n(1-u_n)$ vérifie $0 < u_{n+1} < u_n\\leqslant\\frac12$ : $P(n+1)$.\nConclusion : $\\forall n\\in\\mathbb N,\\ 0 < u_n\\leqslant\\frac12$.\nMonotonie : $u_{n+1}-u_n=-u_n^2 < 0$ : $(u_n)$ est strictement décroissante.\nDécroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in\\left[0,\\frac12\\right]$.\n$f:x\\mapsto x-x^2$ est continue, donc $\\ell=\\ell-\\ell^2$, d'où $\\boxed{\\ell=0}$.",
+     "pourquoi": "Propriété écrite en entier ; $\\frac12$ est bien dans l'intervalle.\nOn suppose $P(n)$ et on encadre $1-u_n$ : produit de deux positifs, et multiplier par un nombre plus petit que $1$ diminue.\nLa conclusion ferme la récurrence.\nUn carré non nul avec un moins : strictement négatif car $u_n\\neq0$.\nHypothèses, théorème nommé, encadrement de la limite.\nContinuité, donc $\\ell=f(\\ell)$ ; $\\ell^2=0$ ne laisse que $0$.",
      "duree": 5,
      "type": "open"
     },
@@ -1258,6 +1369,7 @@
      "duree": 3,
      "formules": "si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$",
      "copie": "Si $(u_n)$ converge vers $\\ell$, comme $f:x\\mapsto\\frac{x^2+6}5$ est continue sur $\\mathbb R$, $\\ell=f(\\ell)$.\n$\\ell=\\dfrac{\\ell^2+6}5\\iff\\ell^2-5\\ell+6=0\\iff(\\ell-2)(\\ell-3)=0$.\nLes seules limites finies possibles sont $\\boxed{2\\text{ et }3}$ (selon $u_0$, la suite peut aussi diverger).",
+     "pourquoi": "« Si elle converge » : on ne l'a pas prouvé. La continuité donne $\\ell=f(\\ell)$.\nOn multiplie par $5$, on range, on factorise.\n« Possibles » : on ne dit pas que la suite converge, seulement que ce sont les seules candidates.",
      "type": "open"
     }
    ]
@@ -1276,6 +1388,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 6",
      "formules": "deux suites extraites de limites différentes $\\Rightarrow$ $(u_n)$ diverge · $\\sin(x+2n\\pi)=\\sin x$, $\\sin(n\\pi)=0$",
      "copie": "$u_{3n}=\\sin(n\\pi)=0$ pour tout $n$ : $(u_{3n})$ est constante nulle.\n$u_{6n+1}=\\sin\\left(2n\\pi+\\frac\\pi3\\right)=\\sin\\frac\\pi3=\\frac{\\sqrt3}2$ ($\\sin$ est $2\\pi$-périodique) : $(u_{6n+1})\\to\\frac{\\sqrt3}2$.\nSi $(u_n)$ convergeait vers $\\ell$, toutes ses suites extraites tendraient vers $\\ell$, donc $\\ell=0$ et $\\ell=\\frac{\\sqrt3}2$ : contradiction.\nDonc $(u_n)$ diverge.",
+     "pourquoi": "On remplace $n$ par $3n$ : $\\frac{3n\\pi}3=n\\pi$, dont le sinus est nul.\n$\\frac{(6n+1)\\pi}3=2n\\pi+\\frac\\pi3$ ; la périodicité est nommée.\nThéorème : si une suite converge, toutes ses extraites ont la même limite. On obtient deux valeurs, c'est absurde.\nRéponse à la question.",
      "duree": 5,
      "type": "open"
     },
@@ -1286,6 +1399,7 @@
      "src": "Examen B2-ASI janv. 2024, ex. 6",
      "formules": "$u_{2n}\\to\\ell$ et $u_{2n+1}\\to\\ell\\Rightarrow u_n\\to\\ell$",
      "copie": "Les termes se compensent deux à deux : $(-1)^{2j}+(-1)^{2j+1}=0$.\nDonc $\\displaystyle\\sum_{k=0}^{2n-1}(-1)^k=0$ et $\\displaystyle\\sum_{k=0}^{2n}(-1)^k=0+(-1)^{2n}=1$.\nD'où $u_{2n}=0$ et $u_{2n+1}=\\dfrac1{2n+1}$.\n$u_{2n}\\to0$ et $u_{2n+1}\\to0$ : les termes pairs et impairs ont la même limite, donc $u_n\\to\\boxed{0}$.",
+     "pourquoi": "On regroupe un terme pair et un impair : $1-1=0$.\nAvec $2n$ termes tout se compense ; avec $2n+1$ termes il reste le dernier, $1$.\nOn divise par l'indice de la suite, $2n$ puis $2n+1$.\nPairs et impairs couvrent tous les rangs : même limite des deux, donc $u_n$ converge. Une seule des deux ne suffirait pas.",
      "duree": 5,
      "type": "open"
     },
@@ -1296,6 +1410,7 @@
      "duree": 3,
      "formules": "deux suites extraites de limites différentes $\\Rightarrow$ $(u_n)$ diverge",
      "copie": "$u_{2n}=\\dfrac{2n}{2n+1}=\\dfrac1{1+\\frac1{2n}}\\to1$ et $u_{2n+1}=-\\dfrac{2n+1}{2n+2}=-\\dfrac1{1+\\frac1{2n+1}}\\to-1$.\nDeux suites extraites ont des limites différentes ($1\\neq-1$), donc $(u_n)$ diverge.",
+     "pourquoi": "On sépare pairs et impairs pour faire disparaître $(-1)^n$, puis on simplifie chaque fraction.\nDeux extraites, deux limites : on écrit $1\\neq-1$ et on conclut.",
      "type": "open"
     },
     {
@@ -1305,6 +1420,7 @@
      "duree": 2,
      "formules": "deux suites extraites de limites différentes $\\Rightarrow$ $(u_n)$ diverge · $\\cos(x+2n\\pi)=\\cos x$",
      "copie": "$u_{4n}=\\cos(2n\\pi)=1\\to1$ et $u_{4n+2}=\\cos(2n\\pi+\\pi)=\\cos\\pi=-1\\to-1$.\nDeux suites extraites ont des limites différentes, donc $(u_n)$ diverge.",
+     "pourquoi": "On choisit des indices qui donnent des angles simples : $\\frac{4n\\pi}2=2n\\pi$ et $\\frac{(4n+2)\\pi}2=2n\\pi+\\pi$.\nDeux extraites, deux limites différentes : divergence.",
      "type": "open"
     }
    ]
@@ -1325,6 +1441,7 @@
      "duree": 2,
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$",
      "copie": "Pour $(v_n)$ ne s'annulant pas :\n$u_n=o(v_n)\\iff\\dfrac{u_n}{v_n}\\to0$.\n$u_n=O(v_n)\\iff\\left(\\dfrac{u_n}{v_n}\\right)$ est bornée, soit $\\exists M\\geqslant0,\\ \\forall n,\\ |u_n|\\leqslant M|v_n|$.\n$u_n\\sim v_n\\iff\\dfrac{u_n}{v_n}\\to1$.",
+     "pourquoi": "La condition permet de diviser : on l'écrit en premier.\nNégligeable : le quotient tend vers $0$.\nDominée : le quotient reste borné. La seconde écriture évite la fraction.\nÉquivalente : le quotient tend vers $1$. C'est le quotient, pas la différence.",
      "type": "open"
     },
     {
@@ -1334,6 +1451,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 3.2a",
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré",
      "copie": "Pour $n\\geqslant1$, $u_n\\neq0$ et $v_n\\neq0$.\n$\\dfrac{v_n}{u_n}=\\dfrac{n^2\\left(-2+\\frac1n\\right)}{n^3\\left(-1+\\frac1{n^2}-\\frac2{n^3}\\right)}=\\dfrac1n\\times\\dfrac{-2+\\frac1n}{-1+\\frac1{n^2}-\\frac2{n^3}}$.\n$\\frac1n\\to0$ et la fraction tend vers $2$, donc $\\dfrac{v_n}{u_n}\\to0$.\nDonc $v_n=o(u_n)$, et par suite $v_n=O(u_n)$.\n$\\dfrac{u_n}{v_n}\\to+\\infty$ n'est pas bornée : $u_n\\neq O(v_n)$, donc ni $u_n=o(v_n)$ ni $u_n\\sim v_n$.",
+     "pourquoi": "On divise par $u_n$ : il faut savoir qu'il n'est pas nul.\nOn met le terme dominant en facteur en haut et en bas : $\\frac{n^2}{n^3}=\\frac1n$.\n$\\frac{-2}{-1}=2$ : produit d'un terme qui tend vers $0$ et d'un terme qui tend vers $2$.\nQuotient vers $0$ : c'est la définition de $o$. Un quotient qui converge est borné, d'où le $O$.\nL'énoncé demande toutes les relations : on dit aussi celles qui sont fausses, avec la raison.",
      "duree": 5,
      "type": "open"
     },
@@ -1344,6 +1462,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 3.2b",
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · croissances comparées : $\\ln n\\ll n^a\\ll q^n\\ll n!$ ($a>0$, $q>1$)",
      "copie": "$\\dfrac{u_n}{v_n}=\\dfrac{e^n\\left(1+\\frac{\\sqrt n}{e^n}\\right)}{e^n\\left(1+e^{-2n}\\right)}=\\dfrac{1+\\frac{\\sqrt n}{e^n}}{1+e^{-2n}}$.\nPar croissances comparées, $\\frac{\\sqrt n}{e^n}\\to0$ ; et $e^{-2n}\\to0$. Donc $\\dfrac{u_n}{v_n}\\to1$.\nDonc $u_n\\sim v_n$, et par suite $u_n=O(v_n)$ et $v_n=O(u_n)$.\nLe quotient tend vers $1\\neq0$ : ni $u_n=o(v_n)$ ni $v_n=o(u_n)$.",
+     "pourquoi": "Le terme dominant est $e^n$ des deux côtés ; $\\frac{e^{-n}}{e^n}=e^{-2n}$.\nThéorème nommé pour $\\frac{\\sqrt n}{e^n}$ ; les deux limites sont nulles, le quotient tend vers $\\frac11$.\nQuotient vers $1$ : équivalentes. Un quotient qui converge vers un nombre non nul donne $O$ dans les deux sens.\nLe $o$ demanderait une limite nulle du quotient, dans un sens ou dans l'autre.",
      "duree": 5,
      "type": "open"
     },
@@ -1354,6 +1473,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 3.2c",
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · $q^n\\to0$ si $|q|<1$",
      "copie": "Pour $n\\geqslant1$, $v_n\\neq0$ et $\\dfrac{u_n}{v_n}=\\dfrac{5^n\\left(\\left(\\frac35\\right)^n+\\frac6{5^n}\\right)}{5^n\\left(1-\\frac1{5^n}\\right)}=\\dfrac{\\left(\\frac35\\right)^n+\\frac6{5^n}}{1-\\frac1{5^n}}$.\n$-1 < \\frac35 < 1$ et $-1 < \\frac15 < 1$ : le numérateur tend vers $0$, le dénominateur vers $1$, donc $\\dfrac{u_n}{v_n}\\to0$.\nDonc $u_n=o(v_n)$, et par suite $u_n=O(v_n)$.\n$\\dfrac{v_n}{u_n}\\to+\\infty$ : $v_n\\neq O(u_n)$, et $u_n\\not\\sim v_n$.",
+     "pourquoi": "$5^n-1$ est non nul dès $n=1$. On met $5^n$ en facteur en haut et en bas.\nOn vérifie que les raisons sont entre $-1$ et $1$ : numérateur vers $0+0$, dénominateur vers $1$.\nQuotient vers $0$ : $o$, et donc $O$.\nL'inverse d'un quotient positif qui tend vers $0$ tend vers $+\\infty$, donc n'est pas borné : on exclut les autres relations.",
      "duree": 5,
      "type": "open"
     },
@@ -1365,6 +1485,7 @@
      "duree": 3,
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré",
      "copie": "$\\dfrac{u_n}{v_n}=\\dfrac{n^2\\left(-2+\\frac1{n^2}\\right)}{n^2\\left(-2+\\frac1n-\\frac3{n^2}\\right)}=\\dfrac{-2+\\frac1{n^2}}{-2+\\frac1n-\\frac3{n^2}}\\to\\dfrac{-2}{-2}=1$.\nDonc $u_n\\sim v_n$, et par suite $u_n=O(v_n)$ et $v_n=O(u_n)$.\nLe quotient tend vers $1\\neq0$ : pas de $o$, ni dans un sens ni dans l'autre.",
+     "pourquoi": "On met $n^2$ en facteur : les parenthèses tendent toutes les deux vers $-2$.\nQuotient vers $1$ : équivalentes, et $O$ dans les deux sens.\nPour un $o$, il faudrait une limite nulle.",
      "type": "open"
     },
     {
@@ -1374,6 +1495,7 @@
      "src": "Examen B2-ASI janv. 2024, ex. 3.2-3.3",
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · croissances comparées : $\\ln n\\ll n^a\\ll q^n\\ll n!$ ($a>0$, $q>1$) · $q^n\\to0$ si $|q|<1$",
      "copie": "(1) $u_n=e^{2n}-\\sqrt n$, $v_n=n+1$ : $\\dfrac{v_n}{u_n}=\\dfrac{\\frac{n+1}{e^{2n}}}{1-\\frac{\\sqrt n}{e^{2n}}}$.\nPar croissances comparées, $\\frac{n+1}{e^{2n}}\\to0$ et $\\frac{\\sqrt n}{e^{2n}}\\to0$, donc $\\dfrac{v_n}{u_n}\\to0$.\nDonc $v_n=o(u_n)$ et $v_n=O(u_n)$ ; $u_n\\neq O(v_n)$, pas d'équivalence.\n(2) $u_n=4^n+1$, $v_n=5^n$ : $\\dfrac{u_n}{v_n}=\\left(\\dfrac45\\right)^n+\\left(\\dfrac15\\right)^n\\to0$ (raisons dans $]-1,1[$).\nDonc $u_n=o(v_n)$ et $u_n=O(v_n)$ ; $v_n\\neq O(u_n)$, pas d'équivalence.",
+     "pourquoi": "On divise par le plus grand, $e^{2n}$, en haut et en bas.\nThéorème nommé pour les deux termes : il reste $\\frac0{1-0}$.\nQuotient vers $0$ : $o$ et $O$. L'inverse n'est pas borné, donc pas de relation dans l'autre sens.\nOn coupe la fraction en deux puissances ; les raisons sont entre $-1$ et $1$.\nMême conclusion : $o$ et $O$ dans un sens, rien dans l'autre.",
      "duree": 5,
      "type": "open"
     }
@@ -1395,6 +1517,7 @@
      "src": "Examen S1B2-SR janv. 2025, ex. 4",
      "formules": "$u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$ avec $\\varepsilon=1$ · $|u_n|\\le|u_n-\\ell|+|\\ell|$",
      "copie": "Soit $(u_n)$ de limite $\\ell$. Définition avec $\\varepsilon=1$ : $\\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ |u_n-\\ell|\\leqslant1$.\nPour $n\\geqslant N$, par l'inégalité triangulaire : $|u_n|\\leqslant|u_n-\\ell|+|\\ell|\\leqslant1+|\\ell|$.\nPosons $M=\\max\\left(|u_0|,\\dots,|u_{N-1}|,\\,1+|\\ell|\\right)$ (maximum d'un nombre fini de réels).\nPour tout $n\\in\\mathbb N$, $|u_n|\\leqslant M$ : $(u_n)$ est bornée.\nRéciproque fausse : $u_n=(-1)^n$ est bornée ($|u_n|=1$) mais diverge ($u_{2n}\\to1$, $u_{2n+1}\\to-1$).\nContraposée : si $(u_n)$ n'est pas bornée, alors $(u_n)$ diverge.",
+     "pourquoi": "On choisit un $\\varepsilon$ précis : $1$ suffit, la définition est vraie pour tous.\nOn écrit $u_n=(u_n-\\ell)+\\ell$ et on nomme l'inégalité triangulaire.\nLes premiers termes ne sont pas contrôlés : on les met dans le maximum. Il existe car ils sont en nombre fini.\nAvant le rang $N$ par le maximum, après par l'inégalité : tous les rangs sont couverts.\nUn contre-exemple suffit, avec ses deux preuves : bornée, et divergente.\nLa contraposée nie les deux côtés et échange leur ordre.",
      "duree": 5,
      "type": "open"
     },
@@ -1405,6 +1528,7 @@
      "src": "Examen B2-ASI janv. 2024, ex. 4",
      "formules": "$u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$ · $N=\\max(n_0,N_1,N_2)$",
      "copie": "Énoncé : soient $(u_n)$, $(v_n)$, $(w_n)$, $n_0\\in\\mathbb N$ et $\\ell\\in\\mathbb R$ tels que $\\forall n\\geqslant n_0,\\ v_n\\leqslant u_n\\leqslant w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$. Alors $u_n\\to\\ell$.\nPreuve : soit $\\varepsilon > 0$.\n$v_n\\to\\ell$ : $\\exists N_1,\\ \\forall n\\geqslant N_1,\\ |v_n-\\ell|\\leqslant\\varepsilon$, donc $v_n\\geqslant\\ell-\\varepsilon$.\n$w_n\\to\\ell$ : $\\exists N_2,\\ \\forall n\\geqslant N_2,\\ |w_n-\\ell|\\leqslant\\varepsilon$, donc $w_n\\leqslant\\ell+\\varepsilon$.\nPosons $N=\\max(n_0,N_1,N_2)$. Pour $n\\geqslant N$ : $\\ell-\\varepsilon\\leqslant v_n\\leqslant u_n\\leqslant w_n\\leqslant\\ell+\\varepsilon$, donc $|u_n-\\ell|\\leqslant\\varepsilon$.\nCeci vaut pour tout $\\varepsilon > 0$ : $u_n\\to\\ell$.",
+     "pourquoi": "Toutes les hypothèses, dont « à partir d'un rang ». Les deux limites sont égales.\nOn veut prouver une limite : la preuve commence toujours par « soit $\\varepsilon > 0$ ».\nDe la définition on ne garde que le côté utile : par en dessous.\nDe même par au-dessus. Le rang peut être différent, donc un autre nom.\nLe maximum des trois rangs rend tout vrai en même temps. La chaîne enferme $u_n$.\n$\\varepsilon$ était quelconque : c'est la définition de la limite.",
      "duree": 5,
      "type": "open"
     },
@@ -1414,6 +1538,7 @@
      "sol": "Supposons $u_n\\to\\ell$ et $u_n\\to\\ell'$ avec $\\ell\\ne\\ell'$. Prenons $\\varepsilon=\\frac{|\\ell-\\ell'|}3>0$. Pour $n$ assez grand, $|u_n-\\ell|\\le\\varepsilon$ et $|u_n-\\ell'|\\le\\varepsilon$, donc $|\\ell-\\ell'|\\le|\\ell-u_n|+|u_n-\\ell'|\\le\\frac23|\\ell-\\ell'|$ : contradiction.",
      "formules": "$u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$ · inégalité triangulaire : $|\\ell-\\ell'|\\le|\\ell-u_n|+|u_n-\\ell'|$",
      "copie": "Par l'absurde : $u_n\\to\\ell$, $u_n\\to\\ell'$ et $\\ell\\neq\\ell'$. Posons $\\varepsilon=\\frac{|\\ell-\\ell'|}3 > 0$.\n$\\exists N_1,\\ \\forall n\\geqslant N_1,\\ |u_n-\\ell|\\leqslant\\varepsilon$ et $\\exists N_2,\\ \\forall n\\geqslant N_2,\\ |u_n-\\ell'|\\leqslant\\varepsilon$.\nPour $n=\\max(N_1,N_2)$, par l'inégalité triangulaire : $|\\ell-\\ell'|\\leqslant|\\ell-u_n|+|u_n-\\ell'|\\leqslant2\\varepsilon=\\frac23|\\ell-\\ell'|$.\nComme $|\\ell-\\ell'| > 0$, cela donne $1\\leqslant\\frac23$ : contradiction. Donc $\\ell=\\ell'$ : la limite est unique.",
+     "pourquoi": "On suppose le contraire. $\\varepsilon$ est choisi plus petit que la moitié de l'écart pour que les deux zones soient séparées.\nOn applique la définition deux fois avec ce même $\\varepsilon$, deux rangs.\nAu rang maximum les deux sont vraies. On fait passer la distance par $u_n$.\nOn divise par un nombre strictement positif et on obtient une absurdité : l'hypothèse est fausse.",
      "duree": 5,
      "type": "open"
     },
@@ -1424,6 +1549,7 @@
      "duree": 3,
      "formules": "$u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$",
      "copie": "Définition : $u_n\\to\\ell\\iff\\forall\\varepsilon > 0,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ |u_n-\\ell|\\leqslant\\varepsilon$.\nSoit $\\varepsilon > 0$. Posons $N=\\left\\lfloor\\frac1\\varepsilon\\right\\rfloor+1$ : $N\\geqslant1$ et $N > \\frac1\\varepsilon$.\nPour $n\\geqslant N$ : $\\left|\\dfrac1n-0\\right|=\\dfrac1n\\leqslant\\dfrac1N < \\varepsilon$.\nDonc $\\dfrac1n\\to0$.",
+     "pourquoi": "On écrit la définition demandée, quantificateurs dans l'ordre.\nOn fixe $\\varepsilon$ quelconque, puis on donne un rang explicite. La partie entière plus un dépasse strictement $\\frac1\\varepsilon$.\nOn vérifie que ce rang convient : $n\\geqslant N$ donne $\\frac1n\\leqslant\\frac1N$.\nLa définition est vérifiée, donc on conclut.",
      "type": "open"
     }
    ]
@@ -1446,6 +1572,7 @@
      "sol": "**1.** $w_{n+1}=\\frac{2u_n+3v_n-3u_n-2v_n}5=\\frac{v_n-u_n}5=\\frac15w_n$ : géométrique de raison $\\frac15$, $w_0=1$, $w_n=\\left(\\frac15\\right)^n>0$.\n\n**2.** $u_{n+1}-u_n=\\frac{2(v_n-u_n)}5=\\frac25w_n>0$ : croissante. $v_{n+1}-v_n=-\\frac25w_n<0$ : décroissante. $v_n-u_n=\\left(\\frac15\\right)^n\\to0$. Adjacentes : même limite $\\ell$, et $2\\ell=\\lim(u_n+v_n)=5$, donc $\\ell=\\frac52$.\n\n**3.** $x_{n+1}=\\frac{5u_n+5v_n}5=x_n$ : $(x_n)$ est constante, $x_n=x_0=5$.",
      "formules": "géométrique : $w_{n+1}=q\\,w_n$, alors $w_n=w_0q^n$ · adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$ · calculer $x_{n+1}$ en fonction de $x_n$ · suite constante : $x_n=x_0$",
      "copie": "**1.** Pour tout $n$ : $w_{n+1}=v_{n+1}-u_{n+1}=\\dfrac{2u_n+3v_n-3u_n-2v_n}5=\\dfrac{v_n-u_n}5=\\dfrac15w_n$.\n$(w_n)$ est géométrique de raison $\\frac15$, de premier terme $w_0=3-2=1$ : $w_n=\\left(\\frac15\\right)^n$.\n$\\left(\\frac15\\right)^n > 0$, donc $w_n > 0$ pour tout $n$, c'est-à-dire $u_n < v_n$.\n**2.** $u_{n+1}-u_n=\\dfrac{3u_n+2v_n-5u_n}5=\\dfrac25(v_n-u_n)=\\dfrac25w_n > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac{2u_n+3v_n-5v_n}5=-\\dfrac25w_n < 0$ : $(v_n)$ est décroissante.\n$v_n-u_n=w_n=\\left(\\frac15\\right)^n\\to0$ car $-1 < \\frac15 < 1$.\nDonc $(u_n)$ et $(v_n)$ sont adjacentes : elles convergent vers une même limite $\\ell$.\nPour tout $n$, $u_n+v_n=5$ ; par passage à la limite, $2\\ell=5$, donc $\\ell=\\boxed{\\frac52}$.\n**3.** Pour tout $n$ : $x_{n+1}=u_{n+1}+v_{n+1}=\\dfrac{3u_n+2v_n+2u_n+3v_n}5=\\dfrac{5u_n+5v_n}5=x_n$.\nDonc $(x_n)$ est constante : $x_n=x_0=u_0+v_0=\\boxed{5}$.",
+     "pourquoi": "On soustrait les deux relations, dans l'ordre $v$ moins $u$, sans oublier le moins devant toute la parenthèse.\nRaison et premier terme, puis la formule.\nUne puissance d'un nombre positif est positive. On traduit : $u_n < v_n$, utile pour la suite.\nOn fait apparaître $w_n$ : $-2u_n+2v_n=2(v_n-u_n)$. Son signe est déjà connu.\nMême calcul pour $v_n$ : $2u_n-2v_n=-2w_n$.\nTroisième condition, avec la justification de la limite.\nThéorème des suites adjacentes : une seule limite pour les deux.\nOn passe à la limite dans une égalité vraie à tous les rangs : $\\ell+\\ell=5$.\nOn additionne les deux relations de l'énoncé sur le même dénominateur : $3+2=5$ pour chaque suite.\n$x_{n+1}=x_n$ à tous les rangs : constante, donc égale à son premier terme.",
      "duree": 15,
      "type": "multi"
     },
@@ -1456,6 +1583,7 @@
      "sol": "**1.** $u_{n+1}=\\sum_{k=n+1}^{2n+1}\\frac1k$. Les termes $k=n+1,\\dots,2n-1$ sont communs, donc $u_{n+1}-u_n=\\frac1{2n}+\\frac1{2n+1}-\\frac1n=\\frac1{2n+1}-\\frac1{2n}=\\frac{-1}{2n(2n+1)}<0$ : $(u_n)$ est strictement décroissante.\n\n**2.** La somme a $n$ termes et pour $n\\le k\\le2n-1$ : $\\frac1{2n-1}\\le\\frac1k\\le\\frac1n$. Donc $\\frac n{2n-1}\\le u_n\\le n\\cdot\\frac1n=1$. Comme $\\frac n{2n-1}\\ge\\frac12$ ($2n\\ge2n-1$), on a $\\frac12\\le u_n\\le1$ : $(u_n)$ est bornée.\n\n**3.** Décroissante et minorée par $\\frac12$ : $(u_n)$ converge. En passant à la limite dans $\\frac n{2n-1}\\le u_n\\le1$ : $\\frac12\\le\\ell\\le1$. Plus précis : la suite décroît, donc $\\ell\\le u_n$ pour tout $n$, par exemple $\\ell\\le u_2=\\frac12+\\frac13=\\frac56$.",
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante · somme de $p$ termes : $p\\times\\min\\le\\sum\\le p\\times\\max$ · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · passage à la limite dans une inégalité large : $a\\le u_n\\le b\\Rightarrow a\\le\\ell\\le b$",
      "copie": "**1.** Méthode : signe de $u_{n+1}-u_n$.\nPour tout $n\\geqslant1$ : $u_{n+1}=\\displaystyle\\sum_{k=n+1}^{2n+1}\\frac1k$ et $u_n=\\sum_{k=n}^{2n-1}\\frac1k$.\nLes termes $k=n+1,\\dots,2n-1$ sont communs et se simplifient :\n$u_{n+1}-u_n=\\dfrac1{2n}+\\dfrac1{2n+1}-\\dfrac1n=\\dfrac1{2n+1}-\\dfrac1{2n}=\\dfrac{-1}{2n(2n+1)}$.\n$2n(2n+1) > 0$, donc $u_{n+1}-u_n < 0$.\nTableau de variations :\n$$\\begin{array}{c|ccc} n & 1 &  & +\\infty \\\\ \\hline u_{n+1}-u_n &  & - &  \\\\ \\hline u_n & 1 & \\searrow &  \\end{array}$$\nDonc $(u_n)$ est strictement décroissante.\n**2.** Pour $n\\geqslant1$, la somme compte $(2n-1)-n+1=n$ termes.\nPour $n\\leqslant k\\leqslant2n-1$ : $\\frac1{2n-1}\\leqslant\\frac1k\\leqslant\\frac1n$ (la fonction inverse est décroissante sur $]0,+\\infty[$).\nEn sommant ces $n$ inégalités : $\\dfrac{n}{2n-1}\\leqslant u_n\\leqslant n\\times\\dfrac1n=1$.\n$2n-1\\leqslant2n$ donne $\\frac{n}{2n-1}\\geqslant\\frac{n}{2n}=\\frac12$.\nDonc $\\frac12\\leqslant u_n\\leqslant1$ : $(u_n)$ est minorée par $\\frac12$, majorée par $1$, donc bornée.\n**3.** $(u_n)$ est décroissante et minorée par $\\frac12$ : par le théorème de la limite monotone, elle converge vers un réel $\\ell$.\nPassage à la limite dans les inégalités larges $\\frac{n}{2n-1}\\leqslant u_n\\leqslant1$, avec $\\frac{n}{2n-1}\\to\\frac12$ : $\\frac12\\leqslant\\ell\\leqslant1$.\nPlus fin : $(u_n)$ décroît vers $\\ell$, donc $\\ell\\leqslant u_n$ pour tout $n$ ; avec $u_2=\\frac12+\\frac13=\\frac56$ : $\\boxed{\\frac12\\leqslant\\ell\\leqslant\\frac56}$.",
+     "pourquoi": "Une somme s'étudie par différence.\nOn écrit les deux sommes avec leurs bornes : $2(n+1)-1=2n+1$. Ici la borne du bas bouge aussi, c'est le piège.\nDire quels termes sont communs justifie leur disparition.\nRestent deux termes ajoutés ($2n$ et $2n+1$) et un terme perdu ($n$). Comme $\\frac1n=\\frac2{2n}$, on obtient une fraction de signe visible.\nLe dénominateur est positif et le numérateur vaut $-1$ : la fraction est négative.\nDifférence négative : flèche descendante depuis $u_1=1$.\nDifférence jamais nulle, donc strictement.\nOn compte les termes : dernier moins premier plus un. Sans ce nombre, on ne peut pas sommer.\nL'inverse renverse l'ordre : le plus grand $k$ donne la plus petite fraction. La raison est écrite entre parenthèses.\nOn additionne $n$ fois la même borne de chaque côté, donc on multiplie par $n$.\nLe minorant dépend encore de $n$ : on le remplace par un nombre fixe en majorant le dénominateur.\nLes deux bornes sont des nombres : la suite est bornée.\nDécroissante et minorée : les deux hypothèses sont dites avant le nom du théorème.\nOn passe à la limite dans des inégalités larges : elles restent larges.\nUne suite qui décroît reste au-dessus de sa limite : n'importe quel terme majore $\\ell$. $u_2$ donne mieux que $1$.",
      "duree": 15,
      "type": "multi"
     },
@@ -1466,6 +1594,7 @@
      "sol": "**1.** $u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$. $u_n=O(v_n)$ : $\\left(\\frac{u_n}{v_n}\\right)$ est bornée. $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$.\n\n**2.** $\\frac{v_n}{u_n}=\\frac{-2n^2+n}{-n^3+n-2}\\sim\\frac{-2n^2}{-n^3}=\\frac2n\\to0$. Donc $v_n=o(u_n)$, d'où $v_n=O(u_n)$. $\\frac{u_n}{v_n}\\to+\\infty$ : ni $u=O(v)$, ni $u\\sim v$.\n\n**3.** $\\frac{u_n}{v_n}=\\frac{1+\\sqrt ne^{-n}}{1+e^{-2n}}\\to1$ (croissances comparées). Donc $u_n\\sim v_n$, $u_n=O(v_n)$ et $v_n=O(u_n)$ ; pas de $o$.\n\n**4.** $\\frac{u_n}{v_n}=\\frac{(3/5)^n+6/5^n}{1-1/5^n}\\to0$. Donc $u_n=o(v_n)$ et $u_n=O(v_n)$ ; $v_n$ n'est pas $O(u_n)$, pas d'équivalence.",
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré · croissances comparées : $\\ln n\\ll n^a\\ll q^n\\ll n!$ ($a>0$, $q>1$) · $q^n\\to0$ si $|q|<1$",
      "copie": "**1.** Pour $(v_n)$ ne s'annulant pas :\n$u_n=o(v_n)\\iff\\dfrac{u_n}{v_n}\\to0$.\n$u_n=O(v_n)\\iff\\left(\\dfrac{u_n}{v_n}\\right)$ est bornée, soit $\\exists M\\geqslant0,\\ \\forall n,\\ |u_n|\\leqslant M|v_n|$.\n$u_n\\sim v_n\\iff\\dfrac{u_n}{v_n}\\to1$.\n**2.** Pour $n\\geqslant1$, $u_n\\neq0$ et $v_n\\neq0$.\n$\\dfrac{v_n}{u_n}=\\dfrac{n^2\\left(-2+\\frac1n\\right)}{n^3\\left(-1+\\frac1{n^2}-\\frac2{n^3}\\right)}=\\dfrac1n\\times\\dfrac{-2+\\frac1n}{-1+\\frac1{n^2}-\\frac2{n^3}}$.\n$\\frac1n\\to0$ et la fraction tend vers $2$, donc $\\dfrac{v_n}{u_n}\\to0$.\nDonc $v_n=o(u_n)$, et par suite $v_n=O(u_n)$.\n$\\dfrac{u_n}{v_n}\\to+\\infty$ n'est pas bornée : $u_n\\neq O(v_n)$, donc ni $u_n=o(v_n)$ ni $u_n\\sim v_n$.\n**3.** $\\dfrac{u_n}{v_n}=\\dfrac{e^n\\left(1+\\frac{\\sqrt n}{e^n}\\right)}{e^n\\left(1+e^{-2n}\\right)}=\\dfrac{1+\\frac{\\sqrt n}{e^n}}{1+e^{-2n}}$.\nPar croissances comparées, $\\frac{\\sqrt n}{e^n}\\to0$ ; et $e^{-2n}\\to0$. Donc $\\dfrac{u_n}{v_n}\\to1$.\nDonc $u_n\\sim v_n$, et par suite $u_n=O(v_n)$ et $v_n=O(u_n)$.\nLe quotient tend vers $1\\neq0$ : ni $u_n=o(v_n)$ ni $v_n=o(u_n)$.\n**4.** Pour $n\\geqslant1$, $v_n\\neq0$ et $\\dfrac{u_n}{v_n}=\\dfrac{5^n\\left(\\left(\\frac35\\right)^n+\\frac6{5^n}\\right)}{5^n\\left(1-\\frac1{5^n}\\right)}=\\dfrac{\\left(\\frac35\\right)^n+\\frac6{5^n}}{1-\\frac1{5^n}}$.\n$-1 < \\frac35 < 1$ et $-1 < \\frac15 < 1$ : le numérateur tend vers $0$, le dénominateur vers $1$, donc $\\dfrac{u_n}{v_n}\\to0$.\nDonc $u_n=o(v_n)$, et par suite $u_n=O(v_n)$.\n$\\dfrac{v_n}{u_n}\\to+\\infty$ : $v_n\\neq O(u_n)$, et $u_n\\not\\sim v_n$.",
+     "pourquoi": "La condition permet de diviser : on l'écrit en premier.\nNégligeable : le quotient tend vers $0$.\nDominée : le quotient reste borné. La seconde écriture évite la fraction.\nÉquivalente : le quotient tend vers $1$. C'est le quotient, pas la différence.\nOn divise par $u_n$ : il faut savoir qu'il n'est pas nul.\nOn met le terme dominant en facteur en haut et en bas : $\\frac{n^2}{n^3}=\\frac1n$.\n$\\frac{-2}{-1}=2$ : produit d'un terme qui tend vers $0$ et d'un terme qui tend vers $2$.\nQuotient vers $0$ : c'est la définition de $o$. Un quotient qui converge est borné, d'où le $O$.\nL'énoncé demande toutes les relations : on dit aussi celles qui sont fausses, avec la raison.\nLe terme dominant est $e^n$ des deux côtés ; $\\frac{e^{-n}}{e^n}=e^{-2n}$.\nThéorème nommé pour $\\frac{\\sqrt n}{e^n}$ ; les deux limites sont nulles, le quotient tend vers $\\frac11$.\nQuotient vers $1$ : équivalentes. Un quotient qui converge vers un nombre non nul donne $O$ dans les deux sens.\nLe $o$ demanderait une limite nulle du quotient, dans un sens ou dans l'autre.\n$5^n-1$ est non nul dès $n=1$. On met $5^n$ en facteur en haut et en bas.\nOn vérifie que les raisons sont entre $-1$ et $1$ : numérateur vers $0+0$, dénominateur vers $1$.\nQuotient vers $0$ : $o$, et donc $O$.\nL'inverse d'un quotient positif qui tend vers $0$ tend vers $+\\infty$, donc n'est pas borné : on exclut les autres relations.",
      "duree": 20,
      "type": "multi"
     },
@@ -1475,7 +1604,8 @@
      "enonce": "$u_0=1$, $u_{n+1}=\\frac{u_n}{u_n+8}$.\n1. (a) $u_n>0$ par récurrence. (b) Limites possibles. (c) Monotonie. (d) Convergence, limite.\n2. $v_n=1+\\frac7{u_n}$ : géométrique de raison $8$ ; $v_n$ puis $u_n$ en fonction de $n$ ; retrouver la limite.",
      "sol": "**1.** (a) $u_0=1>0$ ; si $u_n>0$, numérateur et dénominateur sont $>0$. (b) $\\ell=\\frac\\ell{\\ell+8}$ donne $\\ell^2+7\\ell=0$ : $\\ell\\in\\{0,-7\\}$ ; comme $u_n>0$, $\\ell\\ge0$ donc $\\ell=0$. (c) $\\frac{u_{n+1}}{u_n}=\\frac1{u_n+8}<1$ : strictement décroissante. (d) Décroissante, minorée par $0$ : converge, et la seule limite possible est $0$.\n\n**2.** $\\frac1{u_{n+1}}=\\frac{u_n+8}{u_n}=1+\\frac8{u_n}$, donc $v_{n+1}=1+7+\\frac{56}{u_n}=8\\left(1+\\frac7{u_n}\\right)=8v_n$. $v_0=8$, donc $v_n=8^{n+1}$ et $u_n=\\frac{7}{v_n-1}=\\frac{7}{8^{n+1}-1}$ (on vérifie $u_0=1$, $u_1=\\frac19$). Donc $u_n\\to0$.",
      "formules": "récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$ · si $u_n>0$ : $\\frac{u_{n+1}}{u_n}<1$ $\\Rightarrow$ décroissante · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · géométrique : $v_{n+1}=q\\,v_n$, alors $v_n=v_0q^n$",
-     "copie": "**1.** (a) Notons $P(n)$ : « $u_n > 0$ ». Initialisation : $u_0=1 > 0$. Hérédité : si $u_n > 0$, alors $u_n+8 > 0$ et $u_{n+1}=\\frac{u_n}{u_n+8} > 0$. Donc $\\forall n,\\ u_n > 0$.\n(b) Si $u_n\\to\\ell$ : $u_n > 0$ donne $\\ell\\geqslant0$, et $f:x\\mapsto\\frac{x}{x+8}$ est continue sur $[0,+\\infty[$, donc $\\ell=f(\\ell)$.\n$\\ell=\\dfrac{\\ell}{\\ell+8}\\iff\\ell(\\ell+8)=\\ell\\iff\\ell(\\ell+7)=0\\iff\\ell\\in\\{0,-7\\}$. Comme $\\ell\\geqslant0$ : $\\ell=0$.\n(c) $u_n > 0$, donc on compare $\\frac{u_{n+1}}{u_n}$ à $1$ : $\\dfrac{u_{n+1}}{u_n}=\\dfrac1{u_n+8} < 1$ car $u_n+8 > 8$. Donc $(u_n)$ est strictement décroissante.\n(d) Décroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge, et d'après (b) sa limite est $\\boxed{0}$.\n**2.** Pour tout $n$ ($u_n > 0$, admis) : $\\dfrac1{u_{n+1}}=\\dfrac{u_n+8}{u_n}=1+\\dfrac8{u_n}$.\n$v_{n+1}=1+\\dfrac7{u_{n+1}}=1+7+\\dfrac{56}{u_n}=8\\left(1+\\dfrac7{u_n}\\right)=8v_n$.\nDonc $(v_n)$ est géométrique de raison $8$, de premier terme $v_0=1+\\frac71=8$ : $v_n=8\\times8^n=8^{n+1}$.\n$v_n=1+\\dfrac7{u_n}\\iff u_n=\\dfrac7{v_n-1}$ (car $v_n\\neq1$), donc $u_n=\\boxed{\\dfrac{7}{8^{n+1}-1}}$.\nVérification : $u_0=\\frac77=1$.",
+     "copie": "**1.** (a) Notons $P(n)$ : « $u_n > 0$ ». Initialisation : $u_0=1 > 0$. Hérédité : soit $n\\in\\mathbb N$ tel que $u_n > 0$. Alors $u_n+8 > 0$ et $u_{n+1}=\\frac{u_n}{u_n+8} > 0$. Donc $\\forall n,\\ u_n > 0$.\n(b) Si $u_n\\to\\ell$ : $u_n > 0$ donne $\\ell\\geqslant0$, et $f:x\\mapsto\\frac{x}{x+8}$ est continue sur $[0,+\\infty[$, donc $\\ell=f(\\ell)$.\n$\\ell=\\dfrac{\\ell}{\\ell+8}\\iff\\ell(\\ell+8)=\\ell\\iff\\ell(\\ell+7)=0\\iff\\ell\\in\\{0,-7\\}$. Comme $\\ell\\geqslant0$ : $\\ell=0$.\n(c) $u_n > 0$, donc on compare $\\frac{u_{n+1}}{u_n}$ à $1$ : $\\dfrac{u_{n+1}}{u_n}=\\dfrac1{u_n+8} < 1$ car $u_n+8 > 8$. Donc $(u_n)$ est strictement décroissante.\n(d) Décroissante et minorée par $0$ : par le théorème de la limite monotone, $(u_n)$ converge, et d'après (b) sa limite est $\\boxed{0}$.\n**2.** Pour tout $n$ ($u_n > 0$, admis) : $\\dfrac1{u_{n+1}}=\\dfrac{u_n+8}{u_n}=1+\\dfrac8{u_n}$.\n$v_{n+1}=1+\\dfrac7{u_{n+1}}=1+7+\\dfrac{56}{u_n}=8\\left(1+\\dfrac7{u_n}\\right)=8v_n$.\nDonc $(v_n)$ est géométrique de raison $8$, de premier terme $v_0=1+\\frac71=8$ : $v_n=8\\times8^n=8^{n+1}$.\n$v_n=1+\\dfrac7{u_n}\\iff u_n=\\dfrac7{v_n-1}$ (car $v_n\\neq1$), donc $u_n=\\boxed{\\dfrac{7}{8^{n+1}-1}}$.\nVérification : $u_0=\\frac77=1$.",
+     "pourquoi": "Récurrence complète : propriété, premier rang, passage de $n$ à $n+1$, conclusion. Quotient de deux positifs.\nDeux informations avant de résoudre : $\\ell\\geqslant0$ (le strict devient large) et $f$ continue, qui donne $\\ell=f(\\ell)$.\nOn ne divise pas par $\\ell$, qui peut être nul : on factorise. Le signe élimine $-7$.\n$u_n > 0$ est rappelé car il autorise le quotient. $u_n+8 > 8$ donc l'inverse est plus petit que $1$.\nHypothèses, nom du théorème, puis la seule valeur possible trouvée au (b).\n$u_n > 0$ donne le droit de prendre l'inverse. On coupe la fraction : $\\frac{u_n}{u_n}=1$.\nOn part de $v_{n+1}$, on remplace $\\frac1{u_{n+1}}$, on factorise par $8$ : $56=8\\times7$.\nRaison, premier terme, puis $8\\times8^n=8^{n+1}$.\nOn isole $u_n$. La condition $v_n\\neq1$ est vraie car $v_n=8^{n+1}\\geqslant8$.\nTester $n=0$ redonne l'énoncé : l'erreur d'indice est exclue.",
      "duree": 10,
      "type": "multi"
     },
@@ -1485,7 +1615,8 @@
      "enonce": "1. (cours) Convergente $\\Rightarrow$ bornée ; réciproque ; contraposée.\n2. $u_0=\\frac32$, $u_{n+1}=1+\\frac{u_n^2}4$ : monotonie, $1<u_n<2$, limite.\n3. $u_n=\\sin\\frac{n\\pi}3$ : $u_{3n}$, $u_{6n+1}$, convergence.",
      "sol": "**1.** Soit $\\ell$ la limite. Avec $\\varepsilon=1$ : $\\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le1$, donc $|u_n|\\le|\\ell|+1$. Alors $M=\\max(|u_0|,\\dots,|u_{N-1}|,|\\ell|+1)$ majore tous les $|u_n|$. Réciproque fausse : $(-1)^n$ est bornée et diverge. Contraposée : si $(u_n)$ n'est pas bornée, alors elle diverge.\n\n**2.** (1) $u_{n+1}-u_n=\\frac{u_n^2}4-u_n+1=\\left(\\frac{u_n}2-1\\right)^2=\\frac{(u_n-2)^2}4\\ge0$ : croissante. (2) $1<\\frac32<2$ ; si $1<u_n<2$ alors $\\frac14<\\frac{u_n^2}4<1$, donc $\\frac54<u_{n+1}<2$. (3) Croissante, majorée par $2$ : converge vers $\\ell\\in[1,2]$ et $\\ell=1+\\frac{\\ell^2}4$, $(\\ell-2)^2=0$, $\\ell=2$.\n\n**3.** $u_{3n}=\\sin(n\\pi)=0$. $u_{6n+1}=\\sin\\left(2n\\pi+\\frac\\pi3\\right)=\\frac{\\sqrt3}2$. Deux suites extraites ont des limites différentes ($0\\ne\\frac{\\sqrt3}2$) ; or si $(u_n)$ convergeait vers $\\ell$, toute suite extraite tendrait vers $\\ell$. Donc $(u_n)$ diverge.",
      "formules": "$u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$ avec $\\varepsilon=1$ · $|u_n|\\le|u_n-\\ell|+|\\ell|$ · signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante · récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$ · deux suites extraites de limites différentes $\\Rightarrow$ $(u_n)$ diverge · $\\sin(x+2n\\pi)=\\sin x$, $\\sin(n\\pi)=0$",
-     "copie": "**1.** Soit $(u_n)$ de limite $\\ell$. Définition avec $\\varepsilon=1$ : $\\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ |u_n-\\ell|\\leqslant1$.\nPour $n\\geqslant N$, par l'inégalité triangulaire : $|u_n|\\leqslant|u_n-\\ell|+|\\ell|\\leqslant1+|\\ell|$.\nPosons $M=\\max\\left(|u_0|,\\dots,|u_{N-1}|,\\,1+|\\ell|\\right)$ (maximum d'un nombre fini de réels).\nPour tout $n\\in\\mathbb N$, $|u_n|\\leqslant M$ : $(u_n)$ est bornée.\nRéciproque fausse : $u_n=(-1)^n$ est bornée ($|u_n|=1$) mais diverge ($u_{2n}\\to1$, $u_{2n+1}\\to-1$).\nContraposée : si $(u_n)$ n'est pas bornée, alors $(u_n)$ diverge.\n**2.** (1) $u_{n+1}-u_n=\\dfrac{u_n^2}4-u_n+1=\\dfrac{u_n^2-4u_n+4}4=\\dfrac{(u_n-2)^2}4\\geqslant0$ : $(u_n)$ est croissante.\n(2) Notons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \\frac32 < 2$.\nHérédité : si $1 < u_n < 2$, alors $1 < u_n^2 < 4$ (carré croissant sur $\\mathbb R_+$), donc $\\frac14 < \\frac{u_n^2}4 < 1$ et $\\frac54 < u_{n+1} < 2$ : $P(n+1)$.\nConclusion : $\\forall n,\\ 1 < u_n < 2$.\n(3) Croissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in[1,2]$.\n$f:x\\mapsto1+\\frac{x^2}4$ est continue, donc $\\ell=1+\\frac{\\ell^2}4\\iff\\ell^2-4\\ell+4=0\\iff(\\ell-2)^2=0$, donc $\\boxed{\\ell=2}$.\n**3.** $u_{3n}=\\sin(n\\pi)=0$ pour tout $n$ : $(u_{3n})$ est constante nulle.\n$u_{6n+1}=\\sin\\left(2n\\pi+\\frac\\pi3\\right)=\\sin\\frac\\pi3=\\frac{\\sqrt3}2$ ($\\sin$ est $2\\pi$-périodique) : $(u_{6n+1})\\to\\frac{\\sqrt3}2$.\nSi $(u_n)$ convergeait vers $\\ell$, toutes ses suites extraites tendraient vers $\\ell$, donc $\\ell=0$ et $\\ell=\\frac{\\sqrt3}2$ : contradiction.\nDonc $(u_n)$ diverge.",
+     "copie": "**1.** Soit $(u_n)$ de limite $\\ell$. Définition avec $\\varepsilon=1$ : $\\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\ |u_n-\\ell|\\leqslant1$.\nPour $n\\geqslant N$, par l'inégalité triangulaire : $|u_n|\\leqslant|u_n-\\ell|+|\\ell|\\leqslant1+|\\ell|$.\nPosons $M=\\max\\left(|u_0|,\\dots,|u_{N-1}|,\\,1+|\\ell|\\right)$ (maximum d'un nombre fini de réels).\nPour tout $n\\in\\mathbb N$, $|u_n|\\leqslant M$ : $(u_n)$ est bornée.\nRéciproque fausse : $u_n=(-1)^n$ est bornée ($|u_n|=1$) mais diverge ($u_{2n}\\to1$, $u_{2n+1}\\to-1$).\nContraposée : si $(u_n)$ n'est pas bornée, alors $(u_n)$ diverge.\n**2.** (1) $u_{n+1}-u_n=\\dfrac{u_n^2}4-u_n+1=\\dfrac{u_n^2-4u_n+4}4=\\dfrac{(u_n-2)^2}4\\geqslant0$ : $(u_n)$ est croissante.\n(2) Notons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \\frac32 < 2$.\nHérédité : soit $n\\in\\mathbb N$ tel que $1 < u_n < 2$. Alors $1 < u_n^2 < 4$ (carré croissant sur $\\mathbb R_+$), donc $\\frac14 < \\frac{u_n^2}4 < 1$ et $\\frac54 < u_{n+1} < 2$ : $P(n+1)$.\nConclusion : $\\forall n,\\ 1 < u_n < 2$.\n(3) Croissante et majorée par $2$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell\\in[1,2]$.\n$f:x\\mapsto1+\\frac{x^2}4$ est continue, donc $\\ell=1+\\frac{\\ell^2}4\\iff\\ell^2-4\\ell+4=0\\iff(\\ell-2)^2=0$, donc $\\boxed{\\ell=2}$.\n**3.** $u_{3n}=\\sin(n\\pi)=0$ pour tout $n$ : $(u_{3n})$ est constante nulle.\n$u_{6n+1}=\\sin\\left(2n\\pi+\\frac\\pi3\\right)=\\sin\\frac\\pi3=\\frac{\\sqrt3}2$ ($\\sin$ est $2\\pi$-périodique) : $(u_{6n+1})\\to\\frac{\\sqrt3}2$.\nSi $(u_n)$ convergeait vers $\\ell$, toutes ses suites extraites tendraient vers $\\ell$, donc $\\ell=0$ et $\\ell=\\frac{\\sqrt3}2$ : contradiction.\nDonc $(u_n)$ diverge.",
+     "pourquoi": "On choisit un $\\varepsilon$ précis : $1$ suffit, la définition est vraie pour tous.\nOn écrit $u_n=(u_n-\\ell)+\\ell$ et on nomme l'inégalité triangulaire.\nLes premiers termes ne sont pas contrôlés : on les met dans le maximum. Il existe car ils sont en nombre fini.\nAvant le rang $N$ par le maximum, après par l'inégalité : tous les rangs sont couverts.\nUn contre-exemple suffit, avec ses deux preuves : bornée, et divergente.\nLa contraposée nie les deux côtés et échange leur ordre.\nIdentité remarquable : $u_n^2-4u_n+4=(u_n-2)^2$. Un carré est toujours positif ou nul.\nPropriété écrite en entier, premier rang vérifié.\nOn suppose $P(n)$ pour un $n$ et on construit $u_{n+1}$ : carré (nombres positifs), divisé par $4$, plus $1$. $\\frac54 > 1$ termine.\nLa conclusion ferme la récurrence.\nCroissante vient du (1), majorée du (2) : on réunit, on nomme, on encadre $\\ell$.\nContinuité, donc $\\ell=f(\\ell)$ ; une seule solution, $2$.\nOn remplace $n$ par $3n$ : $\\frac{3n\\pi}3=n\\pi$, dont le sinus est nul.\n$\\frac{(6n+1)\\pi}3=2n\\pi+\\frac\\pi3$ ; la périodicité est nommée.\nThéorème : si une suite converge, toutes ses extraites ont la même limite. On obtient deux valeurs, c'est absurde.\nRéponse à la question.",
      "duree": 15,
      "type": "multi"
     },
@@ -1496,6 +1627,7 @@
      "sol": "**1.** $u_{n+1}-u_n=\\frac1{(n+1)!}>0$. $v_{n+1}-v_n=\\frac2{(n+1)!}-\\frac1{n!}=\\frac{2-(n+1)}{(n+1)!}=\\frac{1-n}{(n+1)!}<0$ pour $n\\ge2$. $v_n-u_n=\\frac1{n!}\\to0$. Adjacentes, donc elles convergent vers la même limite $\\ell$. $(u_n)$ est majorée par $v_2=\\frac52+\\frac12=3$ (car $u_n\\le\\ell\\le v_n\\le v_2$).\n\n**2.** $\\frac{u_n}{v_n}=\\frac{-2+1/n^2}{-2+1/n-3/n^2}\\to1$ : $u_n\\sim v_n$, $u=O(v)$ et $v=O(u)$.\n\n**3.** $\\frac{v_n}{u_n}=\\frac{n+1}{e^{2n}-\\sqrt n}\\to0$ : $v_n=o(u_n)$, $v_n=O(u_n)$. Puis $\\frac{4^n+1}{5^n}=\\left(\\frac45\\right)^n+\\frac1{5^n}\\to0$ : $u_n=o(v_n)$, $u_n=O(v_n)$.\n\n**4.** Si $v_n\\le u_n\\le w_n$ à partir d'un rang $n_0$ et $v_n\\to\\ell$, $w_n\\to\\ell$, alors $u_n\\to\\ell$. Preuve : soit $\\varepsilon>0$. $\\exists N_1,\\ n\\ge N_1\\Rightarrow v_n\\ge\\ell-\\varepsilon$ ; $\\exists N_2,\\ n\\ge N_2\\Rightarrow w_n\\le\\ell+\\varepsilon$. Pour $n\\ge\\max(n_0,N_1,N_2)$ : $\\ell-\\varepsilon\\le v_n\\le u_n\\le w_n\\le\\ell+\\varepsilon$, donc $|u_n-\\ell|\\le\\varepsilon$.\n\n**5.** Les termes s'annulent deux par deux : $\\sum_{k=0}^{2n-1}(-1)^k=0$ et $\\sum_{k=0}^{2n}(-1)^k=1$. Donc $u_{2n}=0$ et $u_{2n+1}=\\frac1{2n+1}$. Les deux tendent vers $0$ : $(u_n)$ converge vers $0$.",
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$ · $u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · factoriser par le terme dominant : $\\frac{P(n)}{Q(n)}$ se comporte comme le quotient des termes de plus haut degré · croissances comparées : $\\ln n\\ll n^a\\ll q^n\\ll n!$ ($a>0$, $q>1$) · $q^n\\to0$ si $|q|<1$ · $u_n\\to\\ell\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N,\\ |u_n-\\ell|\\le\\varepsilon$ · $N=\\max(n_0,N_1,N_2)$ · $u_{2n}\\to\\ell$ et $u_{2n+1}\\to\\ell\\Rightarrow u_n\\to\\ell$",
      "copie": "**1.** Définition : $(u_n)$ et $(v_n)$ sont adjacentes si $(u_n)$ est croissante, $(v_n)$ décroissante et $\\lim(v_n-u_n)=0$.\n$u_{n+1}-u_n=\\frac1{(n+1)!} > 0$ : $(u_n)$ est croissante.\n$v_{n+1}-v_n=\\dfrac1{(n+1)!}+\\dfrac1{(n+1)!}-\\dfrac1{n!}=\\dfrac{2-(n+1)}{(n+1)!}=\\dfrac{1-n}{(n+1)!} < 0$ pour $n\\geqslant2$ : $(v_n)$ est décroissante.\n$v_n-u_n=\\frac1{n!}\\to0$.\nDonc $(u_n)$ et $(v_n)$ sont adjacentes : elles convergent vers une même limite $\\ell$. En particulier $(u_n)$ converge.\n$(u_n)$ croît vers $\\ell$ et $(v_n)$ décroît vers $\\ell$, donc $u_n\\leqslant\\ell\\leqslant v_2=\\frac52+\\frac12=3$ : $(u_n)$ est majorée par $3$.\n**2.** $\\dfrac{u_n}{v_n}=\\dfrac{n^2\\left(-2+\\frac1{n^2}\\right)}{n^2\\left(-2+\\frac1n-\\frac3{n^2}\\right)}=\\dfrac{-2+\\frac1{n^2}}{-2+\\frac1n-\\frac3{n^2}}\\to\\dfrac{-2}{-2}=1$.\nDonc $u_n\\sim v_n$, et par suite $u_n=O(v_n)$ et $v_n=O(u_n)$.\nLe quotient tend vers $1\\neq0$ : pas de $o$, ni dans un sens ni dans l'autre.\n**3.** (1) $u_n=e^{2n}-\\sqrt n$, $v_n=n+1$ : $\\dfrac{v_n}{u_n}=\\dfrac{\\frac{n+1}{e^{2n}}}{1-\\frac{\\sqrt n}{e^{2n}}}$.\nPar croissances comparées, $\\frac{n+1}{e^{2n}}\\to0$ et $\\frac{\\sqrt n}{e^{2n}}\\to0$, donc $\\dfrac{v_n}{u_n}\\to0$.\nDonc $v_n=o(u_n)$ et $v_n=O(u_n)$ ; $u_n\\neq O(v_n)$, pas d'équivalence.\n(2) $u_n=4^n+1$, $v_n=5^n$ : $\\dfrac{u_n}{v_n}=\\left(\\dfrac45\\right)^n+\\left(\\dfrac15\\right)^n\\to0$ (raisons dans $]-1,1[$).\nDonc $u_n=o(v_n)$ et $u_n=O(v_n)$ ; $v_n\\neq O(u_n)$, pas d'équivalence.\n**4.** Énoncé : soient $(u_n)$, $(v_n)$, $(w_n)$, $n_0\\in\\mathbb N$ et $\\ell\\in\\mathbb R$ tels que $\\forall n\\geqslant n_0,\\ v_n\\leqslant u_n\\leqslant w_n$, $v_n\\to\\ell$ et $w_n\\to\\ell$. Alors $u_n\\to\\ell$.\nPreuve : soit $\\varepsilon > 0$.\n$v_n\\to\\ell$ : $\\exists N_1,\\ \\forall n\\geqslant N_1,\\ |v_n-\\ell|\\leqslant\\varepsilon$, donc $v_n\\geqslant\\ell-\\varepsilon$.\n$w_n\\to\\ell$ : $\\exists N_2,\\ \\forall n\\geqslant N_2,\\ |w_n-\\ell|\\leqslant\\varepsilon$, donc $w_n\\leqslant\\ell+\\varepsilon$.\nPosons $N=\\max(n_0,N_1,N_2)$. Pour $n\\geqslant N$ : $\\ell-\\varepsilon\\leqslant v_n\\leqslant u_n\\leqslant w_n\\leqslant\\ell+\\varepsilon$, donc $|u_n-\\ell|\\leqslant\\varepsilon$.\nCeci vaut pour tout $\\varepsilon > 0$ : $u_n\\to\\ell$.\n**5.** Les termes se compensent deux à deux : $(-1)^{2j}+(-1)^{2j+1}=0$.\nDonc $\\displaystyle\\sum_{k=0}^{2n-1}(-1)^k=0$ et $\\displaystyle\\sum_{k=0}^{2n}(-1)^k=0+(-1)^{2n}=1$.\nD'où $u_{2n}=0$ et $u_{2n+1}=\\dfrac1{2n+1}$.\n$u_{2n}\\to0$ et $u_{2n+1}\\to0$ : les termes pairs et impairs ont la même limite, donc $u_n\\to\\boxed{0}$.",
+     "pourquoi": "Définition demandée : les trois conditions.\nCondition 1 : un terme positif de plus.\nCondition 2 : $\\frac1{n!}=\\frac{n+1}{(n+1)!}$ met tout au même dénominateur ; $1-n$ est négatif dès $n=2$.\nCondition 3 : l'écart tend vers $0$.\nLe théorème des suites adjacentes donne la convergence : réponse à la deuxième question.\nLa limite est sous tous les $v_n$, en particulier $v_2$ : réponse à la troisième question, avec un nombre.\nOn met $n^2$ en facteur : les parenthèses tendent toutes les deux vers $-2$.\nQuotient vers $1$ : équivalentes, et $O$ dans les deux sens.\nPour un $o$, il faudrait une limite nulle.\nOn divise par le plus grand, $e^{2n}$, en haut et en bas.\nThéorème nommé pour les deux termes : il reste $\\frac0{1-0}$.\nQuotient vers $0$ : $o$ et $O$. L'inverse n'est pas borné, donc pas de relation dans l'autre sens.\nOn coupe la fraction en deux puissances ; les raisons sont entre $-1$ et $1$.\nMême conclusion : $o$ et $O$ dans un sens, rien dans l'autre.\nToutes les hypothèses, dont « à partir d'un rang ». Les deux limites sont égales.\nOn veut prouver une limite : la preuve commence toujours par « soit $\\varepsilon > 0$ ».\nDe la définition on ne garde que le côté utile : par en dessous.\nDe même par au-dessus. Le rang peut être différent, donc un autre nom.\nLe maximum des trois rangs rend tout vrai en même temps. La chaîne enferme $u_n$.\n$\\varepsilon$ était quelconque : c'est la définition de la limite.\nOn regroupe un terme pair et un impair : $1-1=0$.\nAvec $2n$ termes tout se compense ; avec $2n+1$ termes il reste le dernier, $1$.\nOn divise par l'indice de la suite, $2n$ puis $2n+1$.\nPairs et impairs couvrent tous les rangs : même limite des deux, donc $u_n$ converge. Une seule des deux ne suffirait pas.",
      "duree": 25,
      "type": "multi"
     }
@@ -1518,6 +1650,7 @@
      "sol": "$u_{n+1}-u_n=\\frac1{2n+1}+\\frac1{2n+2}-\\frac1{n+1}=\\frac1{2n+1}-\\frac1{2n+2}>0$ : croissante. $n$ termes compris entre $\\frac1{2n}$ et $\\frac1{n+1}$ : $\\frac12\\le u_n\\le\\frac n{n+1}<1$. Croissante et majorée : converge, vers $\\ell\\in[\\frac12,1]$ (en fait $\\ln2$).",
      "formules": "signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante · somme de $p$ termes : $p\\times\\min\\le\\sum\\le p\\times\\max$ · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge",
      "copie": "Avec $j=n+k$ : $u_n=\\displaystyle\\sum_{j=n+1}^{2n}\\frac1j$ et $u_{n+1}=\\sum_{j=n+2}^{2n+2}\\frac1j$.\n$u_{n+1}-u_n=\\dfrac1{2n+1}+\\dfrac1{2n+2}-\\dfrac1{n+1}=\\dfrac1{2n+1}-\\dfrac1{2n+2}=\\dfrac1{(2n+1)(2n+2)} > 0$ : $(u_n)$ est croissante.\nLa somme a $n$ termes et, pour $1\\leqslant k\\leqslant n$, $\\frac1{2n}\\leqslant\\frac1{n+k}\\leqslant\\frac1{n+1}$. Donc $\\frac12=\\frac{n}{2n}\\leqslant u_n\\leqslant\\frac{n}{n+1} < 1$.\nCroissante et majorée par $1$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell$, et par passage à la limite $\\frac12\\leqslant\\ell\\leqslant1$.",
+     "pourquoi": "Changement d'indice pour comparer deux sommes de même forme.\nOn gagne $2n+1$ et $2n+2$, on perd $n+1$ : différence positive, calcul entier.\nOn compte les termes, on encadre chacun, on multiplie par $n$ : les deux bornes demandées.\nHypothèses, théorème nommé, et l'encadrement passe à la limite au sens large.",
      "duree": 5,
      "type": "open"
     },
@@ -1526,7 +1659,8 @@
      "enonce": "$u_0=\\frac32$, $u_{n+1}=\\frac{u_n^2+2}3$. Montrer que $1<u_n<2$, étudier la monotonie et trouver la limite.",
      "sol": "Points fixes : $\\ell^2-3\\ell+2=0$, $\\ell\\in\\{1,2\\}$. Si $1<u_n<2$ : $1<u_n^2<4$, $1<u_{n+1}<2$. $u_{n+1}-u_n=\\frac{u_n^2-3u_n+2}3=\\frac{(u_n-1)(u_n-2)}3<0$ : décroissante. Minorée par $1$ : converge vers $\\ell\\in[1,\\frac32]$, donc $\\ell=1$.",
      "formules": "récurrence : initialisation, puis hérédité ($P(n)\\Rightarrow P(n+1)$) · signe de $u_{n+1}-u_n$ : $\\ge0$ croissante, $\\le0$ décroissante · limite monotone : croissante et majorée $\\Rightarrow$ converge · décroissante et minorée $\\Rightarrow$ converge · si $u_n\\to\\ell$ et $f$ continue en $\\ell$ : $\\ell=f(\\ell)$",
-     "copie": "Points fixes de $f:x\\mapsto\\frac{x^2+2}3$ : $\\ell=\\frac{\\ell^2+2}3\\iff\\ell^2-3\\ell+2=0\\iff(\\ell-1)(\\ell-2)=0$.\nNotons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \\frac32 < 2$.\nHérédité : si $1 < u_n < 2$, alors $1 < u_n^2 < 4$, $3 < u_n^2+2 < 6$, donc $1 < u_{n+1} < 2$ : $P(n+1)$.\nMonotonie : $u_{n+1}-u_n=\\dfrac{u_n^2-3u_n+2}3=\\dfrac{(u_n-1)(u_n-2)}3 < 0$ car $u_n-1 > 0$ et $u_n-2 < 0$ : $(u_n)$ est strictement décroissante.\nDécroissante et minorée par $1$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell$, avec $1\\leqslant\\ell\\leqslant u_0=\\frac32$.\n$f$ est continue, donc $\\ell\\in\\{1,2\\}$ ; avec $\\ell\\leqslant\\frac32$ : $\\boxed{\\ell=1}$.",
+     "copie": "Points fixes de $f:x\\mapsto\\frac{x^2+2}3$ : $\\ell=\\frac{\\ell^2+2}3\\iff\\ell^2-3\\ell+2=0\\iff(\\ell-1)(\\ell-2)=0$.\nNotons $P(n)$ : « $1 < u_n < 2$ ». Initialisation : $1 < \\frac32 < 2$.\nHérédité : soit $n\\in\\mathbb N$ tel que $1 < u_n < 2$. Alors $1 < u_n^2 < 4$, $3 < u_n^2+2 < 6$, donc $1 < u_{n+1} < 2$ : $P(n+1)$.\nConclusion : $\\forall n\\in\\mathbb N,\\ 1 < u_n < 2$.\nMonotonie : $u_{n+1}-u_n=\\dfrac{u_n^2-3u_n+2}3=\\dfrac{(u_n-1)(u_n-2)}3 < 0$ car $u_n-1 > 0$ et $u_n-2 < 0$ : $(u_n)$ est strictement décroissante.\nDécroissante et minorée par $1$ : par le théorème de la limite monotone, $(u_n)$ converge vers $\\ell$, avec $1\\leqslant\\ell\\leqslant u_0=\\frac32$.\n$f$ est continue, donc $\\ell\\in\\{1,2\\}$ ; avec $\\ell\\leqslant\\frac32$ : $\\boxed{\\ell=1}$.",
+     "pourquoi": "On cherche d'abord les limites possibles : elles servent aussi à factoriser la monotonie.\nPropriété écrite en entier, premier rang vérifié.\nOn suppose $P(n)$ pour un $n$, puis carré de nombres positifs, plus $2$, divisé par $3$.\nLa conclusion ferme la récurrence.\nLa différence a les mêmes racines que l'équation du point fixe ; le signe de chaque facteur vient de la récurrence.\nHypothèses, théorème nommé. Décroissante : la limite est sous $u_0$, ce qui servira à choisir.\nContinuité, donc $\\ell=f(\\ell)$ ; $2$ est exclu car $2 > \\frac32$.",
      "duree": 5,
      "type": "open"
     },
@@ -1536,6 +1670,7 @@
      "sol": "$\\ln(n^2+1)=2\\ln n+\\ln\\left(1+\\frac1{n^2}\\right)$, donc $\\frac{u_n}{v_n}=2+\\frac{\\ln(1+1/n^2)}{\\ln n}\\to2$. $u=O(v)$ et $v=O(u)$ ; $u\\sim2v$ mais pas $u\\sim v$ ; pas de $o$.",
      "formules": "$u_n=o(v_n)$ : $\\frac{u_n}{v_n}\\to0$ · $u_n=O(v_n)$ : $\\frac{u_n}{v_n}$ bornée · $u_n\\sim v_n$ : $\\frac{u_n}{v_n}\\to1$ · $\\ln(ab)=\\ln a+\\ln b$",
      "copie": "Pour $n\\geqslant2$, $v_n=\\ln n > 0$.\n$u_n=\\ln\\left(n^2\\left(1+\\frac1{n^2}\\right)\\right)=2\\ln n+\\ln\\left(1+\\frac1{n^2}\\right)$.\n$\\dfrac{u_n}{v_n}=2+\\dfrac{\\ln\\left(1+\\frac1{n^2}\\right)}{\\ln n}$ : le numérateur tend vers $\\ln1=0$ et $\\ln n\\to+\\infty$, donc $\\dfrac{u_n}{v_n}\\to2$.\nLimite finie non nulle : $u_n=O(v_n)$ et $v_n=O(u_n)$ ; ni $o$ dans un sens ni dans l'autre.\nLimite $2\\neq1$ : $u_n\\not\\sim v_n$ (mais $u_n\\sim2v_n$).",
+     "pourquoi": "Le dénominateur ne s'annule pas : on peut diviser.\nOn sort $n^2$ : $\\ln(ab)=\\ln a+\\ln b$ et $\\ln(n^2)=2\\ln n$.\nOn divise par $\\ln n$ : un terme qui tend vers $0$ sur un terme qui tend vers $+\\infty$ tend vers $0$.\nLimite finie et non nulle : $O$ dans les deux sens, pas de $o$.\nÉquivalente demande exactement $1$ : ici $2$, donc non.",
      "duree": 5,
      "type": "open"
     },
@@ -1545,6 +1680,7 @@
      "sol": "$u_{2n+2}-u_{2n}=\\frac1{2n+1}-\\frac1{2n+2}>0$ ; $u_{2n+3}-u_{2n+1}=-\\frac1{2n+2}+\\frac1{2n+3}<0$ ; $u_{2n+1}-u_{2n}=\\frac1{2n+1}\\to0$. Adjacentes : même limite $\\ell$. Les termes pairs et impairs tendent vers $\\ell$, donc $u_n\\to\\ell$.",
      "formules": "adjacentes : $(u_n)$ croissante, $(v_n)$ décroissante, $v_n-u_n\\to0$ $\\Rightarrow$ même limite $\\ell$, et $u_n\\le\\ell\\le v_n$ · $u_{2n}\\to\\ell$ et $u_{2n+1}\\to\\ell\\Rightarrow u_n\\to\\ell$",
      "copie": "$u_{2n+2}-u_{2n}=\\dfrac{1}{2n+1}-\\dfrac{1}{2n+2} > 0$ : $(u_{2n})$ est croissante.\n$u_{2n+3}-u_{2n+1}=-\\dfrac{1}{2n+2}+\\dfrac{1}{2n+3} < 0$ : $(u_{2n+1})$ est décroissante.\n$u_{2n+1}-u_{2n}=\\dfrac{(-1)^{2n+2}}{2n+1}=\\dfrac1{2n+1}\\to0$.\nDonc $(u_{2n})$ et $(u_{2n+1})$ sont adjacentes : elles convergent vers une même limite $\\ell$.\nLes termes pairs et impairs tendent vers $\\ell$, donc $u_n\\to\\ell$ : $(u_n)$ converge.",
+     "pourquoi": "On passe de $2n$ à $2n+2$ : deux termes de plus, le positif est le plus grand.\nOn passe de $2n+1$ à $2n+3$ : deux termes de plus, le négatif est le plus grand.\nUn seul terme les sépare, il tend vers $0$.\nLes trois conditions sont réunies : théorème des suites adjacentes.\nPairs et impairs couvrent tous les rangs et ont la même limite.",
      "duree": 5,
      "type": "open"
     },
@@ -1557,11 +1693,14 @@
       {
        "enonce": "Limite de $\\sqrt{n^2+5n}-\\sqrt{n^2+n}$ ?",
        "ans": "2",
-       "sol": "$\\frac{4n}{\\sqrt{n^2+5n}+\\sqrt{n^2+n}}=\\frac4{\\sqrt{1+5/n}+\\sqrt{1+1/n}}\\to2$."
+       "sol": "$\\frac{4n}{\\sqrt{n^2+5n}+\\sqrt{n^2+n}}=\\frac4{\\sqrt{1+5/n}+\\sqrt{1+1/n}}\\to2$.",
+       "copie": "Forme indéterminée $\\infty-\\infty$ : quantité conjuguée.\n$\\sqrt{n^2+5n}-\\sqrt{n^2+n}=\\dfrac{(n^2+5n)-(n^2+n)}{\\sqrt{n^2+5n}+\\sqrt{n^2+n}}=\\dfrac{4n}{\\sqrt{n^2+5n}+\\sqrt{n^2+n}}$.\nPour $n\\geqslant1$, en factorisant par $n$ : $=\\dfrac{4}{\\sqrt{1+\\frac5n}+\\sqrt{1+\\frac1n}}$.\nLes deux racines tendent vers $1$, donc la limite vaut $\\dfrac4{1+1}=\\boxed{2}$.",
+       "pourquoi": "On nomme la forme et la technique.\n$a^2-b^2$ en haut : les $n^2$ s'annulent, $5n-n=4n$.\n$\\sqrt{n^2}=n$ car $n\\geqslant1$ : on simplifie par $n$.\nLa racine est continue en $1$, il reste $\\frac42$."
       }
      ],
      "formules": "quantité conjuguée : $\\sqrt a-\\sqrt b=\\frac{a-b}{\\sqrt a+\\sqrt b}$",
      "copie": "Forme indéterminée $\\infty-\\infty$ : quantité conjuguée.\n$\\sqrt{n^2+3n}-\\sqrt{n^2+n}=\\dfrac{(n^2+3n)-(n^2+n)}{\\sqrt{n^2+3n}+\\sqrt{n^2+n}}=\\dfrac{2n}{\\sqrt{n^2+3n}+\\sqrt{n^2+n}}$.\nPour $n\\geqslant1$, en factorisant par $n$ : $=\\dfrac{2}{\\sqrt{1+\\frac3n}+\\sqrt{1+\\frac1n}}$.\nLes deux racines tendent vers $1$, donc la limite vaut $\\dfrac2{1+1}=\\boxed{1}$.",
+     "pourquoi": "On nomme la forme et la technique.\n$a^2-b^2$ en haut : les $n^2$ s'annulent, $3n-n=2n$.\n$\\sqrt{n^2}=n$ car $n\\geqslant1$ : on simplifie par $n$.\nLa racine est continue en $1$, il reste $\\frac22$.",
      "duree": 4,
      "type": "value"
     }
