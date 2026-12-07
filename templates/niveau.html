@@ -107,7 +107,7 @@
       {% if w %}<div class="lv-pourquoi" hidden>{{ w|safe }}</div>{% endif %}</li>{% endfor %}</ul>
   </section>{% elif grille and methodo %}<section class="lv-grille" id="grille" hidden data-cle="{{ grille.cle }}">
     <h2>Barème du prof : {{ grille.titre }}</h2>
-    <p class="lv-muted">Coche seulement ce qui est écrit sur ta copie (à la souris, il suffit de s'arrêter sur la ligne). Chaque case vide est une faute notée, rappelée au prochain exercice de ce type.</p>
+    <p class="lv-muted">Coche seulement ce qui est écrit sur ta copie (à la souris, passer sur la ligne la coche, repasser la décoche). Chaque case vide est une faute notée, rappelée au prochain exercice de ce type.</p>
     <ul>{% for t, pts in grille.criteres %}<li><label><input type="checkbox" data-i="{{ loop.index0 }}" data-pts="{{ pts }}"> <span>{{ t|safe }}</span> <strong>{{ pts }} pt{{ 's' if pts > 1 }}</strong></label></li>{% endfor %}</ul>
     <div class="lv-row"><button class="lv-btn primary" type="button" id="btn-note" disabled>Valider ma copie : <span id="note">0</span>/20</button>
       <button class="lv-btn" type="button" id="btn-grille-skip">Passer le barème</button></div>
@@ -144,7 +144,7 @@
 </div>
 {% include 'footer.html' %}
 <script src="/static/cat.js?v=20261122"></script>
-<script src="/static/niveaux.js?v=32"></script>
+<script src="/static/niveaux.js?v=33"></script>
 <script src="/static/copy-for-llm.js?v=1.0.0"></script>
 <script>CopyForLLM.config({ done: 'Copié', failed: 'Copie impossible' });</script>
 </body>

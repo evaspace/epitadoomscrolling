@@ -12,6 +12,11 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 - Mode copie 20/20 sur les suites : la copie est celle de l'énoncé affiché (variantes comprises), ligne par ligne, à cocher. Une ligne oubliée ne fait plus rater l'exercice : chaque ligne écrite rapporte des points en plus, et chaque ligne oubliée dit pourquoi elle compte.
 - Mes stats : nouvelle partie « Copie 20/20 », avec la part des lignes écrites par type d'exercice et les lignes que tu oublies le plus.
 
+## 4 décembre 2026
+
+- Copie 20/20 à la souris : passer sur une ligne la coche, repasser dessus la décoche.
+- Mode copie 20/20 relâché : plus aucun bloc 20/20 sur la page.
+
 ## 1er décembre 2026
 
 - Électronique S1 découpée comme les partiels : « 1er partiel » (nœuds, mailles, résistance équivalente), « 2e partiel » (Thévenin, Norton, Millman), puis condensateur, bobine et sinus à part, après Noël.

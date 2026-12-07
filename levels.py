@@ -897,7 +897,7 @@ def level_page(subject):
         # 20/20 copies of this level, counted in every mode (validated level, free practice): exo ids
         copies20 = {r[0] for r in conn.execute("SELECT DISTINCT exo_id FROM event_log WHERE account_id=? AND kind='copie20' "
                                                 "AND subject=? AND level=?", (uid, subject, n))} if grille or lignes else set()
-        sq = squelettes.pour(subject, n, 0) if is_admin() else None
+        sq = squelettes.pour(subject, n, 0) if is_admin() and methodo and not exo.get('copie') else None
         if sq:  # stage from the exercises already done on this type, all its levels together
             types = squelettes.niveaux_du_type(sq['cle'])
             faits = conn.execute('SELECT COUNT(*) FROM exo_log WHERE account_id=? AND ('
@@ -919,14 +919,14 @@ def level_page(subject):
             if request.args.get('revoir') else None,
         review=bool(request.args.get('revoir')),
         seance=(session.get('seance_line') or {}).get('texte') if request.args.get('seance') == (session.get('seance_line') or {}).get('ecue') else None,
-        copie_tip=__import__('beta').copie_tip(data['subject']['matiere'], exo['id']) if is_admin() else None,
+        copie_tip=__import__('beta').copie_tip(data['subject']['matiere'], exo['id']) if is_admin() and methodo else None,
         # hard line breaks: annales lines (a), (b)… are separate steps of the copy
         copie=None,  # user: the copy shown must be the one of the exercise asked, never another exercise of the level
         squelette=sq and {**sq, 'palier': max(sq['palier'], 2),  # stage 1 showed another exercise's copy: dropped
                           'etapes': [(lab, md(t).replace('{}', '<span class="lv-trou"></span>')) for lab, t in sq['etapes']]},
         squares=squares(lvl, status), combo=streak_now, pari=bool(pari and pari[0]), calib=CALIB_POINTS,
         methodo=methodo, rappel=rappel,
-        copies20=(grille or lignes) and {'faites': len(copies20 & {e['id'] for e in lvl['exos']}), 'total': len(lvl['exos'])},
+        copies20=(grille or lignes) and methodo and {'faites': len(copies20 & {e['id'] for e in lvl['exos']}), 'total': len(lvl['exos'])},
         # copy-rule reflex: lines shuffled so the place of the right one is not learnt
         choix=random.sample([(md(t), i == 0) for i, t in enumerate(exo['choix'])], len(exo['choix'])) if exo.get('choix') else None,
         lignes=lignes and [(md(t), md(w)) for t, w in lignes],
