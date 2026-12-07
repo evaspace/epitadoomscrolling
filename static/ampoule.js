@@ -1,10 +1,11 @@
 (() => {
-  const wrap = document.querySelector('.bottom-cat-wrap');
-  if (!wrap || document.body.classList.contains('lv-exo')) return;
+  if (document.body.classList.contains('lv-exo')) return;
+  const cat = () => [...document.querySelectorAll('.landing-cat-section, .bottom-cat-wrap')].find((e) => e.offsetParent);
   const post = (url, body) => fetch(url, { method: 'POST', credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   fetch('/api/question', { credentials: 'same-origin' }).then((r) => r.ok ? r.json() : {}).then(({ question: q }) => {
-    if (!q) return;
+    const wrap = cat();
+    if (!q || !wrap) return;
     const bulb = document.createElement('button');
     bulb.type = 'button';
     bulb.className = 'amp-bulb';
@@ -36,6 +37,7 @@
       bulb.remove();
       setTimeout(() => box.remove(), 5000);
     };
+    [bulb, box].forEach((e) => e.addEventListener('click', (ev) => ev.stopPropagation()));
     wrap.prepend(box, bulb);
   }).catch(() => {});
 })();

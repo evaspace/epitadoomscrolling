@@ -332,7 +332,7 @@
       fb.className = 'lv-feedback ' + (ok ? 'good' : 'bad');
       if (!ok && $('copie-tip')) $('copie-tip').hidden = false;  // the « copie 20/20 » trap, right after a miss
       const lines = [MESSAGES[d.event](d)];
-      if (d.copie) lines.unshift(d.copie.ecrites === d.copie.total ? `Copie 20/20 : les ${d.copie.total} lignes y sont.` : `Copie : ${d.copie.ecrites} lignes sur ${d.copie.total}. Les lignes en rouge disent pourquoi elles rapportent des points.`);
+      if (d.copie) lines.unshift(d.copie.ecrites === d.copie.total ? `Copie 20/20 : les ${d.copie.total} lignes y sont.` : `Copie : ${d.copie.ecrites} lignes sur ${d.copie.total}.` + (document.querySelector('.lv-pourquoi') ? ' Les lignes en rouge disent pourquoi elles rapportent des points.' : ' Les lignes en rouge sont à écrire la prochaine fois.'));
       if (d.copie && d.copie.bonus) lines.push(`+${d.copie.bonus} points de copie (compris dans le total)`);
       if (d.note !== null && d.note !== undefined) lines.unshift(d.note === 20 ? 'Copie 20/20 : tous les critères du barème y sont.' : `Copie ${d.note}/20 : les cases vides sont notées comme fautes.`);
       if (d.timeout) lines.push('Temps écoulé : cet exercice reviendra avec plus de temps.');
@@ -444,7 +444,7 @@
       u.searchParams.set('exo', exo.dataset.exo);
       location.href = u;
     };
-    if (grille) $('btn-note').onclick = () => {
+    if (grille && !lignesMode) $('btn-note').onclick = () => {
       answer(note() === 20, false, boxes.filter(b => !b.checked).map(b => +b.dataset.i));
     };
     $('btn-ko').onclick = () => answer(false, false, lignesMode ? manques() : null);
