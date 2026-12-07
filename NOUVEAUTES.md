@@ -7,6 +7,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 - Copie 20/20 : plus de barème général qui ne correspond pas à l'exercice. Intégrales, équations différentielles et électronique se cochent maintenant ligne par ligne, comme les suites, et une ligne oubliée ne fait jamais rater.
 - Copies des intégrales plus courtes : plus de ligne « Vérification » ni « f est continue, donc elle admet des primitives ». Les sujets d'examen gardent les numéros de questions de l'énoncé.
 - Le lien vers le blog passe en bas de page, la barre du haut est plus légère.
+- Une ampoule clignote parfois au-dessus du chat : c'est une question de l'admin. Réponds et ton prochain exercice réussi rapporte des points en plus.
 
 ## 5 décembre 2026
 

@@ -342,6 +342,7 @@
         lines.push(`+${d.points} points ${fast}${d.peek === 2 ? ' · divisé par 2 : fiche du chapitre ouverte' : d.peek ? ' · divisé par 3 : formules de la solution ouvertes' : ''}`);
       }
       if (d.calib) lines.push(ok ? `Pari tenu : tu étais sûr, +${d.calib} points de lucidité` : `Tu savais que tu ne savais pas : +${d.calib} points de lucidité`);
+      if (d.question_bonus) lines.push(`Réponse à la question de l'admin : +${d.question_bonus} points`);
       fb.replaceChildren(...lines.map((t, i) => { const p = document.createElement('p'); p.textContent = t; if (i) p.className = 'lv-points'; return p; }));
       if (d.warning) {
         const w = document.createElement('p');

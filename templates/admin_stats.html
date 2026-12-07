@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Stats admin · Epita Doomscrolling</title>
   {% include "share.html" %}
-  <link rel="stylesheet" href="/static/style.css?v=20261126n">
+  <link rel="stylesheet" href="/static/style.css?v=20261207a">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
   <link rel="stylesheet" href="/static/niveaux.css?v=47">
@@ -122,6 +122,24 @@
   </div>
   {% else %}<p class="lv-muted">Aucun signalement.</p>{% endif %}
 </div>
+<h2>Questions aux élèves</h2>
+<p class="lv-muted">Une ampoule clignote au-dessus du chat (accueil, fil, page 404), jamais sur une page d'exercice. Une réponse ajoute les points au prochain exercice réussi.</p>
+<form id="question-form" class="adm-question">
+  <label for="question-texte">Question</label>
+  <textarea id="question-texte" rows="3" maxlength="1000" required></textarea>
+  <label for="question-points">Points pour une réponse</label>
+  <input id="question-points" type="number" min="1" max="500" value="50" required>
+  <button class="lv-btn primary" type="submit">Poser la question</button>
+  <p class="lv-muted" id="question-note" role="status"></p>
+</form>
+{% for q in s.questions %}<details class="adm-q"{% if loop.first %} open{% endif %}>
+  <summary>{{ q.at }} · {{ q.texte }} · {{ q.points }} points · {{ q.reponses|length }} réponse{{ 's' if q.reponses|length > 1 }}</summary>
+  <button class="lv-btn" type="button" data-question="{{ q.id }}" data-to="{{ 0 if q.active else 1 }}">{{ 'Fermer' if q.active else 'Rouvrir' }}</button>
+  {% if q.reponses %}<div class="st-hist-scroll"><table class="st-hist">
+    <thead><tr><th scope="col">Date</th><th scope="col">Compte</th><th scope="col">Réponse</th></tr></thead>
+    <tbody>{% for r in q.reponses %}<tr><td>{{ r.at }}</td><td>{{ r.username }}</td><td>{{ r.texte }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% endif %}
+</details>{% endfor %}
 </div>
 <script>
 // Cheat verdict: delegated, the #live block is replaced every minute
@@ -140,6 +158,21 @@ document.addEventListener('click', async (e) => {
   const r = await fetch('/api/admin/signalement', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id: Number(b.dataset.signal), fait: b.dataset.to === '1' }) });
   if (r.ok) { b.dataset.to = b.dataset.to === '1' ? '0' : '1'; b.textContent = b.dataset.to === '1' ? 'Traité' : 'Rouvrir'; }
+});
+document.getElementById('question-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await fetch('/api/admin/question', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ texte: document.getElementById('question-texte').value, points: Number(document.getElementById('question-points').value) }) });
+  const d = await r.json();
+  document.getElementById('question-note').textContent = r.ok ? 'Question posée.' : d.error;
+  if (r.ok) location.reload();
+});
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-question]');
+  if (!b) return;
+  const r = await fetch('/api/admin/question', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: Number(b.dataset.question), active: b.dataset.to === '1' }) });
+  if (r.ok) { b.dataset.to = b.dataset.to === '1' ? '0' : '1'; b.textContent = b.dataset.to === '1' ? 'Rouvrir' : 'Fermer'; }
 });
 // Live data: every minute, refetch this page and swap the figures (no reload, nothing while the tab is hidden).
 setInterval(async () => {

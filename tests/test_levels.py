@@ -222,6 +222,31 @@ class Api(unittest.TestCase):
                         json={'level': 1, 'exo_id': 'e1', 'ok': True, 'fautes': [0, 1]}).get_json()
         self.assertEqual((r['green'], r['copie']['ecrites']), (1, 1))  # forgotten lines never fail the exercise
 
+    def test_admin_question_bulb_gives_points_on_next_success(self):
+        import ratelimit
+        ratelimit._hits.clear()
+        owner = sorted(levels.ADMIN_USERS)[0]
+        self.register(owner)
+        self.c.post('/api/login', json={'username': owner, 'password': 'secret1'})
+        qid = self.c.post('/api/admin/question', json={'texte': 'Quel chapitre manque ?', 'points': 70}).get_json()['id']
+        self.c.post('/api/logout')
+        self.assertIsNone(self.c.get('/api/question').get_json()['question'])
+        self.register('ampoule_eleve')
+        self.assertEqual(self.c.get('/api/question').get_json()['question']['id'], qid)
+        self.assertEqual(self.c.post('/api/question', json={'id': qid, 'texte': ' '}).status_code, 400)
+        self.assertEqual(self.c.post('/api/question', json={'id': qid, 'texte': 'Les EDO'}).get_json()['points'], 70)
+        self.assertIsNone(self.c.get('/api/question').get_json()['question'])
+        self.assertEqual(self.c.post('/api/question', json={'id': qid, 'texte': 'encore'}).status_code, 400)
+        self.assertEqual(self.c.post('/api/admin/question', json={'texte': 'x'}).status_code, 403)
+        self.c.get('/niveaux/maths-s1-apis-edo?n=1&exo=e2')
+        r = self.c.post('/api/niveaux/maths-s1-apis-edo/result', json={'level': 1, 'exo_id': 'e2', 'ok': True}).get_json()
+        self.assertEqual(r['question_bonus'], 70)
+        self.c.get('/niveaux/maths-s1-apis-edo?n=1&exo=e3')
+        r = self.c.post('/api/niveaux/maths-s1-apis-edo/result', json={'level': 1, 'exo_id': 'e3', 'ok': True}).get_json()
+        self.assertEqual(r['question_bonus'], 0)
+        with levels.db() as conn:
+            conn.execute('UPDATE question SET active=0 WHERE id=?', (qid,))
+
     def test_copy_rule_reflex_is_one_tap(self):
         import ratelimit
         ratelimit._hits.clear()  # 30/h register limit is shared by all test files

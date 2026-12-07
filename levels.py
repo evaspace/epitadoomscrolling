@@ -153,6 +153,21 @@ SCHEMA = '''
         fait INTEGER NOT NULL DEFAULT 0,    -- handled by the admin
         at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS question (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        texte TEXT NOT NULL,
+        points INTEGER NOT NULL DEFAULT 50,
+        active INTEGER NOT NULL DEFAULT 1,
+        at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE IF NOT EXISTS question_reponse (
+        question_id INTEGER NOT NULL,
+        account_id INTEGER NOT NULL,
+        texte TEXT NOT NULL,
+        bonus_pris INTEGER NOT NULL DEFAULT 0,
+        at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (question_id, account_id)
+    );
     CREATE TABLE IF NOT EXISTS prestige (     -- times the user restarted a path from scratch
         account_id INTEGER NOT NULL,
         subject TEXT NOT NULL,
@@ -1015,6 +1030,8 @@ def level_result(subject):
         pts += calib
         bonus = copie_bonus(n, len(lignes) - len(manques), len(lignes)) if lignes and ok and secs else 0
         pts += bonus
+        q_bonus = question_bonus(conn, uid) if ok and secs else 0
+        pts += q_bonus
         conn.execute('''INSERT INTO exo_log (account_id, subject, level, exo_id, ok, secs, peek, points, practice, timeout, review, conf)
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
                      (uid, subject, n, exo_id, int(ok), secs, int(peek), pts, int(practice), int(timeout), int(review), conf))
@@ -1031,6 +1048,7 @@ def level_result(subject):
         green = sum(1 for v in status.values() if v == 1)
         extra = dict(note=20 - sum(grilles.GRILLES[grille][1][i][1] for i in fautes) if grille and isinstance(body.get('fautes'), list) else None,
                      copie=lignes and {'ecrites': len(lignes) - len(manques), 'total': len(lignes), 'bonus': bonus},
+                     question_bonus=q_bonus,
                      combo=combo_now, points=pts, double=double, calib=calib, conf=conf, xp=total_xp, timeout=timeout, secs=secs, ref=ref, peek=peek, green=green, total=len(status),
                      percent=total_percent(st, data))
         fraud = fraud_reasons(conn, uid)
@@ -1103,6 +1121,83 @@ def report_done():
     with db() as conn:
         conn.execute('UPDATE signalement SET fait=? WHERE id=?', (int(bool(body.get('fait'))), rid))
     return jsonify(ok=True)
+
+
+QUESTION_MAX = 1000
+
+
+def question_ouverte(conn, uid):
+    r = conn.execute('SELECT id, texte, points FROM question q WHERE active=1 AND NOT EXISTS '
+                     '(SELECT 1 FROM question_reponse r WHERE r.question_id=q.id AND r.account_id=?) ORDER BY id DESC LIMIT 1',
+                     (uid,)).fetchone()
+    return dict(r) if r else None
+
+
+def question_bonus(conn, uid):
+    r = conn.execute('SELECT r.question_id, q.points FROM question_reponse r JOIN question q ON q.id=r.question_id '
+                     'WHERE r.account_id=? AND r.bonus_pris=0 ORDER BY r.at LIMIT 1', (uid,)).fetchone()
+    if not r:
+        return 0
+    conn.execute('UPDATE question_reponse SET bonus_pris=1 WHERE question_id=? AND account_id=?', (r[0], uid))
+    return r[1]
+
+
+def question_list(conn):
+    qs = [dict(r) for r in conn.execute('SELECT id, texte, points, active, at FROM question ORDER BY id DESC LIMIT 50')]
+    for q in qs:
+        q['reponses'] = [dict(r) for r in conn.execute(
+            'SELECT a.username, r.texte, r.at FROM question_reponse r LEFT JOIN account a ON a.id=r.account_id '
+            'WHERE r.question_id=? ORDER BY r.at DESC', (q['id'],))]
+    return qs
+
+
+@bp.route('/api/question')
+def question_get():
+    if not session.get('uid'):
+        return jsonify(question=None)
+    with db() as conn:
+        return jsonify(question=question_ouverte(conn, session['uid']))
+
+
+@bp.route('/api/question', methods=['POST'])
+@login_required
+def question_answer():
+    body = request.get_json(silent=True) or {}
+    texte = str(body.get('texte') or '').strip()[:QUESTION_MAX]
+    if not texte:
+        return jsonify(error='réponse vide'), 400
+    with db() as conn:
+        q = question_ouverte(conn, session['uid'])
+        if not q or q['id'] != body.get('id'):
+            return jsonify(error='question fermée ou déjà répondue'), 400
+        conn.execute('INSERT INTO question_reponse (question_id, account_id, texte) VALUES (?, ?, ?)',
+                     (q['id'], session['uid'], texte))
+    return jsonify(ok=True, points=q['points'])
+
+
+@bp.route('/api/admin/question', methods=['POST'])
+@login_required
+def question_admin():
+    if not is_admin():
+        return jsonify(error='réservé à l\'admin'), 403
+    body = request.get_json(silent=True) or {}
+    with db() as conn:
+        if body.get('id') is not None:
+            try:
+                qid = int(body['id'])
+            except (TypeError, ValueError):
+                return jsonify(error='question invalide'), 400
+            conn.execute('UPDATE question SET active=? WHERE id=?', (int(bool(body.get('active'))), qid))
+            return jsonify(ok=True)
+        texte = str(body.get('texte') or '').strip()[:QUESTION_MAX]
+        try:
+            points = int(body.get('points') or 50)
+        except (TypeError, ValueError):
+            return jsonify(error='points invalides'), 400
+        if not texte or not 1 <= points <= 500:
+            return jsonify(error='question vide ou points hors de 1 à 500'), 400
+        qid = conn.execute('INSERT INTO question (texte, points) VALUES (?, ?)', (texte, points)).lastrowid
+    return jsonify(ok=True, id=qid)
 
 
 # --------------------------------------------------------------- stats ----

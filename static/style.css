@@ -1691,3 +1691,33 @@ body.home #app-viewport { flex: 1; min-height: 0; height: auto; }
     background-color: var(--card-bg);
     color: var(--text-color);
 }
+
+.amp-bulb {
+    pointer-events: auto;
+    background: none;
+    border: 0;
+    padding: 4px;
+    margin-bottom: 4px;
+    color: var(--accent-color);
+    cursor: pointer;
+    animation: ampBlink 1.2s steps(2, jump-none) infinite;
+}
+.amp-bulb[aria-expanded="true"] { animation: none; }
+@keyframes ampBlink { 50% { color: var(--card-bg); } }
+@media (prefers-reduced-motion: reduce) { .amp-bulb { animation: none; } }
+.amp-box {
+    pointer-events: auto;
+    width: min(300px, calc(100vw - 28px));
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.amp-q { margin: 0; font-weight: 700; white-space: pre-wrap; }
+.amp-label, .amp-note { font-size: .8rem; margin: 0; }
+.amp-box textarea { font: inherit; border: 2px solid var(--border-color); background: var(--card-bg); color: var(--text-color); padding: 6px; }
+.amp-send { align-self: flex-end; font: inherit; font-weight: 700; background: var(--accent-color); color: #fff; border: 2px solid var(--border-color); padding: 4px 14px; cursor: pointer; }
