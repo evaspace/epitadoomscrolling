@@ -2,6 +2,11 @@
 
 Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse un avis en bas de page : il est lu.
 
+## 7 décembre 2026
+
+- Copie 20/20 : plus de barème général qui ne correspond pas à l'exercice. Intégrales, équations différentielles et électronique se cochent maintenant ligne par ligne, comme les suites, et une ligne oubliée ne fait jamais rater.
+- Copies des intégrales plus courtes : plus de ligne « Vérification » ni « f est continue, donc elle admet des primitives ». Les sujets d'examen gardent les numéros de questions de l'énoncé.
+
 ## 5 décembre 2026
 
 - Mode copie 20/20 sur les suites : la copie est celle de l'énoncé affiché (variantes comprises), ligne par ligne, à cocher. Une ligne oubliée ne fait plus rater l'exercice : chaque ligne écrite rapporte des points en plus, et chaque ligne oubliée dit pourquoi elle compte.

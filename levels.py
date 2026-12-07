@@ -364,9 +364,10 @@ def variant(exo, tries):
 def copie_lignes(exo):
     """[(line, why)] of the 20/20 copy of exactly this version, ticked one by one, or None.
     A $$...$$ block belongs to the line before it (same rule: parcours/build.py lignes)."""
-    if not (exo.get('copie') and exo.get('pourquoi')):
+    if not exo.get('copie'):
         return None
-    lines, why = re.split(r'\n(?!\$\$)', exo['copie']), exo['pourquoi'].split('\n')
+    lines = re.split(r'\n(?!\$\$)', exo['copie'])
+    why = exo['pourquoi'].split('\n') if exo.get('pourquoi') else [''] * len(lines)
     return list(zip(lines, why)) if len(lines) == len(why) else None
 
 
@@ -891,7 +892,7 @@ def level_page(subject):
         streak_now = current_combo(conn, uid)
         pari = conn.execute('SELECT pari FROM account WHERE id=?', (uid,)).fetchone()
         methodo = methodo_on(conn, uid)
-        grille = None if lignes else grilles.pour(subject, n, exo['id'])  # the copy's own lines replace the generic grid
+        grille = None  # user: the 20/20 copy is the shown statement's own lines, never a generic grid
         rappel = recent_fautes(conn, uid, grille['cle']) if grille and methodo else []
         # 20/20 copies of this level, counted in every mode (validated level, free practice): exo ids
         copies20 = {r[0] for r in conn.execute("SELECT DISTINCT exo_id FROM event_log WHERE account_id=? AND kind='copie20' "
@@ -986,7 +987,7 @@ def level_result(subject):
     if clock and clock[:3] == [subject, n, exo_id] and len(clock) > 7 and isinstance(body.get('fautes'), list):
         vs = versions(next(e for e in data['levels'][n - 1]['exos'] if e['id'] == exo_id))
         lignes = copie_lignes(vs[clock[7]]) if isinstance(clock[7], int) and 0 <= clock[7] < len(vs) else None
-    grille = None if lignes else grilles.cle(subject, n, exo_id)
+    grille = None
     fautes = grilles.fautes_valides(grille, body.get('fautes') or []) if grille and isinstance(body.get('fautes'), list) else []
     ok = ok and not fautes  # generic grid mode: one unticked criterion = not 20/20 = missed
     manques = sorted({i for i in body['fautes'] if isinstance(i, int) and 0 <= i < len(lignes)}) if lignes else []

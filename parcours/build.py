@@ -246,7 +246,7 @@ def check(e):
     return None if not bad else f"mismatch at {bad}"
 
 
-PRIVATE = ("f", "a", "b", "var", "kind", "parts", "calc", "lhs")
+PRIVATE = ("f", "a", "b", "var", "kind", "parts", "calc", "lhs", "labels")
 
 
 def public(e):
@@ -299,11 +299,15 @@ def build(name):
                 if missing:
                     errors.append(f"{e['id']}: missing parts {missing}")
                     continue
-                e["sol"] = "\n\n".join(f"**{i}.** {by_id[p]['sol']}" for i, p in enumerate(e["parts"], 1))
+                labels = e.get("labels") or [f"{i}." for i in range(1, len(e["parts"]) + 1)]  # numbers of the statement
+                if len(labels) != len(e["parts"]):
+                    errors.append(f"{e['id']}: {len(labels)} labels for {len(e['parts'])} parts")
+                    continue
+                e["sol"] = "\n\n".join(f"**{lab}** {by_id[p]['sol']}" for lab, p in zip(labels, e["parts"]))
                 parts = [f.strip() for p in e["parts"] for f in by_id[p]["formules"].split(" · ")]
                 e["formules"] = " · ".join(dict.fromkeys(parts))  # union of the parts, first occurrence order
                 if all("copie" in by_id[p] for p in e["parts"]):
-                    e["copie"] = "\n".join(f"**{i}.** {by_id[p]['copie']}" for i, p in enumerate(e["parts"], 1))
+                    e["copie"] = "\n".join(f"**{lab}** {by_id[p]['copie']}" for lab, p in zip(labels, e["parts"]))
                 if all("pourquoi" in by_id[p] for p in e["parts"]):
                     e["pourquoi"] = "\n".join(by_id[p]["pourquoi"] for p in e["parts"])
     notion_ids = {n["id"] for n in mod.NOTIONS}

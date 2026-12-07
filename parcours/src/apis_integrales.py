@@ -416,7 +416,8 @@ LEVELS = [
          "enonce": r"1. Donner une primitive de : $\ln 2$, $x^4+2x$, $\frac{e^{\sqrt x}}{\sqrt x}$, $\sin x$, $1+\tan^2x$, $\frac1{x^2}$, $\sqrt x$, $\frac{x^5}{x^6+1}$." "\n"
                    r"2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\int_0^1(3x+1)e^{2x}\,dx$." "\n"
                    r"3. Calculer $K=\int_0^{\ln\sqrt3}\frac{dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
-         "parts": ["x5c", "p1", "x5a", "p9", "p4", "p2", "p3", "x5b", "ie4", "cr4"]},
+         "parts": ["x5c", "p1", "x5a", "p9", "p4", "p2", "p3", "x5b", "ie4", "cr4"],
+         "labels": ["1. (a)", "1. (b)", "1. (c)", "1. (d)", "1. (e)", "1. (f)", "1. (g)", "1. (h)", "2.", "3."]},
         {"id": "x6", "kind": "multi", "src": "Partiel S1 janv. 2023, ex. 1 (3 points)",
          "enonce": r"1. Sans IPP ni changement de variable, calculer $I=\int_1^2(x-1)\sqrt{x-1}\,dx$." "\n"
                    r"2. Sans IPP ni changement de variable, calculer $J=\int_0^1\frac{x^2+2}{x^3+6x+1}\,dx$.",
@@ -756,7 +757,7 @@ FORMULES = {
 }
 
 # Copie 20/20, one per exercise (same rules as apis_suites.COPIES): one step per line, form or theorem named before
-# use, u, u', v, v' written, bounds changed, brackets evaluated, result boxed, primitives checked by derivation.
+# use, u, u', v, v' written, bounds changed, brackets evaluated, result boxed.
 # Order = the skeletons `derivee`, `primitive`, `ipp`, `changement_variable` of squelettes.py, taken from the
 # official corrections (B1 FCT oct. 2023, B2 janv. 2024, TD1 2021, B4 juin 2024). Always `a < b` with spaces.
 COPIES = {
@@ -793,184 +794,116 @@ $f'(x)=\boxed{-\dfrac{2x}{(x^2+3)^2}}$.""",
 Formule : $(\tan u)'=u'(1+\tan^2u)$.
 $f'(x)=\boxed{2x\big(1+\tan^2(x^2)\big)}$.""",
     # level 2: usual primitives
-    "p1": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $x^n\to\dfrac{x^{n+1}}{n+1}$ ($n\neq-1$), terme à terme.
-$F(x)=\dfrac{x^5}5+2\times\dfrac{x^2}2=\boxed{\dfrac{x^5}5+x^2}$ (à une constante près).
-Vérification : $F'(x)=x^4+2x=f(x)$.""",
-    "p2": r"""Sur $]0,+\infty[$ (ou $]-\infty,0[$), $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $f(x)=x^{-2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$ avec $n=-2\neq-1$.
-$F(x)=\dfrac{x^{-1}}{-1}=\boxed{-\dfrac1x}$.
-Vérification : $F'(x)=\dfrac1{x^2}=f(x)$.""",
-    "p3": r"""Sur $[0,+\infty[$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $f(x)=x^{1/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
-$F(x)=\dfrac{x^{3/2}}{3/2}=\boxed{\dfrac23x\sqrt x}$.
-Vérification : $F'(x)=\dfrac23\times\dfrac32x^{1/2}=\sqrt x=f(x)$.""",
-    "p4": r"""Sur $\left]-\frac\pi2,\frac\pi2\right[$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\tan'=1+\tan^2$.
-$F(x)=\boxed{\tan x}$.
-Vérification : $F'(x)=1+\tan^2x=f(x)$.""",
-    "p5": r"""Sur $]0,+\infty[$, $g$ est continue, donc elle admet des primitives.
-Formes reconnues : $\dfrac1x\to\ln|x|=\ln x$ car $x > 0$ ; $x^n\to\dfrac{x^{n+1}}{n+1}$.
-$G(x)=\boxed{3\ln x-\dfrac52x^2+\dfrac65x^5}$.
-Vérification : $G'(x)=\dfrac3x-5x+6x^4=g(x)$.""",
-    "p6": r"""Sur $[0,+\infty[$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $x\sqrt x=x^{3/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
-$F(x)=\dfrac{x^{5/2}}{5/2}=\boxed{\dfrac25x^2\sqrt x}$.
-Vérification : $F'(x)=\dfrac25\times\dfrac52x^{3/2}=x\sqrt x=f(x)$.""",
-    "p7": r"""Sur $\mathbb R$, $h$ est continue, donc elle admet des primitives.
-Formes reconnues : $\sin\to-\cos$ ; $e^x\to e^x$.
-$H(x)=-3\times(-\cos x)+2e^x=\boxed{3\cos x+2e^x}$.
-Vérification : $H'(x)=-3\sin x+2e^x=h(x)$.""",
-    "p8": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\sin'=\cos$.
-$F(x)=\boxed{\sin x}$.
-Vérification : $F'(x)=\cos x=f(x)$.""",
-    "p9": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $(-\cos)'=\sin$.
-$F(x)=\boxed{-\cos x}$.
-Vérification : $F'(x)=-(-\sin x)=\sin x=f(x)$.""",
-    "p10": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $e^x\to e^x$, la constante $5$ reste en facteur.
-$F(x)=\boxed{5e^x}$.
-Vérification : $F'(x)=5e^x=f(x)$.""",
-    "p11": r"""Sur $]0,+\infty[$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\dfrac1x\to\ln|x|=\ln x$ car $x > 0$.
-$F(x)=\boxed{2\ln x}$.
-Vérification : $F'(x)=\dfrac2x=f(x)$.""",
-    "p12": r"""Sur $]0,+\infty[$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $f(x)=x^{-1/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
-$F(x)=\dfrac{x^{1/2}}{1/2}=\boxed{2\sqrt x}$.
-Vérification : $F'(x)=2\times\dfrac1{2\sqrt x}=f(x)$.""",
-    "p13": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\arctan'(x)=\dfrac1{1+x^2}$.
-$F(x)=\boxed{\arctan x}$.
-Vérification : $F'(x)=\dfrac1{1+x^2}=f(x)$.""",
-    "p14": r"""Sur $\left]-\frac\pi2,\frac\pi2\right[$, $\cos x\neq0$ et $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\tan'=\dfrac1{\cos^2}$.
-$F(x)=\boxed{3\tan x}$.
-Vérification : $F'(x)=\dfrac3{\cos^2x}=f(x)$.""",
+    "p1": r"""Forme reconnue : $x^n\to\dfrac{x^{n+1}}{n+1}$ ($n\neq-1$), terme à terme.
+$F(x)=\dfrac{x^5}5+2\times\dfrac{x^2}2=\boxed{\dfrac{x^5}5+x^2}$ (à une constante près).""",
+    "p2": r"""Forme reconnue : $f(x)=x^{-2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$ avec $n=-2\neq-1$.
+$F(x)=\dfrac{x^{-1}}{-1}=\boxed{-\dfrac1x}$.""",
+    "p3": r"""Forme reconnue : $f(x)=x^{1/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$F(x)=\dfrac{x^{3/2}}{3/2}=\boxed{\dfrac23x\sqrt x}$.""",
+    "p4": r"""Forme reconnue : $\tan'=1+\tan^2$.
+$F(x)=\boxed{\tan x}$.""",
+    "p5": r"""Formes reconnues : $\dfrac1x\to\ln|x|=\ln x$ car $x > 0$ ; $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$G(x)=\boxed{3\ln x-\dfrac52x^2+\dfrac65x^5}$.""",
+    "p6": r"""Forme reconnue : $x\sqrt x=x^{3/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$F(x)=\dfrac{x^{5/2}}{5/2}=\boxed{\dfrac25x^2\sqrt x}$.""",
+    "p7": r"""Formes reconnues : $\sin\to-\cos$ ; $e^x\to e^x$.
+$H(x)=-3\times(-\cos x)+2e^x=\boxed{3\cos x+2e^x}$.""",
+    "p8": r"""Forme reconnue : $\sin'=\cos$.
+$F(x)=\boxed{\sin x}$.""",
+    "p9": r"""Forme reconnue : $(-\cos)'=\sin$.
+$F(x)=\boxed{-\cos x}$.""",
+    "p10": r"""Forme reconnue : $e^x\to e^x$, la constante $5$ reste en facteur.
+$F(x)=\boxed{5e^x}$.""",
+    "p11": r"""Forme reconnue : $\dfrac1x\to\ln|x|=\ln x$ car $x > 0$.
+$F(x)=\boxed{2\ln x}$.""",
+    "p12": r"""Forme reconnue : $f(x)=x^{-1/2}$ et $x^n\to\dfrac{x^{n+1}}{n+1}$.
+$F(x)=\dfrac{x^{1/2}}{1/2}=\boxed{2\sqrt x}$.""",
+    "p13": r"""Forme reconnue : $\arctan'(x)=\dfrac1{1+x^2}$.
+$F(x)=\boxed{\arctan x}$.""",
+    "p14": r"""Forme reconnue : $\tan'=\dfrac1{\cos^2}$.
+$F(x)=\boxed{3\tan x}$.""",
     # level 3: primitive of f(ax+b) = (1/a) F(ax+b)
-    "a1": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=2$, et $\sin\to-\cos$.
-$F(x)=\boxed{-\dfrac12\cos(2x)}$.
-Vérification : $F'(x)=-\dfrac12\times(-2\sin(2x))=\sin(2x)=f(x)$.""",
-    "a2": r"""Sur $\mathbb R$, $g$ est continue, donc elle admet des primitives.
-Forme reconnue : $h(ax+b)\to\dfrac1aH(ax+b)$ avec $a=\dfrac12$, et $\cos\to\sin$.
-$G(x)=\dfrac1{1/2}\sin\dfrac x2=\boxed{2\sin\dfrac x2}$.
-Vérification : $G'(x)=2\times\dfrac12\cos\dfrac x2=g(x)$.""",
-    "a3": r"""Sur $\mathbb R$, $h$ est continue, donc elle admet des primitives.
-Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=6$, et $e^x\to e^x$.
-$H(x)=\boxed{\dfrac16e^{6x-7}}$.
-Vérification : $H'(x)=\dfrac16\times6e^{6x-7}=h(x)$.""",
-    "a4": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=-3$, et $e^x\to e^x$.
-$F(x)=\boxed{-\dfrac13e^{-3x}}$.
-Vérification : $F'(x)=-\dfrac13\times(-3)e^{-3x}=f(x)$.""",
-    "a5": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $u'u^4$ avec $u(x)=3x-1$, $u'(x)=3$, donc $f=\dfrac13u'u^4$ et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
-$F(x)=\dfrac13\times\dfrac{(3x-1)^5}5=\boxed{\dfrac{(3x-1)^5}{15}}$.
-Vérification : $F'(x)=\dfrac{5\times3(3x-1)^4}{15}=f(x)$.""",
-    "a6": r"""Sur $\left]-\frac\pi6,\frac\pi6\right[$, $\cos(3x)\neq0$ et $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=3$, et $\dfrac1{\cos^2}\to\tan$.
-$F(x)=\boxed{\dfrac13\tan(3x)}$.
-Vérification : $F'(x)=\dfrac13\times\dfrac3{\cos^2(3x)}=f(x)$.""",
+    "a1": r"""Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=2$, et $\sin\to-\cos$.
+$F(x)=\boxed{-\dfrac12\cos(2x)}$.""",
+    "a2": r"""Forme reconnue : $h(ax+b)\to\dfrac1aH(ax+b)$ avec $a=\dfrac12$, et $\cos\to\sin$.
+$G(x)=\dfrac1{1/2}\sin\dfrac x2=\boxed{2\sin\dfrac x2}$.""",
+    "a3": r"""Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=6$, et $e^x\to e^x$.
+$H(x)=\boxed{\dfrac16e^{6x-7}}$.""",
+    "a4": r"""Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=-3$, et $e^x\to e^x$.
+$F(x)=\boxed{-\dfrac13e^{-3x}}$.""",
+    "a5": r"""Forme reconnue : $u'u^4$ avec $u(x)=3x-1$, $u'(x)=3$, donc $f=\dfrac13u'u^4$ et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
+$F(x)=\dfrac13\times\dfrac{(3x-1)^5}5=\boxed{\dfrac{(3x-1)^5}{15}}$.""",
+    "a6": r"""Forme reconnue : $g(ax+b)\to\dfrac1aG(ax+b)$ avec $a=3$, et $\dfrac1{\cos^2}\to\tan$.
+$F(x)=\boxed{\dfrac13\tan(3x)}$.""",
     "a7": r"""$x\mapsto e^{2x}$ est continue sur $[0,1]$.
 Forme reconnue : $e^{ax}\to\dfrac1ae^{ax}$ avec $a=2$ (dérivée de $\frac12e^{2x}$ : $e^{2x}$).
 $\displaystyle\int_0^1e^{2x}\,dx=\left[\frac12e^{2x}\right]_0^1=\frac12e^2-\frac12=\boxed{\frac{e^2-1}2}$.""",
-    "a8": r"""Sur $\left]-\frac12,+\infty\right[$, $2x+1 > 0$ et $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\dfrac{u'}u$ avec $u(x)=2x+1$, $u'(x)=2$, donc $f=\dfrac12\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
-$F(x)=\dfrac12\ln|2x+1|=\boxed{\dfrac12\ln(2x+1)}$ car $2x+1 > 0$.
-Vérification : $F'(x)=\dfrac12\times\dfrac2{2x+1}=f(x)$.""",
-    "a9": r"""Sur $\left]-\frac14,+\infty\right[$, $4x+1 > 0$ et $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $\dfrac{u'}{\sqrt u}$ avec $u(x)=4x+1$, $u'(x)=4$, donc $f=\dfrac14\cdot\dfrac{u'}{\sqrt u}$ et $\dfrac{u'}{\sqrt u}\to2\sqrt u$.
-$F(x)=\dfrac14\times2\sqrt{4x+1}=\boxed{\dfrac12\sqrt{4x+1}}$.
-Vérification : $F'(x)=\dfrac12\times\dfrac4{2\sqrt{4x+1}}=f(x)$.""",
+    "a8": r"""Forme reconnue : $\dfrac{u'}u$ avec $u(x)=2x+1$, $u'(x)=2$, donc $f=\dfrac12\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
+$F(x)=\dfrac12\ln|2x+1|=\boxed{\dfrac12\ln(2x+1)}$ car $2x+1 > 0$.""",
+    "a9": r"""Forme reconnue : $\dfrac{u'}{\sqrt u}$ avec $u(x)=4x+1$, $u'(x)=4$, donc $f=\dfrac14\cdot\dfrac{u'}{\sqrt u}$ et $\dfrac{u'}{\sqrt u}\to2\sqrt u$.
+$F(x)=\dfrac14\times2\sqrt{4x+1}=\boxed{\dfrac12\sqrt{4x+1}}$.""",
     # level 4: u' u^n
-    "u1": r"""Sur $\mathbb R$, $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $u'u^3$ avec $u(x)=x^2+1$, $u'(x)=2x$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
-$F(x)=\boxed{\dfrac{(x^2+1)^4}4}$.
-Vérification : $F'(x)=\dfrac{4\times2x(x^2+1)^3}4=f(x)$.""",
-    "u2": r"""Sur $\mathbb R$, $f_2$ est continue, donc elle admet des primitives.
-Forme reconnue : $u(x)=x^3+x+1$, $u'(x)=3x^2+1$, donc $9x^2+3=3u'$ et $f_2=12u'u^2$.
-$u'u^2\to\dfrac{u^3}3$, donc $F(x)=12\times\dfrac{(x^3+x+1)^3}3=\boxed{4(x^3+x+1)^3}$.
-Vérification : $F'(x)=12(3x^2+1)(x^3+x+1)^2=4(9x^2+3)(x^3+x+1)^2=f_2(x)$.""",
+    "u1": r"""Forme reconnue : $u'u^3$ avec $u(x)=x^2+1$, $u'(x)=2x$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
+$F(x)=\boxed{\dfrac{(x^2+1)^4}4}$.""",
+    "u2": r"""Forme reconnue : $u(x)=x^3+x+1$, $u'(x)=3x^2+1$, donc $9x^2+3=3u'$ et $f_2=12u'u^2$.
+$u'u^2\to\dfrac{u^3}3$, donc $F(x)=12\times\dfrac{(x^3+x+1)^3}3=\boxed{4(x^3+x+1)^3}$.""",
     "u3": r"""$t\mapsto4t(2t^2+1)^4$ est continue sur $[0,1]$.
 Forme reconnue : $u'u^4$ avec $u(t)=2t^2+1$, $u'(t)=4t$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
-$I_2=\left[\dfrac{(2t^2+1)^5}5\right]_0^1=\dfrac{3^5}5-\dfrac15=\boxed{\dfrac{242}5}$.
-Vérification : $\left(\dfrac{u^5}5\right)'=u'u^4=4t(2t^2+1)^4$.""",
+$I_2=\left[\dfrac{(2t^2+1)^5}5\right]_0^1=\dfrac{3^5}5-\dfrac15=\boxed{\dfrac{242}5}$.""",
     "u4": r"""$x\mapsto x\sqrt{x^2+1}$ est continue sur $[0,1]$.
 Forme reconnue : $u(x)=x^2+1 > 0$, $u'(x)=2x$, donc $x\sqrt{x^2+1}=\dfrac12u'u^{1/2}$ et $u'u^{1/2}\to\dfrac23u^{3/2}$.
-$I_9=\left[\dfrac13(x^2+1)^{3/2}\right]_0^1=\dfrac{2^{3/2}-1}3=\boxed{\dfrac{2\sqrt2-1}3}$.
-Vérification : $\left(\dfrac13u^{3/2}\right)'=\dfrac12u'u^{1/2}=x\sqrt{x^2+1}$.""",
+$I_9=\left[\dfrac13(x^2+1)^{3/2}\right]_0^1=\dfrac{2^{3/2}-1}3=\boxed{\dfrac{2\sqrt2-1}3}$.""",
     "u5": r"""Sur $[1,2]$, $x-1\geqslant0$, donc $(x-1)\sqrt{x-1}=(x-1)^{3/2}$, continue.
 Forme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\to\dfrac{u^{n+1}}{n+1}$.
-$I=\left[\dfrac25(x-1)^{5/2}\right]_1^2=\dfrac25\times1-0=\boxed{\dfrac25}$.
-Vérification : $\left(\dfrac25u^{5/2}\right)'=u'u^{3/2}=(x-1)\sqrt{x-1}$.""",
+$I=\left[\dfrac25(x-1)^{5/2}\right]_1^2=\dfrac25\times1-0=\boxed{\dfrac25}$.""",
     "u6": r"""Sur $[0,1]$, $u(x)=x^3+3x+1\geqslant1 > 0$, donc l'intégrande est continue.
 Forme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\sqrt{u}=\dfrac13u'u^{1/2}$ et $u'u^{1/2}\to\dfrac23u^{3/2}$.
-$I=\dfrac13\left[\dfrac23(x^3+3x+1)^{3/2}\right]_0^1=\dfrac29\left(5^{3/2}-1\right)=\boxed{\dfrac29(5\sqrt5-1)}$.
-Vérification : $\left(\dfrac29u^{3/2}\right)'=\dfrac13u'u^{1/2}=(x^2+1)\sqrt{x^3+3x+1}$.""",
+$I=\dfrac13\left[\dfrac23(x^3+3x+1)^{3/2}\right]_0^1=\dfrac29\left(5^{3/2}-1\right)=\boxed{\dfrac29(5\sqrt5-1)}$.""",
     "u7": r"""Sur $[0,1]$, $u(x)=x^4+2x+1\geqslant1 > 0$, donc l'intégrande est continue.
 Forme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\dfrac12u'u^{-3}$ et $u'u^{-3}\to-\dfrac1{2u^2}$.
-$I=\dfrac12\left[-\dfrac1{2(x^4+2x+1)^2}\right]_0^1=\dfrac12\left(-\dfrac1{32}+\dfrac12\right)=-\dfrac1{64}+\dfrac14=\boxed{\dfrac{15}{64}}$.
-Vérification : $\left(-\dfrac1{4u^2}\right)'=\dfrac{u'}{2u^3}=\dfrac{2x^3+1}{(x^4+2x+1)^3}$.""",
+$I=\dfrac12\left[-\dfrac1{2(x^4+2x+1)^2}\right]_0^1=\dfrac12\left(-\dfrac1{32}+\dfrac12\right)=-\dfrac1{64}+\dfrac14=\boxed{\dfrac{15}{64}}$.""",
     "u8": r"""Sur $[0,1]$, $u(x)=x^2+1 > 0$, donc l'intégrande est continue.
 Forme reconnue : $\dfrac{u'}{u^2}$ avec $u'(x)=2x$, et $\dfrac{u'}{u^2}\to-\dfrac1u$.
-$I=\left[-\dfrac1{x^2+1}\right]_0^1=-\dfrac12+1=\boxed{\dfrac12}$.
-Vérification : $\left(-\dfrac1u\right)'=\dfrac{u'}{u^2}=\dfrac{2x}{(x^2+1)^2}$.""",
-    "u9": r"""Sur $\mathbb R$, $x^2+4 > 0$ et $f$ est continue, donc elle admet des primitives.
-Forme reconnue : $u(x)=x^2+4$, $u'(x)=2x$, $f=\dfrac12\cdot\dfrac{u'}{\sqrt u}$ et $\dfrac{u'}{\sqrt u}\to2\sqrt u$.
-$F(x)=\dfrac12\times2\sqrt{x^2+4}=\boxed{\sqrt{x^2+4}}$.
-Vérification : $F'(x)=\dfrac{2x}{2\sqrt{x^2+4}}=f(x)$.""",
+$I=\left[-\dfrac1{x^2+1}\right]_0^1=-\dfrac12+1=\boxed{\dfrac12}$.""",
+    "u9": r"""Forme reconnue : $u(x)=x^2+4$, $u'(x)=2x$, $f=\dfrac12\cdot\dfrac{u'}{\sqrt u}$ et $\dfrac{u'}{\sqrt u}\to2\sqrt u$.
+$F(x)=\dfrac12\times2\sqrt{x^2+4}=\boxed{\sqrt{x^2+4}}$.""",
     # level 5: u'/u, u'e^u, u'/sqrt(u), arctan
     "l1": r"""$t\mapsto3te^{-t^2}$ est continue sur $[0,2]$.
 Forme reconnue : $u'e^u$ avec $u(t)=-t^2$, $u'(t)=-2t$, donc $3te^{-t^2}=-\dfrac32u'e^u$ et $u'e^u\to e^u$.
-$I_1=\left[-\dfrac32e^{-t^2}\right]_0^2=-\dfrac32e^{-4}+\dfrac32=\boxed{\dfrac32(1-e^{-4})}$.
-Vérification : $\left(-\dfrac32e^{-t^2}\right)'=-\dfrac32\times(-2t)e^{-t^2}=3te^{-t^2}$.""",
+$I_1=\left[-\dfrac32e^{-t^2}\right]_0^2=-\dfrac32e^{-4}+\dfrac32=\boxed{\dfrac32(1-e^{-4})}$.""",
     "l2": r"""$t\mapsto\dfrac{(\ln t)^2}t$ est continue sur $[1,e]$.
 Forme reconnue : $u'u^2$ avec $u(t)=\ln t$, $u'(t)=\dfrac1t$, et $u'u^2\to\dfrac{u^3}3$.
-$I_3=\left[\dfrac{(\ln t)^3}3\right]_1^e=\dfrac13-0=\boxed{\dfrac13}$.
-Vérification : $\left(\dfrac{u^3}3\right)'=u'u^2=\dfrac{(\ln t)^2}t$.""",
+$I_3=\left[\dfrac{(\ln t)^3}3\right]_1^e=\dfrac13-0=\boxed{\dfrac13}$.""",
     "l3": r"""Sur $[0,1]$, $u(x)=2x^2+4x+1\geqslant1 > 0$, donc l'intégrande est continue.
 Forme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\dfrac12\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
-$I=\dfrac12\big[\ln(2x^2+4x+1)\big]_0^1=\dfrac12(\ln7-\ln1)=\boxed{\dfrac{\ln7}2}$.
-Vérification : $\left(\dfrac12\ln u\right)'=\dfrac{u'}{2u}=\dfrac{2x+2}{2x^2+4x+1}$.""",
+$I=\dfrac12\big[\ln(2x^2+4x+1)\big]_0^1=\dfrac12(\ln7-\ln1)=\boxed{\dfrac{\ln7}2}$.""",
     "l4": r"""Sur $[0,1]$, $u(x)=x^3+6x+1\geqslant1 > 0$, donc l'intégrande est continue.
 Forme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\dfrac13\cdot\dfrac{u'}u$ et $\dfrac{u'}u\to\ln|u|$.
-$J=\dfrac13\big[\ln(x^3+6x+1)\big]_0^1=\dfrac13(\ln8-\ln1)=\dfrac{3\ln2}3=\boxed{\ln2}$.
-Vérification : $\left(\dfrac13\ln u\right)'=\dfrac{u'}{3u}=\dfrac{x^2+2}{x^3+6x+1}$.""",
+$J=\dfrac13\big[\ln(x^3+6x+1)\big]_0^1=\dfrac13(\ln8-\ln1)=\dfrac{3\ln2}3=\boxed{\ln2}$.""",
     "l5": r"""Sur $\left[\frac\pi6,\frac\pi3\right]$, $\cos x > 0$, donc $\tan$ est continue.
 Forme reconnue : $\tan x=\dfrac{\sin x}{\cos x}=-\dfrac{u'}u$ avec $u(x)=\cos x$, et $\dfrac{u'}u\to\ln|u|$.
-$I_4=\big[-\ln(\cos x)\big]_{\pi/6}^{\pi/3}=-\ln\dfrac12+\ln\dfrac{\sqrt3}2=\ln\sqrt3=\boxed{\dfrac{\ln3}2}$.
-Vérification : $(-\ln\cos x)'=\dfrac{\sin x}{\cos x}=\tan x$.""",
+$I_4=\big[-\ln(\cos x)\big]_{\pi/6}^{\pi/3}=-\ln\dfrac12+\ln\dfrac{\sqrt3}2=\ln\sqrt3=\boxed{\dfrac{\ln3}2}$.""",
     "l6": r"""Sur $]0,1]$, $u(t)=t^3+3t > 0$.
 Forme reconnue : $u'(t)=3t^2+3=3(t^2+1)$, donc l'intégrande vaut $\dfrac13\cdot\dfrac{u'}{2\sqrt u}$ et $\dfrac{u'}{2\sqrt u}\to\sqrt u$.
-$I_5=\dfrac13\big[\sqrt{t^3+3t}\big]_0^1=\dfrac13(2-0)=\boxed{\dfrac23}$.
-Vérification : $\left(\dfrac13\sqrt u\right)'=\dfrac{u'}{6\sqrt u}=\dfrac{t^2+1}{2\sqrt{t^3+3t}}$.""",
+$I_5=\dfrac13\big[\sqrt{t^3+3t}\big]_0^1=\dfrac13(2-0)=\boxed{\dfrac23}$.""",
     "l7": r"""$x\mapsto\dfrac{\arctan x}{1+x^2}$ est continue sur $[0,1]$.
 Forme reconnue : $u'u$ avec $u(x)=\arctan x$, $u'(x)=\dfrac1{1+x^2}$, et $u'u\to\dfrac{u^2}2$.
-$I_8=\left[\dfrac{\arctan^2x}2\right]_0^1=\dfrac12\left(\dfrac\pi4\right)^2=\boxed{\dfrac{\pi^2}{32}}$.
-Vérification : $\left(\dfrac{u^2}2\right)'=u'u=\dfrac{\arctan x}{1+x^2}$.""",
+$I_8=\left[\dfrac{\arctan^2x}2\right]_0^1=\dfrac12\left(\dfrac\pi4\right)^2=\boxed{\dfrac{\pi^2}{32}}$.""",
     "l8": r"""Sur $\left[0,\frac\pi4\right]$, $u(x)=\cos x > 0$, donc l'intégrande est continue.
 Forme reconnue : $u'(x)=-\sin x$, donc $\dfrac{\sin x}{\sqrt{\cos x}}=-2\cdot\dfrac{u'}{2\sqrt u}$ et $\dfrac{u'}{2\sqrt u}\to\sqrt u$.
-$I_6=\big[-2\sqrt{\cos x}\big]_0^{\pi/4}=-2\sqrt{\dfrac{\sqrt2}2}+2=-2\times2^{-1/4}+2=\boxed{2-2^{3/4}}$.
-Vérification : $\left(-2\sqrt{\cos x}\right)'=-2\times\dfrac{-\sin x}{2\sqrt{\cos x}}=\dfrac{\sin x}{\sqrt{\cos x}}$.""",
+$I_6=\big[-2\sqrt{\cos x}\big]_0^{\pi/4}=-2\sqrt{\dfrac{\sqrt2}2}+2=-2\times2^{-1/4}+2=\boxed{2-2^{3/4}}$.""",
     "l9": r"""Sur $\left[-\frac\pi4,\frac\pi4\right]$, $\cos x\neq0$, donc l'intégrande est continue.
 Forme reconnue : $u'u$ avec $u(x)=\tan x$, $u'(x)=1+\tan^2x$, et $u'u\to\dfrac{u^2}2$.
-$I_7=\left[\dfrac{\tan^2x}2\right]_{-\pi/4}^{\pi/4}=\dfrac12-\dfrac12=\boxed{0}$.
-Vérification : $\left(\dfrac{\tan^2x}2\right)'=\tan x\,(1+\tan^2x)$.""",
+$I_7=\left[\dfrac{\tan^2x}2\right]_{-\pi/4}^{\pi/4}=\dfrac12-\dfrac12=\boxed{0}$.""",
     "l10": r"""$x\mapsto\dfrac{2x}{1+x^4}$ est continue sur $[0,1]$.
 Forme reconnue : $\dfrac{u'}{1+u^2}$ avec $u(x)=x^2$, $u'(x)=2x$, et $\dfrac{u'}{1+u^2}\to\arctan u$.
-$I=\big[\arctan(x^2)\big]_0^1=\arctan1-\arctan0=\boxed{\dfrac\pi4}$.
-Vérification : $\big(\arctan(x^2)\big)'=\dfrac{2x}{1+x^4}$.""",
+$I=\big[\arctan(x^2)\big]_0^1=\arctan1-\arctan0=\boxed{\dfrac\pi4}$.""",
     "l11": r"""$x\mapsto2x\cos(x^2)$ est continue sur $\left[0,\sqrt{\pi/2}\right]$.
 Forme reconnue : $u'\cos u$ avec $u(x)=x^2$, $u'(x)=2x$, et $u'\cos u\to\sin u$.
-$I=\big[\sin(x^2)\big]_0^{\sqrt{\pi/2}}=\sin\dfrac\pi2-\sin0=\boxed{1}$.
-Vérification : $\big(\sin(x^2)\big)'=2x\cos(x^2)$.""",
+$I=\big[\sin(x^2)\big]_0^{\sqrt{\pi/2}}=\sin\dfrac\pi2-\sin0=\boxed{1}$.""",
     "l12": r"""$x\mapsto x\sin(x^2)$ est continue sur $[0,\sqrt\pi]$.
 Forme reconnue : $u(x)=x^2$, $u'(x)=2x$, donc $x\sin(x^2)=\dfrac12u'\sin u$ et $u'\sin u\to-\cos u$.
-$I=\left[-\dfrac12\cos(x^2)\right]_0^{\sqrt\pi}=-\dfrac12\cos\pi+\dfrac12\cos0=\dfrac12+\dfrac12=\boxed{1}$.
-Vérification : $\left(-\dfrac12\cos(x^2)\right)'=\dfrac12\times2x\sin(x^2)=x\sin(x^2)$.""",
+$I=\left[-\dfrac12\cos(x^2)\right]_0^{\sqrt\pi}=-\dfrac12\cos\pi+\dfrac12\cos0=\dfrac12+\dfrac12=\boxed{1}$.""",
     # level 6: IPP polynomial x exponential
     "ie1": r"""Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\displaystyle\int_a^bu\,v'=[uv]_a^b-\int_a^bu'v$.
 On dérive le polynôme : $u(x)=x$, $u'(x)=1$, $v'(x)=e^x$, $v(x)=e^x$.
@@ -1140,16 +1073,11 @@ Bornes : $x=0\to t=0$ ; $x=\ln2\to t=1$.
 $I=\displaystyle\int_0^1t\cdot\frac{2t\,dt}{t^2+1}=2\int_0^1\frac{t^2}{1+t^2}\,dt=2\int_0^1\left(1-\frac1{1+t^2}\right)dt$.
 $I=2\big[t-\arctan t\big]_0^1=2\left(1-\dfrac\pi4\right)=\boxed{2-\dfrac\pi2}$.""",
     # exam parts only
-    "x5a": r"""Sur $]0,+\infty[$, la fonction est continue, donc elle admet des primitives.
-Forme reconnue : $u'e^u$ avec $u(x)=\sqrt x$, $u'(x)=\dfrac1{2\sqrt x}$, donc $\dfrac{e^{\sqrt x}}{\sqrt x}=2u'e^u$.
-$F(x)=\boxed{2e^{\sqrt x}}$.
-Vérification : $F'(x)=2\times\dfrac1{2\sqrt x}e^{\sqrt x}=\dfrac{e^{\sqrt x}}{\sqrt x}$.""",
-    "x5b": r"""Sur $\mathbb R$, $x^6+1 > 0$ et la fonction est continue, donc elle admet des primitives.
-Forme reconnue : $\dfrac{u'}u$ avec $u(x)=x^6+1$, $u'(x)=6x^5$, donc $\dfrac{x^5}{x^6+1}=\dfrac16\cdot\dfrac{u'}u$.
-$F(x)=\boxed{\dfrac16\ln(x^6+1)}$.
-Vérification : $F'(x)=\dfrac16\times\dfrac{6x^5}{x^6+1}=\dfrac{x^5}{x^6+1}$.""",
+    "x5a": r"""Forme reconnue : $u'e^u$ avec $u(x)=\sqrt x$, $u'(x)=\dfrac1{2\sqrt x}$, donc $\dfrac{e^{\sqrt x}}{\sqrt x}=2u'e^u$.
+$F(x)=\boxed{2e^{\sqrt x}}$.""",
+    "x5b": r"""Forme reconnue : $\dfrac{u'}u$ avec $u(x)=x^6+1$, $u'(x)=6x^5$, donc $\dfrac{x^5}{x^6+1}=\dfrac16\cdot\dfrac{u'}u$.
+$F(x)=\boxed{\dfrac16\ln(x^6+1)}$.""",
     "x5c": r"""Sur $\mathbb R$, la fonction constante $\ln2$ est continue.
 Forme reconnue : constante $c\to cx$.
-$F(x)=\boxed{x\ln2}$.
-Vérification : $F'(x)=\ln2$.""",
+$F(x)=\boxed{x\ln2}$.""",
 }

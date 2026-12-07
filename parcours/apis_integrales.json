@@ -519,7 +519,7 @@
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $x^n\\to\\dfrac{x^{n+1}}{n+1}$ ($n\\neq-1$), terme à terme.\n$F(x)=\\dfrac{x^5}5+2\\times\\dfrac{x^2}2=\\boxed{\\dfrac{x^5}5+x^2}$ (à une constante près).\nVérification : $F'(x)=x^4+2x=f(x)$.",
+     "copie": "Forme reconnue : $x^n\\to\\dfrac{x^{n+1}}{n+1}$ ($n\\neq-1$), terme à terme.\n$F(x)=\\dfrac{x^5}5+2\\times\\dfrac{x^2}2=\\boxed{\\dfrac{x^5}5+x^2}$ (à une constante près).",
      "duree": 2,
      "type": "primitive"
     },
@@ -537,7 +537,7 @@
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=-2$ : $\\frac1{x^2}\\to-\\frac1x$",
-     "copie": "Sur $]0,+\\infty[$ (ou $]-\\infty,0[$), $f$ est continue, donc elle admet des primitives.\nForme reconnue : $f(x)=x^{-2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$ avec $n=-2\\neq-1$.\n$F(x)=\\dfrac{x^{-1}}{-1}=\\boxed{-\\dfrac1x}$.\nVérification : $F'(x)=\\dfrac1{x^2}=f(x)$.",
+     "copie": "Forme reconnue : $f(x)=x^{-2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$ avec $n=-2\\neq-1$.\n$F(x)=\\dfrac{x^{-1}}{-1}=\\boxed{-\\dfrac1x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -555,7 +555,7 @@
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=\\frac12$",
-     "copie": "Sur $[0,+\\infty[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $f(x)=x^{1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{3/2}}{3/2}=\\boxed{\\dfrac23x\\sqrt x}$.\nVérification : $F'(x)=\\dfrac23\\times\\dfrac32x^{1/2}=\\sqrt x=f(x)$.",
+     "copie": "Forme reconnue : $f(x)=x^{1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{3/2}}{3/2}=\\boxed{\\dfrac23x\\sqrt x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -573,7 +573,7 @@
       }
      ],
      "formules": "$1+\\tan^2x=\\frac1{\\cos^2x}\\to\\tan x$",
-     "copie": "Sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\tan'=1+\\tan^2$.\n$F(x)=\\boxed{\\tan x}$.\nVérification : $F'(x)=1+\\tan^2x=f(x)$.",
+     "copie": "Forme reconnue : $\\tan'=1+\\tan^2$.\n$F(x)=\\boxed{\\tan x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -591,7 +591,7 @@
       }
      ],
      "formules": "$\\frac1x\\to\\ln|x|$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
-     "copie": "Sur $]0,+\\infty[$, $g$ est continue, donc elle admet des primitives.\nFormes reconnues : $\\dfrac1x\\to\\ln|x|=\\ln x$ car $x > 0$ ; $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$G(x)=\\boxed{3\\ln x-\\dfrac52x^2+\\dfrac65x^5}$.\nVérification : $G'(x)=\\dfrac3x-5x+6x^4=g(x)$.",
+     "copie": "Formes reconnues : $\\dfrac1x\\to\\ln|x|=\\ln x$ car $x > 0$ ; $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$G(x)=\\boxed{3\\ln x-\\dfrac52x^2+\\dfrac65x^5}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -609,7 +609,7 @@
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=\\frac32$",
-     "copie": "Sur $[0,+\\infty[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $x\\sqrt x=x^{3/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{5/2}}{5/2}=\\boxed{\\dfrac25x^2\\sqrt x}$.\nVérification : $F'(x)=\\dfrac25\\times\\dfrac52x^{3/2}=x\\sqrt x=f(x)$.",
+     "copie": "Forme reconnue : $x\\sqrt x=x^{3/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{5/2}}{5/2}=\\boxed{\\dfrac25x^2\\sqrt x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -627,7 +627,7 @@
       }
      ],
      "formules": "$\\sin\\to-\\cos$ · $e^x\\to e^x$",
-     "copie": "Sur $\\mathbb R$, $h$ est continue, donc elle admet des primitives.\nFormes reconnues : $\\sin\\to-\\cos$ ; $e^x\\to e^x$.\n$H(x)=-3\\times(-\\cos x)+2e^x=\\boxed{3\\cos x+2e^x}$.\nVérification : $H'(x)=-3\\sin x+2e^x=h(x)$.",
+     "copie": "Formes reconnues : $\\sin\\to-\\cos$ ; $e^x\\to e^x$.\n$H(x)=-3\\times(-\\cos x)+2e^x=\\boxed{3\\cos x+2e^x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -644,7 +644,7 @@
       }
      ],
      "formules": "$\\cos\\to\\sin$",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\sin'=\\cos$.\n$F(x)=\\boxed{\\sin x}$.\nVérification : $F'(x)=\\cos x=f(x)$.",
+     "copie": "Forme reconnue : $\\sin'=\\cos$.\n$F(x)=\\boxed{\\sin x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -661,7 +661,7 @@
       }
      ],
      "formules": "$\\sin\\to-\\cos$",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $(-\\cos)'=\\sin$.\n$F(x)=\\boxed{-\\cos x}$.\nVérification : $F'(x)=-(-\\sin x)=\\sin x=f(x)$.",
+     "copie": "Forme reconnue : $(-\\cos)'=\\sin$.\n$F(x)=\\boxed{-\\cos x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -678,7 +678,7 @@
       }
      ],
      "formules": "$e^x\\to e^x$",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $e^x\\to e^x$, la constante $5$ reste en facteur.\n$F(x)=\\boxed{5e^x}$.\nVérification : $F'(x)=5e^x=f(x)$.",
+     "copie": "Forme reconnue : $e^x\\to e^x$, la constante $5$ reste en facteur.\n$F(x)=\\boxed{5e^x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -695,7 +695,7 @@
       }
      ],
      "formules": "$\\frac1x\\to\\ln|x|$",
-     "copie": "Sur $]0,+\\infty[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\dfrac1x\\to\\ln|x|=\\ln x$ car $x > 0$.\n$F(x)=\\boxed{2\\ln x}$.\nVérification : $F'(x)=\\dfrac2x=f(x)$.",
+     "copie": "Forme reconnue : $\\dfrac1x\\to\\ln|x|=\\ln x$ car $x > 0$.\n$F(x)=\\boxed{2\\ln x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -712,7 +712,7 @@
       }
      ],
      "formules": "$\\frac1{\\sqrt x}\\to2\\sqrt x$",
-     "copie": "Sur $]0,+\\infty[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $f(x)=x^{-1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{1/2}}{1/2}=\\boxed{2\\sqrt x}$.\nVérification : $F'(x)=2\\times\\dfrac1{2\\sqrt x}=f(x)$.",
+     "copie": "Forme reconnue : $f(x)=x^{-1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{1/2}}{1/2}=\\boxed{2\\sqrt x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -729,7 +729,7 @@
       }
      ],
      "formules": "$\\frac1{1+x^2}\\to\\arctan x$",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\arctan'(x)=\\dfrac1{1+x^2}$.\n$F(x)=\\boxed{\\arctan x}$.\nVérification : $F'(x)=\\dfrac1{1+x^2}=f(x)$.",
+     "copie": "Forme reconnue : $\\arctan'(x)=\\dfrac1{1+x^2}$.\n$F(x)=\\boxed{\\arctan x}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -746,7 +746,7 @@
       }
      ],
      "formules": "$\\frac1{\\cos^2x}\\to\\tan x$",
-     "copie": "Sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$, $\\cos x\\neq0$ et $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\tan'=\\dfrac1{\\cos^2}$.\n$F(x)=\\boxed{3\\tan x}$.\nVérification : $F'(x)=\\dfrac3{\\cos^2x}=f(x)$.",
+     "copie": "Forme reconnue : $\\tan'=\\dfrac1{\\cos^2}$.\n$F(x)=\\boxed{3\\tan x}$.",
      "duree": 2,
      "type": "primitive"
     }
@@ -773,7 +773,7 @@
       }
      ],
      "formules": "$\\sin(ax)\\to-\\frac1a\\cos(ax)$",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=2$, et $\\sin\\to-\\cos$.\n$F(x)=\\boxed{-\\dfrac12\\cos(2x)}$.\nVérification : $F'(x)=-\\dfrac12\\times(-2\\sin(2x))=\\sin(2x)=f(x)$.",
+     "copie": "Forme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=2$, et $\\sin\\to-\\cos$.\n$F(x)=\\boxed{-\\dfrac12\\cos(2x)}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -791,7 +791,7 @@
       }
      ],
      "formules": "$\\cos(ax)\\to\\frac1a\\sin(ax)$",
-     "copie": "Sur $\\mathbb R$, $g$ est continue, donc elle admet des primitives.\nForme reconnue : $h(ax+b)\\to\\dfrac1aH(ax+b)$ avec $a=\\dfrac12$, et $\\cos\\to\\sin$.\n$G(x)=\\dfrac1{1/2}\\sin\\dfrac x2=\\boxed{2\\sin\\dfrac x2}$.\nVérification : $G'(x)=2\\times\\dfrac12\\cos\\dfrac x2=g(x)$.",
+     "copie": "Forme reconnue : $h(ax+b)\\to\\dfrac1aH(ax+b)$ avec $a=\\dfrac12$, et $\\cos\\to\\sin$.\n$G(x)=\\dfrac1{1/2}\\sin\\dfrac x2=\\boxed{2\\sin\\dfrac x2}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -809,7 +809,7 @@
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $e^x\\to e^x$",
-     "copie": "Sur $\\mathbb R$, $h$ est continue, donc elle admet des primitives.\nForme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=6$, et $e^x\\to e^x$.\n$H(x)=\\boxed{\\dfrac16e^{6x-7}}$.\nVérification : $H'(x)=\\dfrac16\\times6e^{6x-7}=h(x)$.",
+     "copie": "Forme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=6$, et $e^x\\to e^x$.\n$H(x)=\\boxed{\\dfrac16e^{6x-7}}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -826,7 +826,7 @@
       }
      ],
      "formules": "$e^{ax}\\to\\frac1ae^{ax}$",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=-3$, et $e^x\\to e^x$.\n$F(x)=\\boxed{-\\dfrac13e^{-3x}}$.\nVérification : $F'(x)=-\\dfrac13\\times(-3)e^{-3x}=f(x)$.",
+     "copie": "Forme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=-3$, et $e^x\\to e^x$.\n$F(x)=\\boxed{-\\dfrac13e^{-3x}}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -843,7 +843,7 @@
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $u'u^4$ avec $u(x)=3x-1$, $u'(x)=3$, donc $f=\\dfrac13u'u^4$ et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$F(x)=\\dfrac13\\times\\dfrac{(3x-1)^5}5=\\boxed{\\dfrac{(3x-1)^5}{15}}$.\nVérification : $F'(x)=\\dfrac{5\\times3(3x-1)^4}{15}=f(x)$.",
+     "copie": "Forme reconnue : $u'u^4$ avec $u(x)=3x-1$, $u'(x)=3$, donc $f=\\dfrac13u'u^4$ et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$F(x)=\\dfrac13\\times\\dfrac{(3x-1)^5}5=\\boxed{\\dfrac{(3x-1)^5}{15}}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -860,7 +860,7 @@
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $\\frac1{\\cos^2x}\\to\\tan x$",
-     "copie": "Sur $\\left]-\\frac\\pi6,\\frac\\pi6\\right[$, $\\cos(3x)\\neq0$ et $f$ est continue, donc elle admet des primitives.\nForme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=3$, et $\\dfrac1{\\cos^2}\\to\\tan$.\n$F(x)=\\boxed{\\dfrac13\\tan(3x)}$.\nVérification : $F'(x)=\\dfrac13\\times\\dfrac3{\\cos^2(3x)}=f(x)$.",
+     "copie": "Forme reconnue : $g(ax+b)\\to\\dfrac1aG(ax+b)$ avec $a=3$, et $\\dfrac1{\\cos^2}\\to\\tan$.\n$F(x)=\\boxed{\\dfrac13\\tan(3x)}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -894,7 +894,7 @@
       }
      ],
      "formules": "$\\frac1{ax+b}\\to\\frac1a\\ln|ax+b|$",
-     "copie": "Sur $\\left]-\\frac12,+\\infty\\right[$, $2x+1 > 0$ et $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\dfrac{u'}u$ avec $u(x)=2x+1$, $u'(x)=2$, donc $f=\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$F(x)=\\dfrac12\\ln|2x+1|=\\boxed{\\dfrac12\\ln(2x+1)}$ car $2x+1 > 0$.\nVérification : $F'(x)=\\dfrac12\\times\\dfrac2{2x+1}=f(x)$.",
+     "copie": "Forme reconnue : $\\dfrac{u'}u$ avec $u(x)=2x+1$, $u'(x)=2$, donc $f=\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$F(x)=\\dfrac12\\ln|2x+1|=\\boxed{\\dfrac12\\ln(2x+1)}$ car $2x+1 > 0$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -911,7 +911,7 @@
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $\\frac1{\\sqrt x}\\to2\\sqrt x$",
-     "copie": "Sur $\\left]-\\frac14,+\\infty\\right[$, $4x+1 > 0$ et $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\dfrac{u'}{\\sqrt u}$ avec $u(x)=4x+1$, $u'(x)=4$, donc $f=\\dfrac14\\cdot\\dfrac{u'}{\\sqrt u}$ et $\\dfrac{u'}{\\sqrt u}\\to2\\sqrt u$.\n$F(x)=\\dfrac14\\times2\\sqrt{4x+1}=\\boxed{\\dfrac12\\sqrt{4x+1}}$.\nVérification : $F'(x)=\\dfrac12\\times\\dfrac4{2\\sqrt{4x+1}}=f(x)$.",
+     "copie": "Forme reconnue : $\\dfrac{u'}{\\sqrt u}$ avec $u(x)=4x+1$, $u'(x)=4$, donc $f=\\dfrac14\\cdot\\dfrac{u'}{\\sqrt u}$ et $\\dfrac{u'}{\\sqrt u}\\to2\\sqrt u$.\n$F(x)=\\dfrac14\\times2\\sqrt{4x+1}=\\boxed{\\dfrac12\\sqrt{4x+1}}$.",
      "duree": 2,
      "type": "primitive"
     }
@@ -938,7 +938,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$)",
-     "copie": "Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $u'u^3$ avec $u(x)=x^2+1$, $u'(x)=2x$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$F(x)=\\boxed{\\dfrac{(x^2+1)^4}4}$.\nVérification : $F'(x)=\\dfrac{4\\times2x(x^2+1)^3}4=f(x)$.",
+     "copie": "Forme reconnue : $u'u^3$ avec $u(x)=x^2+1$, $u'(x)=2x$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$F(x)=\\boxed{\\dfrac{(x^2+1)^4}4}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -956,7 +956,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$)",
-     "copie": "Sur $\\mathbb R$, $f_2$ est continue, donc elle admet des primitives.\nForme reconnue : $u(x)=x^3+x+1$, $u'(x)=3x^2+1$, donc $9x^2+3=3u'$ et $f_2=12u'u^2$.\n$u'u^2\\to\\dfrac{u^3}3$, donc $F(x)=12\\times\\dfrac{(x^3+x+1)^3}3=\\boxed{4(x^3+x+1)^3}$.\nVérification : $F'(x)=12(3x^2+1)(x^3+x+1)^2=4(9x^2+3)(x^3+x+1)^2=f_2(x)$.",
+     "copie": "Forme reconnue : $u(x)=x^3+x+1$, $u'(x)=3x^2+1$, donc $9x^2+3=3u'$ et $f_2=12u'u^2$.\n$u'u^2\\to\\dfrac{u^3}3$, donc $F(x)=12\\times\\dfrac{(x^3+x+1)^3}3=\\boxed{4(x^3+x+1)^3}$.",
      "duree": 2,
      "type": "primitive"
     },
@@ -974,7 +974,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$t\\mapsto4t(2t^2+1)^4$ est continue sur $[0,1]$.\nForme reconnue : $u'u^4$ avec $u(t)=2t^2+1$, $u'(t)=4t$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I_2=\\left[\\dfrac{(2t^2+1)^5}5\\right]_0^1=\\dfrac{3^5}5-\\dfrac15=\\boxed{\\dfrac{242}5}$.\nVérification : $\\left(\\dfrac{u^5}5\\right)'=u'u^4=4t(2t^2+1)^4$.",
+     "copie": "$t\\mapsto4t(2t^2+1)^4$ est continue sur $[0,1]$.\nForme reconnue : $u'u^4$ avec $u(t)=2t^2+1$, $u'(t)=4t$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I_2=\\left[\\dfrac{(2t^2+1)^5}5\\right]_0^1=\\dfrac{3^5}5-\\dfrac15=\\boxed{\\dfrac{242}5}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -992,7 +992,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac12$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$x\\mapsto x\\sqrt{x^2+1}$ est continue sur $[0,1]$.\nForme reconnue : $u(x)=x^2+1 > 0$, $u'(x)=2x$, donc $x\\sqrt{x^2+1}=\\dfrac12u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I_9=\\left[\\dfrac13(x^2+1)^{3/2}\\right]_0^1=\\dfrac{2^{3/2}-1}3=\\boxed{\\dfrac{2\\sqrt2-1}3}$.\nVérification : $\\left(\\dfrac13u^{3/2}\\right)'=\\dfrac12u'u^{1/2}=x\\sqrt{x^2+1}$.",
+     "copie": "$x\\mapsto x\\sqrt{x^2+1}$ est continue sur $[0,1]$.\nForme reconnue : $u(x)=x^2+1 > 0$, $u'(x)=2x$, donc $x\\sqrt{x^2+1}=\\dfrac12u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I_9=\\left[\\dfrac13(x^2+1)^{3/2}\\right]_0^1=\\dfrac{2^{3/2}-1}3=\\boxed{\\dfrac{2\\sqrt2-1}3}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1010,7 +1010,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac32$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $[1,2]$, $x-1\\geqslant0$, donc $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$, continue.\nForme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I=\\left[\\dfrac25(x-1)^{5/2}\\right]_1^2=\\dfrac25\\times1-0=\\boxed{\\dfrac25}$.\nVérification : $\\left(\\dfrac25u^{5/2}\\right)'=u'u^{3/2}=(x-1)\\sqrt{x-1}$.",
+     "copie": "Sur $[1,2]$, $x-1\\geqslant0$, donc $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$, continue.\nForme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I=\\left[\\dfrac25(x-1)^{5/2}\\right]_1^2=\\dfrac25\\times1-0=\\boxed{\\dfrac25}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1028,7 +1028,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac12$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $[0,1]$, $u(x)=x^3+3x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\\sqrt{u}=\\dfrac13u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I=\\dfrac13\\left[\\dfrac23(x^3+3x+1)^{3/2}\\right]_0^1=\\dfrac29\\left(5^{3/2}-1\\right)=\\boxed{\\dfrac29(5\\sqrt5-1)}$.\nVérification : $\\left(\\dfrac29u^{3/2}\\right)'=\\dfrac13u'u^{1/2}=(x^2+1)\\sqrt{x^3+3x+1}$.",
+     "copie": "Sur $[0,1]$, $u(x)=x^3+3x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\\sqrt{u}=\\dfrac13u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I=\\dfrac13\\left[\\dfrac23(x^3+3x+1)^{3/2}\\right]_0^1=\\dfrac29\\left(5^{3/2}-1\\right)=\\boxed{\\dfrac29(5\\sqrt5-1)}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1046,7 +1046,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=-3$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $[0,1]$, $u(x)=x^4+2x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\\dfrac12u'u^{-3}$ et $u'u^{-3}\\to-\\dfrac1{2u^2}$.\n$I=\\dfrac12\\left[-\\dfrac1{2(x^4+2x+1)^2}\\right]_0^1=\\dfrac12\\left(-\\dfrac1{32}+\\dfrac12\\right)=-\\dfrac1{64}+\\dfrac14=\\boxed{\\dfrac{15}{64}}$.\nVérification : $\\left(-\\dfrac1{4u^2}\\right)'=\\dfrac{u'}{2u^3}=\\dfrac{2x^3+1}{(x^4+2x+1)^3}$.",
+     "copie": "Sur $[0,1]$, $u(x)=x^4+2x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\\dfrac12u'u^{-3}$ et $u'u^{-3}\\to-\\dfrac1{2u^2}$.\n$I=\\dfrac12\\left[-\\dfrac1{2(x^4+2x+1)^2}\\right]_0^1=\\dfrac12\\left(-\\dfrac1{32}+\\dfrac12\\right)=-\\dfrac1{64}+\\dfrac14=\\boxed{\\dfrac{15}{64}}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1063,7 +1063,7 @@
       }
      ],
      "formules": "$\\frac{u'}{u^2}\\to-\\frac1u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $[0,1]$, $u(x)=x^2+1 > 0$, donc l'intégrande est continue.\nForme reconnue : $\\dfrac{u'}{u^2}$ avec $u'(x)=2x$, et $\\dfrac{u'}{u^2}\\to-\\dfrac1u$.\n$I=\\left[-\\dfrac1{x^2+1}\\right]_0^1=-\\dfrac12+1=\\boxed{\\dfrac12}$.\nVérification : $\\left(-\\dfrac1u\\right)'=\\dfrac{u'}{u^2}=\\dfrac{2x}{(x^2+1)^2}$.",
+     "copie": "Sur $[0,1]$, $u(x)=x^2+1 > 0$, donc l'intégrande est continue.\nForme reconnue : $\\dfrac{u'}{u^2}$ avec $u'(x)=2x$, et $\\dfrac{u'}{u^2}\\to-\\dfrac1u$.\n$I=\\left[-\\dfrac1{x^2+1}\\right]_0^1=-\\dfrac12+1=\\boxed{\\dfrac12}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1080,7 +1080,7 @@
       }
      ],
      "formules": "$\\frac{u'}{\\sqrt u}\\to2\\sqrt u$",
-     "copie": "Sur $\\mathbb R$, $x^2+4 > 0$ et $f$ est continue, donc elle admet des primitives.\nForme reconnue : $u(x)=x^2+4$, $u'(x)=2x$, $f=\\dfrac12\\cdot\\dfrac{u'}{\\sqrt u}$ et $\\dfrac{u'}{\\sqrt u}\\to2\\sqrt u$.\n$F(x)=\\dfrac12\\times2\\sqrt{x^2+4}=\\boxed{\\sqrt{x^2+4}}$.\nVérification : $F'(x)=\\dfrac{2x}{2\\sqrt{x^2+4}}=f(x)$.",
+     "copie": "Forme reconnue : $u(x)=x^2+4$, $u'(x)=2x$, $f=\\dfrac12\\cdot\\dfrac{u'}{\\sqrt u}$ et $\\dfrac{u'}{\\sqrt u}\\to2\\sqrt u$.\n$F(x)=\\dfrac12\\times2\\sqrt{x^2+4}=\\boxed{\\sqrt{x^2+4}}$.",
      "duree": 2,
      "type": "primitive"
     }
@@ -1108,7 +1108,7 @@
       }
      ],
      "formules": "$u'e^u\\to e^u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$t\\mapsto3te^{-t^2}$ est continue sur $[0,2]$.\nForme reconnue : $u'e^u$ avec $u(t)=-t^2$, $u'(t)=-2t$, donc $3te^{-t^2}=-\\dfrac32u'e^u$ et $u'e^u\\to e^u$.\n$I_1=\\left[-\\dfrac32e^{-t^2}\\right]_0^2=-\\dfrac32e^{-4}+\\dfrac32=\\boxed{\\dfrac32(1-e^{-4})}$.\nVérification : $\\left(-\\dfrac32e^{-t^2}\\right)'=-\\dfrac32\\times(-2t)e^{-t^2}=3te^{-t^2}$.",
+     "copie": "$t\\mapsto3te^{-t^2}$ est continue sur $[0,2]$.\nForme reconnue : $u'e^u$ avec $u(t)=-t^2$, $u'(t)=-2t$, donc $3te^{-t^2}=-\\dfrac32u'e^u$ et $u'e^u\\to e^u$.\n$I_1=\\left[-\\dfrac32e^{-t^2}\\right]_0^2=-\\dfrac32e^{-4}+\\dfrac32=\\boxed{\\dfrac32(1-e^{-4})}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1126,7 +1126,7 @@
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $u=\\ln t$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$t\\mapsto\\dfrac{(\\ln t)^2}t$ est continue sur $[1,e]$.\nForme reconnue : $u'u^2$ avec $u(t)=\\ln t$, $u'(t)=\\dfrac1t$, et $u'u^2\\to\\dfrac{u^3}3$.\n$I_3=\\left[\\dfrac{(\\ln t)^3}3\\right]_1^e=\\dfrac13-0=\\boxed{\\dfrac13}$.\nVérification : $\\left(\\dfrac{u^3}3\\right)'=u'u^2=\\dfrac{(\\ln t)^2}t$.",
+     "copie": "$t\\mapsto\\dfrac{(\\ln t)^2}t$ est continue sur $[1,e]$.\nForme reconnue : $u'u^2$ avec $u(t)=\\ln t$, $u'(t)=\\dfrac1t$, et $u'u^2\\to\\dfrac{u^3}3$.\n$I_3=\\left[\\dfrac{(\\ln t)^3}3\\right]_1^e=\\dfrac13-0=\\boxed{\\dfrac13}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1144,7 +1144,7 @@
       }
      ],
      "formules": "$\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $[0,1]$, $u(x)=2x^2+4x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$I=\\dfrac12\\big[\\ln(2x^2+4x+1)\\big]_0^1=\\dfrac12(\\ln7-\\ln1)=\\boxed{\\dfrac{\\ln7}2}$.\nVérification : $\\left(\\dfrac12\\ln u\\right)'=\\dfrac{u'}{2u}=\\dfrac{2x+2}{2x^2+4x+1}$.",
+     "copie": "Sur $[0,1]$, $u(x)=2x^2+4x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$I=\\dfrac12\\big[\\ln(2x^2+4x+1)\\big]_0^1=\\dfrac12(\\ln7-\\ln1)=\\boxed{\\dfrac{\\ln7}2}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1162,7 +1162,7 @@
       }
      ],
      "formules": "$\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $[0,1]$, $u(x)=x^3+6x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$J=\\dfrac13\\big[\\ln(x^3+6x+1)\\big]_0^1=\\dfrac13(\\ln8-\\ln1)=\\dfrac{3\\ln2}3=\\boxed{\\ln2}$.\nVérification : $\\left(\\dfrac13\\ln u\\right)'=\\dfrac{u'}{3u}=\\dfrac{x^2+2}{x^3+6x+1}$.",
+     "copie": "Sur $[0,1]$, $u(x)=x^3+6x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$J=\\dfrac13\\big[\\ln(x^3+6x+1)\\big]_0^1=\\dfrac13(\\ln8-\\ln1)=\\dfrac{3\\ln2}3=\\boxed{\\ln2}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1180,7 +1180,7 @@
       }
      ],
      "formules": "$\\tan x=\\frac{\\sin x}{\\cos x}=-\\frac{u'}u$ avec $u=\\cos x$ · $\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $\\left[\\frac\\pi6,\\frac\\pi3\\right]$, $\\cos x > 0$, donc $\\tan$ est continue.\nForme reconnue : $\\tan x=\\dfrac{\\sin x}{\\cos x}=-\\dfrac{u'}u$ avec $u(x)=\\cos x$, et $\\dfrac{u'}u\\to\\ln|u|$.\n$I_4=\\big[-\\ln(\\cos x)\\big]_{\\pi/6}^{\\pi/3}=-\\ln\\dfrac12+\\ln\\dfrac{\\sqrt3}2=\\ln\\sqrt3=\\boxed{\\dfrac{\\ln3}2}$.\nVérification : $(-\\ln\\cos x)'=\\dfrac{\\sin x}{\\cos x}=\\tan x$.",
+     "copie": "Sur $\\left[\\frac\\pi6,\\frac\\pi3\\right]$, $\\cos x > 0$, donc $\\tan$ est continue.\nForme reconnue : $\\tan x=\\dfrac{\\sin x}{\\cos x}=-\\dfrac{u'}u$ avec $u(x)=\\cos x$, et $\\dfrac{u'}u\\to\\ln|u|$.\n$I_4=\\big[-\\ln(\\cos x)\\big]_{\\pi/6}^{\\pi/3}=-\\ln\\dfrac12+\\ln\\dfrac{\\sqrt3}2=\\ln\\sqrt3=\\boxed{\\dfrac{\\ln3}2}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1198,7 +1198,7 @@
       }
      ],
      "formules": "$\\frac{u'}{2\\sqrt u}\\to\\sqrt u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $]0,1]$, $u(t)=t^3+3t > 0$.\nForme reconnue : $u'(t)=3t^2+3=3(t^2+1)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}{2\\sqrt u}$ et $\\dfrac{u'}{2\\sqrt u}\\to\\sqrt u$.\n$I_5=\\dfrac13\\big[\\sqrt{t^3+3t}\\big]_0^1=\\dfrac13(2-0)=\\boxed{\\dfrac23}$.\nVérification : $\\left(\\dfrac13\\sqrt u\\right)'=\\dfrac{u'}{6\\sqrt u}=\\dfrac{t^2+1}{2\\sqrt{t^3+3t}}$.",
+     "copie": "Sur $]0,1]$, $u(t)=t^3+3t > 0$.\nForme reconnue : $u'(t)=3t^2+3=3(t^2+1)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}{2\\sqrt u}$ et $\\dfrac{u'}{2\\sqrt u}\\to\\sqrt u$.\n$I_5=\\dfrac13\\big[\\sqrt{t^3+3t}\\big]_0^1=\\dfrac13(2-0)=\\boxed{\\dfrac23}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1216,7 +1216,7 @@
       }
      ],
      "formules": "$u'u\\to\\frac{u^2}2$ avec $u=\\arctan x$, $u'=\\frac1{1+x^2}$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$x\\mapsto\\dfrac{\\arctan x}{1+x^2}$ est continue sur $[0,1]$.\nForme reconnue : $u'u$ avec $u(x)=\\arctan x$, $u'(x)=\\dfrac1{1+x^2}$, et $u'u\\to\\dfrac{u^2}2$.\n$I_8=\\left[\\dfrac{\\arctan^2x}2\\right]_0^1=\\dfrac12\\left(\\dfrac\\pi4\\right)^2=\\boxed{\\dfrac{\\pi^2}{32}}$.\nVérification : $\\left(\\dfrac{u^2}2\\right)'=u'u=\\dfrac{\\arctan x}{1+x^2}$.",
+     "copie": "$x\\mapsto\\dfrac{\\arctan x}{1+x^2}$ est continue sur $[0,1]$.\nForme reconnue : $u'u$ avec $u(x)=\\arctan x$, $u'(x)=\\dfrac1{1+x^2}$, et $u'u\\to\\dfrac{u^2}2$.\n$I_8=\\left[\\dfrac{\\arctan^2x}2\\right]_0^1=\\dfrac12\\left(\\dfrac\\pi4\\right)^2=\\boxed{\\dfrac{\\pi^2}{32}}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1234,7 +1234,7 @@
       }
      ],
      "formules": "$\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ avec $u=\\cos x$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $\\left[0,\\frac\\pi4\\right]$, $u(x)=\\cos x > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=-\\sin x$, donc $\\dfrac{\\sin x}{\\sqrt{\\cos x}}=-2\\cdot\\dfrac{u'}{2\\sqrt u}$ et $\\dfrac{u'}{2\\sqrt u}\\to\\sqrt u$.\n$I_6=\\big[-2\\sqrt{\\cos x}\\big]_0^{\\pi/4}=-2\\sqrt{\\dfrac{\\sqrt2}2}+2=-2\\times2^{-1/4}+2=\\boxed{2-2^{3/4}}$.\nVérification : $\\left(-2\\sqrt{\\cos x}\\right)'=-2\\times\\dfrac{-\\sin x}{2\\sqrt{\\cos x}}=\\dfrac{\\sin x}{\\sqrt{\\cos x}}$.",
+     "copie": "Sur $\\left[0,\\frac\\pi4\\right]$, $u(x)=\\cos x > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=-\\sin x$, donc $\\dfrac{\\sin x}{\\sqrt{\\cos x}}=-2\\cdot\\dfrac{u'}{2\\sqrt u}$ et $\\dfrac{u'}{2\\sqrt u}\\to\\sqrt u$.\n$I_6=\\big[-2\\sqrt{\\cos x}\\big]_0^{\\pi/4}=-2\\sqrt{\\dfrac{\\sqrt2}2}+2=-2\\times2^{-1/4}+2=\\boxed{2-2^{3/4}}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1252,7 +1252,7 @@
       }
      ],
      "formules": "$u'u\\to\\frac{u^2}2$ avec $u=\\tan x$, $u'=1+\\tan^2x$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "Sur $\\left[-\\frac\\pi4,\\frac\\pi4\\right]$, $\\cos x\\neq0$, donc l'intégrande est continue.\nForme reconnue : $u'u$ avec $u(x)=\\tan x$, $u'(x)=1+\\tan^2x$, et $u'u\\to\\dfrac{u^2}2$.\n$I_7=\\left[\\dfrac{\\tan^2x}2\\right]_{-\\pi/4}^{\\pi/4}=\\dfrac12-\\dfrac12=\\boxed{0}$.\nVérification : $\\left(\\dfrac{\\tan^2x}2\\right)'=\\tan x\\,(1+\\tan^2x)$.",
+     "copie": "Sur $\\left[-\\frac\\pi4,\\frac\\pi4\\right]$, $\\cos x\\neq0$, donc l'intégrande est continue.\nForme reconnue : $u'u$ avec $u(x)=\\tan x$, $u'(x)=1+\\tan^2x$, et $u'u\\to\\dfrac{u^2}2$.\n$I_7=\\left[\\dfrac{\\tan^2x}2\\right]_{-\\pi/4}^{\\pi/4}=\\dfrac12-\\dfrac12=\\boxed{0}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1269,7 +1269,7 @@
       }
      ],
      "formules": "$\\frac{u'}{1+u^2}\\to\\arctan u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$x\\mapsto\\dfrac{2x}{1+x^4}$ est continue sur $[0,1]$.\nForme reconnue : $\\dfrac{u'}{1+u^2}$ avec $u(x)=x^2$, $u'(x)=2x$, et $\\dfrac{u'}{1+u^2}\\to\\arctan u$.\n$I=\\big[\\arctan(x^2)\\big]_0^1=\\arctan1-\\arctan0=\\boxed{\\dfrac\\pi4}$.\nVérification : $\\big(\\arctan(x^2)\\big)'=\\dfrac{2x}{1+x^4}$.",
+     "copie": "$x\\mapsto\\dfrac{2x}{1+x^4}$ est continue sur $[0,1]$.\nForme reconnue : $\\dfrac{u'}{1+u^2}$ avec $u(x)=x^2$, $u'(x)=2x$, et $\\dfrac{u'}{1+u^2}\\to\\arctan u$.\n$I=\\big[\\arctan(x^2)\\big]_0^1=\\arctan1-\\arctan0=\\boxed{\\dfrac\\pi4}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1286,7 +1286,7 @@
       }
      ],
      "formules": "$u'\\cos u\\to\\sin u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$x\\mapsto2x\\cos(x^2)$ est continue sur $\\left[0,\\sqrt{\\pi/2}\\right]$.\nForme reconnue : $u'\\cos u$ avec $u(x)=x^2$, $u'(x)=2x$, et $u'\\cos u\\to\\sin u$.\n$I=\\big[\\sin(x^2)\\big]_0^{\\sqrt{\\pi/2}}=\\sin\\dfrac\\pi2-\\sin0=\\boxed{1}$.\nVérification : $\\big(\\sin(x^2)\\big)'=2x\\cos(x^2)$.",
+     "copie": "$x\\mapsto2x\\cos(x^2)$ est continue sur $\\left[0,\\sqrt{\\pi/2}\\right]$.\nForme reconnue : $u'\\cos u$ avec $u(x)=x^2$, $u'(x)=2x$, et $u'\\cos u\\to\\sin u$.\n$I=\\big[\\sin(x^2)\\big]_0^{\\sqrt{\\pi/2}}=\\sin\\dfrac\\pi2-\\sin0=\\boxed{1}$.",
      "duree": 5,
      "type": "integral"
     },
@@ -1303,7 +1303,7 @@
       }
      ],
      "formules": "$u'\\sin u\\to-\\cos u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
-     "copie": "$x\\mapsto x\\sin(x^2)$ est continue sur $[0,\\sqrt\\pi]$.\nForme reconnue : $u(x)=x^2$, $u'(x)=2x$, donc $x\\sin(x^2)=\\dfrac12u'\\sin u$ et $u'\\sin u\\to-\\cos u$.\n$I=\\left[-\\dfrac12\\cos(x^2)\\right]_0^{\\sqrt\\pi}=-\\dfrac12\\cos\\pi+\\dfrac12\\cos0=\\dfrac12+\\dfrac12=\\boxed{1}$.\nVérification : $\\left(-\\dfrac12\\cos(x^2)\\right)'=\\dfrac12\\times2x\\sin(x^2)=x\\sin(x^2)$.",
+     "copie": "$x\\mapsto x\\sin(x^2)$ est continue sur $[0,\\sqrt\\pi]$.\nForme reconnue : $u(x)=x^2$, $u'(x)=2x$, donc $x\\sin(x^2)=\\dfrac12u'\\sin u$ et $u'\\sin u\\to-\\cos u$.\n$I=\\left[-\\dfrac12\\cos(x^2)\\right]_0^{\\sqrt\\pi}=-\\dfrac12\\cos\\pi+\\dfrac12\\cos0=\\dfrac12+\\dfrac12=\\boxed{1}$.",
      "duree": 5,
      "type": "integral"
     }
@@ -1888,7 +1888,7 @@
      "enonce": "1. Calculer directement $I=\\int_0^1(x^2+1)\\sqrt{x^3+3x+1}\\,dx$.\n2. Calculer, en intégrant par parties, $J=\\int_0^1(2x+1)e^{2x}\\,dx$.\n3. À l'aide du changement de variable $x=2t+1$, calculer $K=\\int_1^{2\\sqrt3+1}\\frac{dx}{(x-1)^2+4}$.",
      "sol": "**1.** $u=x^3+3x+1$, $u'=3(x^2+1)$ : $I=\\frac13\\left[\\frac23u^{3/2}\\right]_0^1=\\frac29(5\\sqrt5-1)$.\n\n**2.** $u=2x+1$, $v=\\frac12e^{2x}$ : $\\left[\\frac{(2x+1)e^{2x}}2\\right]_0^1-\\int_0^1e^{2x}\\,dx=\\frac{3e^2-1}2-\\frac{e^2-1}2=e^2$.\n\n**3.** $dx=2\\,dt$, $(x-1)^2+4=4(t^2+1)$, bornes $0\\to\\sqrt3$ : $\\frac12\\int_0^{\\sqrt3}\\frac{dt}{1+t^2}=\\frac12\\cdot\\frac\\pi3=\\frac\\pi6$.",
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac12$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
-     "copie": "**1.** Sur $[0,1]$, $u(x)=x^3+3x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\\sqrt{u}=\\dfrac13u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I=\\dfrac13\\left[\\dfrac23(x^3+3x+1)^{3/2}\\right]_0^1=\\dfrac29\\left(5^{3/2}-1\\right)=\\boxed{\\dfrac29(5\\sqrt5-1)}$.\nVérification : $\\left(\\dfrac29u^{3/2}\\right)'=\\dfrac13u'u^{1/2}=(x^2+1)\\sqrt{x^3+3x+1}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=e^{2x}$, $v(x)=\\dfrac12e^{2x}$.\n$J=\\left[\\dfrac{(2x+1)e^{2x}}2\\right]_0^1-\\displaystyle\\int_0^1e^{2x}\\,dx$.\nCrochet : $\\dfrac{3e^2-1}2$ ; intégrale restante : $\\left[\\dfrac12e^{2x}\\right]_0^1=\\dfrac{e^2-1}2$.\n$J=\\dfrac{3e^2-1}2-\\dfrac{e^2-1}2=\\boxed{e^2}$.\n**3.** Changement de variable ($C^1$) : $x=2t+1\\iff t=\\dfrac{x-1}2$, $dx=2\\,dt$.\nBornes : $x=1\\to t=0$ ; $x=2\\sqrt3+1\\to t=\\sqrt3$.\n$(x-1)^2+4=4t^2+4=4(t^2+1)$, donc $K=\\displaystyle\\int_0^{\\sqrt3}\\frac{2\\,dt}{4(t^2+1)}=\\frac12\\int_0^{\\sqrt3}\\frac{dt}{1+t^2}$.\n$K=\\dfrac12\\big[\\arctan t\\big]_0^{\\sqrt3}=\\dfrac12\\times\\dfrac\\pi3=\\boxed{\\dfrac\\pi6}$.",
+     "copie": "**1.** Sur $[0,1]$, $u(x)=x^3+3x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\\sqrt{u}=\\dfrac13u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I=\\dfrac13\\left[\\dfrac23(x^3+3x+1)^{3/2}\\right]_0^1=\\dfrac29\\left(5^{3/2}-1\\right)=\\boxed{\\dfrac29(5\\sqrt5-1)}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=e^{2x}$, $v(x)=\\dfrac12e^{2x}$.\n$J=\\left[\\dfrac{(2x+1)e^{2x}}2\\right]_0^1-\\displaystyle\\int_0^1e^{2x}\\,dx$.\nCrochet : $\\dfrac{3e^2-1}2$ ; intégrale restante : $\\left[\\dfrac12e^{2x}\\right]_0^1=\\dfrac{e^2-1}2$.\n$J=\\dfrac{3e^2-1}2-\\dfrac{e^2-1}2=\\boxed{e^2}$.\n**3.** Changement de variable ($C^1$) : $x=2t+1\\iff t=\\dfrac{x-1}2$, $dx=2\\,dt$.\nBornes : $x=1\\to t=0$ ; $x=2\\sqrt3+1\\to t=\\sqrt3$.\n$(x-1)^2+4=4t^2+4=4(t^2+1)$, donc $K=\\displaystyle\\int_0^{\\sqrt3}\\frac{2\\,dt}{4(t^2+1)}=\\frac12\\int_0^{\\sqrt3}\\frac{dt}{1+t^2}$.\n$K=\\dfrac12\\big[\\arctan t\\big]_0^{\\sqrt3}=\\dfrac12\\times\\dfrac\\pi3=\\boxed{\\dfrac\\pi6}$.",
      "duree": 15,
      "type": "multi"
     },
@@ -1898,7 +1898,7 @@
      "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{2x^3+1}{(x^4+2x+1)^3}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^{\\pi/4}(2x+1)\\sin(2x)\\,dx$.\n3. Calculer $K=\\int_{-1}^1\\frac{dx}{(x+3)\\sqrt{x+2}}$ en posant $t=\\sqrt{x+2}$.",
      "sol": "**1.** $u=x^4+2x+1$, $u'=2(2x^3+1)$ : $I=\\frac12\\left[-\\frac1{2u^2}\\right]_0^1=-\\frac1{64}+\\frac14=\\frac{15}{64}$.\n\n**2.** $u=2x+1$, $v=-\\frac12\\cos 2x$ : $\\left[-\\frac{(2x+1)\\cos2x}2\\right]_0^{\\pi/4}+\\int_0^{\\pi/4}\\cos2x\\,dx=\\frac12+\\frac12=1$.\n\n**3.** $x=t^2-2$, $dx=2t\\,dt$, $x+3=t^2+1$, bornes $1\\to\\sqrt3$ : $\\int_1^{\\sqrt3}\\frac{2\\,dt}{1+t^2}=2\\left(\\frac\\pi3-\\frac\\pi4\\right)=\\frac\\pi6$.",
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=-3$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\sin(ax)\\to-\\frac1a\\cos(ax)$ · $\\cos(ax)\\to\\frac1a\\sin(ax)$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\sqrt{x+2}$ : $x=t^2-2$, $dx=2t\\,dt$ · $\\frac1{1+t^2}\\to\\arctan t$",
-     "copie": "**1.** Sur $[0,1]$, $u(x)=x^4+2x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\\dfrac12u'u^{-3}$ et $u'u^{-3}\\to-\\dfrac1{2u^2}$.\n$I=\\dfrac12\\left[-\\dfrac1{2(x^4+2x+1)^2}\\right]_0^1=\\dfrac12\\left(-\\dfrac1{32}+\\dfrac12\\right)=-\\dfrac1{64}+\\dfrac14=\\boxed{\\dfrac{15}{64}}$.\nVérification : $\\left(-\\dfrac1{4u^2}\\right)'=\\dfrac{u'}{2u^3}=\\dfrac{2x^3+1}{(x^4+2x+1)^3}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=\\sin(2x)$, $v(x)=-\\dfrac12\\cos(2x)$.\n$J=\\left[-\\dfrac{(2x+1)\\cos(2x)}2\\right]_0^{\\pi/4}+\\displaystyle\\int_0^{\\pi/4}\\cos(2x)\\,dx$.\nCrochet : $0-\\left(-\\dfrac12\\right)=\\dfrac12$ ; intégrale restante : $\\left[\\dfrac12\\sin(2x)\\right]_0^{\\pi/4}=\\dfrac12$.\n$J=\\dfrac12+\\dfrac12=\\boxed{1}$.\n**3.** Changement de variable ($C^1$) : $t=\\sqrt{x+2}\\iff x=t^2-2$ ($t\\geqslant0$), $dx=2t\\,dt$.\nBornes : $x=-1\\to t=1$ ; $x=1\\to t=\\sqrt3$.\n$x+3=t^2+1$ et $\\sqrt{x+2}=t$, donc $K=\\displaystyle\\int_1^{\\sqrt3}\\frac{2t\\,dt}{(t^2+1)t}=2\\int_1^{\\sqrt3}\\frac{dt}{1+t^2}$.\n$K=2\\big[\\arctan t\\big]_1^{\\sqrt3}=2\\left(\\dfrac\\pi3-\\dfrac\\pi4\\right)=\\boxed{\\dfrac\\pi6}$.",
+     "copie": "**1.** Sur $[0,1]$, $u(x)=x^4+2x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\\dfrac12u'u^{-3}$ et $u'u^{-3}\\to-\\dfrac1{2u^2}$.\n$I=\\dfrac12\\left[-\\dfrac1{2(x^4+2x+1)^2}\\right]_0^1=\\dfrac12\\left(-\\dfrac1{32}+\\dfrac12\\right)=-\\dfrac1{64}+\\dfrac14=\\boxed{\\dfrac{15}{64}}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=\\sin(2x)$, $v(x)=-\\dfrac12\\cos(2x)$.\n$J=\\left[-\\dfrac{(2x+1)\\cos(2x)}2\\right]_0^{\\pi/4}+\\displaystyle\\int_0^{\\pi/4}\\cos(2x)\\,dx$.\nCrochet : $0-\\left(-\\dfrac12\\right)=\\dfrac12$ ; intégrale restante : $\\left[\\dfrac12\\sin(2x)\\right]_0^{\\pi/4}=\\dfrac12$.\n$J=\\dfrac12+\\dfrac12=\\boxed{1}$.\n**3.** Changement de variable ($C^1$) : $t=\\sqrt{x+2}\\iff x=t^2-2$ ($t\\geqslant0$), $dx=2t\\,dt$.\nBornes : $x=-1\\to t=1$ ; $x=1\\to t=\\sqrt3$.\n$x+3=t^2+1$ et $\\sqrt{x+2}=t$, donc $K=\\displaystyle\\int_1^{\\sqrt3}\\frac{2t\\,dt}{(t^2+1)t}=2\\int_1^{\\sqrt3}\\frac{dt}{1+t^2}$.\n$K=2\\big[\\arctan t\\big]_1^{\\sqrt3}=2\\left(\\dfrac\\pi3-\\dfrac\\pi4\\right)=\\boxed{\\dfrac\\pi6}$.",
      "duree": 15,
      "type": "multi"
     },
@@ -1908,7 +1908,7 @@
      "enonce": "1. Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+2}{2x^2+4x+1}\\,dx$.\n2. Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $J=\\int_0^\\pi(x+1)\\cos\\frac x3\\,dx$.\n3. Calculer $K=\\int_0^{\\sqrt3}\\frac{dx}{3+x^2}$ en posant $t=\\frac x{\\sqrt3}$.",
      "sol": "**1.** $u=2x^2+4x+1$, $u'=2(2x+2)$ : $\\frac12\\big[\\ln|u|\\big]_0^1=\\frac{\\ln7}2$.\n\n**2.** $u=x+1$, $v=3\\sin\\frac x3$ : $\\left[3(x+1)\\sin\\frac x3\\right]_0^\\pi-3\\int_0^\\pi\\sin\\frac x3\\,dx=\\frac{3\\sqrt3}2(\\pi+1)-3\\left[-3\\cos\\frac x3\\right]_0^\\pi=\\frac{3\\sqrt3}2(\\pi+1)-\\frac92$.\n\n**3.** Bornes $0\\to1$ : $\\frac1{\\sqrt3}\\arctan1=\\frac{\\pi}{4\\sqrt3}=\\frac{\\pi\\sqrt3}{12}$.",
      "formules": "$\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\cos(ax)\\to\\frac1a\\sin(ax)$ · $\\sin(ax)\\to-\\frac1a\\cos(ax)$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
-     "copie": "**1.** Sur $[0,1]$, $u(x)=2x^2+4x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$I=\\dfrac12\\big[\\ln(2x^2+4x+1)\\big]_0^1=\\dfrac12(\\ln7-\\ln1)=\\boxed{\\dfrac{\\ln7}2}$.\nVérification : $\\left(\\dfrac12\\ln u\\right)'=\\dfrac{u'}{2u}=\\dfrac{2x+2}{2x^2+4x+1}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^bu'(x)v(x)\\,dx$.\nOn dérive le polynôme : $u(x)=x+1$, $u'(x)=1$, $v'(x)=\\cos\\dfrac x3$, $v(x)=3\\sin\\dfrac x3$.\n$J=\\left[3(x+1)\\sin\\dfrac x3\\right]_0^\\pi-3\\displaystyle\\int_0^\\pi\\sin\\frac x3\\,dx$.\nCrochet : $3(\\pi+1)\\sin\\dfrac\\pi3=\\dfrac{3\\sqrt3}2(\\pi+1)$ ; intégrale restante : $\\left[-3\\cos\\dfrac x3\\right]_0^\\pi=-\\dfrac32+3=\\dfrac32$.\n$J=\\boxed{\\dfrac{3\\sqrt3}2(\\pi+1)-\\dfrac92}$.\n**3.** Changement de variable ($C^1$) : $t=\\dfrac x{\\sqrt3}\\iff x=\\sqrt3\\,t$, $dx=\\sqrt3\\,dt$.\nBornes : $x=0\\to t=0$ ; $x=\\sqrt3\\to t=1$.\n$3+x^2=3(1+t^2)$, donc $K=\\displaystyle\\int_0^1\\frac{\\sqrt3\\,dt}{3(1+t^2)}=\\frac1{\\sqrt3}\\int_0^1\\frac{dt}{1+t^2}$.\n$K=\\dfrac1{\\sqrt3}\\arctan1=\\dfrac{\\pi}{4\\sqrt3}=\\boxed{\\dfrac{\\pi\\sqrt3}{12}}$.",
+     "copie": "**1.** Sur $[0,1]$, $u(x)=2x^2+4x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$I=\\dfrac12\\big[\\ln(2x^2+4x+1)\\big]_0^1=\\dfrac12(\\ln7-\\ln1)=\\boxed{\\dfrac{\\ln7}2}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^bu'(x)v(x)\\,dx$.\nOn dérive le polynôme : $u(x)=x+1$, $u'(x)=1$, $v'(x)=\\cos\\dfrac x3$, $v(x)=3\\sin\\dfrac x3$.\n$J=\\left[3(x+1)\\sin\\dfrac x3\\right]_0^\\pi-3\\displaystyle\\int_0^\\pi\\sin\\frac x3\\,dx$.\nCrochet : $3(\\pi+1)\\sin\\dfrac\\pi3=\\dfrac{3\\sqrt3}2(\\pi+1)$ ; intégrale restante : $\\left[-3\\cos\\dfrac x3\\right]_0^\\pi=-\\dfrac32+3=\\dfrac32$.\n$J=\\boxed{\\dfrac{3\\sqrt3}2(\\pi+1)-\\dfrac92}$.\n**3.** Changement de variable ($C^1$) : $t=\\dfrac x{\\sqrt3}\\iff x=\\sqrt3\\,t$, $dx=\\sqrt3\\,dt$.\nBornes : $x=0\\to t=0$ ; $x=\\sqrt3\\to t=1$.\n$3+x^2=3(1+t^2)$, donc $K=\\displaystyle\\int_0^1\\frac{\\sqrt3\\,dt}{3(1+t^2)}=\\frac1{\\sqrt3}\\int_0^1\\frac{dt}{1+t^2}$.\n$K=\\dfrac1{\\sqrt3}\\arctan1=\\dfrac{\\pi}{4\\sqrt3}=\\boxed{\\dfrac{\\pi\\sqrt3}{12}}$.",
      "duree": 15,
      "type": "multi"
     },
@@ -1926,9 +1926,9 @@
      "id": "x5",
      "src": "Examen B2-ASI janv. 2024, ex. 1 (10 points)",
      "enonce": "1. Donner une primitive de : $\\ln 2$, $x^4+2x$, $\\frac{e^{\\sqrt x}}{\\sqrt x}$, $\\sin x$, $1+\\tan^2x$, $\\frac1{x^2}$, $\\sqrt x$, $\\frac{x^5}{x^6+1}$.\n2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\\int_0^1(3x+1)e^{2x}\\,dx$.\n3. Calculer $K=\\int_0^{\\ln\\sqrt3}\\frac{dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
-     "sol": "**1.** $F=x\\ln2$.\n\n**2.** $F(x)=\\frac{x^5}5+x^2$.\n\n**3.** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=2e^{\\sqrt x}$.\n\n**4.** $(-\\cos)'=\\sin$ : $F(x)=-\\cos x$. Le signe moins va sur la primitive du sinus.\n\n**5.** $1+\\tan^2=\\tan'$ : $F(x)=\\tan x$.\n\n**6.** $x^{-2}\\to\\frac{x^{-1}}{-1}$ : $F(x)=-\\frac1x$.\n\n**7.** $x^{1/2}\\to\\frac{x^{3/2}}{3/2}$ : $F(x)=\\frac23x\\sqrt x$.\n\n**8.** $\\frac16\\cdot\\frac{u'}u$ : $F=\\frac16\\ln(x^6+1)$.\n\n**9.** $u=3x+1$, $v=\\frac12e^{2x}$ : $\\frac{4e^2-1}2-\\frac32\\cdot\\frac{e^2-1}2=\\frac{5e^2+1}4$.\n\n**10.** $dt=\\frac{dx}x$, $\\frac1{\\frac1x+x}=\\frac x{1+x^2}$, bornes $1\\to\\sqrt3$ : $\\int_1^{\\sqrt3}\\frac{dx}{1+x^2}=\\frac\\pi3-\\frac\\pi4=\\frac\\pi{12}$.",
+     "sol": "**1. (a)** $F=x\\ln2$.\n\n**1. (b)** $F(x)=\\frac{x^5}5+x^2$.\n\n**1. (c)** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=2e^{\\sqrt x}$.\n\n**1. (d)** $(-\\cos)'=\\sin$ : $F(x)=-\\cos x$. Le signe moins va sur la primitive du sinus.\n\n**1. (e)** $1+\\tan^2=\\tan'$ : $F(x)=\\tan x$.\n\n**1. (f)** $x^{-2}\\to\\frac{x^{-1}}{-1}$ : $F(x)=-\\frac1x$.\n\n**1. (g)** $x^{1/2}\\to\\frac{x^{3/2}}{3/2}$ : $F(x)=\\frac23x\\sqrt x$.\n\n**1. (h)** $\\frac16\\cdot\\frac{u'}u$ : $F=\\frac16\\ln(x^6+1)$.\n\n**2.** $u=3x+1$, $v=\\frac12e^{2x}$ : $\\frac{4e^2-1}2-\\frac32\\cdot\\frac{e^2-1}2=\\frac{5e^2+1}4$.\n\n**3.** $dt=\\frac{dx}x$, $\\frac1{\\frac1x+x}=\\frac x{1+x^2}$, bornes $1\\to\\sqrt3$ : $\\int_1^{\\sqrt3}\\frac{dx}{1+x^2}=\\frac\\pi3-\\frac\\pi4=\\frac\\pi{12}$.",
      "formules": "constante $c\\to cx$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) · $u'e^u\\to e^u$ avec $u=\\sqrt x$ · $\\sin\\to-\\cos$ · $1+\\tan^2x=\\frac1{\\cos^2x}\\to\\tan x$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=-2$ : $\\frac1{x^2}\\to-\\frac1x$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=\\frac12$ · $\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $x=e^t$ : $dt=\\frac{dx}x$ · $\\frac1{1+t^2}\\to\\arctan t$",
-     "copie": "**1.** Sur $\\mathbb R$, la fonction constante $\\ln2$ est continue.\nForme reconnue : constante $c\\to cx$.\n$F(x)=\\boxed{x\\ln2}$.\nVérification : $F'(x)=\\ln2$.\n**2.** Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $x^n\\to\\dfrac{x^{n+1}}{n+1}$ ($n\\neq-1$), terme à terme.\n$F(x)=\\dfrac{x^5}5+2\\times\\dfrac{x^2}2=\\boxed{\\dfrac{x^5}5+x^2}$ (à une constante près).\nVérification : $F'(x)=x^4+2x=f(x)$.\n**3.** Sur $]0,+\\infty[$, la fonction est continue, donc elle admet des primitives.\nForme reconnue : $u'e^u$ avec $u(x)=\\sqrt x$, $u'(x)=\\dfrac1{2\\sqrt x}$, donc $\\dfrac{e^{\\sqrt x}}{\\sqrt x}=2u'e^u$.\n$F(x)=\\boxed{2e^{\\sqrt x}}$.\nVérification : $F'(x)=2\\times\\dfrac1{2\\sqrt x}e^{\\sqrt x}=\\dfrac{e^{\\sqrt x}}{\\sqrt x}$.\n**4.** Sur $\\mathbb R$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $(-\\cos)'=\\sin$.\n$F(x)=\\boxed{-\\cos x}$.\nVérification : $F'(x)=-(-\\sin x)=\\sin x=f(x)$.\n**5.** Sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $\\tan'=1+\\tan^2$.\n$F(x)=\\boxed{\\tan x}$.\nVérification : $F'(x)=1+\\tan^2x=f(x)$.\n**6.** Sur $]0,+\\infty[$ (ou $]-\\infty,0[$), $f$ est continue, donc elle admet des primitives.\nForme reconnue : $f(x)=x^{-2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$ avec $n=-2\\neq-1$.\n$F(x)=\\dfrac{x^{-1}}{-1}=\\boxed{-\\dfrac1x}$.\nVérification : $F'(x)=\\dfrac1{x^2}=f(x)$.\n**7.** Sur $[0,+\\infty[$, $f$ est continue, donc elle admet des primitives.\nForme reconnue : $f(x)=x^{1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{3/2}}{3/2}=\\boxed{\\dfrac23x\\sqrt x}$.\nVérification : $F'(x)=\\dfrac23\\times\\dfrac32x^{1/2}=\\sqrt x=f(x)$.\n**8.** Sur $\\mathbb R$, $x^6+1 > 0$ et la fonction est continue, donc elle admet des primitives.\nForme reconnue : $\\dfrac{u'}u$ avec $u(x)=x^6+1$, $u'(x)=6x^5$, donc $\\dfrac{x^5}{x^6+1}=\\dfrac16\\cdot\\dfrac{u'}u$.\n$F(x)=\\boxed{\\dfrac16\\ln(x^6+1)}$.\nVérification : $F'(x)=\\dfrac16\\times\\dfrac{6x^5}{x^6+1}=\\dfrac{x^5}{x^6+1}$.\n**9.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^bu'(x)v(x)\\,dx$.\nOn dérive le polynôme : $u(x)=3x+1$, $u'(x)=3$, $v'(x)=e^{2x}$, $v(x)=\\dfrac12e^{2x}$.\n$J=\\left[\\dfrac{(3x+1)e^{2x}}2\\right]_0^1-\\dfrac32\\displaystyle\\int_0^1e^{2x}\\,dx$.\nCrochet : $\\dfrac{4e^2-1}2$ ; intégrale restante : $\\left[\\dfrac12e^{2x}\\right]_0^1=\\dfrac{e^2-1}2$.\n$J=\\dfrac{4e^2-1}2-\\dfrac32\\times\\dfrac{e^2-1}2=\\dfrac{8e^2-2-3e^2+3}4=\\boxed{\\dfrac{5e^2+1}4}$.\n**10.** Changement de variable ($C^1$) : $x=e^t\\iff t=\\ln x$, $dt=\\dfrac{dx}x$.\nBornes : $t=0\\to x=1$ ; $t=\\ln\\sqrt3\\to x=\\sqrt3$.\n$\\dfrac1{e^{-t}+e^t}=\\dfrac1{\\frac1x+x}=\\dfrac x{1+x^2}$, donc $K=\\displaystyle\\int_1^{\\sqrt3}\\frac x{1+x^2}\\cdot\\frac{dx}x=\\int_1^{\\sqrt3}\\frac{dx}{1+x^2}$.\n$K=\\arctan\\sqrt3-\\arctan1=\\dfrac\\pi3-\\dfrac\\pi4=\\boxed{\\dfrac\\pi{12}}$.",
+     "copie": "**1. (a)** Sur $\\mathbb R$, la fonction constante $\\ln2$ est continue.\nForme reconnue : constante $c\\to cx$.\n$F(x)=\\boxed{x\\ln2}$.\n**1. (b)** Forme reconnue : $x^n\\to\\dfrac{x^{n+1}}{n+1}$ ($n\\neq-1$), terme à terme.\n$F(x)=\\dfrac{x^5}5+2\\times\\dfrac{x^2}2=\\boxed{\\dfrac{x^5}5+x^2}$ (à une constante près).\n**1. (c)** Forme reconnue : $u'e^u$ avec $u(x)=\\sqrt x$, $u'(x)=\\dfrac1{2\\sqrt x}$, donc $\\dfrac{e^{\\sqrt x}}{\\sqrt x}=2u'e^u$.\n$F(x)=\\boxed{2e^{\\sqrt x}}$.\n**1. (d)** Forme reconnue : $(-\\cos)'=\\sin$.\n$F(x)=\\boxed{-\\cos x}$.\n**1. (e)** Forme reconnue : $\\tan'=1+\\tan^2$.\n$F(x)=\\boxed{\\tan x}$.\n**1. (f)** Forme reconnue : $f(x)=x^{-2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$ avec $n=-2\\neq-1$.\n$F(x)=\\dfrac{x^{-1}}{-1}=\\boxed{-\\dfrac1x}$.\n**1. (g)** Forme reconnue : $f(x)=x^{1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{3/2}}{3/2}=\\boxed{\\dfrac23x\\sqrt x}$.\n**1. (h)** Forme reconnue : $\\dfrac{u'}u$ avec $u(x)=x^6+1$, $u'(x)=6x^5$, donc $\\dfrac{x^5}{x^6+1}=\\dfrac16\\cdot\\dfrac{u'}u$.\n$F(x)=\\boxed{\\dfrac16\\ln(x^6+1)}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^bu'(x)v(x)\\,dx$.\nOn dérive le polynôme : $u(x)=3x+1$, $u'(x)=3$, $v'(x)=e^{2x}$, $v(x)=\\dfrac12e^{2x}$.\n$J=\\left[\\dfrac{(3x+1)e^{2x}}2\\right]_0^1-\\dfrac32\\displaystyle\\int_0^1e^{2x}\\,dx$.\nCrochet : $\\dfrac{4e^2-1}2$ ; intégrale restante : $\\left[\\dfrac12e^{2x}\\right]_0^1=\\dfrac{e^2-1}2$.\n$J=\\dfrac{4e^2-1}2-\\dfrac32\\times\\dfrac{e^2-1}2=\\dfrac{8e^2-2-3e^2+3}4=\\boxed{\\dfrac{5e^2+1}4}$.\n**3.** Changement de variable ($C^1$) : $x=e^t\\iff t=\\ln x$, $dt=\\dfrac{dx}x$.\nBornes : $t=0\\to x=1$ ; $t=\\ln\\sqrt3\\to x=\\sqrt3$.\n$\\dfrac1{e^{-t}+e^t}=\\dfrac1{\\frac1x+x}=\\dfrac x{1+x^2}$, donc $K=\\displaystyle\\int_1^{\\sqrt3}\\frac x{1+x^2}\\cdot\\frac{dx}x=\\int_1^{\\sqrt3}\\frac{dx}{1+x^2}$.\n$K=\\arctan\\sqrt3-\\arctan1=\\dfrac\\pi3-\\dfrac\\pi4=\\boxed{\\dfrac\\pi{12}}$.",
      "duree": 50,
      "type": "multi"
     },
@@ -1938,7 +1938,7 @@
      "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_1^2(x-1)\\sqrt{x-1}\\,dx$.\n2. Sans IPP ni changement de variable, calculer $J=\\int_0^1\\frac{x^2+2}{x^3+6x+1}\\,dx$.",
      "sol": "**1.** $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$ : $\\left[\\frac25(x-1)^{5/2}\\right]_1^2=\\frac25$.\n\n**2.** $u'=3(x^2+2)$ : $\\frac13\\big[\\ln|u|\\big]_0^1=\\frac{\\ln 8}3=\\ln2$.",
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac32$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\frac{u'}u\\to\\ln|u|$",
-     "copie": "**1.** Sur $[1,2]$, $x-1\\geqslant0$, donc $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$, continue.\nForme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I=\\left[\\dfrac25(x-1)^{5/2}\\right]_1^2=\\dfrac25\\times1-0=\\boxed{\\dfrac25}$.\nVérification : $\\left(\\dfrac25u^{5/2}\\right)'=u'u^{3/2}=(x-1)\\sqrt{x-1}$.\n**2.** Sur $[0,1]$, $u(x)=x^3+6x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$J=\\dfrac13\\big[\\ln(x^3+6x+1)\\big]_0^1=\\dfrac13(\\ln8-\\ln1)=\\dfrac{3\\ln2}3=\\boxed{\\ln2}$.\nVérification : $\\left(\\dfrac13\\ln u\\right)'=\\dfrac{u'}{3u}=\\dfrac{x^2+2}{x^3+6x+1}$.",
+     "copie": "**1.** Sur $[1,2]$, $x-1\\geqslant0$, donc $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$, continue.\nForme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I=\\left[\\dfrac25(x-1)^{5/2}\\right]_1^2=\\dfrac25\\times1-0=\\boxed{\\dfrac25}$.\n**2.** Sur $[0,1]$, $u(x)=x^3+6x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$J=\\dfrac13\\big[\\ln(x^3+6x+1)\\big]_0^1=\\dfrac13(\\ln8-\\ln1)=\\dfrac{3\\ln2}3=\\boxed{\\ln2}$.",
      "duree": 10,
      "type": "multi"
     }

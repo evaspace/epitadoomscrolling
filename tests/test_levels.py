@@ -215,7 +215,12 @@ class Api(unittest.TestCase):
         html = self.c.get(url).get_data(as_text=True)
         self.assertNotIn('Copie 20/20 de cet énoncé', html)
         self.c.post('/api/methodo', json={'on': True})
-        self.assertIn('Barème du prof : Probabilités', self.c.get('/niveaux/maths-s1-dp?n=9').get_data(as_text=True))
+        self.assertNotIn('Barème du prof', self.c.get('/niveaux/maths-s1-dp?n=9').get_data(as_text=True))  # no generic grid
+        html = self.c.get('/niveaux/maths-s1-apis-edo?n=1&exo=e1').get_data(as_text=True)
+        self.assertIn('Copie 20/20 de cet énoncé', html)  # a copy without explanations is still ticked line by line
+        r = self.c.post('/api/niveaux/maths-s1-apis-edo/result',
+                        json={'level': 1, 'exo_id': 'e1', 'ok': True, 'fautes': [0, 1]}).get_json()
+        self.assertEqual((r['green'], r['copie']['ecrites']), (1, 1))  # forgotten lines never fail the exercise
 
     def test_copy_rule_reflex_is_one_tap(self):
         import ratelimit

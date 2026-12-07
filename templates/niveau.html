@@ -104,7 +104,7 @@
     <h2>Copie 20/20 de cet énoncé</h2>
     <p class="lv-muted">Coche chaque ligne écrite sur ta copie, puis Réussi ou Raté. Une ligne oubliée ne fait pas rater : chaque ligne écrite rapporte des points en plus.</p>
     <ul>{% for t, w in lignes %}<li><label><input type="checkbox" data-i="{{ loop.index0 }}"> <span>{{ t|safe }}</span></label>
-      <div class="lv-pourquoi" hidden>{{ w|safe }}</div></li>{% endfor %}</ul>
+      {% if w %}<div class="lv-pourquoi" hidden>{{ w|safe }}</div>{% endif %}</li>{% endfor %}</ul>
   </section>{% elif grille and methodo %}<section class="lv-grille" id="grille" hidden data-cle="{{ grille.cle }}">
     <h2>Barème du prof : {{ grille.titre }}</h2>
     <p class="lv-muted">Coche seulement ce qui est écrit sur ta copie (à la souris, il suffit de s'arrêter sur la ligne). Chaque case vide est une faute notée, rappelée au prochain exercice de ce type.</p>

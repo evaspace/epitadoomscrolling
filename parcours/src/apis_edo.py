@@ -173,7 +173,7 @@ LEVELS = [
         {"id": "ex24", "kind": "multi", "src": f"{A24}, ex. 3 (9 points)",
          "enonce": r"1. Solution particulière de : (a) $2y'+6y=-3$ ; (b) $y'+y=e^x$ ; (c) $y''+y'+y=x+1$." "\n"
                    r"2. Résoudre $y''+y'+y=x+1$ dans $\mathbb R$." "\n" r"3. Résoudre $(e^x+1)y'+e^xy=\cos(3x)$ dans $\mathbb R$.",
-         "parts": ["c2", "s2", "p2", "v5"]},
+         "parts": ["c2", "s2", "p2", "v5"], "labels": ["1. (a)", "1. (b)", "1. (c) et 2.", "3."]},
         {"id": "exmix", "kind": "multi", "src": "Type annale",
          "enonce": r"1. Résoudre $y'-2y=e^{2x}$. 2. Résoudre $y''-y=e^x$. 3. $y''-3y'+2y=0$, $y(0)=0$, $y'(0)=1$ : $y(\ln3)$ ?",
          "parts": ["s3", "p5", "q3"]},

@@ -295,7 +295,7 @@ LEVELS = [
         {"id": "sx3", "kind": "multi", "src": f"{SR}, ex. 3 (7,5 points)",
          "enonce": r"1. Définitions de $o$, $O$, $\sim$." "\n"
                    r"2. Comparer : (a) $-n^3+n-2$ et $-2n^2+n$ ; (b) $e^n+\sqrt n$ et $e^n+e^{-n}$ ; (c) $3^n+6$ et $5^n-1$.",
-         "parts": ["la1", "la2", "la3", "la4"]},
+         "parts": ["la1", "la2", "la3", "la4"], "labels": ["1.", "2. (a)", "2. (b)", "2. (c)"]},
         {"id": "sx4", "kind": "multi", "src": f"{ASI}, ex. 5 (10 points)",
          "enonce": r"$u_0=1$, $u_{n+1}=\frac{u_n}{u_n+8}$." "\n"
                    r"1. (a) $u_n>0$ par récurrence. (b) Limites possibles. (c) Monotonie. (d) Convergence, limite." "\n"
@@ -311,7 +311,7 @@ LEVELS = [
                    r"2. Comparer $1-2n^2$ et $-2n^2+n-3$ ; $e^{2n}-\sqrt n$ et $n+1$ ; $4^n+1$ et $5^n$." "\n"
                    r"3. Énoncer et démontrer le théorème des gendarmes." "\n"
                    r"4. $u_n=\frac1n\sum_{k=0}^{n-1}(-1)^k$ : $u_{2n}$, $u_{2n+1}$, convergence.",
-         "parts": ["ad2", "la5", "la6", "de2", "ex2"]},
+         "parts": ["ad2", "la5", "la6", "de2", "ex2"], "labels": ["1.", "2. (a)", "2. (b) et (c)", "3.", "4."]},
     ]},
     {"n": 15, "titre": "Examen + 20 %", "notions": ["recurrentes", "adjacentes", "landau", "fi"], "examen": True, "exos": [
         o("sh1", r"$u_n=\sum_{k=1}^{n}\frac1{n+k}$. Étudier la monotonie, montrer $\frac12\le u_n<1$ et conclure sur la convergence.",
