@@ -15,7 +15,8 @@
 {% set tab = 'users' %}{% include 'admin_nav.html' %}
 <div class="lv-wrap lv-wide">
   <h1>Utilisateurs</h1>
-  <p class="lv-muted">{{ users|length }} comptes. Clique sur un titre de colonne pour trier, sur un nom pour voir toutes ses stats.</p>
+  <div id="live" data-live>
+  <p class="lv-muted">{{ users|length }} comptes, mis à jour chaque minute. Clique sur un titre de colonne pour trier, sur un nom pour voir toutes ses stats.</p>
   {% set cols = [('Compte', 'text'), ('E-mail', 'text'), ('Inscrit le', 'text'), ('Dernier exercice', 'text'), ('Exercices', 'num'),
                  ('Réussite', 'num'), ('Minutes', 'num'), ('Niveaux validés', 'num'), ('Points', 'num')] %}
   <div class="st-hist-scroll">
@@ -34,6 +35,7 @@
     </tr>{% endfor %}</tbody>
   </table>
   </div>
+  </div>
 </div>
 </div>
 <style>
@@ -43,16 +45,25 @@ th[aria-sort="descending"] .us-sort::after { content: " ↓"; }
 </style>
 <script>
 // Click a column title: sort by it (numbers and new dates first, text A-Z); click again to reverse.
-document.querySelectorAll('#users .us-sort').forEach((b, i) => b.addEventListener('click', () => {
-  const th = b.parentElement, body = document.querySelector('#users tbody');
-  const asc = th.getAttribute('aria-sort') ? th.getAttribute('aria-sort') === 'descending' : b.dataset.kind === 'text' && i < 2;
+// The table is replaced every minute (live.html): the last sort is applied again to the new rows.
+let sorted = null;
+const sortBy = (i, asc) => {
+  const th = document.querySelectorAll('#users thead th')[i], b = th.querySelector('.us-sort'), body = document.querySelector('#users tbody');
   document.querySelectorAll('#users thead th').forEach(x => x.removeAttribute('aria-sort'));
   th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
   const v = r => r.children[i].dataset.v, num = b.dataset.kind === 'num';
-  const rows = [...body.rows].sort((a, c) => (num ? v(a) - v(c) : v(a).localeCompare(v(c))) * (asc ? 1 : -1));
-  body.append(...rows);
-}));
+  body.append(...[...body.rows].sort((a, c) => (num ? v(a) - v(c) : v(a).localeCompare(v(c))) * (asc ? 1 : -1)));
+  sorted = [i, asc];
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#users .us-sort');
+  if (!b) return;
+  const th = b.parentElement, i = [...th.parentElement.children].indexOf(th);
+  sortBy(i, th.getAttribute('aria-sort') ? th.getAttribute('aria-sort') === 'descending' : b.dataset.kind === 'text' && i < 2);
+});
+document.addEventListener('live', () => { if (sorted) sortBy(...sorted); });
 </script>
+{% include "live.html" %}
 {% include 'footer.html' %}
 </body>
 </html>

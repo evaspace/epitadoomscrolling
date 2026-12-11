@@ -19,7 +19,7 @@
 {% if admin_view %}{% set tab = 'users' %}{% include 'admin_nav.html' %}{% else %}{% set active = 'stats' %}{% include 'nav.html' %}{% endif %}
 <div class="lv-wrap">
   {% if admin_view %}<h1>Stats de {{ username }}</h1>
-  <p><a href="/admin/users">Tous les utilisateurs</a></p>{% else %}<h1>Mes stats</h1>{% endif %}
+  <p><a href="/admin/users">Tous les utilisateurs</a> · mis à jour chaque minute</p>{% else %}<h1>Mes stats</h1>{% endif %}
   {% if not s.done %}
     <p>Rien encore : fais un premier exercice et tes stats apparaîtront ici.</p>
     <a class="lv-btn primary" href="/niveaux">Commencer un niveau</a>
@@ -233,6 +233,12 @@ pick('st-hours', (box, i) => {
   return page;
 });
 </script>
+{% if admin_view %}<script>
+// Admin view of a student: reload every minute so their progress stays current, unless the admin used the page in the last minute.
+let touched = Date.now();
+for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(k, () => { touched = Date.now(); }, { passive: true });
+setInterval(() => { if (!document.hidden && Date.now() - touched > 55000) location.reload(); }, 60000);
+</script>{% endif %}
 {% include 'footer.html' %}
 </body>
 </html>

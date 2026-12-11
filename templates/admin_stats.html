@@ -15,10 +15,10 @@
 {% set tab = 'stats' %}{% include 'admin_nav.html' %}
 <div class="lv-wrap lv-wide">
   <h1>Stats de l'application</h1>
-  <p class="lv-muted">Chiffres agrégés, aucun identifiant d'utilisateur. Mis à jour toutes les minutes, dernière fois à <span id="updated">{{ s.updated }}</span>.</p>
+  <p class="lv-muted">Chiffres agrégés, aucun identifiant d'utilisateur. Mis à jour toutes les minutes, dernière fois à <span id="updated" data-live>{{ s.updated }}</span>.</p>
   <p>En noir et vert : tous les comptes sauf morgan.pierrefeu. <span class="st-me-key">En bleu : morgan.pierrefeu seul.</span></p>
   {% macro me(v, unit='') %}<span class="st-me">{{ v }}{{ unit }}</span>{% endmacro %}
-<div id="live">
+<div id="live" data-live>
 
   <h2>Audience</h2>
   <dl class="st-big">
@@ -174,22 +174,8 @@ document.addEventListener('click', async (e) => {
     body: JSON.stringify({ id: Number(b.dataset.question), active: b.dataset.to === '1' }) });
   if (r.ok) { b.dataset.to = b.dataset.to === '1' ? '0' : '1'; b.textContent = b.dataset.to === '1' ? 'Rouvrir' : 'Fermer'; }
 });
-// Live data: every minute, refetch this page and swap the figures (no reload, nothing while the tab is hidden).
-setInterval(async () => {
-  if (document.hidden) return;
-  try {
-    const r = await fetch(location.href, { credentials: 'same-origin' });
-    if (!r.ok) return;
-    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
-    const live = doc.getElementById('live');
-    if (!live) return;
-    const keep = [...document.querySelectorAll('#live .st-heat-scroll, #live .st-hist-scroll')].map((e) => e.scrollLeft);
-    document.getElementById('live').replaceWith(document.adoptNode(live));
-    document.querySelectorAll('#live .st-heat-scroll, #live .st-hist-scroll').forEach((e, i) => { e.scrollLeft = keep[i] || 0; });
-    document.getElementById('updated').textContent = doc.getElementById('updated').textContent;
-  } catch (e) { /* offline: keep the last figures */ }
-}, 60000);
 </script>
+{% include "live.html" %}
 {% include 'footer.html' %}
 </body>
 </html>

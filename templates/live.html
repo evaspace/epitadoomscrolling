@@ -1,0 +1,21 @@
+<script>
+// Live data: every minute, refetch this page and swap every [data-live] block by id (nothing while the tab is hidden).
+setInterval(async () => {
+  if (document.hidden) return;
+  try {
+    const r = await fetch(location.href, { credentials: 'same-origin' });
+    if (!r.ok) return;
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    document.querySelectorAll('[data-live]').forEach((old) => {
+      const fresh = doc.getElementById(old.id);
+      if (!fresh) return;
+      const keep = [...old.querySelectorAll('.st-heat-scroll, .st-hist-scroll')].map((e) => e.scrollLeft);
+      const open = [...old.querySelectorAll('details')].map((e) => e.open);
+      old.replaceWith(document.adoptNode(fresh));
+      fresh.querySelectorAll('.st-heat-scroll, .st-hist-scroll').forEach((e, i) => { e.scrollLeft = keep[i] || 0; });
+      fresh.querySelectorAll('details').forEach((e, i) => { if (i < open.length) e.open = open[i]; });
+    });
+    document.dispatchEvent(new Event('live'));
+  } catch (e) { /* offline: keep the last figures */ }
+}, 60000);
+</script>
