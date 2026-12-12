@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>Cours et formules · Epita Doomscrolling</title>
+  {% include "share.html" %}
+  <meta name="description" content="Formules des annales EPITA par matière, fiches de cours de maths et cours Moodle complets de la prépa.">
+  <link rel="canonical" href="{{ public_url }}/cours/">
+  <link rel="stylesheet" href="/static/style.css?v=20261207c">
+  {% include "theme.html" %}
+  <link rel="stylesheet" href="/static/footer.css?v=20261126p">
+  <link rel="stylesheet" href="/static/niveaux.css?v=48">
+  <link rel="stylesheet" href="/static/docs.css?v=3">
+</head>
+<body class="lv-page">
+{% set active = 'cours' %}{% include 'nav.html' %}
+<main class="lv-wrap">
+  <h1>Cours et formules</h1>
+  <form class="docs-search" role="search" action="javascript:void(0)">
+    <label for="docs-q">Chercher une notion de maths</label>
+    <input id="docs-q" type="search" autocomplete="off" placeholder="IPP, Bayes, suites adjacentes">
+    <ol id="docs-results" class="docs-results" aria-live="polite"></ol>
+  </form>
+  <script type="module" src="/static/search.js"></script>
+
+  <section aria-labelledby="h-formules">
+    <h2 id="h-formules">Formules</h2>
+    <p>Celles qui servent dans les annales, par chapitre.</p>
+    <nav class="fo-jump co-jump" aria-label="Formules par chapitre">
+      {% for m, secs in sections|groupby('matiere') %}<div class="fo-group"><span>{{ m }}</span>
+        {% for s in secs %}<a href="/formules#{{ s.id }}" style="--h: {{ s.teinte }}">{{ s.titre }}</a>{% endfor %}</div>{% endfor %}
+    </nav>
+    <a class="lv-btn primary" href="/formules">Toutes les formules</a>
+  </section>
+
+  <section aria-labelledby="h-fiches">
+    <h2 id="h-fiches">Fiches de maths</h2>
+    <p>Une notion par fiche, avec le niveau pour s'entraîner.</p>
+    {% for g in fiches %}
+    <details class="lv-all co-fold"><summary>{{ g.titre }} <span class="lv-muted">{{ g.fiches|length }} fiches</span></summary>
+      <ul class="lv-levels">{% for id, t in g.fiches %}<li><a href="/cours/fiches/{{ id }}"><span>{{ t }}</span></a></li>{% endfor %}</ul>
+    </details>
+    {% endfor %}
+  </section>
+
+  {% if moodle %}
+  <section aria-labelledby="h-moodle">
+    <h2 id="h-moodle">Cours Moodle</h2>
+    <details class="lv-all co-fold"><summary>Tous les cours Moodle <span class="lv-muted">{{ moodle|length }} cours</span></summary>
+      <ul class="lv-levels">{% for c in moodle %}<li><a href="{{ c.url }}"><span>{{ c.titre }}</span><span class="lv-muted">{{ c.contenu }}</span></a></li>{% endfor %}</ul>
+    </details>
+  </section>
+  {% endif %}
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

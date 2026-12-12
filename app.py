@@ -654,10 +654,45 @@ def doc_description(source, title):
     return f"{base}. Contenu : {summary}." if summary else base + "."
 
 
+MOODLE_ROW_RE = re.compile(r'^- .*?\[\*\*(?P<titre>.+)\*\*\]\(\./(?P<path>.+)\) — \*(?P<counts>.+)\*$', re.M)
+
+
+def moodle_courses():
+    """Courses of the Moodle export index that hold something, the fullest first."""
+    try:
+        source = (DOCS_ROOT / 'README.md').read_text(encoding='utf-8')
+    except OSError:
+        return []
+    out = []
+    for m in MOODLE_ROW_RE.finditer(source):
+        counts = [(int(n), kind) for n, kind in re.findall(r'(\d+) (pages|docs|QCM)', m['counts']) if n != '0']
+        if counts:
+            out.append({'titre': re.sub(r'\s*\[2526_[^\]]*\]', '', m['titre']), 'url': '/cours/' + quote(m['path']),
+                        'contenu': ', '.join(f'{n} {kind}' for n, kind in counts), 'total': sum(n for n, _ in counts)})
+    return sorted(out, key=lambda c: -c['total'])
+
+
 @app.route('/cours/')
+def course_hub():
+    """Formulas first, then the notion sheets, then the Moodle export."""
+    import fiches
+    from levels import formula_sheet
+    syllabus = json.loads((Path(app.root_path) / 'parcours' / 'syllabus.json').read_text(encoding='utf-8'))
+    titles = {e['id']: e['titre'] for m in syllabus['matieres'] for s in m['semestres'] for e in s['ecues']}
+    groups = {}
+    for fid, (meta, body) in fiches.load_all().items():
+        groups.setdefault(meta['syllabus'], []).append((fid, body.strip().split('\n', 1)[0].lstrip('# ')))
+    rank = list(titles)
+    sheets = [{'titre': titles[k], 'fiches': sorted(groups[k], key=lambda f: [int(x) for x in f[0].split('-')[1].split('.')])}
+              for k in sorted(groups, key=rank.index)]
+    return render_template('cours.html', sections=formula_sheet(), fiches=sheets, moodle=moodle_courses())
+
+
 @app.route('/cours/<path:relative_path>')
-def course_document(relative_path='README.md'):
+def course_document(relative_path):
     """Render Markdown documents from the Moodle export, without exposing other files."""
+    if relative_path == 'README.md':  # old index, still the target of links inside the export
+        return redirect('/cours/', 301)
     root = DOCS_ROOT.resolve()
     target = (root / relative_path).resolve()
     if not target.is_relative_to(root) or not target.is_file():
@@ -672,7 +707,7 @@ def course_document(relative_path='README.md'):
         abort(404)
     title_match = re.search(r'^\s*#\s+(.+?)\s*#*\s*$', source, re.M)
     title = title_match.group(1) if title_match else target.stem
-    return render_doc(source, title, relative_path, search=relative_path == 'README.md')
+    return render_doc(source, title, relative_path)
 
 
 def render_doc(source, title, relative_path, **extra):

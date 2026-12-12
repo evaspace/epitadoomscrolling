@@ -592,3 +592,13 @@ a.bt-card:hover, a.bt-card:focus-visible { transform: translateY(-2px); backgrou
 .st-copie { list-style: none; }
 .st-copie li { margin-bottom: 18px; }
 .st-copie .katex-display { overflow-x: auto; overflow-y: hidden; margin: 4px 0; }
+
+/* /cours/ hub: formulas, sheets, Moodle */
+.co-jump { margin-bottom: 12px; }
+.co-jump a, .fo-back { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+.fo-back { color: var(--text-color); font-weight: 700; }
+.co-fold > summary { min-height: 44px; box-sizing: border-box; padding: 10px 0; margin: 0; }
+.co-fold .lv-levels { margin: 0 0 16px; }
+.co-fold .lv-levels a { min-height: 44px; box-sizing: border-box; align-items: center; }
+.co-fold > summary .lv-muted { white-space: nowrap; }
+.lv-wrap > .docs-search { margin-top: 16px; }

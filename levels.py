@@ -1413,7 +1413,6 @@ def formula_sheet():
 
 
 @bp.route('/formules')
-@login_required
 def formulas_page():
     return render_template('formules.html', sections=formula_sheet())
 

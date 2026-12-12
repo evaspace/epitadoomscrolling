@@ -4,6 +4,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 ## 12 décembre 2026
 
+- Nouvelle page « Cours et formules » : toutes les formules des annales en premier, puis les fiches de maths et les cours Moodle, sans les cours vides. Les formules s'ouvrent maintenant sans compte, et le menu du site est présent sur toutes les pages de cours.
 - Reprendre un ancien niveau : « Exercice suivant » avance maintenant dans l'ordre, exercice après exercice puis niveau après niveau, au lieu de tourner sur le même niveau. Ta progression enregistrée ne bouge pas, et un raté n'efface plus un exercice déjà réussi.
 - Anglais, chinois, russe : les pages d'exercices sont traduites en entier. Plus de phrases à moitié en français, et les formules restent intactes.
 
