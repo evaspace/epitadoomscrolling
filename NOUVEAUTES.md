@@ -2,6 +2,10 @@
 
 Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse un avis en bas de page : il est lu.
 
+## 12 décembre 2026
+
+- Anglais, chinois, russe : les pages d'exercices sont traduites en entier. Plus de phrases à moitié en français, et les formules restent intactes.
+
 ## 7 décembre 2026
 
 - Copie 20/20 : plus de barème général qui ne correspond pas à l'exercice. Intégrales, équations différentielles et électronique se cochent maintenant ligne par ligne, comme les suites, et une ligne oubliée ne fait jamais rater.

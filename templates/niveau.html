@@ -35,7 +35,7 @@
   {% if rappel %}<p class="lv-flag" role="note">Tes fautes sur ce type ces 30 derniers jours : {% for t, c in rappel %}{{ t|safe }}{% if c > 1 %} ({{ c }} fois){% endif %}{{ ' · ' if not loop.last }}{% endfor %}. Évite-les sur ta copie.</p>{% endif %}
   <div class="lv-statement" id="exo-statement">{{ exo.enonce|safe }}</div>
   {% set o = exo.origine %}
-  {% if o and o.kind != 'site' %}<p class="lv-muted">Source : {{ o.kind }} · {{ o.src }} · {{ 'adapté' if o.adapte else 'repris tel quel' }}</p>
+  {% if o and o.kind != 'site' %}<p class="lv-muted">Source : {{ o.kind }} · {{ o.src }} · {{ 'énoncé adapté' if o.adapte else 'énoncé repris tel quel' }}</p>
   {% elif o %}<p class="lv-muted">Source : {{ o.src|lower }}</p>
   {% elif exo.src %}<p class="lv-muted">Source : {{ exo.src }}</p>{% endif %}
 

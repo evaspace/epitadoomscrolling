@@ -15,7 +15,7 @@
 {% set active = '' %}{% include 'nav.html' %}
 <div class="lv-wrap">
   {% if username %}
-    <h1>Connecté : {{ username }}</h1>
+    <h1>Connecté : <span translate="no">{{ username }}</span></h1>
     <div class="lv-row">
       <a class="lv-btn primary" href="/niveaux">Mes niveaux</a>
       <a class="lv-btn" href="/stats">Mes stats</a>

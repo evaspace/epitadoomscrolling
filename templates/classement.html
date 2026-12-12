@@ -60,7 +60,7 @@
       {% for r in rows[:3] %}
       <li class="cl-p{{ loop.index }} cl-r{{ r.rank }}{% if r.me %} me{% endif %}"{% if r.me %} tabindex="-1"{% endif %}>
         <svg class="cl-cup" aria-hidden="true"><use href="#cup"/></svg>
-        <span class="cl-name">{{ r.name }}</span>
+        <span class="cl-name" translate="no">{{ r.name }}</span>
         <span class="cl-val">{{ r.value }}</span>
         <span class="cl-step">{{ r.rank }}<span class="sr-only">{{ 'er' if r.rank == 1 else 'e' }}</span></span>
       </li>
@@ -71,7 +71,7 @@
       <tbody>
       {% for r in rows[3:] %}
         {% if r.gap %}<tr class="cl-gap" aria-hidden="true"><td>…</td><td></td><td></td></tr>{% endif %}
-        <tr{% if r.me %} class="me" tabindex="-1"{% endif %}><td>{{ r.rank }}</td><td class="cl-name">{{ r.name }}</td><td>{{ r.value }}</td></tr>
+        <tr{% if r.me %} class="me" tabindex="-1"{% endif %}><td>{{ r.rank }}</td><td class="cl-name" translate="no">{{ r.name }}</td><td>{{ r.value }}</td></tr>
       {% endfor %}
       </tbody>
     </table>

@@ -16,7 +16,7 @@
     <a class="app-nav-me" href="/stats" title="Niveaux sur papier validés, points, jours d'affilée">
       <strong>{{ nav.levels_done }}/{{ nav.levels_total }}</strong> niveaux · <span id="xp">{{ nav.xp }}</span> pts{% if nav.streak %} · {{ nav.streak }} j{% endif %}
     </a>
-    <a class="app-nav-acc" href="/compte">{{ nav.username }}</a>
+    <a class="app-nav-acc" href="/compte" translate="no">{{ nav.username }}</a>
     {% else %}
     <a class="app-nav-acc" href="/compte">Connexion</a>
     {% endif %}
