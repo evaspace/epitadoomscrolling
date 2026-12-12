@@ -131,7 +131,7 @@
     down: (d) => `Deux ratés d'affilée : retour au niveau ${d.level}. Relis les formules ci-dessus avant de continuer.`,
     retry: () => 'Raté : relis les formules ci-dessus, puis réessaie avec un autre exercice.',
     review: (d) => d.ok ? 'Récupéré : cet exercice revient plus tard, de plus en plus espacé.' : 'Pas encore acquis : il revient demain. Ton niveau ne bouge pas.',
-    practice: () => 'Noté (entraînement libre, ta progression ne bouge pas).',
+    practice: () => 'Noté. Ta progression enregistrée ne bouge pas, continue avec l\'exercice suivant.',
   };
 
   // Combo (server count: +1 per success, a miss resets it to 0). Small feedback on every success,

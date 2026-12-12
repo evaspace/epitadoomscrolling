@@ -5,6 +5,7 @@ Run: python -m unittest tests.test_levels -v   (needs Flask, Markdown, bleach)
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -16,7 +17,7 @@ os.environ.update(DB_PATH=os.path.join(TMP, 'test.db'), COOKIE_INSECURE='1', SEC
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import levels  # noqa: E402
-from levels import COMBO_GAP, apply_result, combo, due_reviews, easier_level, percent, pick_exo, score  # noqa: E402
+from levels import COMBO_GAP, apply_result, combo, due_reviews, easier_level, percent, pick_exo, replay_next, score  # noqa: E402
 from datetime import date  # noqa: E402
 
 SUBJECT = 'maths-s1-apis-integrales'
@@ -457,6 +458,27 @@ class Api(unittest.TestCase):
         other = self.app.test_client()
         other.post('/api/register', json={'username': 'carol', 'password': 'secret1'})
         self.assertIn('Continuer au niveau 1', other.get('/niveaux').get_data(as_text=True))
+
+    def test_replay_walks_forward_and_keeps_progress(self):
+        self.register('replayer')
+        lv = self.data['levels']
+        for n in (1, 2):
+            for _ in lv[n - 1]['exos']:
+                d = self.answer(n, True)
+        self.assertEqual(d['level'], 3)
+        before = d['percent']
+        url, seen = f'/niveaux/{SUBJECT}?n=1', []
+        while '?' in url:
+            html = self.c.get(url).get_data(as_text=True)
+            m = re.search(r'id="exo" [^>]*data-level="(\d+)" data-exo="([^"]+)"', html)
+            n, exo = int(m[1]), m[2]
+            self.assertNotIn((n, exo), seen)
+            d = self.c.post(f'/api/niveaux/{SUBJECT}/result', json={'level': n, 'exo_id': exo, 'ok': False}).get_json()
+            self.assertEqual((d['event'], d['level'], d['best'], d['percent']), ('practice', 3, 2, before))
+            seen.append((n, exo))
+            url = re.search(r'id="next" hidden><a[^>]*href="([^"]+)"', html)[1].replace('&amp;', '&')
+        self.assertEqual(seen, [(n, e['id']) for n in (1, 2) for e in lv[n - 1]['exos']])
+        self.assertIsNone(replay_next(lv, len(lv), lv[-1]['exos'][-1]['id'], 1))
 
     def test_reserved_and_lookalike_usernames(self):
         for name in ('admin', 'Adm1n', 'M0rgan_Pierrefeu', 'morgan-pierrefeu', 'pierref', 'root', 'super.admin'):

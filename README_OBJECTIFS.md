@@ -458,3 +458,7 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - Idée notée, pas faite : le défi de la semaine (`README_MONETISATION.md`, dossier dev).
 - À préciser avant de coder : le prestige (déjà une table `prestige` = parcours recommencé à zéro : l'afficher dans le classement, ou autre chose ?) ; le classement entre promos (aucun compte ne stocke sa promo : la demander à l'inscription ?) ; l'anti-triche (aujourd'hui il ne fait que signaler dans `/admin/stats`, sans rien montrer à l'élève : quel gêne a été vue ?).
 
+
+## Reprendre un ancien niveau (2026-12-12)
+- « Des fois on reprend les niveaux précédents : il faut continuer la progression à partir de l'exercice qu'on a choisi, et pas que ça boucle sur cet exercice. Mais il ne faut pas que ça efface l'ancienne progression : ça continue comme si on ne réécrivait pas sur le livre déjà écrit. »
+- Fait : ouvrir un niveau enchaîne ses exercices dans l'ordre, puis les niveaux suivants, jusqu'au niveau en cours où la progression normale reprend. Le niveau enregistré ne bouge pas et un raté en reprise ne fait pas repasser un carré vert au rouge (il revient quand même en révision espacée).

@@ -4,6 +4,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 ## 12 décembre 2026
 
+- Reprendre un ancien niveau : « Exercice suivant » avance maintenant dans l'ordre, exercice après exercice puis niveau après niveau, au lieu de tourner sur le même niveau. Ta progression enregistrée ne bouge pas, et un raté n'efface plus un exercice déjà réussi.
 - Anglais, chinois, russe : les pages d'exercices sont traduites en entier. Plus de phrases à moitié en français, et les formules restent intactes.
 
 ## 7 décembre 2026

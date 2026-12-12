@@ -319,6 +319,18 @@ def pick_exo(exos, status, last_id=None, attempts=0):
     return others[attempts % len(others)]
 
 
+def replay_next(levels, n, exo_id, current):
+    """Replaying level n: (level, exo id) that follows exo_id in path order, or None once the walk
+    reaches the user's current level or the end of the path (the saved progress takes over)."""
+    ids = [e['id'] for e in levels[n - 1]['exos']]
+    i = ids.index(exo_id) + 1
+    if i < len(ids):
+        return n, ids[i]
+    if n == len(levels) or n + 1 == current:
+        return None
+    return n + 1, levels[n]['exos'][0]['id']
+
+
 def easier_level(levels, n):
     """« Trop dur, passer »: the highest level below n that shares a notion with level n,
     else the level just below (n itself at level 1)."""
@@ -524,11 +536,14 @@ def progress(conn, uid, subject):
 
 
 def statuses(conn, uid, subject):
-    """{(level, exo_id): last result} for this user: 1 green, 0 red; absent = never done."""
+    """{(level, exo_id): last result} for this user: 1 green, 0 red; absent = never done.
+    A miss while replaying a level (free practice) never turns a green back to red."""
     out = {}
-    for r in conn.execute('SELECT level, exo_id, ok FROM exo_log WHERE account_id=? AND subject=? ORDER BY id',
-                          (uid, subject)):
-        out[(r['level'], r['exo_id'])] = r['ok']
+    for r in conn.execute('SELECT level, exo_id, ok, practice AND NOT review AS replay FROM exo_log '
+                          'WHERE account_id=? AND subject=? ORDER BY id', (uid, subject)):
+        key = (r['level'], r['exo_id'])
+        if not (r['replay'] and out.get(key) == 1):
+            out[key] = r['ok']
     return out
 
 
@@ -866,7 +881,7 @@ def levels_review():
 @bp.route('/niveaux/<subject>')
 @login_required
 def level_page(subject):
-    """Current level by default; ?n=K opens level K in practice mode (does not move progress)."""
+    """Current level by default; ?n=K replays the path from level K, in order (does not move progress)."""
     from app import render_markdown_with_math  # same Markdown + LaTeX renderer as the course pages
     data = get_parcours(subject)
     uid, n_levels = session['uid'], len(data['levels'])
@@ -894,6 +909,11 @@ def level_page(subject):
                             (uid, subject, n, uid, subject, n)).fetchone()
         asked = next((e for e in lvl['exos'] if e['id'] == request.args.get('exo')), None)  # review queue
         others = [e for e in lvl['exos'] if e['id'] != skipped] or lvl['exos']  # level 1: another exercise
+        replay = n != level and not skipped and not any(request.args.get(k) for k in ('seance', 'mix', 'revoir'))
+        suite = None
+        if replay:
+            asked = asked or lvl['exos'][0]
+            suite = replay_next(data['levels'], n, asked['id'], level)
         exo = asked or pick_exo(others, status, last[0] if last else None, last[1] if last else 0)
         tries = conn.execute('SELECT COUNT(*) FROM exo_log WHERE account_id=? AND subject=? AND level=? AND exo_id=?',
                              (uid, subject, n, exo['id'])).fetchone()[0]
@@ -927,6 +947,7 @@ def level_page(subject):
         'niveau.html', subject=data['subject'], lvl=lvl, n_levels=n_levels, current=level,
         best=best, practice=(n != level), percent=total_percent(st, data), xp=total_xp,
         easier=bool(skipped),
+        suite=f'/niveaux/{subject}' + ('?' + urlencode({'n': suite[0], 'exo': suite[1]}) if suite else ''),
         mix=f'/niveaux/{subject}' if skipped else
             '/beta/seance/' + quote(request.args['seance']) if request.args.get('seance') else
             ('/niveaux/melange?' + urlencode(_filters(), doseq=True)) if request.args.get('mix') else

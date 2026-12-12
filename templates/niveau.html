@@ -27,8 +27,8 @@
   {% if review %}<p class="lv-practice">Révision espacée : cet exercice raté revient pour vérifier qu'il est acquis.</p>
   {% elif easier %}<p class="lv-practice">Plus facile, même notion. Ta progression ne bouge pas ; ensuite, retour au niveau {{ current }}.</p>
   {% elif practice %}
-    <p class="lv-practice">Entraînement libre : ce niveau ne change pas ta progression. Ton niveau actuel est le {{ current }}.
-      <a href="/niveaux/{{ subject.id }}">Y aller</a></p>
+    <p class="lv-practice">Tu parcours le niveau {{ lvl.n }} : les exercices s'enchaînent dans l'ordre, ta progression reste enregistrée au niveau {{ current }}.
+      <a href="/niveaux/{{ subject.id }}">Y retourner</a></p>
   {% endif %}
 
   {% if copies20 %}<p class="lv-muted">Copies 20/20 de ce niveau : <strong>{{ copies20.faites }}</strong> sur {{ copies20.total }}, comptées même sur un niveau déjà validé</p>{% endif %}
@@ -134,7 +134,7 @@
     <button class="lv-btn primary" type="button" id="btn-ko" disabled>Raté</button>
   </div>
   <div id="feedback" role="status"></div>
-  <div class="lv-row" id="next" hidden><a class="lv-btn primary" href="{{ mix or '/niveaux/' ~ subject.id ~ ('?n=' ~ lvl.n if practice else '') }}">Exercice suivant</a></div>
+  <div class="lv-row" id="next" hidden><a class="lv-btn primary" href="{{ mix or suite }}">Exercice suivant</a></div>
 </div>
 <div class="lv-slam" id="combo-slam" aria-hidden="true"></div>
 <canvas id="gore-canvas" class="gore-canvas lv-gore" aria-hidden="true"></canvas>
@@ -144,7 +144,7 @@
 </div>
 {% include 'footer.html' %}
 <script src="/static/cat.js?v=20261122"></script>
-<script src="/static/niveaux.js?v=36"></script>
+<script src="/static/niveaux.js?v=37"></script>
 <script src="/static/copy-for-llm.js?v=1.0.0"></script>
 <script>CopyForLLM.config({ done: 'Copié', failed: 'Copie impossible' });</script>
 </body>
