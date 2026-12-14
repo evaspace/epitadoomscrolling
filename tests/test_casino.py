@@ -22,13 +22,18 @@ class Odds(unittest.TestCase):
             self.assertAlmostEqual(rate, 0.96, delta=0.01)
 
     def test_roulette_gives_back_36_out_of_37_on_every_bet(self):
-        for pari in {**casino.PARIS, **casino.NUMEROS}:
+        for pari in casino.TAPIS:
             self.assertAlmostEqual(casino.roulette_rtp(pari), 36 / 37, msg=pari)
 
     def test_roulette_pays(self):
         for n, pari, win in ((7, 'rouge', 20), (7, 'noir', 0), (7, 'n7', 360), (7, 'd1', 30), (0, 'pair', 0), (0, 'bas', 0), (0, 'n0', 360)):
             with mock.patch.object(casino.rng, 'randrange', return_value=n):
-                self.assertEqual(casino.draw('roulette', 10, pari)[1], win, (n, pari))
+                self.assertEqual(casino.draw('roulette', 10, {pari: 10})[1], win, (n, pari))
+
+    def test_roulette_adds_up_every_chip(self):
+        with mock.patch.object(casino.rng, 'randrange', return_value=7):
+            result, win = casino.draw('roulette', 80, {'n7': 10, 'rouge': 20, 'c1': 10, 'pair': 40})
+        self.assertEqual((result['gagnants'], win), (['n7', 'rouge', 'c1'], 360 + 40 + 30))
 
     def test_line(self):
         fruits = casino.SLOTS['fruits']
@@ -79,8 +84,8 @@ class Api(unittest.TestCase):
                 conn.execute("INSERT INTO exo_log (account_id, subject, level, exo_id, ok, secs, points, at) "
                              "VALUES (?, 's', ?, 'e', 1, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))", (self.uid, level, secs, points, at))
 
-    def play(self, game='fruits', bet=10, pari=None):
-        return self.c.post('/api/casino/play', json={'game': game, 'bet': bet, 'pari': pari})
+    def play(self, game='fruits', bet=10, paris=None):
+        return self.c.post('/api/casino/play', json={'game': game, 'bet': bet, 'paris': paris})
 
     def test_four_cells_are_not_enough(self):
         self.exos(9, at='2026-01-01 12:00:00')
@@ -123,9 +128,12 @@ class Api(unittest.TestCase):
         self.exos(5, points=20)
         for bet in (-10, 0, 7, True, '10', 10.0, None, [10]):
             self.assertEqual(self.play(bet=bet).status_code, 400, bet)
-        for pari in (None, 'n37', 'n-1', 'numero', ['rouge'], 7):
-            self.assertEqual(self.play(game='roulette', pari=pari).status_code, 400, pari)
-        self.assertEqual(self.play(game='roulette', pari='rouge').status_code, 200)
+        for paris in (None, {}, 'rouge', ['rouge'], {'n37': 10}, {'rouge': -10}, {'rouge': 0}, {'rouge': 15}, {'rouge': 10.0},
+                      {'rouge': True}, {'rouge': '10'}, {'rouge': 2000, 'noir': 10}, {'rouge': 100, 'noir': -10}):
+            self.assertEqual(self.play(game='roulette', paris=paris).status_code, 400, paris)
+        self.assertEqual(self.play(game='roulette', paris={'rouge': 100, 'n7': 10}).status_code, 409)
+        r = self.play(game='roulette', paris={'rouge': 50, 'n7': 10})
+        self.assertEqual((r.status_code, r.get_json()['bet']), (200, 60))
         self.assertEqual(self.play(game=['fruits']).status_code, 400)
         self.assertEqual(self.c.post('/api/casino/play', json=[1]).status_code, 400)
         self.assertEqual(self.play(bet=500).status_code, 409)

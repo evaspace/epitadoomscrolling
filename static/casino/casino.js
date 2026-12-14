@@ -7,7 +7,8 @@ import { createRoulette, SIZE as ROULETTE_SIZE } from './scenes/roulette.js';
 const $ = (id) => document.getElementById(id);
 const root = $('casino'), canvas = $('cs-screen'), go = $('cs-go'), out = $('cs-result'), sound = $('cs-son');
 const bets = [...document.querySelectorAll('input[name="mise"]')];
-const paris = [...document.querySelectorAll('input[name="pari"]')], numero = $('cs-numero');
+const tapis = $('cs-tapis'), cases = tapis ? [...tapis.children] : [], pose = {};
+const total = () => Object.values(pose).reduce((a, b) => a + b, 0);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const game = root.dataset.game;
 const state = { jetons: +root.dataset.jetons, tours: +root.dataset.tours, complet: root.dataset.complet === '1', ferme: root.dataset.ferme === '1', gardes: +root.dataset.gardes };
@@ -39,12 +40,21 @@ function refresh() {
   $('cs-jetons').textContent = state.jetons;
   $('cs-tours').textContent = state.tours;
   for (const b of bets) b.disabled = busy || +b.value > state.jetons;
-  for (const el of [...paris, numero]) if (el) el.disabled = busy;
+  for (const c of cases) {
+    const n = pose[c.dataset.pari];
+    c.disabled = busy;
+    if (n) c.dataset.pose = n; else delete c.dataset.pose;
+    c.setAttribute('aria-label', c.dataset.nom + (n ? `, ${n} jetons posés` : ''));
+  }
+  if (tapis) {
+    $('cs-total').textContent = total();
+    $('cs-vider').disabled = busy || !total();
+  }
   const chosen = bets.find((b) => b.checked);
   if (!busy && chosen.disabled) (bets.filter((b) => !b.disabled).pop() || bets[0]).checked = true;
   const stop = !busy && (state.ferme || !state.tours || bets.every((b) => b.disabled));
   go.hidden = stop;
-  go.disabled = busy;
+  go.disabled = busy || Boolean(tapis && !total());
   $('cs-exo').hidden = !stop || state.ferme || (state.complet && !state.tours);
   if (!stop) return;
   const why = state.ferme ? root.dataset.heures
@@ -53,17 +63,24 @@ function refresh() {
   out.textContent = [out.textContent, why].filter(Boolean).join(' ');
 }
 
+const chip = () => +bets.find((b) => b.checked).value;
+
 async function play() {
   if (busy || go.hidden) return;
   busy = true;
-  const bet = +bets.find((b) => b.checked).value;
-  const pari = paris.find((p) => p.checked)?.value;
+  const bet = tapis ? total() : chip();
+  if (bet > state.jetons) {
+    busy = false;
+    out.textContent = 'Pas assez de jetons : enlève des jetons du tapis.';
+    return;
+  }
+  for (const c of cases) c.classList.remove('gagne');
   out.textContent = '';
   refresh();
   let data;
   try {
     const res = await fetch('/api/casino/play', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game, bet, pari: pari === 'numero' ? `n${numero.value}` : pari }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tapis ? { game, paris: pose } : { game, bet }),
     });
     data = await res.json();
     if (!res.ok) throw new Error(data.error);
@@ -80,6 +97,7 @@ async function play() {
   if (calm) for (let i = 0; i < 400; i++) scene.update(1 / 60);
   await done;
   Object.assign(state, data);
+  if (tapis) for (const c of cases) c.classList.toggle('gagne', c.dataset.pari === `n${data.numero}` || data.gagnants.includes(c.dataset.pari));
   const net = data.win - bet;
   const drawn = game === 'roulette' ? `${data.numero} ${data.couleur}. ` : '';
   out.textContent = drawn + (net > 0 ? `Gagné : ${net} jetons` : net ? `Perdu : ${-net} jetons` : 'Mise rendue');
@@ -88,7 +106,25 @@ async function play() {
 }
 
 go.onclick = play;
-if (numero) numero.onchange = () => { paris.find((p) => p.value === 'numero').checked = true; };
+if (tapis) {
+  tapis.onclick = (e) => {
+    const c = e.target.closest('[data-pari]');
+    if (!c || busy) return;
+    const max = Math.min(+tapis.dataset.max, state.jetons);
+    if (total() + chip() > max) {
+      out.textContent = `Maximum ${max} jetons sur le tapis`;
+      return;
+    }
+    out.textContent = '';
+    pose[c.dataset.pari] = (pose[c.dataset.pari] || 0) + chip();
+    audio.coin();
+    refresh();
+  };
+  $('cs-vider').onclick = () => {
+    for (const k of Object.keys(pose)) delete pose[k];
+    refresh();
+  };
+}
 refresh();
 
 let last = performance.now();

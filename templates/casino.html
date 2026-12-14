@@ -10,7 +10,7 @@
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
   <link rel="stylesheet" href="/static/niveaux.css?v=51">
-  <link rel="stylesheet" href="/static/casino/casino.css?v=3">
+  <link rel="stylesheet" href="/static/casino/casino.css?v=4">
 </head>
 <body class="lv-page">
 {% set active = 'casino' %}{% include 'nav.html' %}
@@ -33,24 +33,28 @@
       <div><dt>Jauge</dt><dd>{{ jauge }}/{{ jauge_max }}</dd></div>
     </dl>
     <p class="cs-result" id="cs-result" role="status"></p>
-    {% if game == 'roulette' %}
-    <fieldset class="cs-mises cs-paris">
-      <legend>Pari</legend>
-      {% for key, p in paris.items() %}
-      <label><input type="radio" name="pari" value="{{ key }}"{% if loop.first %} checked{% endif %}><span>{{ p[0] }}<small>x{{ p[1] }}</small></span></label>
-      {% endfor %}
-      <label><input type="radio" name="pari" value="numero"><span>Numéro<small>x36</small></span></label>
-      <select id="cs-numero" aria-label="Numéro à jouer">
-        {% for n in range(37) %}<option{% if n == 7 %} selected{% endif %}>{{ n }}</option>{% endfor %}
-      </select>
-    </fieldset>
-    {% endif %}
     <fieldset class="cs-mises">
-      <legend>Mise</legend>
+      <legend>{{ 'Jeton à poser' if game == 'roulette' else 'Mise' }}</legend>
       {% for b in bets %}
       <label><input type="radio" name="mise" value="{{ b }}"{% if loop.first %} checked{% endif %}><span>{{ b }}</span></label>
       {% endfor %}
     </fieldset>
+    {% if game == 'roulette' %}
+    {% macro case(key, classe, texte, style) %}<button type="button" class="{{ classe }}" style="{{ style }}" data-pari="{{ key }}" data-nom="{{ tapis[key][0] }}, gagne x{{ tapis[key][1] }}">{{ texte }}</button>{% endmacro %}
+    <div class="cs-tapis" id="cs-tapis" data-max="{{ max_table }}" role="group" aria-label="Tapis de roulette">
+      {{ case('n0', 'zero', '0', '') }}
+      {% for n in range(1, 37) %}
+      {{ case('n%d' % n, 'num rouge' if n in rouges else 'num noir', n, '--r:%d;--c:%d' % ((n - 1) // 3 + 1, (n - 1) % 3 + 1)) }}
+      {% endfor %}
+      {% for k in (1, 2, 3) %}{{ case('c%d' % k, 'col', 'x3', '--c:%d' % k) }}{% endfor %}
+      {% for k in (1, 2, 3) %}{{ case('d%d' % k, 'douz', tapis['d%d' % k][0], '--i:%d' % (k - 1)) }}{% endfor %}
+      {% for k in ('bas', 'pair', 'rouge', 'noir', 'impair', 'haut') %}{{ case(k, 'simple ' ~ k, tapis[k][0], '--i:%d' % loop.index0) }}{% endfor %}
+    </div>
+    <div class="cs-pose">
+      <p>Sur le tapis : <strong id="cs-total">0</strong> sur {{ max_table }} maximum</p>
+      <button class="lv-btn" id="cs-vider" type="button">Effacer</button>
+    </div>
+    {% endif %}
     <button class="lv-btn primary cs-go" id="cs-go" type="button">Jouer</button>
     <a class="lv-btn primary cs-go" id="cs-exo" href="/niveaux" hidden>Faire un exercice</a>
     <label class="cl-toggle"><input type="checkbox" id="cs-son"> Son</label>
@@ -69,7 +73,15 @@
     </table>
     <p>Il y a 5 lignes : 3 horizontales et 2 diagonales. Chaque ligne joue un cinquième de la mise. {{ 'Le chat' if game == 'chat' else 'Le joker' }} remplace n'importe quel symbole.</p>
     {% elif game == 'roulette' %}
-    <p>La roulette a 37 cases, de 0 à 36. Pari gagné : ta mise est multipliée par le nombre affiché. Le 0 fait perdre tous les paris, sauf le numéro 0.</p>
+    <table class="st-hist">
+      <thead><tr><th>Case</th><th>Gain</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Un numéro, de 0 à 36</th><td>x36</td></tr>
+        <tr><th scope="row">Douzaine ou colonne</th><td>x3</td></tr>
+        <tr><th scope="row">Rouge, noir, pair, impair, 1 à 18, 19 à 36</th><td>x2</td></tr>
+      </tbody>
+    </table>
+    <p>Pose plusieurs jetons si tu veux : un lancer coûte un seul tour. Tes jetons restent posés pour le lancer suivant. Le 0 fait perdre toutes les cases, sauf la sienne.</p>
     {% else %}
     <p>La bille part du haut et tombe au hasard à gauche ou à droite de chaque clou. La case du bas multiplie ta mise.</p>
     {% endif %}
@@ -104,7 +116,7 @@
   {% endfor %}
 </div>
 <script src="/static/niveaux.js?v=43"></script>
-<script type="module" src="/static/casino/casino.js?v=3"></script>
+<script type="module" src="/static/casino/casino.js?v=4"></script>
 {% include 'footer.html' %}
 </body>
 </html>
