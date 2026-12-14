@@ -15,7 +15,7 @@
     pill.setAttribute('aria-hidden', 'true');
     box.prepend(pill);
     box.classList.add('slide-ready', line ? 'slide-line' : 'slide-fill');
-    const current = () => items.find((i) => i.matches('[aria-current], [aria-selected="true"]'));
+    const current = () => items.find((i) => i.matches('[aria-current], [aria-selected="true"]') || i.querySelector('input:checked'));
     let shown = null, pinned = null;
     const go = (el, instant) => {
       if (shown && shown !== el) shown.classList.remove('on');
@@ -34,15 +34,17 @@
     };
     const rest = () => go(pinned || current());
     items.forEach((el, i) => {
-      const enter = () => (el.disabled ? rest() : go(el));  // a disabled arrow gets no block
+      const enter = () => (el.disabled || el.querySelector('input:disabled') ? rest() : go(el));  // a disabled arrow gets no block
       el.addEventListener('pointerenter', enter);
       el.addEventListener('focus', enter);
       el.addEventListener('click', () => {
+        if (el.querySelector('input')) return;
         pinned = el;
         try { sessionStorage.setItem(key, i); } catch (e) { /* storage off: no slide-in on the next page */ }
       });
     });
     box.addEventListener('pointerleave', rest);
+    box.addEventListener('change', rest);
     box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) rest(); });
     let from = null;
     try { from = items[sessionStorage.getItem(key)]; sessionStorage.removeItem(key); } catch (e) { /* ignore */ }

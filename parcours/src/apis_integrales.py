@@ -623,6 +623,15 @@ EXTRA_PARTS = [
      "enonce": r"Primitive de $\ln 2$ (constante).", "sol": r"$F=x\ln2$."},
 ]
 
+from src.apis_integrales_variantes import EXTRA, multi  # noqa: E402
+
+for _e in [e for lvl in LEVELS for e in lvl["exos"]] + EXTRA_PARTS:
+    if _e["kind"] == "multi":
+        _e["variants"] = multi(_e)
+    else:
+        _seen = [_e["enonce"]] + [v["enonce"] for v in _e.get("variants", [])]
+        _e["variants"] = _e.get("variants", []) + [v for v in EXTRA[_e["id"]] if v["enonce"] not in _seen]
+
 # Scroll cards: QCM / vrai-faux per notion (knowledge only, never moves the exercise level).
 QUIZ = [
     {"notion": "derivee-composee", "type": "qcm", "q": r"Dérivée de $e^{x^2}$ ?",

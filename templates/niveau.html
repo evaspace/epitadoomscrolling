@@ -100,6 +100,8 @@
     {% if exo.copie and methodo and not lignes %}<details class="lv-copie" open><summary>Copie 20/20 de cet exercice</summary>
       <p class="lv-muted">Ce qu'écrit un élève sûr d'avoir tous les points : chaque étape justifiée, le théorème nommé, une phrase de conclusion.</p>
       {{ exo.copie|safe }}</details>{% endif %}
+    {% if exo.modele and not exo.copie and methodo %}<details class="lv-copie"><summary>Copie 20/20 du même exercice, avec d'autres chiffres</summary>
+      {{ exo.modele|safe }}</details>{% endif %}
     {% if copie %}<details class="lv-copie"{% if squelette and squelette.palier == 1 and not exo.copie %} open{% endif %}><summary>Copie 20/20 : corrigé officiel d'un exercice de ce niveau</summary>
       <p class="lv-muted">{{ copie.titre }}{% if copie.points %}, {{ ('%g' % copie.points)|replace('.', ',') }} points{% if copie.sur %} sur {{ copie.sur }}{% endif %}{% endif %}{% if copie.date %}, {{ copie.date }}{% endif %}. Rédige dans cet ordre et avec ces justifications.</p>
       {{ copie.texte|safe }}</details>{% endif %}

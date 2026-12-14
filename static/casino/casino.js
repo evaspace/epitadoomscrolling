@@ -41,7 +41,11 @@ function refresh() {
   for (const b of bets) b.disabled = busy || +b.value > state.jetons;
   for (const el of [...paris, numero]) if (el) el.disabled = busy;
   const chosen = bets.find((b) => b.checked);
-  if (!busy && chosen.disabled) (bets.filter((b) => !b.disabled).pop() || bets[0]).checked = true;
+  if (!busy && chosen.disabled) {
+    const next = bets.filter((b) => !b.disabled).pop() || bets[0];
+    next.checked = true;
+    next.dispatchEvent(new Event('change', { bubbles: true }));
+  }
   const stop = !busy && (state.ferme || !state.tours || bets.every((b) => b.disabled));
   go.hidden = stop;
   go.disabled = busy;

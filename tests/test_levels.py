@@ -99,6 +99,15 @@ class Rules(unittest.TestCase):
         self.assertEqual([levels.variant(e, k)['enonce'] for k in range(3)], ['A', 'B', 'A'])
         self.assertIsNone(levels.variant(e, 1)['src'])  # a variant is not the past-exam exercise
         self.assertEqual(levels.variant({'id': 'y', 'enonce': 'C'}, 5)['enonce'], 'C')
+        e['copie'] = 'K'
+        self.assertEqual([(v.get('copie'), v.get('modele')) for v in levels.versions(e)], [('K', None), (None, 'K')])
+
+    def test_integrals_variants(self):
+        for lvl in levels.load_parcours()['maths-s1-apis-integrales']['levels']:
+            for e in lvl['exos']:
+                shown = [v['enonce'] for v in levels.versions(e)]
+                self.assertGreaterEqual(len(shown), 5, e['id'])
+                self.assertEqual(len(set(shown)), len(shown), e['id'])
 
     def test_maths_origins_complete(self):
         # every maths exercise and variant has its own origin: rerun tools/sources.py after a content change

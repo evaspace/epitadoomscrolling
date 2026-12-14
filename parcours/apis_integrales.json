@@ -333,6 +333,26 @@
        "ans": "3*x**2*exp(x**3-2)",
        "enonce": "Dériver $f(x)=e^{x^3-2}$.",
        "sol": "$u'=3x^2$ : $f'(x)=3x^2e^{x^3-2}$."
+      },
+      {
+       "ans": "2*(3)*x*exp((3)*x**2+(-1))",
+       "enonce": "Dériver $f(x)=e^{3x^2-1}$.",
+       "sol": "$u=3x^2-1$, $u'=6x$, $(e^u)'=u'e^u$ : $f'(x)=6x\\,e^{3x^2-1}$."
+      },
+      {
+       "ans": "2*(5)*x*exp((5)*x**2+(2))",
+       "enonce": "Dériver $f(x)=e^{5x^2+2}$.",
+       "sol": "$u=5x^2+2$, $u'=10x$, $(e^u)'=u'e^u$ : $f'(x)=10x\\,e^{5x^2+2}$."
+      },
+      {
+       "ans": "2*(-2)*x*exp((-2)*x**2+(1))",
+       "enonce": "Dériver $f(x)=e^{-2x^2+1}$.",
+       "sol": "$u=-2x^2+1$, $u'=-4x$, $(e^u)'=u'e^u$ : $f'(x)=-4x\\,e^{-2x^2+1}$."
+      },
+      {
+       "ans": "2*(-1)*x*exp((-1)*x**2+(4))",
+       "enonce": "Dériver $f(x)=e^{-x^2+4}$.",
+       "sol": "$u=-x^2+4$, $u'=-2x$, $(e^u)'=u'e^u$ : $f'(x)=-2x\\,e^{-x^2+4}$."
       }
      ],
      "formules": "$(e^u)'=u'e^u$",
@@ -350,6 +370,26 @@
        "ans": "4*x**3/(x**4+3)",
        "enonce": "Dériver $f(x)=\\ln(x^4+3)$.",
        "sol": "$\\frac{u'}u$ : $f'(x)=\\frac{4x^3}{x^4+3}$."
+      },
+      {
+       "ans": "2*(3)*x/((3)*x**2+(2))",
+       "enonce": "Dériver $f(x)=\\ln(3x^2+2)$.",
+       "sol": "$(\\ln u)'=\\frac{u'}u$ avec $u'=6x$ : $f'(x)=\\frac{6x}{3x^2+2}$."
+      },
+      {
+       "ans": "2*(5)*x/((5)*x**2+(1))",
+       "enonce": "Dériver $f(x)=\\ln(5x^2+1)$.",
+       "sol": "$(\\ln u)'=\\frac{u'}u$ avec $u'=10x$ : $f'(x)=\\frac{10x}{5x^2+1}$."
+      },
+      {
+       "ans": "2*(2)*x/((2)*x**2+(7))",
+       "enonce": "Dériver $f(x)=\\ln(2x^2+7)$.",
+       "sol": "$(\\ln u)'=\\frac{u'}u$ avec $u'=4x$ : $f'(x)=\\frac{4x}{2x^2+7}$."
+      },
+      {
+       "ans": "2*(4)*x/((4)*x**2+(3))",
+       "enonce": "Dériver $f(x)=\\ln(4x^2+3)$.",
+       "sol": "$(\\ln u)'=\\frac{u'}u$ avec $u'=8x$ : $f'(x)=\\frac{8x}{4x^2+3}$."
       }
      ],
      "formules": "$(\\ln u)'=\\frac{u'}u$",
@@ -367,6 +407,26 @@
        "ans": "24*x**2*(2*x**3-1)**3",
        "enonce": "Dériver $f(x)=(2x^3-1)^4$.",
        "sol": "$4u'u^3$ avec $u'=6x^2$ : $f'(x)=24x^2(2x^3-1)^3$."
+      },
+      {
+       "ans": "2*(2)*(4)*x*((2)*x**2+(3))**((4)-1)",
+       "enonce": "Dériver $f(x)=(2x^2+3)^{4}$.",
+       "sol": "$(u^{4})'=4u'u^{3}$ avec $u'=4x$ : $f'(x)=16x(2x^2+3)^{3}$."
+      },
+      {
+       "ans": "2*(5)*(3)*x*((5)*x**2+(-1))**((3)-1)",
+       "enonce": "Dériver $f(x)=(5x^2-1)^{3}$.",
+       "sol": "$(u^{3})'=3u'u^{2}$ avec $u'=10x$ : $f'(x)=30x(5x^2-1)^{2}$."
+      },
+      {
+       "ans": "2*(-1)*(6)*x*((-1)*x**2+(4))**((6)-1)",
+       "enonce": "Dériver $f(x)=(-x^2+4)^{6}$.",
+       "sol": "$(u^{6})'=6u'u^{5}$ avec $u'=-2x$ : $f'(x)=-12x(-x^2+4)^{5}$."
+      },
+      {
+       "ans": "2*(4)*(3)*x*((4)*x**2+(1))**((3)-1)",
+       "enonce": "Dériver $f(x)=(4x^2+1)^{3}$.",
+       "sol": "$(u^{3})'=3u'u^{2}$ avec $u'=8x$ : $f'(x)=24x(4x^2+1)^{2}$."
       }
      ],
      "formules": "$(u^n)'=nu'u^{n-1}$",
@@ -384,6 +444,26 @@
        "ans": "2*x/(1+x**4)",
        "enonce": "Dériver $f(x)=\\arctan(x^2)$.",
        "sol": "$\\frac{u'}{1+u^2}$ : $f'(x)=\\frac{2x}{1+x^4}$."
+      },
+      {
+       "ans": "(3)/(1+(3)**2*x**2)",
+       "enonce": "Dériver $f(x)=\\arctan(3x)$.",
+       "sol": "$(\\arctan u)'=\\frac{u'}{1+u^2}$ avec $u=3x$, $u'=3$ : $f'(x)=\\frac{3}{1+9x^2}$."
+      },
+      {
+       "ans": "(5)/(1+(5)**2*x**2)",
+       "enonce": "Dériver $f(x)=\\arctan(5x)$.",
+       "sol": "$(\\arctan u)'=\\frac{u'}{1+u^2}$ avec $u=5x$, $u'=5$ : $f'(x)=\\frac{5}{1+25x^2}$."
+      },
+      {
+       "ans": "(-4)/(1+(-4)**2*x**2)",
+       "enonce": "Dériver $f(x)=\\arctan(-4x)$.",
+       "sol": "$(\\arctan u)'=\\frac{u'}{1+u^2}$ avec $u=-4x$, $u'=-4$ : $f'(x)=\\frac{-4}{1+16x^2}$."
+      },
+      {
+       "ans": "(7)/(1+(7)**2*x**2)",
+       "enonce": "Dériver $f(x)=\\arctan(7x)$.",
+       "sol": "$(\\arctan u)'=\\frac{u'}{1+u^2}$ avec $u=7x$, $u'=7$ : $f'(x)=\\frac{7}{1+49x^2}$."
       }
      ],
      "formules": "$(\\arctan u)'=\\frac{u'}{1+u^2}$",
@@ -402,6 +482,26 @@
        "ans": "-2*exp(-2*x)*cos(exp(-2*x)+1)",
        "enonce": "Dériver $f(x)=\\sin(e^{-2x}+1)$.",
        "sol": "$u'=-2e^{-2x}$ : $f'(x)=-2e^{-2x}\\cos(e^{-2x}+1)$."
+      },
+      {
+       "ans": "(2)*exp((2)*x)*cos(exp((2)*x)+(1))",
+       "enonce": "Dériver $f(x)=\\sin(e^{2x}+1)$.",
+       "sol": "$u=e^{2x}+1$, $u'=2e^{2x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=2e^{2x}\\cos(e^{2x}+1)$."
+      },
+      {
+       "ans": "(4)*exp((4)*x)*cos(exp((4)*x)+(-3))",
+       "enonce": "Dériver $f(x)=\\sin(e^{4x}-3)$.",
+       "sol": "$u=e^{4x}-3$, $u'=4e^{4x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=4e^{4x}\\cos(e^{4x}-3)$."
+      },
+      {
+       "ans": "(-1)*exp((-1)*x)*cos(exp((-1)*x)+(2))",
+       "enonce": "Dériver $f(x)=\\sin(e^{-x}+2)$.",
+       "sol": "$u=e^{-x}+2$, $u'=-e^{-x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=-e^{-x}\\cos(e^{-x}+2)$."
+      },
+      {
+       "ans": "(5)*exp((5)*x)*cos(exp((5)*x)+(3))",
+       "enonce": "Dériver $f(x)=\\sin(e^{5x}+3)$.",
+       "sol": "$u=e^{5x}+3$, $u'=5e^{5x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=5e^{5x}\\cos(e^{5x}+3)$."
       }
      ],
      "formules": "$(\\sin u)'=u'\\cos u$ · $(e^{ax})'=ae^{ax}$",
@@ -419,6 +519,26 @@
        "ans": "(2*x+5)/(2*sqrt(x**2+5*x))",
        "enonce": "Dériver $f(x)=\\sqrt{x^2+5x}$.",
        "sol": "$\\frac{u'}{2\\sqrt u}$ : $f'(x)=\\frac{2x+5}{2\\sqrt{x^2+5x}}$."
+      },
+      {
+       "ans": "(3*x**2+(5))/(2*sqrt(x**3+(5)*x+(2)))",
+       "enonce": "Dériver $f(x)=\\sqrt{x^3+5x+2}$.",
+       "sol": "$(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$ avec $u'=3x^2+5$ : $f'(x)=\\frac{3x^2+5}{2\\sqrt{x^3+5x+2}}$."
+      },
+      {
+       "ans": "(3*x**2+(2))/(2*sqrt(x**3+(2)*x+(4)))",
+       "enonce": "Dériver $f(x)=\\sqrt{x^3+2x+4}$.",
+       "sol": "$(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$ avec $u'=3x^2+2$ : $f'(x)=\\frac{3x^2+2}{2\\sqrt{x^3+2x+4}}$."
+      },
+      {
+       "ans": "(3*x**2+(6))/(2*sqrt(x**3+(6)*x+(1)))",
+       "enonce": "Dériver $f(x)=\\sqrt{x^3+6x+1}$.",
+       "sol": "$(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$ avec $u'=3x^2+6$ : $f'(x)=\\frac{3x^2+6}{2\\sqrt{x^3+6x+1}}$."
+      },
+      {
+       "ans": "(3*x**2+(1))/(2*sqrt(x**3+(1)*x+(3)))",
+       "enonce": "Dériver $f(x)=\\sqrt{x^3+x+3}$.",
+       "sol": "$(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$ avec $u'=3x^2+1$ : $f'(x)=\\frac{3x^2+1}{2\\sqrt{x^3+x+3}}$."
       }
      ],
      "formules": "$(\\sqrt u)'=\\frac{u'}{2\\sqrt u}$",
@@ -437,6 +557,26 @@
        "ans": "-8*sin(2*x+1)*cos(2*x+1)**3",
        "enonce": "Dériver $f(x)=\\cos^4(2x+1)$.",
        "sol": "$(u^4)'=4u'u^3$ avec $u=\\cos(2x+1)$, $u'=-2\\sin(2x+1)$ : $f'(x)=-8\\sin(2x+1)\\cos^3(2x+1)$."
+      },
+      {
+       "ans": "2*(4)*x*cos(x**2+(1))*sin(x**2+(1))**((4)-1)",
+       "enonce": "Dériver $f(x)=\\sin^{4}(x^2+1)$.",
+       "sol": "$f=v^{4}$ avec $v=\\sin(x^2+1)$ et $v'=2x\\cos(x^2+1)$ : $f'(x)=8x\\cos(x^2+1)\\sin^{3}(x^2+1)$."
+      },
+      {
+       "ans": "2*(5)*x*cos(x**2+(2))*sin(x**2+(2))**((5)-1)",
+       "enonce": "Dériver $f(x)=\\sin^{5}(x^2+2)$.",
+       "sol": "$f=v^{5}$ avec $v=\\sin(x^2+2)$ et $v'=2x\\cos(x^2+2)$ : $f'(x)=10x\\cos(x^2+2)\\sin^{4}(x^2+2)$."
+      },
+      {
+       "ans": "-(3)*(3)*sin((3)*x+(-1))*cos((3)*x+(-1))**((3)-1)",
+       "enonce": "Dériver $f(x)=\\cos^{3}(3x-1)$.",
+       "sol": "$f=v^{3}$ avec $v=\\cos(3x-1)$ et $v'=-3\\sin(3x-1)$ : $f'(x)=-9\\sin(3x-1)\\cos^{2}(3x-1)$."
+      },
+      {
+       "ans": "-(4)*(5)*sin((5)*x+(2))*cos((5)*x+(2))**((4)-1)",
+       "enonce": "Dériver $f(x)=\\cos^{4}(5x+2)$.",
+       "sol": "$f=v^{4}$ avec $v=\\cos(5x+2)$ et $v'=-5\\sin(5x+2)$ : $f'(x)=-20\\sin(5x+2)\\cos^{3}(5x+2)$."
       }
      ],
      "formules": "$(u^n)'=nu'u^{n-1}$ · $(\\sin u)'=u'\\cos u$",
@@ -454,6 +594,26 @@
        "ans": "-10*x*sin(5*x**2)",
        "enonce": "Dériver $f(x)=\\cos(5x^2)$.",
        "sol": "$-u'\\sin u$ : $f'(x)=-10x\\sin(5x^2)$."
+      },
+      {
+       "ans": "-(2)*(3)*x**((3)-1)*sin((2)*x**(3))",
+       "enonce": "Dériver $f(x)=\\cos(2x^{3})$.",
+       "sol": "$(\\cos u)'=-u'\\sin u$ avec $u'=6x^{2}$ : $f'(x)=-6x^{2}\\sin(2x^{3})$."
+      },
+      {
+       "ans": "-(3)*(4)*x**((4)-1)*sin((3)*x**(4))",
+       "enonce": "Dériver $f(x)=\\cos(3x^{4})$.",
+       "sol": "$(\\cos u)'=-u'\\sin u$ avec $u'=12x^{3}$ : $f'(x)=-12x^{3}\\sin(3x^{4})$."
+      },
+      {
+       "ans": "-(1)*(5)*x**((5)-1)*sin((1)*x**(5))",
+       "enonce": "Dériver $f(x)=\\cos(x^{5})$.",
+       "sol": "$(\\cos u)'=-u'\\sin u$ avec $u'=5x^{4}$ : $f'(x)=-5x^{4}\\sin(x^{5})$."
+      },
+      {
+       "ans": "-(7)*(2)*x**((2)-1)*sin((7)*x**(2))",
+       "enonce": "Dériver $f(x)=\\cos(7x^{2})$.",
+       "sol": "$(\\cos u)'=-u'\\sin u$ avec $u'=14x$ : $f'(x)=-14x\\sin(7x^{2})$."
       }
      ],
      "formules": "$(\\cos u)'=-u'\\sin u$",
@@ -471,6 +631,26 @@
        "ans": "-3*x**2/(x**3+1)**2",
        "enonce": "Dériver $f(x)=\\frac1{x^3+1}$.",
        "sol": "$-\\frac{u'}{u^2}$ : $f'(x)=-\\frac{3x^2}{(x^3+1)^2}$."
+      },
+      {
+       "ans": "-2*(2)*x/((2)*x**2+(5))**2",
+       "enonce": "Dériver $f(x)=\\frac1{2x^2+5}$.",
+       "sol": "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$ avec $u'=4x$ : $f'(x)=-\\frac{4x}{(2x^2+5)^2}$."
+      },
+      {
+       "ans": "-2*(1)*x/((1)*x**2+(7))**2",
+       "enonce": "Dériver $f(x)=\\frac1{x^2+7}$.",
+       "sol": "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$ avec $u'=2x$ : $f'(x)=-\\frac{2x}{(x^2+7)^2}$."
+      },
+      {
+       "ans": "-2*(3)*x/((3)*x**2+(1))**2",
+       "enonce": "Dériver $f(x)=\\frac1{3x^2+1}$.",
+       "sol": "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$ avec $u'=6x$ : $f'(x)=-\\frac{6x}{(3x^2+1)^2}$."
+      },
+      {
+       "ans": "-2*(4)*x/((4)*x**2+(3))**2",
+       "enonce": "Dériver $f(x)=\\frac1{4x^2+3}$.",
+       "sol": "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$ avec $u'=8x$ : $f'(x)=-\\frac{8x}{(4x^2+3)^2}$."
       }
      ],
      "formules": "$\\left(\\frac1u\\right)'=-\\frac{u'}{u^2}$",
@@ -488,6 +668,26 @@
        "ans": "3*(1+tan(3*x+1)**2)",
        "enonce": "Dériver $f(x)=\\tan(3x+1)$.",
        "sol": "$u'(1+\\tan^2u)$ : $f'(x)=3\\big(1+\\tan^2(3x+1)\\big)$."
+      },
+      {
+       "ans": "2*(3)*x*(1+tan((3)*x**2)**2)",
+       "enonce": "Dériver $f(x)=\\tan(3x^2)$.",
+       "sol": "$(\\tan u)'=u'(1+\\tan^2u)$ avec $u'=6x$ : $f'(x)=6x\\big(1+\\tan^2(3x^2)\\big)$."
+      },
+      {
+       "ans": "2*(5)*x*(1+tan((5)*x**2)**2)",
+       "enonce": "Dériver $f(x)=\\tan(5x^2)$.",
+       "sol": "$(\\tan u)'=u'(1+\\tan^2u)$ avec $u'=10x$ : $f'(x)=10x\\big(1+\\tan^2(5x^2)\\big)$."
+      },
+      {
+       "ans": "(2)*(1+tan((2)*x+(3))**2)",
+       "enonce": "Dériver $f(x)=\\tan(2x+3)$.",
+       "sol": "$(\\tan u)'=u'(1+\\tan^2u)$ avec $u'=2$ : $f'(x)=2\\big(1+\\tan^2(2x+3)\\big)$."
+      },
+      {
+       "ans": "(4)*(1+tan((4)*x+(-1))**2)",
+       "enonce": "Dériver $f(x)=\\tan(4x-1)$.",
+       "sol": "$(\\tan u)'=u'(1+\\tan^2u)$ avec $u'=4$ : $f'(x)=4\\big(1+\\tan^2(4x-1)\\big)$."
       }
      ],
      "formules": "$(\\tan u)'=u'(1+\\tan^2u)=\\frac{u'}{\\cos^2u}$",
@@ -516,6 +716,26 @@
        "ans": "x**4/4+5*x**2/2",
        "enonce": "Donner une primitive de $f(x)=x^3+5x$.",
        "sol": "$F(x)=\\frac{x^4}4+\\frac52x^2$."
+      },
+      {
+       "ans": "x**((5)+1)/((5)+1)+(4)*x**2/2",
+       "enonce": "Donner une primitive de $f(x)=x^{5}+4x$.",
+       "sol": "Terme à terme : $x^{5}\\to\\frac{x^{6}}{6}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{6}}{6}+2x^2$."
+      },
+      {
+       "ans": "x**((2)+1)/((2)+1)+(-3)*x**2/2",
+       "enonce": "Donner une primitive de $f(x)=x^{2}-3x$.",
+       "sol": "Terme à terme : $x^{2}\\to\\frac{x^{3}}{3}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{3}}{3}-\\frac{3}{2}x^2$."
+      },
+      {
+       "ans": "x**((6)+1)/((6)+1)+(1)*x**2/2",
+       "enonce": "Donner une primitive de $f(x)=x^{6}+x$.",
+       "sol": "Terme à terme : $x^{6}\\to\\frac{x^{7}}{7}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{7}}{7}+\\frac{1}{2}x^2$."
+      },
+      {
+       "ans": "x**((7)+1)/((7)+1)+(-2)*x**2/2",
+       "enonce": "Donner une primitive de $f(x)=x^{7}-2x$.",
+       "sol": "Terme à terme : $x^{7}\\to\\frac{x^{8}}{8}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{8}}{8}-x^2$."
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
@@ -534,6 +754,26 @@
        "ans": "-1/(2*x**2)",
        "enonce": "Donner une primitive de $f(x)=\\frac1{x^3}$.",
        "sol": "$x^{-3}\\to\\frac{x^{-2}}{-2}$ : $F(x)=-\\frac1{2x^2}$."
+      },
+      {
+       "ans": "-1/(((4)-1)*x**((4)-1))",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac1{x^{4}}$.",
+       "sol": "$\\frac1{x^{4}}=x^{-4}\\to\\frac{x^{-3}}{-3}$ : $F(x)=-\\frac1{3x^{3}}$."
+      },
+      {
+       "ans": "-1/(((5)-1)*x**((5)-1))",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac1{x^{5}}$.",
+       "sol": "$\\frac1{x^{5}}=x^{-5}\\to\\frac{x^{-4}}{-4}$ : $F(x)=-\\frac1{4x^{4}}$."
+      },
+      {
+       "ans": "-1/(((6)-1)*x**((6)-1))",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac1{x^{6}}$.",
+       "sol": "$\\frac1{x^{6}}=x^{-6}\\to\\frac{x^{-5}}{-5}$ : $F(x)=-\\frac1{5x^{5}}$."
+      },
+      {
+       "ans": "-1/(((7)-1)*x**((7)-1))",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac1{x^{7}}$.",
+       "sol": "$\\frac1{x^{7}}=x^{-7}\\to\\frac{x^{-6}}{-6}$ : $F(x)=-\\frac1{6x^{6}}$."
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=-2$ : $\\frac1{x^2}\\to-\\frac1x$",
@@ -552,6 +792,26 @@
        "ans": "3*x**Rational(4,3)/4",
        "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=\\sqrt[3]x$.",
        "sol": "$x^{1/3}\\to\\frac{x^{4/3}}{4/3}$ : $F(x)=\\frac34x^{4/3}$."
+      },
+      {
+       "ans": "2*(3)/3*x*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=3\\sqrt x$.",
+       "sol": "$\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=2x\\sqrt x$."
+      },
+      {
+       "ans": "2*(6)/3*x*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=6\\sqrt x$.",
+       "sol": "$\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=4x\\sqrt x$."
+      },
+      {
+       "ans": "2*(5)/3*x*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=5\\sqrt x$.",
+       "sol": "$\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=\\frac{10}{3}x\\sqrt x$."
+      },
+      {
+       "ans": "2*(-9)/3*x*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=-9\\sqrt x$.",
+       "sol": "$\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=-6x\\sqrt x$."
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=\\frac12$",
@@ -570,6 +830,26 @@
        "ans": "2*tan(x)",
        "enonce": "Donner une primitive de $f(x)=2+2\\tan^2(x)$.",
        "sol": "$2(1+\\tan^2)$ : $F(x)=2\\tan x$."
+      },
+      {
+       "ans": "(3)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=3+3\\tan^2(x)$.",
+       "sol": "On factorise : $f(x)=3(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=3\\tan x$."
+      },
+      {
+       "ans": "(5)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=5+5\\tan^2(x)$.",
+       "sol": "On factorise : $f(x)=5(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=5\\tan x$."
+      },
+      {
+       "ans": "(4)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=4+4\\tan^2(x)$.",
+       "sol": "On factorise : $f(x)=4(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=4\\tan x$."
+      },
+      {
+       "ans": "(7)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=7+7\\tan^2(x)$.",
+       "sol": "On factorise : $f(x)=7(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=7\\tan x$."
       }
      ],
      "formules": "$1+\\tan^2x=\\frac1{\\cos^2x}\\to\\tan x$",
@@ -588,6 +868,26 @@
        "ans": "4*log(x)+x**3-2*x",
        "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $g(x)=\\frac4x+3x^2-2$.",
        "sol": "$G(x)=4\\ln x+x^3-2x$."
+      },
+      {
+       "ans": "(5)*log(x)+(6)*x**3/3+(-1)*x",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{5}x+6x^2-1$.",
+       "sol": "$\\frac1x\\to\\ln x$, $x^2\\to\\frac{x^3}3$, une constante $k\\to kx$ : $F(x)=5\\ln x+2x^3-x$."
+      },
+      {
+       "ans": "(2)*log(x)+(-3)*x**3/3+(4)*x",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{2}x-3x^2+4$.",
+       "sol": "$\\frac1x\\to\\ln x$, $x^2\\to\\frac{x^3}3$, une constante $k\\to kx$ : $F(x)=2\\ln x-x^3+4x$."
+      },
+      {
+       "ans": "(1)*log(x)+(9)*x**3/3+(2)*x",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{1}x+9x^2+2$.",
+       "sol": "$\\frac1x\\to\\ln x$, $x^2\\to\\frac{x^3}3$, une constante $k\\to kx$ : $F(x)=\\ln x+3x^3+2x$."
+      },
+      {
+       "ans": "(6)*log(x)+(3)*x**3/3+(-5)*x",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{6}x+3x^2-5$.",
+       "sol": "$\\frac1x\\to\\ln x$, $x^2\\to\\frac{x^3}3$, une constante $k\\to kx$ : $F(x)=6\\ln x+x^3-5x$."
       }
      ],
      "formules": "$\\frac1x\\to\\ln|x|$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
@@ -606,6 +906,26 @@
        "ans": "2*x**Rational(7,2)/7",
        "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=x^2\\sqrt x$.",
        "sol": "$x^{5/2}\\to\\frac{x^{7/2}}{7/2}$ : $F(x)=\\frac27x^3\\sqrt x$."
+      },
+      {
+       "ans": "2*x**((3)+1)*sqrt(x)/(2*(3)+3)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=x^{3}\\sqrt x$.",
+       "sol": "$f(x)=x^{\\frac{7}{2}}$, on ajoute 1 à l'exposant et on divise : $F(x)=\\frac{2}{9}x^{4}\\sqrt x$."
+      },
+      {
+       "ans": "2*x**((4)+1)*sqrt(x)/(2*(4)+3)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=x^{4}\\sqrt x$.",
+       "sol": "$f(x)=x^{\\frac{9}{2}}$, on ajoute 1 à l'exposant et on divise : $F(x)=\\frac{2}{11}x^{5}\\sqrt x$."
+      },
+      {
+       "ans": "2*x**((5)+1)*sqrt(x)/(2*(5)+3)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=x^{5}\\sqrt x$.",
+       "sol": "$f(x)=x^{\\frac{11}{2}}$, on ajoute 1 à l'exposant et on divise : $F(x)=\\frac{2}{13}x^{6}\\sqrt x$."
+      },
+      {
+       "ans": "2*(10)/5*x**2*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^+$ de $f(x)=10x\\sqrt x$.",
+       "sol": "$x\\sqrt x=x^{3/2}\\to\\frac25x^{5/2}$ : $F(x)=4x^2\\sqrt x$."
       }
      ],
      "formules": "$x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=\\frac32$",
@@ -624,6 +944,26 @@
        "ans": "-4*cos(x)-exp(x)",
        "enonce": "Donner une primitive de $h(x)=4\\sin x-e^x$.",
        "sol": "$H(x)=-4\\cos x-e^x$."
+      },
+      {
+       "ans": "-(2)*cos(x)+(3)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=2\\sin x+3e^x$.",
+       "sol": "$\\sin x\\to-\\cos x$ et $e^x\\to e^x$ : $F(x)=-2\\cos x+3e^x$."
+      },
+      {
+       "ans": "-(-5)*cos(x)+(1)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=-5\\sin x+e^x$.",
+       "sol": "$\\sin x\\to-\\cos x$ et $e^x\\to e^x$ : $F(x)=5\\cos x+e^x$."
+      },
+      {
+       "ans": "-(1)*cos(x)+(-4)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=\\sin x-4e^x$.",
+       "sol": "$\\sin x\\to-\\cos x$ et $e^x\\to e^x$ : $F(x)=-\\cos x-4e^x$."
+      },
+      {
+       "ans": "-(6)*cos(x)+(2)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=6\\sin x+2e^x$.",
+       "sol": "$\\sin x\\to-\\cos x$ et $e^x\\to e^x$ : $F(x)=-6\\cos x+2e^x$."
       }
      ],
      "formules": "$\\sin\\to-\\cos$ · $e^x\\to e^x$",
@@ -641,6 +981,26 @@
        "ans": "3*sin(x)",
        "enonce": "Donner une primitive de $f(x)=3\\cos x$.",
        "sol": "$F(x)=3\\sin x$."
+      },
+      {
+       "ans": "(2)*sin(x)",
+       "enonce": "Donner une primitive de $f(x)=2\\cos x$.",
+       "sol": "$\\cos x\\to\\sin x$ : $F(x)=2\\sin x$."
+      },
+      {
+       "ans": "(-4)*sin(x)",
+       "enonce": "Donner une primitive de $f(x)=-4\\cos x$.",
+       "sol": "$\\cos x\\to\\sin x$ : $F(x)=-4\\sin x$."
+      },
+      {
+       "ans": "(1/2)*sin(x)",
+       "enonce": "Donner une primitive de $f(x)=\\frac{1}{2}\\cos x$.",
+       "sol": "$\\cos x\\to\\sin x$ : $F(x)=\\frac{1}{2}\\sin x$."
+      },
+      {
+       "ans": "(7)*sin(x)",
+       "enonce": "Donner une primitive de $f(x)=7\\cos x$.",
+       "sol": "$\\cos x\\to\\sin x$ : $F(x)=7\\sin x$."
       }
      ],
      "formules": "$\\cos\\to\\sin$",
@@ -658,6 +1018,26 @@
        "ans": "2*cos(x)",
        "enonce": "Donner une primitive de $f(x)=-2\\sin x$.",
        "sol": "$\\sin\\to-\\cos$ : $F(x)=2\\cos x$."
+      },
+      {
+       "ans": "-(3)*cos(x)",
+       "enonce": "Donner une primitive de $f(x)=3\\sin x$.",
+       "sol": "$\\sin x\\to-\\cos x$ : $F(x)=-3\\cos x$."
+      },
+      {
+       "ans": "-(5)*cos(x)",
+       "enonce": "Donner une primitive de $f(x)=5\\sin x$.",
+       "sol": "$\\sin x\\to-\\cos x$ : $F(x)=-5\\cos x$."
+      },
+      {
+       "ans": "-(-1)*cos(x)",
+       "enonce": "Donner une primitive de $f(x)=-\\sin x$.",
+       "sol": "$\\sin x\\to-\\cos x$ : $F(x)=\\cos x$."
+      },
+      {
+       "ans": "-(-6)*cos(x)",
+       "enonce": "Donner une primitive de $f(x)=-6\\sin x$.",
+       "sol": "$\\sin x\\to-\\cos x$ : $F(x)=6\\cos x$."
       }
      ],
      "formules": "$\\sin\\to-\\cos$",
@@ -675,6 +1055,26 @@
        "ans": "-exp(x)/2",
        "enonce": "Donner une primitive de $f(x)=-\\frac{e^x}2$.",
        "sol": "$F(x)=-\\frac{e^x}2$."
+      },
+      {
+       "ans": "(2)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=2e^x$.",
+       "sol": "$e^x\\to e^x$, la constante reste : $F(x)=2e^x$."
+      },
+      {
+       "ans": "(-3)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=-3e^x$.",
+       "sol": "$e^x\\to e^x$, la constante reste : $F(x)=-3e^x$."
+      },
+      {
+       "ans": "(7)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=7e^x$.",
+       "sol": "$e^x\\to e^x$, la constante reste : $F(x)=7e^x$."
+      },
+      {
+       "ans": "(1/3)*exp(x)",
+       "enonce": "Donner une primitive de $f(x)=\\frac{1}{3}e^x$.",
+       "sol": "$e^x\\to e^x$, la constante reste : $F(x)=\\frac{1}{3}e^x$."
       }
      ],
      "formules": "$e^x\\to e^x$",
@@ -692,6 +1092,26 @@
        "ans": "7*log(x)",
        "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac7x$.",
        "sol": "$F(x)=7\\ln x$."
+      },
+      {
+       "ans": "(3)*log(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{3}x$.",
+       "sol": "$\\frac1x\\to\\ln x$ sur $\\mathbb R^{+*}$ : $F(x)=3\\ln x$."
+      },
+      {
+       "ans": "(5)*log(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{5}x$.",
+       "sol": "$\\frac1x\\to\\ln x$ sur $\\mathbb R^{+*}$ : $F(x)=5\\ln x$."
+      },
+      {
+       "ans": "(8)*log(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{8}x$.",
+       "sol": "$\\frac1x\\to\\ln x$ sur $\\mathbb R^{+*}$ : $F(x)=8\\ln x$."
+      },
+      {
+       "ans": "(11)*log(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{11}x$.",
+       "sol": "$\\frac1x\\to\\ln x$ sur $\\mathbb R^{+*}$ : $F(x)=11\\ln x$."
       }
      ],
      "formules": "$\\frac1x\\to\\ln|x|$",
@@ -709,6 +1129,26 @@
        "ans": "6*sqrt(x)",
        "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac3{\\sqrt x}$.",
        "sol": "$F(x)=6\\sqrt x$."
+      },
+      {
+       "ans": "2*(2)*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{2}{\\sqrt x}$.",
+       "sol": "$\\frac1{\\sqrt x}\\to2\\sqrt x$ : $F(x)=4\\sqrt x$."
+      },
+      {
+       "ans": "2*(5)*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{5}{\\sqrt x}$.",
+       "sol": "$\\frac1{\\sqrt x}\\to2\\sqrt x$ : $F(x)=10\\sqrt x$."
+      },
+      {
+       "ans": "2*(7)*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{7}{\\sqrt x}$.",
+       "sol": "$\\frac1{\\sqrt x}\\to2\\sqrt x$ : $F(x)=14\\sqrt x$."
+      },
+      {
+       "ans": "2*(4)*sqrt(x)",
+       "enonce": "Donner une primitive sur $\\mathbb R^{+*}$ de $f(x)=\\frac{4}{\\sqrt x}$.",
+       "sol": "$\\frac1{\\sqrt x}\\to2\\sqrt x$ : $F(x)=8\\sqrt x$."
       }
      ],
      "formules": "$\\frac1{\\sqrt x}\\to2\\sqrt x$",
@@ -726,6 +1166,26 @@
        "ans": "4*atan(x)",
        "enonce": "Donner une primitive de $f(x)=\\frac4{1+x^2}$.",
        "sol": "$F(x)=4\\arctan x$."
+      },
+      {
+       "ans": "(2)*atan(x)",
+       "enonce": "Donner une primitive de $f(x)=\\frac{2}{1+x^2}$.",
+       "sol": "$\\frac1{1+x^2}\\to\\arctan x$ : $F(x)=2\\arctan x$."
+      },
+      {
+       "ans": "(3)*atan(x)",
+       "enonce": "Donner une primitive de $f(x)=\\frac{3}{1+x^2}$.",
+       "sol": "$\\frac1{1+x^2}\\to\\arctan x$ : $F(x)=3\\arctan x$."
+      },
+      {
+       "ans": "(5)*atan(x)",
+       "enonce": "Donner une primitive de $f(x)=\\frac{5}{1+x^2}$.",
+       "sol": "$\\frac1{1+x^2}\\to\\arctan x$ : $F(x)=5\\arctan x$."
+      },
+      {
+       "ans": "(7)*atan(x)",
+       "enonce": "Donner une primitive de $f(x)=\\frac{7}{1+x^2}$.",
+       "sol": "$\\frac1{1+x^2}\\to\\arctan x$ : $F(x)=7\\arctan x$."
       }
      ],
      "formules": "$\\frac1{1+x^2}\\to\\arctan x$",
@@ -743,6 +1203,26 @@
        "ans": "5*tan(x)",
        "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=\\frac5{\\cos^2x}$.",
        "sol": "$F(x)=5\\tan x$."
+      },
+      {
+       "ans": "(4)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=\\frac{4}{\\cos^2x}$.",
+       "sol": "$\\frac1{\\cos^2x}\\to\\tan x$ : $F(x)=4\\tan x$."
+      },
+      {
+       "ans": "(6)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=\\frac{6}{\\cos^2x}$.",
+       "sol": "$\\frac1{\\cos^2x}\\to\\tan x$ : $F(x)=6\\tan x$."
+      },
+      {
+       "ans": "(7)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=\\frac{7}{\\cos^2x}$.",
+       "sol": "$\\frac1{\\cos^2x}\\to\\tan x$ : $F(x)=7\\tan x$."
+      },
+      {
+       "ans": "(9)*tan(x)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi2,\\frac\\pi2\\right[$ de $f(x)=\\frac{9}{\\cos^2x}$.",
+       "sol": "$\\frac1{\\cos^2x}\\to\\tan x$ : $F(x)=9\\tan x$."
       }
      ],
      "formules": "$\\frac1{\\cos^2x}\\to\\tan x$",
@@ -770,6 +1250,26 @@
        "ans": "-cos(5*x)/5",
        "enonce": "Donner une primitive de $f(x)=\\sin(5x)$.",
        "sol": "$F(x)=-\\frac15\\cos(5x)$."
+      },
+      {
+       "ans": "-cos((3)*x)/(3)",
+       "enonce": "Donner une primitive de $f(x)=\\sin(3x)$.",
+       "sol": "On divise par $3$ : $F(x)=-\\frac1{3}\\cos(3x)$."
+      },
+      {
+       "ans": "-cos((4)*x)/(4)",
+       "enonce": "Donner une primitive de $f(x)=\\sin(4x)$.",
+       "sol": "On divise par $4$ : $F(x)=-\\frac1{4}\\cos(4x)$."
+      },
+      {
+       "ans": "-cos((7)*x)/(7)",
+       "enonce": "Donner une primitive de $f(x)=\\sin(7x)$.",
+       "sol": "On divise par $7$ : $F(x)=-\\frac1{7}\\cos(7x)$."
+      },
+      {
+       "ans": "-cos((6)*x)/(6)",
+       "enonce": "Donner une primitive de $f(x)=\\sin(6x)$.",
+       "sol": "On divise par $6$ : $F(x)=-\\frac1{6}\\cos(6x)$."
       }
      ],
      "formules": "$\\sin(ax)\\to-\\frac1a\\cos(ax)$",
@@ -788,6 +1288,26 @@
        "ans": "3*sin(x/3)",
        "enonce": "Donner une primitive de $g(x)=\\cos\\left(\\frac x3\\right)$.",
        "sol": "$a=\\frac13$ : $G(x)=3\\sin\\frac x3$."
+      },
+      {
+       "ans": "(4)*sin(x/(4))",
+       "enonce": "Donner une primitive de $f(x)=\\cos\\left(\\frac x{4}\\right)$.",
+       "sol": "On divise par $\\frac1{4}$, donc on multiplie par $4$ : $F(x)=4\\sin\\left(\\frac x{4}\\right)$."
+      },
+      {
+       "ans": "(5)*sin(x/(5))",
+       "enonce": "Donner une primitive de $f(x)=\\cos\\left(\\frac x{5}\\right)$.",
+       "sol": "On divise par $\\frac1{5}$, donc on multiplie par $5$ : $F(x)=5\\sin\\left(\\frac x{5}\\right)$."
+      },
+      {
+       "ans": "(6)*sin(x/(6))",
+       "enonce": "Donner une primitive de $f(x)=\\cos\\left(\\frac x{6}\\right)$.",
+       "sol": "On divise par $\\frac1{6}$, donc on multiplie par $6$ : $F(x)=6\\sin\\left(\\frac x{6}\\right)$."
+      },
+      {
+       "ans": "(7)*sin(x/(7))",
+       "enonce": "Donner une primitive de $f(x)=\\cos\\left(\\frac x{7}\\right)$.",
+       "sol": "On divise par $\\frac1{7}$, donc on multiplie par $7$ : $F(x)=7\\sin\\left(\\frac x{7}\\right)$."
       }
      ],
      "formules": "$\\cos(ax)\\to\\frac1a\\sin(ax)$",
@@ -806,6 +1326,26 @@
        "ans": "exp(4*x+1)/4",
        "enonce": "Donner une primitive de $h(x)=e^{4x+1}$.",
        "sol": "$H(x)=\\frac14e^{4x+1}$."
+      },
+      {
+       "ans": "exp((2)*x+(3))/(2)",
+       "enonce": "Donner une primitive de $f(x)=e^{2x+3}$.",
+       "sol": "On divise par $2$ : $F(x)=\\frac1{2}e^{2x+3}$."
+      },
+      {
+       "ans": "exp((5)*x+(-2))/(5)",
+       "enonce": "Donner une primitive de $f(x)=e^{5x-2}$.",
+       "sol": "On divise par $5$ : $F(x)=\\frac1{5}e^{5x-2}$."
+      },
+      {
+       "ans": "exp((3)*x+(4))/(3)",
+       "enonce": "Donner une primitive de $f(x)=e^{3x+4}$.",
+       "sol": "On divise par $3$ : $F(x)=\\frac1{3}e^{3x+4}$."
+      },
+      {
+       "ans": "exp((7)*x+(-1))/(7)",
+       "enonce": "Donner une primitive de $f(x)=e^{7x-1}$.",
+       "sol": "On divise par $7$ : $F(x)=\\frac1{7}e^{7x-1}$."
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $e^x\\to e^x$",
@@ -823,6 +1363,26 @@
        "ans": "-2*exp(-x/2)",
        "enonce": "Donner une primitive de $f(x)=e^{-x/2}$.",
        "sol": "$a=-\\frac12$ : $F(x)=-2e^{-x/2}$."
+      },
+      {
+       "ans": "-exp(-(2)*x)/(2)",
+       "enonce": "Donner une primitive de $f(x)=e^{-2x}$.",
+       "sol": "On divise par $-2$ : $F(x)=-\\frac1{2}e^{-2x}$."
+      },
+      {
+       "ans": "-exp(-(4)*x)/(4)",
+       "enonce": "Donner une primitive de $f(x)=e^{-4x}$.",
+       "sol": "On divise par $-4$ : $F(x)=-\\frac1{4}e^{-4x}$."
+      },
+      {
+       "ans": "-exp(-(5)*x)/(5)",
+       "enonce": "Donner une primitive de $f(x)=e^{-5x}$.",
+       "sol": "On divise par $-5$ : $F(x)=-\\frac1{5}e^{-5x}$."
+      },
+      {
+       "ans": "-exp(-(7)*x)/(7)",
+       "enonce": "Donner une primitive de $f(x)=e^{-7x}$.",
+       "sol": "On divise par $-7$ : $F(x)=-\\frac1{7}e^{-7x}$."
       }
      ],
      "formules": "$e^{ax}\\to\\frac1ae^{ax}$",
@@ -840,6 +1400,26 @@
        "ans": "(2*x+5)**4/8",
        "enonce": "Donner une primitive de $f(x)=(2x+5)^3$.",
        "sol": "$\\frac12\\cdot\\frac{(2x+5)^4}4$ : $F(x)=\\frac{(2x+5)^4}8$."
+      },
+      {
+       "ans": "((2)*x+(-3))**((4)+1)/((2)*((4)+1))",
+       "enonce": "Donner une primitive de $f(x)=(2x-3)^{4}$.",
+       "sol": "$u^{4}\\to\\frac{u^{5}}{5}$, puis on divise par $2$ : $F(x)=\\frac{(2x-3)^{5}}{10}$."
+      },
+      {
+       "ans": "((5)*x+(1))**((3)+1)/((5)*((3)+1))",
+       "enonce": "Donner une primitive de $f(x)=(5x+1)^{3}$.",
+       "sol": "$u^{3}\\to\\frac{u^{4}}{4}$, puis on divise par $5$ : $F(x)=\\frac{(5x+1)^{4}}{20}$."
+      },
+      {
+       "ans": "((4)*x+(-1))**((5)+1)/((4)*((5)+1))",
+       "enonce": "Donner une primitive de $f(x)=(4x-1)^{5}$.",
+       "sol": "$u^{5}\\to\\frac{u^{6}}{6}$, puis on divise par $4$ : $F(x)=\\frac{(4x-1)^{6}}{24}$."
+      },
+      {
+       "ans": "((3)*x+(2))**((6)+1)/((3)*((6)+1))",
+       "enonce": "Donner une primitive de $f(x)=(3x+2)^{6}$.",
+       "sol": "$u^{6}\\to\\frac{u^{7}}{7}$, puis on divise par $3$ : $F(x)=\\frac{(3x+2)^{7}}{21}$."
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
@@ -857,6 +1437,26 @@
        "ans": "2*tan(x/2)",
        "enonce": "Donner une primitive sur $]-\\pi,\\pi[$ de $f(x)=\\frac1{\\cos^2(x/2)}$.",
        "sol": "$F(x)=2\\tan\\frac x2$."
+      },
+      {
+       "ans": "tan((2)*x)/(2)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi{4},\\frac\\pi{4}\\right[$ de $f(x)=\\frac1{\\cos^2(2x)}$.",
+       "sol": "$\\frac1{\\cos^2u}\\to\\tan u$, puis on divise par $2$ : $F(x)=\\frac1{2}\\tan(2x)$."
+      },
+      {
+       "ans": "tan((4)*x)/(4)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi{8},\\frac\\pi{8}\\right[$ de $f(x)=\\frac1{\\cos^2(4x)}$.",
+       "sol": "$\\frac1{\\cos^2u}\\to\\tan u$, puis on divise par $4$ : $F(x)=\\frac1{4}\\tan(4x)$."
+      },
+      {
+       "ans": "tan((5)*x)/(5)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi{10},\\frac\\pi{10}\\right[$ de $f(x)=\\frac1{\\cos^2(5x)}$.",
+       "sol": "$\\frac1{\\cos^2u}\\to\\tan u$, puis on divise par $5$ : $F(x)=\\frac1{5}\\tan(5x)$."
+      },
+      {
+       "ans": "tan((6)*x)/(6)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac\\pi{12},\\frac\\pi{12}\\right[$ de $f(x)=\\frac1{\\cos^2(6x)}$.",
+       "sol": "$\\frac1{\\cos^2u}\\to\\tan u$, puis on divise par $6$ : $F(x)=\\frac1{6}\\tan(6x)$."
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $\\frac1{\\cos^2x}\\to\\tan x$",
@@ -874,6 +1474,26 @@
        "ans": "(exp(3)-1)/3",
        "enonce": "Calculer $\\int_0^1 e^{3x}\\,dx$.",
        "sol": "$\\left[\\frac13e^{3x}\\right]_0^1=\\frac{e^3-1}3$."
+      },
+      {
+       "ans": "-1/4 + exp(4)/4",
+       "enonce": "Calculer $\\int_0^1e^{4x}\\,dx$.",
+       "sol": "$\\left[\\frac{1}{4}e^{4x}\\right]_0^1=\\frac{1}{4}\\left(e^{4}-1\\right)$."
+      },
+      {
+       "ans": "-1/5 + exp(5)/5",
+       "enonce": "Calculer $\\int_0^1e^{5x}\\,dx$.",
+       "sol": "$\\left[\\frac{1}{5}e^{5x}\\right]_0^1=\\frac{1}{5}\\left(e^{5}-1\\right)$."
+      },
+      {
+       "ans": "-1/6 + exp(6)/6",
+       "enonce": "Calculer $\\int_0^1e^{6x}\\,dx$.",
+       "sol": "$\\left[\\frac{1}{6}e^{6x}\\right]_0^1=\\frac{1}{6}\\left(e^{6}-1\\right)$."
+      },
+      {
+       "ans": "1/2 - exp(-2)/2",
+       "enonce": "Calculer $\\int_0^1e^{-2x}\\,dx$.",
+       "sol": "$\\left[-\\frac{1}{2}e^{-2x}\\right]_0^1=-\\frac{1}{2}\\left(e^{-2}-1\\right)$."
       }
      ],
      "formules": "$e^{ax}\\to\\frac1ae^{ax}$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -891,6 +1511,26 @@
        "ans": "log(3*x+2)/3",
        "enonce": "Donner une primitive sur $\\left]-\\frac23,+\\infty\\right[$ de $f(x)=\\frac1{3x+2}$.",
        "sol": "$F(x)=\\frac13\\ln(3x+2)$."
+      },
+      {
+       "ans": "log((4)*x+(1))/(4)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{1}{4},+\\infty\\right[$ de $f(x)=\\frac1{4x+1}$.",
+       "sol": "$\\frac1u\\to\\ln|u|$, puis on divise par $4$ : $F(x)=\\frac1{4}\\ln(4x+1)$."
+      },
+      {
+       "ans": "log((5)*x+(2))/(5)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{2}{5},+\\infty\\right[$ de $f(x)=\\frac1{5x+2}$.",
+       "sol": "$\\frac1u\\to\\ln|u|$, puis on divise par $5$ : $F(x)=\\frac1{5}\\ln(5x+2)$."
+      },
+      {
+       "ans": "log((3)*x+(4))/(3)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{4}{3},+\\infty\\right[$ de $f(x)=\\frac1{3x+4}$.",
+       "sol": "$\\frac1u\\to\\ln|u|$, puis on divise par $3$ : $F(x)=\\frac1{3}\\ln(3x+4)$."
+      },
+      {
+       "ans": "log((2)*x+(7))/(2)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{7}{2},+\\infty\\right[$ de $f(x)=\\frac1{2x+7}$.",
+       "sol": "$\\frac1u\\to\\ln|u|$, puis on divise par $2$ : $F(x)=\\frac1{2}\\ln(2x+7)$."
       }
      ],
      "formules": "$\\frac1{ax+b}\\to\\frac1a\\ln|ax+b|$",
@@ -908,6 +1548,26 @@
        "ans": "sqrt(2*x+3)",
        "enonce": "Donner une primitive sur $\\left]-\\frac32,+\\infty\\right[$ de $f(x)=\\frac1{\\sqrt{2x+3}}$.",
        "sol": "$\\frac12\\cdot2\\sqrt{2x+3}$ : $F(x)=\\sqrt{2x+3}$."
+      },
+      {
+       "ans": "2*sqrt((3)*x+(2))/(3)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{2}{3},+\\infty\\right[$ de $f(x)=\\frac1{\\sqrt{3x+2}}$.",
+       "sol": "$\\frac1{\\sqrt u}\\to2\\sqrt u$, puis on divise par $3$ : $F(x)=\\frac{2}{3}\\sqrt{3x+2}$."
+      },
+      {
+       "ans": "2*sqrt((5)*x+(1))/(5)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{1}{5},+\\infty\\right[$ de $f(x)=\\frac1{\\sqrt{5x+1}}$.",
+       "sol": "$\\frac1{\\sqrt u}\\to2\\sqrt u$, puis on divise par $5$ : $F(x)=\\frac{2}{5}\\sqrt{5x+1}$."
+      },
+      {
+       "ans": "2*sqrt((2)*x+(7))/(2)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{7}{2},+\\infty\\right[$ de $f(x)=\\frac1{\\sqrt{2x+7}}$.",
+       "sol": "$\\frac1{\\sqrt u}\\to2\\sqrt u$, puis on divise par $2$ : $F(x)=\\sqrt{2x+7}$."
+      },
+      {
+       "ans": "2*sqrt((6)*x+(5))/(6)",
+       "enonce": "Donner une primitive sur $\\left]-\\frac{5}{6},+\\infty\\right[$ de $f(x)=\\frac1{\\sqrt{6x+5}}$.",
+       "sol": "$\\frac1{\\sqrt u}\\to2\\sqrt u$, puis on divise par $6$ : $F(x)=\\frac{1}{3}\\sqrt{6x+5}$."
       }
      ],
      "formules": "$f(ax+b)\\to\\frac1aF(ax+b)$ · $\\frac1{\\sqrt x}\\to2\\sqrt x$",
@@ -935,6 +1595,26 @@
        "ans": "(x**3+2)**3/3",
        "enonce": "Donner une primitive de $f(x)=3x^2(x^3+2)^2$.",
        "sol": "$u=x^3+2$, $u'=3x^2$ : $F(x)=\\frac{(x^3+2)^3}3$."
+      },
+      {
+       "ans": "(x**(2)+(3))**((4)+1)/((4)+1)",
+       "enonce": "Donner une primitive de $f(x)=2x(x^{2}+3)^{4}$.",
+       "sol": "$u=x^{2}+3$, $u'=2x$, donc $f=u'u^{4}$ : $F(x)=\\frac{(x^{2}+3)^{5}}{5}$."
+      },
+      {
+       "ans": "(x**(2)+(5))**((6)+1)/((6)+1)",
+       "enonce": "Donner une primitive de $f(x)=2x(x^{2}+5)^{6}$.",
+       "sol": "$u=x^{2}+5$, $u'=2x$, donc $f=u'u^{6}$ : $F(x)=\\frac{(x^{2}+5)^{7}}{7}$."
+      },
+      {
+       "ans": "(x**(3)+(1))**((4)+1)/((4)+1)",
+       "enonce": "Donner une primitive de $f(x)=3x^{2}(x^{3}+1)^{4}$.",
+       "sol": "$u=x^{3}+1$, $u'=3x^{2}$, donc $f=u'u^{4}$ : $F(x)=\\frac{(x^{3}+1)^{5}}{5}$."
+      },
+      {
+       "ans": "(x**(4)+(3))**((2)+1)/((2)+1)",
+       "enonce": "Donner une primitive de $f(x)=4x^{3}(x^{4}+3)^{2}$.",
+       "sol": "$u=x^{4}+3$, $u'=4x^{3}$, donc $f=u'u^{2}$ : $F(x)=\\frac{(x^{4}+3)^{3}}{3}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$)",
@@ -953,6 +1633,26 @@
        "ans": "(x**2+x+3)**4/2",
        "enonce": "Donner une primitive de $f(x)=2(2x+1)(x^2+x+3)^3$.",
        "sol": "$u=x^2+x+3$, $u'=2x+1$ : $F(x)=2\\cdot\\frac{u^4}4=\\frac{(x^2+x+3)^4}2$."
+      },
+      {
+       "ans": "(3)*(x**2+(3)*x+(1))**((2)+1)/((2)+1)",
+       "enonce": "Donner une primitive de $f(x)=3(2x+3)(x^2+3x+1)^{2}$.",
+       "sol": "$u=x^2+3x+1$, $u'=2x+3$ : $F(x)=3\\cdot\\frac{u^{3}}{3}=(x^2+3x+1)^{3}$."
+      },
+      {
+       "ans": "(5)*(x**2+(1)*x+(4))**((4)+1)/((4)+1)",
+       "enonce": "Donner une primitive de $f(x)=5(2x+1)(x^2+x+4)^{4}$.",
+       "sol": "$u=x^2+x+4$, $u'=2x+1$ : $F(x)=5\\cdot\\frac{u^{5}}{5}=(x^2+x+4)^{5}$."
+      },
+      {
+       "ans": "(4)*(x**2+(5)*x+(2))**((3)+1)/((3)+1)",
+       "enonce": "Donner une primitive de $f(x)=4(2x+5)(x^2+5x+2)^{3}$.",
+       "sol": "$u=x^2+5x+2$, $u'=2x+5$ : $F(x)=4\\cdot\\frac{u^{4}}{4}=(x^2+5x+2)^{4}$."
+      },
+      {
+       "ans": "(6)*(x**2+(-1)*x+(3))**((5)+1)/((5)+1)",
+       "enonce": "Donner une primitive de $f(x)=6(2x-1)(x^2-x+3)^{5}$.",
+       "sol": "$u=x^2-x+3$, $u'=2x-1$ : $F(x)=6\\cdot\\frac{u^{6}}{6}=(x^2-x+3)^{6}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$)",
@@ -971,6 +1671,26 @@
        "ans": "Rational(255,4)",
        "enonce": "Calculer $I=\\int_0^1 6t(3t^2+1)^3\\,dt$.",
        "sol": "$u=3t^2+1$, $u'=6t$ : $\\left[\\frac{(3t^2+1)^4}4\\right]_0^1=\\frac{4^4-1}4=\\frac{255}4$."
+      },
+      {
+       "ans": "31/5",
+       "enonce": "Calculer $I=\\int_0^12t(t^2+1)^{4}\\,dt$.",
+       "sol": "$u=t^2+1$, $u'=2t$ : $\\left[\\frac{(t^2+1)^{5}}{5}\\right]_0^1=\\frac{2^{5}-1}{5}=\\frac{31}{5}$."
+      },
+      {
+       "ans": "21/2",
+       "enonce": "Calculer $I=\\int_0^12t(t^2+1)^{5}\\,dt$.",
+       "sol": "$u=t^2+1$, $u'=2t$ : $\\left[\\frac{(t^2+1)^{6}}{6}\\right]_0^1=\\frac{2^{6}-1}{6}=\\frac{21}{2}$."
+      },
+      {
+       "ans": "20",
+       "enonce": "Calculer $I=\\int_0^14t(2t^2+1)^{3}\\,dt$.",
+       "sol": "$u=2t^2+1$, $u'=4t$ : $\\left[\\frac{(2t^2+1)^{4}}{4}\\right]_0^1=\\frac{3^{4}-1}{4}=20$."
+      },
+      {
+       "ans": "124/3",
+       "enonce": "Calculer $I=\\int_0^18t(4t^2+1)^{2}\\,dt$.",
+       "sol": "$u=4t^2+1$, $u'=8t$ : $\\left[\\frac{(4t^2+1)^{3}}{3}\\right]_0^1=\\frac{5^{3}-1}{3}=\\frac{124}{3}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -989,6 +1709,26 @@
        "ans": "(8-3*sqrt(3))/3",
        "enonce": "Calculer $I=\\int_0^1 x\\sqrt{x^2+3}\\,dx$.",
        "sol": "$x=\\frac12u'$ avec $u=x^2+3$ : $\\left[\\frac13(x^2+3)^{3/2}\\right]_0^1=\\frac{8-3\\sqrt3}3$."
+      },
+      {
+       "ans": "-1/3 + 5*sqrt(5)/3",
+       "enonce": "Calculer $I=\\int_0^{2}x\\sqrt{x^2+1}\\,dx$.",
+       "sol": "$x=\\frac12u'$ avec $u=x^2+1$ : $\\left[\\frac13(x^2+1)^{3/2}\\right]_0^{2}=-\\frac{1}{3} + \\frac{5 \\sqrt{5}}{3}$."
+      },
+      {
+       "ans": "-8/3 + 5*sqrt(5)/3",
+       "enonce": "Calculer $I=\\int_0^{1}x\\sqrt{x^2+4}\\,dx$.",
+       "sol": "$x=\\frac12u'$ avec $u=x^2+4$ : $\\left[\\frac13(x^2+4)^{3/2}\\right]_0^{1}=-\\frac{8}{3} + \\frac{5 \\sqrt{5}}{3}$."
+      },
+      {
+       "ans": "98/3",
+       "enonce": "Calculer $I=\\int_0^{4}x\\sqrt{x^2+9}\\,dx$.",
+       "sol": "$x=\\frac12u'$ avec $u=x^2+9$ : $\\left[\\frac13(x^2+9)^{3/2}\\right]_0^{4}=\\frac{98}{3}$."
+      },
+      {
+       "ans": "9 - 5*sqrt(5)/3",
+       "enonce": "Calculer $I=\\int_0^{2}x\\sqrt{x^2+5}\\,dx$.",
+       "sol": "$x=\\frac12u'$ avec $u=x^2+5$ : $\\left[\\frac13(x^2+5)^{3/2}\\right]_0^{2}=9 - \\frac{5 \\sqrt{5}}{3}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac12$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1007,6 +1747,26 @@
        "ans": "Rational(62,5)",
        "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^3(x+1)\\sqrt{x+1}\\,dx$.",
        "sol": "$(x+1)^{3/2}$ : $\\left[\\frac25(x+1)^{5/2}\\right]_0^3=\\frac25(32-1)=\\frac{62}5$."
+      },
+      {
+       "ans": "2/5",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_{2}^{3}(x-2)\\sqrt{x-2}\\,dx$.",
+       "sol": "$(x-2)\\sqrt{x-2}=(x-2)^{3/2}$ : $\\left[\\frac25(x-2)^{5/2}\\right]_{2}^{3}=\\frac25\\cdot1^{5/2}=\\frac{2}{5}$."
+      },
+      {
+       "ans": "64/5",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_{-2}^{2}(x+2)\\sqrt{x+2}\\,dx$.",
+       "sol": "$(x+2)\\sqrt{x+2}=(x+2)^{3/2}$ : $\\left[\\frac25(x+2)^{5/2}\\right]_{-2}^{2}=\\frac25\\cdot4^{5/2}=\\frac{64}{5}$."
+      },
+      {
+       "ans": "64/5",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_{3}^{7}(x-3)\\sqrt{x-3}\\,dx$.",
+       "sol": "$(x-3)\\sqrt{x-3}=(x-3)^{3/2}$ : $\\left[\\frac25(x-3)^{5/2}\\right]_{3}^{7}=\\frac25\\cdot4^{5/2}=\\frac{64}{5}$."
+      },
+      {
+       "ans": "486/5",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_{5}^{14}(x-5)\\sqrt{x-5}\\,dx$.",
+       "sol": "$(x-5)\\sqrt{x-5}=(x-5)^{3/2}$ : $\\left[\\frac25(x-5)^{5/2}\\right]_{5}^{14}=\\frac25\\cdot9^{5/2}=\\frac{486}{5}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac32$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1025,6 +1785,26 @@
        "ans": "Rational(52,9)",
        "enonce": "Calculer $I=\\int_0^2 x^2\\sqrt{x^3+1}\\,dx$.",
        "sol": "$u=x^3+1$, $u'=3x^2$ : $I=\\frac13\\left[\\frac23u^{3/2}\\right]_0^2=\\frac29(27-1)=\\frac{52}9$."
+      },
+      {
+       "ans": "-16/9 + 32*sqrt(2)/9",
+       "enonce": "Calculer directement $I=\\int_0^1(x^2+1)\\sqrt{x^3+3x+4}\\,dx$.",
+       "sol": "$u=x^3+3x+4$, $u'=3(x^2+1)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(8^{3/2}-4^{3/2}\\right)=-\\frac{16}{9} + \\frac{32 \\sqrt{2}}{9}$."
+      },
+      {
+       "ans": "6 - 4*sqrt(2)/9",
+       "enonce": "Calculer directement $I=\\int_0^1(x^2+2)\\sqrt{x^3+6x+2}\\,dx$.",
+       "sol": "$u=x^3+6x+2$, $u'=3(x^2+2)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(9^{3/2}-2^{3/2}\\right)=6 - \\frac{4 \\sqrt{2}}{9}$."
+      },
+      {
+       "ans": "6 - 10*sqrt(5)/9",
+       "enonce": "Calculer directement $I=\\int_0^1(x^2+1)\\sqrt{x^3+3x+5}\\,dx$.",
+       "sol": "$u=x^3+3x+5$, $u'=3(x^2+1)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(9^{3/2}-5^{3/2}\\right)=6 - \\frac{10 \\sqrt{5}}{9}$."
+      },
+      {
+       "ans": "128/9 - 2*sqrt(3)/3",
+       "enonce": "Calculer directement $I=\\int_0^1(x^2+4)\\sqrt{x^3+12x+3}\\,dx$.",
+       "sol": "$u=x^3+12x+3$, $u'=3(x^2+4)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(16^{3/2}-3^{3/2}\\right)=\\frac{128}{9} - \\frac{2 \\sqrt{3}}{3}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac12$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1043,6 +1823,26 @@
        "ans": "Rational(3,16)",
        "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x}{(x^2+1)^3}\\,dx$.",
        "sol": "$u=x^2+1$, $u'=2x$ : $I=\\frac12\\left[-\\frac1{2u^2}\\right]_0^1=\\frac12\\left(-\\frac18+\\frac12\\right)=\\frac3{16}$."
+      },
+      {
+       "ans": "4/25",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+1}{(x^3+3x+1)^{3}}\\,dx$.",
+       "sol": "$u=x^3+3x+1$, $u'=3(x^2+1)$, donc $f=\\frac13u'u^{-3}$ : $\\left[-\\frac1{6u^{2}}\\right]_0^1=\\frac{4}{25}$."
+      },
+      {
+       "ans": "7/24",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+2}{(x^3+6x+1)^{2}}\\,dx$.",
+       "sol": "$u=x^3+6x+1$, $u'=3(x^2+2)$, donc $f=\\frac13u'u^{-2}$ : $\\left[-\\frac1{3u}\\right]_0^1=\\frac{7}{24}$."
+      },
+      {
+       "ans": "1/9",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+1}{(x^3+3x+2)^{2}}\\,dx$.",
+       "sol": "$u=x^3+3x+2$, $u'=3(x^2+1)$, donc $f=\\frac13u'u^{-2}$ : $\\left[-\\frac1{3u}\\right]_0^1=\\frac{1}{9}$."
+      },
+      {
+       "ans": "21/128",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+2}{(x^3+6x+1)^{3}}\\,dx$.",
+       "sol": "$u=x^3+6x+1$, $u'=3(x^2+2)$, donc $f=\\frac13u'u^{-3}$ : $\\left[-\\frac1{6u^{2}}\\right]_0^1=\\frac{21}{128}$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=-3$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1060,6 +1860,26 @@
        "ans": "Rational(1,12)",
        "enonce": "Calculer $I=\\int_0^1\\frac{2x}{(x^2+3)^2}\\,dx$.",
        "sol": "$\\frac{u'}{u^2}\\to-\\frac1u$ : $\\left[-\\frac1{x^2+3}\\right]_0^1=-\\frac14+\\frac13=\\frac1{12}$."
+      },
+      {
+       "ans": "1/6",
+       "enonce": "Calculer $I=\\int_0^{1}\\frac{2x}{(x^2+2)^2}\\,dx$.",
+       "sol": "$\\frac{u'}{u^2}\\to-\\frac1u$ avec $u=x^2+2$ : $\\left[-\\frac1{x^2+2}\\right]_0^{1}=\\frac1{2}-\\frac1{3}=\\frac{1}{6}$."
+      },
+      {
+       "ans": "1/20",
+       "enonce": "Calculer $I=\\int_0^{1}\\frac{2x}{(x^2+4)^2}\\,dx$.",
+       "sol": "$\\frac{u'}{u^2}\\to-\\frac1u$ avec $u=x^2+4$ : $\\left[-\\frac1{x^2+4}\\right]_0^{1}=\\frac1{4}-\\frac1{5}=\\frac{1}{20}$."
+      },
+      {
+       "ans": "4/5",
+       "enonce": "Calculer $I=\\int_0^{2}\\frac{2x}{(x^2+1)^2}\\,dx$.",
+       "sol": "$\\frac{u'}{u^2}\\to-\\frac1u$ avec $u=x^2+1$ : $\\left[-\\frac1{x^2+1}\\right]_0^{2}=\\frac1{1}-\\frac1{5}=\\frac{4}{5}$."
+      },
+      {
+       "ans": "9/10",
+       "enonce": "Calculer $I=\\int_0^{3}\\frac{2x}{(x^2+1)^2}\\,dx$.",
+       "sol": "$\\frac{u'}{u^2}\\to-\\frac1u$ avec $u=x^2+1$ : $\\left[-\\frac1{x^2+1}\\right]_0^{3}=\\frac1{1}-\\frac1{10}=\\frac{9}{10}$."
       }
      ],
      "formules": "$\\frac{u'}{u^2}\\to-\\frac1u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1077,6 +1897,26 @@
        "ans": "2*sqrt(x**3+1)/3",
        "enonce": "Donner une primitive sur $]-1,+\\infty[$ de $f(x)=\\frac{x^2}{\\sqrt{x^3+1}}$.",
        "sol": "$f=\\frac13\\cdot\\frac{u'}{\\sqrt u}$ avec $u=x^3+1$ : $F(x)=\\frac23\\sqrt{x^3+1}$."
+      },
+      {
+       "ans": "(3)*sqrt(x**2+(1))",
+       "enonce": "Donner une primitive de $f(x)=\\frac{3x}{\\sqrt{x^2+1}}$.",
+       "sol": "$u=x^2+1$, $u'=2x$ et $\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ : $F(x)=3\\sqrt{x^2+1}$."
+      },
+      {
+       "ans": "(1)*sqrt(x**2+(9))",
+       "enonce": "Donner une primitive de $f(x)=\\frac{x}{\\sqrt{x^2+9}}$.",
+       "sol": "$u=x^2+9$, $u'=2x$ et $\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ : $F(x)=\\sqrt{x^2+9}$."
+      },
+      {
+       "ans": "(4)*sqrt(x**2+(2))",
+       "enonce": "Donner une primitive de $f(x)=\\frac{4x}{\\sqrt{x^2+2}}$.",
+       "sol": "$u=x^2+2$, $u'=2x$ et $\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ : $F(x)=4\\sqrt{x^2+2}$."
+      },
+      {
+       "ans": "(5)*sqrt(x**2+(7))",
+       "enonce": "Donner une primitive de $f(x)=\\frac{5x}{\\sqrt{x^2+7}}$.",
+       "sol": "$u=x^2+7$, $u'=2x$ et $\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ : $F(x)=5\\sqrt{x^2+7}$."
       }
      ],
      "formules": "$\\frac{u'}{\\sqrt u}\\to2\\sqrt u$",
@@ -1105,6 +1945,26 @@
        "ans": "E-1",
        "enonce": "Calculer $I=\\int_0^1 2te^{t^2}\\,dt$.",
        "sol": "$u'e^u$ : $\\left[e^{t^2}\\right]_0^1=e-1$."
+      },
+      {
+       "ans": "1 - exp(-1)",
+       "enonce": "Calculer $I=\\int_0^{1}2te^{-t^2}\\,dt$.",
+       "sol": "$u=-t^2$, $u'=-2t$ : $\\left[-e^{-t^2}\\right]_0^{1}=\\left(1-e^{-1}\\right)$."
+      },
+      {
+       "ans": "2 - 2*exp(-4)",
+       "enonce": "Calculer $I=\\int_0^{2}4te^{-t^2}\\,dt$.",
+       "sol": "$u=-t^2$, $u'=-2t$ : $\\left[-2e^{-t^2}\\right]_0^{2}=2\\left(1-e^{-4}\\right)$."
+      },
+      {
+       "ans": "3 - 3*exp(-1)",
+       "enonce": "Calculer $I=\\int_0^{1}6te^{-t^2}\\,dt$.",
+       "sol": "$u=-t^2$, $u'=-2t$ : $\\left[-3e^{-t^2}\\right]_0^{1}=3\\left(1-e^{-1}\\right)$."
+      },
+      {
+       "ans": "5/2 - 5*exp(-9)/2",
+       "enonce": "Calculer $I=\\int_0^{3}5te^{-t^2}\\,dt$.",
+       "sol": "$u=-t^2$, $u'=-2t$ : $\\left[-\\frac{5}{2}e^{-t^2}\\right]_0^{3}=\\frac{5}{2}\\left(1-e^{-9}\\right)$."
       }
      ],
      "formules": "$u'e^u\\to e^u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1123,6 +1983,26 @@
        "ans": "Rational(1,4)",
        "enonce": "Calculer $I=\\int_1^e\\frac{\\ln^3t}t\\,dt$.",
        "sol": "$u=\\ln t$, $u'u^3$ : $\\left[\\frac{\\ln^4t}4\\right]_1^e=\\frac14$."
+      },
+      {
+       "ans": "1/5",
+       "enonce": "Calculer $I=\\int_1^{e}\\frac{\\ln^{4}t}t\\,dt$.",
+       "sol": "$u=\\ln t$, $u'=\\frac1t$ : $\\left[\\frac{\\ln^{5}t}{5}\\right]_1^{e}=\\frac{1}{5}$."
+      },
+      {
+       "ans": "8/3",
+       "enonce": "Calculer $I=\\int_1^{e^{2}}\\frac{\\ln^{2}t}t\\,dt$.",
+       "sol": "$u=\\ln t$, $u'=\\frac1t$ : $\\left[\\frac{\\ln^{3}t}{3}\\right]_1^{e^{2}}=\\frac{8}{3}$."
+      },
+      {
+       "ans": "1/6",
+       "enonce": "Calculer $I=\\int_1^{e}\\frac{\\ln^{5}t}t\\,dt$.",
+       "sol": "$u=\\ln t$, $u'=\\frac1t$ : $\\left[\\frac{\\ln^{6}t}{6}\\right]_1^{e}=\\frac{1}{6}$."
+      },
+      {
+       "ans": "4",
+       "enonce": "Calculer $I=\\int_1^{e^{2}}\\frac{\\ln^{3}t}t\\,dt$.",
+       "sol": "$u=\\ln t$, $u'=\\frac1t$ : $\\left[\\frac{\\ln^{4}t}{4}\\right]_1^{e^{2}}=4$."
       }
      ],
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $u=\\ln t$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1141,6 +2021,26 @@
        "ans": "log(5)",
        "enonce": "Calculer $I=\\int_0^1\\frac{2x+3}{x^2+3x+1}\\,dx$.",
        "sol": "$\\frac{u'}u$ : $\\left[\\ln(x^2+3x+1)\\right]_0^1=\\ln5$."
+      },
+      {
+       "ans": "log(3)",
+       "enonce": "Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+1}{x^2+x+1}\\,dx$.",
+       "sol": "$u=x^2+x+1$, $u'=2x+1$ : $\\left[\\ln(x^2+x+1)\\right]_0^1=\\ln3-\\ln1=\\ln3$."
+      },
+      {
+       "ans": "log(4)",
+       "enonce": "Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+5}{x^2+5x+2}\\,dx$.",
+       "sol": "$u=x^2+5x+2$, $u'=2x+5$ : $\\left[\\ln(x^2+5x+2)\\right]_0^1=\\ln8-\\ln2=\\ln4$."
+      },
+      {
+       "ans": "log(6)",
+       "enonce": "Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+4}{x^2+4x+1}\\,dx$.",
+       "sol": "$u=x^2+4x+1$, $u'=2x+4$ : $\\left[\\ln(x^2+4x+1)\\right]_0^1=\\ln6-\\ln1=\\ln6$."
+      },
+      {
+       "ans": "log(8/5)",
+       "enonce": "Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+2}{x^2+2x+5}\\,dx$.",
+       "sol": "$u=x^2+2x+5$, $u'=2x+2$ : $\\left[\\ln(x^2+2x+5)\\right]_0^1=\\ln8-\\ln5=\\ln\\left(\\frac{8}{5}\\right)$."
       }
      ],
      "formules": "$\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1159,6 +2059,26 @@
        "ans": "log(2)/2",
        "enonce": "Calculer $I=\\int_0^1\\frac{x+1}{x^2+2x+3}\\,dx$.",
        "sol": "$x+1=\\frac12u'$ : $\\frac12\\left[\\ln(x^2+2x+3)\\right]_0^1=\\frac12\\ln\\frac63=\\frac{\\ln2}2$."
+      },
+      {
+       "ans": "log(5)/3",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+1}{x^3+3x+1}\\,dx$.",
+       "sol": "$u=x^3+3x+1$, $u'=3(x^2+1)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln5-\\ln1\\right)=\\frac{\\ln5}{3}$."
+      },
+      {
+       "ans": "log(2)/3",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+1}{x^3+3x+4}\\,dx$.",
+       "sol": "$u=x^3+3x+4$, $u'=3(x^2+1)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln8-\\ln4\\right)=\\frac{\\ln2}{3}$."
+      },
+      {
+       "ans": "log(6)/3",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+3}{x^3+9x+2}\\,dx$.",
+       "sol": "$u=x^3+9x+2$, $u'=3(x^2+3)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln12-\\ln2\\right)=\\frac{\\ln6}{3}$."
+      },
+      {
+       "ans": "log(10/3)/3",
+       "enonce": "Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+2}{x^3+6x+3}\\,dx$.",
+       "sol": "$u=x^3+6x+3$, $u'=3(x^2+2)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln10-\\ln3\\right)=\\frac{\\ln\\left(\\frac{10}{3}\\right)}{3}$."
       }
      ],
      "formules": "$\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1177,6 +2097,26 @@
        "ans": "log(2)/2",
        "enonce": "Calculer $I=\\int_0^{\\pi/4}\\tan x\\,dx$.",
        "sol": "$\\tan=-\\frac{(\\cos)'}{\\cos}$ : $\\left[-\\ln\\cos x\\right]_0^{\\pi/4}=-\\ln\\frac{\\sqrt2}2=\\frac{\\ln2}2$."
+      },
+      {
+       "ans": "log(2)",
+       "enonce": "Calculer $I=\\int_{0}^{\\frac{\\pi}{3}}\\tan x\\,dx$.",
+       "sol": "$\\tan x=-\\frac{(\\cos x)'}{\\cos x}$ : $\\left[-\\ln(\\cos x)\\right]_{0}^{\\frac{\\pi}{3}}=-\\ln\\left(\\frac{1}{2}\\right)+\\ln\\left(1\\right)=\\ln2$."
+      },
+      {
+       "ans": "log(2)/2",
+       "enonce": "Calculer $I=\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}}\\tan x\\,dx$.",
+       "sol": "$\\tan x=-\\frac{(\\cos x)'}{\\cos x}$ : $\\left[-\\ln(\\cos x)\\right]_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}}=-\\ln\\left(\\frac{1}{2}\\right)+\\ln\\left(\\frac{\\sqrt{2}}{2}\\right)=\\frac{\\ln2}{2}$."
+      },
+      {
+       "ans": "log(4/3)/2",
+       "enonce": "Calculer $I=\\int_{0}^{\\frac{\\pi}{6}}\\tan x\\,dx$.",
+       "sol": "$\\tan x=-\\frac{(\\cos x)'}{\\cos x}$ : $\\left[-\\ln(\\cos x)\\right]_{0}^{\\frac{\\pi}{6}}=-\\ln\\left(\\frac{\\sqrt{3}}{2}\\right)+\\ln\\left(1\\right)=\\frac{\\ln\\left(\\frac{4}{3}\\right)}{2}$."
+      },
+      {
+       "ans": "log(3/2)/2",
+       "enonce": "Calculer $I=\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}\\tan x\\,dx$.",
+       "sol": "$\\tan x=-\\frac{(\\cos x)'}{\\cos x}$ : $\\left[-\\ln(\\cos x)\\right]_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}=-\\ln\\left(\\frac{\\sqrt{2}}{2}\\right)+\\ln\\left(\\frac{\\sqrt{3}}{2}\\right)=\\frac{\\ln\\left(\\frac{3}{2}\\right)}{2}$."
       }
      ],
      "formules": "$\\tan x=\\frac{\\sin x}{\\cos x}=-\\frac{u'}u$ avec $u=\\cos x$ · $\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1195,6 +2135,26 @@
        "ans": "sqrt(3)-1",
        "enonce": "Calculer $I=\\int_0^1\\frac{2t+1}{2\\sqrt{t^2+t+1}}\\,dt$.",
        "sol": "$\\frac{u'}{2\\sqrt u}$ : $\\left[\\sqrt{t^2+t+1}\\right]_0^1=\\sqrt3-1$."
+      },
+      {
+       "ans": "1 - sqrt(5)/3",
+       "enonce": "Calculer $I=\\int_0^1\\frac{t^2+1}{2\\sqrt{t^3+3t+5}}\\,dt$.",
+       "sol": "$u=t^3+3t+5$, $u'=3(t^2+1)$ et $\\frac{u'}{2\\sqrt u}\\to\\sqrt u$ : $\\left[\\frac13\\sqrt u\\right]_0^1=1 - \\frac{\\sqrt{5}}{3}$."
+      },
+      {
+       "ans": "1 - sqrt(2)/3",
+       "enonce": "Calculer $I=\\int_0^1\\frac{t^2+2}{2\\sqrt{t^3+6t+2}}\\,dt$.",
+       "sol": "$u=t^3+6t+2$, $u'=3(t^2+2)$ et $\\frac{u'}{2\\sqrt u}\\to\\sqrt u$ : $\\left[\\frac13\\sqrt u\\right]_0^1=1 - \\frac{\\sqrt{2}}{3}$."
+      },
+      {
+       "ans": "4/3 - sqrt(3)/3",
+       "enonce": "Calculer $I=\\int_0^1\\frac{t^2+4}{2\\sqrt{t^3+12t+3}}\\,dt$.",
+       "sol": "$u=t^3+12t+3$, $u'=3(t^2+4)$ et $\\frac{u'}{2\\sqrt u}\\to\\sqrt u$ : $\\left[\\frac13\\sqrt u\\right]_0^1=\\frac{4}{3} - \\frac{\\sqrt{3}}{3}$."
+      },
+      {
+       "ans": "4/3 - 2*sqrt(3)/3",
+       "enonce": "Calculer $I=\\int_0^1\\frac{t^2+1}{2\\sqrt{t^3+3t+12}}\\,dt$.",
+       "sol": "$u=t^3+3t+12$, $u'=3(t^2+1)$ et $\\frac{u'}{2\\sqrt u}\\to\\sqrt u$ : $\\left[\\frac13\\sqrt u\\right]_0^1=\\frac{4}{3} - \\frac{2 \\sqrt{3}}{3}$."
       }
      ],
      "formules": "$\\frac{u'}{2\\sqrt u}\\to\\sqrt u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1213,6 +2173,26 @@
        "ans": "pi**3/192",
        "enonce": "Calculer $I=\\int_0^1\\frac{\\arctan^2x}{1+x^2}\\,dx$.",
        "sol": "$u=\\arctan x$, $u'u^2$ : $\\left[\\frac{\\arctan^3x}3\\right]_0^1=\\frac13\\left(\\frac\\pi4\\right)^3=\\frac{\\pi^3}{192}$."
+      },
+      {
+       "ans": "pi**4/1024",
+       "enonce": "Calculer $I=\\int_0^{1}\\frac{\\arctan^{3}x}{1+x^2}\\,dx$.",
+       "sol": "$u=\\arctan x$, $u'=\\frac1{1+x^2}$ : $\\left[\\frac{\\arctan^{4}x}{4}\\right]_0^{1}=\\frac{\\pi^{4}}{1024}$ car $\\arctan1=\\frac{\\pi}{4}$."
+      },
+      {
+       "ans": "pi**5/5120",
+       "enonce": "Calculer $I=\\int_0^{1}\\frac{\\arctan^{4}x}{1+x^2}\\,dx$.",
+       "sol": "$u=\\arctan x$, $u'=\\frac1{1+x^2}$ : $\\left[\\frac{\\arctan^{5}x}{5}\\right]_0^{1}=\\frac{\\pi^{5}}{5120}$ car $\\arctan1=\\frac{\\pi}{4}$."
+      },
+      {
+       "ans": "pi**2/18",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{3}}\\frac{\\arctan x}{1+x^2}\\,dx$.",
+       "sol": "$u=\\arctan x$, $u'=\\frac1{1+x^2}$ : $\\left[\\frac{\\arctan^{2}x}{2}\\right]_0^{\\sqrt{3}}=\\frac{\\pi^{2}}{18}$ car $\\arctan\\sqrt{3}=\\frac{\\pi}{3}$."
+      },
+      {
+       "ans": "pi**3/81",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{3}}\\frac{\\arctan^{2}x}{1+x^2}\\,dx$.",
+       "sol": "$u=\\arctan x$, $u'=\\frac1{1+x^2}$ : $\\left[\\frac{\\arctan^{3}x}{3}\\right]_0^{\\sqrt{3}}=\\frac{\\pi^{3}}{81}$ car $\\arctan\\sqrt{3}=\\frac{\\pi}{3}$."
       }
      ],
      "formules": "$u'u\\to\\frac{u^2}2$ avec $u=\\arctan x$, $u'=\\frac1{1+x^2}$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1231,6 +2211,26 @@
        "ans": "2-sqrt(2)",
        "enonce": "Calculer $I=\\int_{\\pi/6}^{\\pi/2}\\frac{\\cos x}{\\sqrt{\\sin x}}\\,dx$.",
        "sol": "$\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ : $\\left[2\\sqrt{\\sin x}\\right]_{\\pi/6}^{\\pi/2}=2-\\frac2{\\sqrt2}=2-\\sqrt2$."
+      },
+      {
+       "ans": "-2 + 2*sqrt(2)",
+       "enonce": "Calculer $I=\\int_0^{\\pi/2}\\frac{\\cos x}{\\sqrt{1+\\sin x}}\\,dx$.",
+       "sol": "$u=1+\\sin x$, $u'=\\cos x$ : $\\left[2\\sqrt{1+\\sin x}\\right]_0^{\\pi/2}=-2 + 2 \\sqrt{2}$."
+      },
+      {
+       "ans": "4 - 2*sqrt(3)",
+       "enonce": "Calculer $I=\\int_0^{\\pi/2}\\frac{\\cos x}{\\sqrt{3+\\sin x}}\\,dx$.",
+       "sol": "$u=3+\\sin x$, $u'=\\cos x$ : $\\left[2\\sqrt{3+\\sin x}\\right]_0^{\\pi/2}=4 - 2 \\sqrt{3}$."
+      },
+      {
+       "ans": "6 - 4*sqrt(2)",
+       "enonce": "Calculer $I=\\int_0^{\\pi/2}\\frac{\\cos x}{\\sqrt{8+\\sin x}}\\,dx$.",
+       "sol": "$u=8+\\sin x$, $u'=\\cos x$ : $\\left[2\\sqrt{8+\\sin x}\\right]_0^{\\pi/2}=6 - 4 \\sqrt{2}$."
+      },
+      {
+       "ans": "4 - 2*sqrt(3)",
+       "enonce": "Calculer $I=\\int_0^{\\pi/2}\\frac{\\sin x}{\\sqrt{3+\\cos x}}\\,dx$.",
+       "sol": "$u=3+\\cos x$, $u'=-\\sin x$ : $\\left[-2\\sqrt{3+\\cos x}\\right]_0^{\\pi/2}=4 - 2 \\sqrt{3}$."
       }
      ],
      "formules": "$\\frac{u'}{\\sqrt u}\\to2\\sqrt u$ avec $u=\\cos x$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1249,6 +2249,26 @@
        "ans": "Rational(1,3)",
        "enonce": "Calculer $I=\\int_0^{\\pi/4}\\tan^2x\\,(1+\\tan^2x)\\,dx$.",
        "sol": "$u=\\tan x$, $u'u^2$ : $\\left[\\frac{\\tan^3x}3\\right]_0^{\\pi/4}=\\frac13$."
+      },
+      {
+       "ans": "1/4",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{4}}\\tan^{3}x\\,(1+\\tan^2x)\\,dx$.",
+       "sol": "$u=\\tan x$, $u'=1+\\tan^2x$ : $\\left[\\frac{\\tan^{4}x}{4}\\right]_0^{\\frac{\\pi}{4}}=\\frac{1}{4}$ car $\\tan\\frac{\\pi}{4}=1$."
+      },
+      {
+       "ans": "1/5",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{4}}\\tan^{4}x\\,(1+\\tan^2x)\\,dx$.",
+       "sol": "$u=\\tan x$, $u'=1+\\tan^2x$ : $\\left[\\frac{\\tan^{5}x}{5}\\right]_0^{\\frac{\\pi}{4}}=\\frac{1}{5}$ car $\\tan\\frac{\\pi}{4}=1$."
+      },
+      {
+       "ans": "3/2",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{3}}\\tan x\\,(1+\\tan^2x)\\,dx$.",
+       "sol": "$u=\\tan x$, $u'=1+\\tan^2x$ : $\\left[\\frac{\\tan^{2}x}{2}\\right]_0^{\\frac{\\pi}{3}}=\\frac{3}{2}$ car $\\tan\\frac{\\pi}{3}=\\sqrt{3}$."
+      },
+      {
+       "ans": "9/4",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{3}}\\tan^{3}x\\,(1+\\tan^2x)\\,dx$.",
+       "sol": "$u=\\tan x$, $u'=1+\\tan^2x$ : $\\left[\\frac{\\tan^{4}x}{4}\\right]_0^{\\frac{\\pi}{3}}=\\frac{9}{4}$ car $\\tan\\frac{\\pi}{3}=\\sqrt{3}$."
       }
      ],
      "formules": "$u'u\\to\\frac{u^2}2$ avec $u=\\tan x$, $u'=1+\\tan^2x$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1266,6 +2286,26 @@
        "ans": "pi/8",
        "enonce": "Calculer $I=\\int_0^1\\frac{x}{1+x^4}\\,dx$.",
        "sol": "$u=x^2$, $x=\\frac12u'$ : $\\frac12\\left[\\arctan(x^2)\\right]_0^1=\\frac\\pi8$."
+      },
+      {
+       "ans": "3*pi/8",
+       "enonce": "Calculer $I=\\int_0^1\\frac{3x}{1+x^4}\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$, $\\frac{u'}{1+u^2}\\to\\arctan u$ : $\\left[\\frac{3}{2}\\arctan(x^2)\\right]_0^1=\\frac{3 \\pi}{8}$."
+      },
+      {
+       "ans": "5*pi/8",
+       "enonce": "Calculer $I=\\int_0^1\\frac{5x}{1+x^4}\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$, $\\frac{u'}{1+u^2}\\to\\arctan u$ : $\\left[\\frac{5}{2}\\arctan(x^2)\\right]_0^1=\\frac{5 \\pi}{8}$."
+      },
+      {
+       "ans": "3*pi/4",
+       "enonce": "Calculer $I=\\int_0^1\\frac{6x}{1+x^4}\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$, $\\frac{u'}{1+u^2}\\to\\arctan u$ : $\\left[3\\arctan(x^2)\\right]_0^1=\\frac{3 \\pi}{4}$."
+      },
+      {
+       "ans": "pi/4",
+       "enonce": "Calculer $I=\\int_0^1\\frac{3x^2}{1+x^6}\\,dx$.",
+       "sol": "$u=x^3$, $u'=3x^2$, $\\frac{u'}{1+u^2}\\to\\arctan u$ : $\\left[\\arctan(x^3)\\right]_0^1=\\frac\\pi4$."
       }
      ],
      "formules": "$\\frac{u'}{1+u^2}\\to\\arctan u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1283,6 +2323,26 @@
        "ans": "Rational(1,4)",
        "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/6}}x\\cos(x^2)\\,dx$.",
        "sol": "$x=\\frac12u'$ avec $u=x^2$ : $\\frac12\\left[\\sin(x^2)\\right]_0^{\\sqrt{\\pi/6}}=\\frac12\\sin\\frac\\pi6=\\frac14$."
+      },
+      {
+       "ans": "2",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/2}}4x\\cos(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[2\\sin(x^2)\\right]_0^{\\sqrt{\\pi/2}}=2\\sin\\frac\\pi{2}=2$."
+      },
+      {
+       "ans": "3/2",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/6}}6x\\cos(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[3\\sin(x^2)\\right]_0^{\\sqrt{\\pi/6}}=3\\sin\\frac\\pi{6}=\\frac{3}{2}$."
+      },
+      {
+       "ans": "sqrt(3)/2",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/3}}2x\\cos(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[\\sin(x^2)\\right]_0^{\\sqrt{\\pi/3}}=\\sin\\frac\\pi{3}=\\frac{\\sqrt{3}}{2}$."
+      },
+      {
+       "ans": "sqrt(2)/4",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/4}}x\\cos(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[\\frac{1}{2}\\sin(x^2)\\right]_0^{\\sqrt{\\pi/4}}=\\frac{1}{2}\\sin\\frac\\pi{4}=\\frac{\\sqrt{2}}{4}$."
       }
      ],
      "formules": "$u'\\cos u\\to\\sin u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1300,6 +2360,26 @@
        "ans": "1",
        "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/2}}2x\\sin(x^2)\\,dx$.",
        "sol": "$u'\\sin u\\to-\\cos u$ : $\\left[-\\cos(x^2)\\right]_0^{\\sqrt{\\pi/2}}=0+1=1$."
+      },
+      {
+       "ans": "1",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/3}}4x\\sin(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[-2\\cos(x^2)\\right]_0^{\\sqrt{\\pi/3}}=2\\left(1-\\cos\\frac\\pi{3}\\right)=1$."
+      },
+      {
+       "ans": "1/2",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/3}}2x\\sin(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[-\\cos(x^2)\\right]_0^{\\sqrt{\\pi/3}}=\\left(1-\\cos\\frac\\pi{3}\\right)=\\frac{1}{2}$."
+      },
+      {
+       "ans": "1/2",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/2}}x\\sin(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[-\\frac{1}{2}\\cos(x^2)\\right]_0^{\\sqrt{\\pi/2}}=\\frac{1}{2}\\left(1-\\cos\\frac\\pi{2}\\right)=\\frac{1}{2}$."
+      },
+      {
+       "ans": "3",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{\\pi/2}}6x\\sin(x^2)\\,dx$.",
+       "sol": "$u=x^2$, $u'=2x$ : $\\left[-3\\cos(x^2)\\right]_0^{\\sqrt{\\pi/2}}=3\\left(1-\\cos\\frac\\pi{2}\\right)=3$."
       }
      ],
      "formules": "$u'\\sin u\\to-\\cos u$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$",
@@ -1327,6 +2407,26 @@
        "ans": "(exp(2)+1)/4",
        "enonce": "Calculer $I=\\int_0^1 xe^{2x}\\,dx$.",
        "sol": "$u=x$, $v'=e^{2x}$ : $\\left[\\frac x2e^{2x}\\right]_0^1-\\frac12\\int_0^1e^{2x}=\\frac{e^2}2-\\frac{e^2-1}4=\\frac{e^2+1}4$."
+      },
+      {
+       "ans": "1/9 + 2*exp(3)/9",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{3x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $I=\\left[\\frac{1}{3}xe^{3x}\\right]_0^1-\\frac{1}{3}\\int_0^1e^{3x}\\,dx=\\frac{1}{9} + \\frac{2 e^{3}}{9}$."
+      },
+      {
+       "ans": "1/16 + 3*exp(4)/16",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{4x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{4x}$, $v=\\frac{1}{4}e^{4x}$. $I=\\left[\\frac{1}{4}xe^{4x}\\right]_0^1-\\frac{1}{4}\\int_0^1e^{4x}\\,dx=\\frac{1}{16} + \\frac{3 e^{4}}{16}$."
+      },
+      {
+       "ans": "1/25 + 4*exp(5)/25",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{5x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{5x}$, $v=\\frac{1}{5}e^{5x}$. $I=\\left[\\frac{1}{5}xe^{5x}\\right]_0^1-\\frac{1}{5}\\int_0^1e^{5x}\\,dx=\\frac{1}{25} + \\frac{4 e^{5}}{25}$."
+      },
+      {
+       "ans": "1/36 + 5*exp(6)/36",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{6x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{6x}$, $v=\\frac{1}{6}e^{6x}$. $I=\\left[\\frac{1}{6}xe^{6x}\\right]_0^1-\\frac{1}{6}\\int_0^1e^{6x}\\,dx=\\frac{1}{36} + \\frac{5 e^{6}}{36}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus",
@@ -1344,6 +2444,26 @@
        "ans": "Rational(1,4)-3*exp(-2)/4",
        "enonce": "Calculer $I=\\int_0^1 xe^{-2x}\\,dx$.",
        "sol": "$\\left[-\\frac x2e^{-2x}\\right]_0^1+\\frac12\\int_0^1e^{-2x}=-\\frac{e^{-2}}2+\\frac{1-e^{-2}}4=\\frac14-\\frac34e^{-2}$."
+      },
+      {
+       "ans": "1/9 - 4*exp(-3)/9",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{-3x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{-3x}$, $v=-\\frac{1}{3}e^{-3x}$. $I=\\left[-\\frac{1}{3}xe^{-3x}\\right]_0^1+\\frac{1}{3}\\int_0^1e^{-3x}\\,dx=\\frac{1}{9} - \\frac{4}{9 e^{3}}$."
+      },
+      {
+       "ans": "1/16 - 5*exp(-4)/16",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{-4x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{-4x}$, $v=-\\frac{1}{4}e^{-4x}$. $I=\\left[-\\frac{1}{4}xe^{-4x}\\right]_0^1+\\frac{1}{4}\\int_0^1e^{-4x}\\,dx=\\frac{1}{16} - \\frac{5}{16 e^{4}}$."
+      },
+      {
+       "ans": "1/25 - 6*exp(-5)/25",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{-5x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{-5x}$, $v=-\\frac{1}{5}e^{-5x}$. $I=\\left[-\\frac{1}{5}xe^{-5x}\\right]_0^1+\\frac{1}{5}\\int_0^1e^{-5x}\\,dx=\\frac{1}{25} - \\frac{6}{25 e^{5}}$."
+      },
+      {
+       "ans": "1/36 - 7*exp(-6)/36",
+       "enonce": "Par IPP, calculer $I=\\int_0^1xe^{-6x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=e^{-6x}$, $v=-\\frac{1}{6}e^{-6x}$. $I=\\left[-\\frac{1}{6}xe^{-6x}\\right]_0^1+\\frac{1}{6}\\int_0^1e^{-6x}\\,dx=\\frac{1}{36} - \\frac{7}{36 e^{6}}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$",
@@ -1362,6 +2482,26 @@
        "ans": "E",
        "enonce": "Calculer $I=\\int_0^1(x+1)e^x\\,dx$.",
        "sol": "$\\left[(x+1)e^x\\right]_0^1-\\int_0^1e^x=2e-1-(e-1)=e$."
+      },
+      {
+       "ans": "1/2 + 3*exp(2)/2",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^1(4x+1)e^{2x}\\,dx$.",
+       "sol": "$u=4x+1$, $u'=4$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $I=\\left[\\frac{1}{2}(4x+1)e^{2x}\\right]_0^1-2\\int_0^1e^{2x}\\,dx=\\frac{1}{2} + \\frac{3 e^{2}}{2}$."
+      },
+      {
+       "ans": "-1 + 3*E",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^1(2x+3)e^{x}\\,dx$.",
+       "sol": "$u=2x+3$, $u'=2$, $v'=e^{x}$, $v=e^{x}$. $I=\\left[(2x+3)e^{x}\\right]_0^1-2\\int_0^1e^{x}\\,dx=-1 + 3 e$."
+      },
+      {
+       "ans": "1 + exp(3)",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^1(6x-1)e^{3x}\\,dx$.",
+       "sol": "$u=6x-1$, $u'=6$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $I=\\left[\\frac{1}{3}(6x-1)e^{3x}\\right]_0^1-2\\int_0^1e^{3x}\\,dx=1 + e^{3}$."
+      },
+      {
+       "ans": "3 - 5*exp(-1)",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^1(2x+1)e^{-x}\\,dx$.",
+       "sol": "$u=2x+1$, $u'=2$, $v'=e^{-x}$, $v=-e^{-x}$. $I=\\left[-(2x+1)e^{-x}\\right]_0^1+2\\int_0^1e^{-x}\\,dx=3 - \\frac{5}{e}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$",
@@ -1380,6 +2520,26 @@
        "ans": "3-E",
        "enonce": "Calculer $I=\\int_0^1(2x-1)e^x\\,dx$.",
        "sol": "$\\left[(2x-1)e^x\\right]_0^1-2\\int_0^1e^x=e+1-2(e-1)=3-e$."
+      },
+      {
+       "ans": "3 + 2*E",
+       "enonce": "Via une IPP dont vous énoncerez la formule générale, calculer $I=\\int_0^1(5x+2)e^{x}\\,dx$.",
+       "sol": "$u=5x+2$, $u'=5$, $v'=e^{x}$, $v=e^{x}$. $I=\\left[(5x+2)e^{x}\\right]_0^1-5\\int_0^1e^{x}\\,dx=3 + 2 e$."
+      },
+      {
+       "ans": "2/3 + exp(3)/3",
+       "enonce": "Via une IPP dont vous énoncerez la formule générale, calculer $I=\\int_0^1(3x-1)e^{3x}\\,dx$.",
+       "sol": "$u=3x-1$, $u'=3$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $I=\\left[\\frac{1}{3}(3x-1)e^{3x}\\right]_0^1-\\int_0^1e^{3x}\\,dx=\\frac{2}{3} + \\frac{e^{3}}{3}$."
+      },
+      {
+       "ans": "-1/2 + 5*exp(2)/2",
+       "enonce": "Via une IPP dont vous énoncerez la formule générale, calculer $I=\\int_0^1(4x+3)e^{2x}\\,dx$.",
+       "sol": "$u=4x+3$, $u'=4$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $I=\\left[\\frac{1}{2}(4x+3)e^{2x}\\right]_0^1-2\\int_0^1e^{2x}\\,dx=-\\frac{1}{2} + \\frac{5 e^{2}}{2}$."
+      },
+      {
+       "ans": "-7/4 + 9*exp(2)/4",
+       "enonce": "Via une IPP dont vous énoncerez la formule générale, calculer $I=\\int_0^1(x+4)e^{2x}\\,dx$.",
+       "sol": "$u=x+4$, $u'=1$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $I=\\left[\\frac{1}{2}(x+4)e^{2x}\\right]_0^1-\\frac{1}{2}\\int_0^1e^{2x}\\,dx=-\\frac{7}{4} + \\frac{9 e^{2}}{4}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$",
@@ -1398,6 +2558,26 @@
        "ans": "(5*exp(2)-3)/4",
        "enonce": "Calculer $I=\\int_0^1(x+2)e^{2x}\\,dx$.",
        "sol": "$\\left[\\frac{x+2}2e^{2x}\\right]_0^1-\\frac12\\int_0^1e^{2x}=\\frac32e^2-1-\\frac{e^2-1}4=\\frac{5e^2-3}4$."
+      },
+      {
+       "ans": "-1/3 + 4*exp(3)/3",
+       "enonce": "Par IPP, calculer $I=\\int_0^1(3x+2)e^{3x}\\,dx$.",
+       "sol": "$u=3x+2$, $u'=3$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $I=\\left[\\frac{1}{3}(3x+2)e^{3x}\\right]_0^1-\\int_0^1e^{3x}\\,dx=-\\frac{1}{3} + \\frac{4 e^{3}}{3}$."
+      },
+      {
+       "ans": "4/9 - exp(3)/9",
+       "enonce": "Par IPP, calculer $I=\\int_0^1(x-1)e^{3x}\\,dx$.",
+       "sol": "$u=x-1$, $u'=1$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $I=\\left[\\frac{1}{3}(x-1)e^{3x}\\right]_0^1-\\frac{1}{3}\\int_0^1e^{3x}\\,dx=\\frac{4}{9} - \\frac{e^{3}}{9}$."
+      },
+      {
+       "ans": "3/2 - 7*exp(-2)/2",
+       "enonce": "Par IPP, calculer $I=\\int_0^1(4x+1)e^{-2x}\\,dx$.",
+       "sol": "$u=4x+1$, $u'=4$, $v'=e^{-2x}$, $v=-\\frac{1}{2}e^{-2x}$. $I=\\left[-\\frac{1}{2}(4x+1)e^{-2x}\\right]_0^1+2\\int_0^1e^{-2x}\\,dx=\\frac{3}{2} - \\frac{7}{2 e^{2}}$."
+      },
+      {
+       "ans": "1/4 + 9*exp(2)/4",
+       "enonce": "Par IPP, calculer $I=\\int_0^1(5x+2)e^{2x}\\,dx$.",
+       "sol": "$u=5x+2$, $u'=5$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $I=\\left[\\frac{1}{2}(5x+2)e^{2x}\\right]_0^1-\\frac{5}{2}\\int_0^1e^{2x}\\,dx=\\frac{1}{4} + \\frac{9 e^{2}}{4}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$",
@@ -1425,6 +2605,26 @@
        "ans": "pi/2-1",
        "enonce": "Calculer $I=\\int_0^{\\pi/2}x\\cos x\\,dx$.",
        "sol": "$\\left[x\\sin x\\right]_0^{\\pi/2}-\\int_0^{\\pi/2}\\sin x=\\frac\\pi2-1$."
+      },
+      {
+       "ans": "1",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{2}}x\\sin x\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\sin x$, $v=-\\cos x$. $I=\\left[-x\\cos x\\right]_0^{\\frac{\\pi}{2}}+\\int_0^{\\frac{\\pi}{2}}\\cos x\\,dx=1$."
+      },
+      {
+       "ans": "-2",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\pi}x\\cos x\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\cos x$, $v=\\sin x$. $I=\\left[x\\sin x\\right]_0^{\\pi}-\\int_0^{\\pi}\\sin x\\,dx=-2$."
+      },
+      {
+       "ans": "pi/4",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{2}}x\\sin(2x)\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\sin(2x)$, $v=-\\frac{1}{2}\\cos(2x)$. $I=\\left[-\\frac{1}{2}x\\cos(2x)\\right]_0^{\\frac{\\pi}{2}}+\\frac{1}{2}\\int_0^{\\frac{\\pi}{2}}\\cos(2x)\\,dx=\\frac{\\pi}{4}$."
+      },
+      {
+       "ans": "-2/9",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{3}}x\\cos(3x)\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\cos(3x)$, $v=\\frac{1}{3}\\sin(3x)$. $I=\\left[\\frac{1}{3}x\\sin(3x)\\right]_0^{\\frac{\\pi}{3}}-\\frac{1}{3}\\int_0^{\\frac{\\pi}{3}}\\sin(3x)\\,dx=-\\frac{2}{9}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus",
@@ -1443,6 +2643,26 @@
        "ans": "4",
        "enonce": "Calculer $I=\\int_0^{\\pi}x\\sin\\frac x2\\,dx$.",
        "sol": "$v=-2\\cos\\frac x2$ : $\\left[-2x\\cos\\frac x2\\right]_0^\\pi+2\\int_0^\\pi\\cos\\frac x2=0+4\\left[\\sin\\frac x2\\right]_0^\\pi=4$."
+      },
+      {
+       "ans": "-3*pi/2 + 9*sqrt(3)/2",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\pi}x\\sin\\frac x{3}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\sin\\frac x{3}$, $v=-3\\cos\\frac x{3}$. $I=\\left[-3x\\cos\\frac x{3}\\right]_0^{\\pi}+3\\int_0^{\\pi}\\cos\\frac x{3}\\,dx=-\\frac{3 \\pi}{2} + \\frac{9 \\sqrt{3}}{2}$."
+      },
+      {
+       "ans": "-4 + 2*pi",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\pi}x\\cos\\frac x{2}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\cos\\frac x{2}$, $v=2\\sin\\frac x{2}$. $I=\\left[2x\\sin\\frac x{2}\\right]_0^{\\pi}-2\\int_0^{\\pi}\\sin\\frac x{2}\\,dx=-4 + 2 \\pi$."
+      },
+      {
+       "ans": "-9 + 3*pi/4 + 9*sqrt(3)/2",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{2}}x\\cos\\frac x{3}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\cos\\frac x{3}$, $v=3\\sin\\frac x{3}$. $I=\\left[3x\\sin\\frac x{3}\\right]_0^{\\frac{\\pi}{2}}-3\\int_0^{\\frac{\\pi}{2}}\\sin\\frac x{3}\\,dx=-9 + \\frac{3 \\pi}{4} + \\frac{9 \\sqrt{3}}{2}$."
+      },
+      {
+       "ans": "-2*sqrt(2)*pi + 8*sqrt(2)",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\pi}x\\sin\\frac x{4}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v'=\\sin\\frac x{4}$, $v=-4\\cos\\frac x{4}$. $I=\\left[-4x\\cos\\frac x{4}\\right]_0^{\\pi}+4\\int_0^{\\pi}\\cos\\frac x{4}\\,dx=-2 \\sqrt{2} \\pi + 8 \\sqrt{2}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\cos(ax)\\to\\frac1a\\sin(ax)$ · $\\sin(ax)\\to-\\frac1a\\cos(ax)$",
@@ -1461,6 +2681,26 @@
        "ans": "pi/8+Rational(1,4)",
        "enonce": "Calculer $I=\\int_0^{\\pi/4}(x+1)\\cos(2x)\\,dx$.",
        "sol": "$\\left[\\frac{x+1}2\\sin2x\\right]_0^{\\pi/4}-\\frac12\\int_0^{\\pi/4}\\sin2x=\\frac\\pi8+\\frac12-\\frac14=\\frac\\pi8+\\frac14$."
+      },
+      {
+       "ans": "5/4",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^{\\frac{\\pi}{4}}(3x+1)\\sin(2x)\\,dx$.",
+       "sol": "$u=3x+1$, $u'=3$, $v'=\\sin(2x)$, $v=-\\frac{1}{2}\\cos(2x)$. $I=\\left[-\\frac{1}{2}(3x+1)\\cos(2x)\\right]_0^{\\frac{\\pi}{4}}+\\frac{3}{2}\\int_0^{\\frac{\\pi}{4}}\\cos(2x)\\,dx=\\frac{5}{4}$."
+      },
+      {
+       "ans": "-1",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^{\\frac{\\pi}{2}}(2x-1)\\cos(2x)\\,dx$.",
+       "sol": "$u=2x-1$, $u'=2$, $v'=\\cos(2x)$, $v=\\frac{1}{2}\\sin(2x)$. $I=\\left[\\frac{1}{2}(2x-1)\\sin(2x)\\right]_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}}\\sin(2x)\\,dx=-1$."
+      },
+      {
+       "ans": "pi/18 + 5/9",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^{\\frac{\\pi}{6}}(x+2)\\cos(3x)\\,dx$.",
+       "sol": "$u=x+2$, $u'=1$, $v'=\\cos(3x)$, $v=\\frac{1}{3}\\sin(3x)$. $I=\\left[\\frac{1}{3}(x+2)\\sin(3x)\\right]_0^{\\frac{\\pi}{6}}-\\frac{1}{3}\\int_0^{\\frac{\\pi}{6}}\\sin(3x)\\,dx=\\frac{\\pi}{18} + \\frac{5}{9}$."
+      },
+      {
+       "ans": "-1/2 + pi/2",
+       "enonce": "En intégrant par parties, calculer $I=\\int_0^{\\frac{\\pi}{4}}(4x+1)\\cos(2x)\\,dx$.",
+       "sol": "$u=4x+1$, $u'=4$, $v'=\\cos(2x)$, $v=\\frac{1}{2}\\sin(2x)$. $I=\\left[\\frac{1}{2}(4x+1)\\sin(2x)\\right]_0^{\\frac{\\pi}{4}}-2\\int_0^{\\frac{\\pi}{4}}\\sin(2x)\\,dx=-\\frac{1}{2} + \\frac{\\pi}{2}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\sin(ax)\\to-\\frac1a\\cos(ax)$ · $\\cos(ax)\\to\\frac1a\\sin(ax)$",
@@ -1479,6 +2719,26 @@
        "ans": "3",
        "enonce": "Calculer $I=\\int_0^{\\pi/2}(2x+1)\\sin x\\,dx$.",
        "sol": "$\\left[-(2x+1)\\cos x\\right]_0^{\\pi/2}+2\\int_0^{\\pi/2}\\cos x=1+2=3$."
+      },
+      {
+       "ans": "2*pi",
+       "enonce": "Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $I=\\int_0^{\\pi}(x+2)\\cos\\frac x{2}\\,dx$.",
+       "sol": "$u=x+2$, $u'=1$, $v'=\\cos\\frac x{2}$, $v=2\\sin\\frac x{2}$. $I=\\left[2(x+2)\\sin\\frac x{2}\\right]_0^{\\pi}-2\\int_0^{\\pi}\\sin\\frac x{2}\\,dx=2 \\pi$."
+      },
+      {
+       "ans": "-3*pi + 3/2 + 9*sqrt(3)",
+       "enonce": "Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $I=\\int_0^{\\pi}(2x+1)\\sin\\frac x{3}\\,dx$.",
+       "sol": "$u=2x+1$, $u'=2$, $v'=\\sin\\frac x{3}$, $v=-3\\cos\\frac x{3}$. $I=\\left[-3(2x+1)\\cos\\frac x{3}\\right]_0^{\\pi}+6\\int_0^{\\pi}\\cos\\frac x{3}\\,dx=-3 \\pi + \\frac{3}{2} + 9 \\sqrt{3}$."
+      },
+      {
+       "ans": "10",
+       "enonce": "Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $I=\\int_0^{\\pi}(3x-1)\\sin\\frac x{2}\\,dx$.",
+       "sol": "$u=3x-1$, $u'=3$, $v'=\\sin\\frac x{2}$, $v=-2\\cos\\frac x{2}$. $I=\\left[-2(3x-1)\\cos\\frac x{2}\\right]_0^{\\pi}+6\\int_0^{\\pi}\\cos\\frac x{2}\\,dx=10$."
+      },
+      {
+       "ans": "-3*pi/2 + 9/2 + 9*sqrt(3)/2",
+       "enonce": "Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $I=\\int_0^{\\pi}(x+3)\\sin\\frac x{3}\\,dx$.",
+       "sol": "$u=x+3$, $u'=1$, $v'=\\sin\\frac x{3}$, $v=-3\\cos\\frac x{3}$. $I=\\left[-3(x+3)\\cos\\frac x{3}\\right]_0^{\\pi}+3\\int_0^{\\pi}\\cos\\frac x{3}\\,dx=-\\frac{3 \\pi}{2} + \\frac{9}{2} + \\frac{9 \\sqrt{3}}{2}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\cos(ax)\\to\\frac1a\\sin(ax)$ · $\\sin(ax)\\to-\\frac1a\\cos(ax)$",
@@ -1506,6 +2766,26 @@
        "ans": "exp(2)+1",
        "enonce": "Calculer $I=\\int_1^{e^2}\\ln x\\,dx$.",
        "sol": "$u=\\ln x$, $v'=1$ : $\\left[x\\ln x-x\\right]_1^{e^2}=2e^2-e^2+1=e^2+1$."
+      },
+      {
+       "ans": "-1 + 2*log(2)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{2}\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=x$. $I=\\left[x\\ln x\\right]_1^{2}-\\int_1^{2}u'v\\,dx=\\left[x\\ln x-x\\right]_1^{2}=-1 + 2 \\ln2$."
+      },
+      {
+       "ans": "-2 + 3*log(3)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{3}\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=x$. $I=\\left[x\\ln x\\right]_1^{3}-\\int_1^{3}u'v\\,dx=\\left[x\\ln x-x\\right]_1^{3}=-2 + 3 \\ln3$."
+      },
+      {
+       "ans": "1 + 2*exp(3)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e^{3}}\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=x$. $I=\\left[x\\ln x\\right]_1^{e^{3}}-\\int_1^{e^{3}}u'v\\,dx=\\left[x\\ln x-x\\right]_1^{e^{3}}=1 + 2 e^{3}$."
+      },
+      {
+       "ans": "-3 + 4*log(4)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{4}\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=x$. $I=\\left[x\\ln x\\right]_1^{4}-\\int_1^{4}u'v\\,dx=\\left[x\\ln x-x\\right]_1^{4}=-3 + 4 \\ln4$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver $\\ln$ : $u=\\ln x$, $u'=\\frac1x$, $v'=1$",
@@ -1523,6 +2803,26 @@
        "ans": "(2*exp(3)+1)/9",
        "enonce": "Calculer $I=\\int_1^e x^2\\ln x\\,dx$.",
        "sol": "$\\left[\\frac{x^3}3\\ln x\\right]_1^e-\\int_1^e\\frac{x^2}3=\\frac{e^3}3-\\frac{e^3-1}9=\\frac{2e^3+1}9$."
+      },
+      {
+       "ans": "1/16 + 3*exp(4)/16",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e}x^3\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=\\frac{x^4}4$. $I=\\left[\\frac{x^4}4\\ln x\\right]_1^{e}-\\int_1^{e}u'v\\,dx=\\left[\\frac{x^4}4\\ln x-\\frac{x^4}{16}\\right]_1^{e}=\\frac{1}{16} + \\frac{3 e^{4}}{16}$."
+      },
+      {
+       "ans": "1/25 + 4*exp(5)/25",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e}x^4\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=\\frac{x^5}5$. $I=\\left[\\frac{x^5}5\\ln x\\right]_1^{e}-\\int_1^{e}u'v\\,dx=\\left[\\frac{x^5}5\\ln x-\\frac{x^5}{25}\\right]_1^{e}=\\frac{1}{25} + \\frac{4 e^{5}}{25}$."
+      },
+      {
+       "ans": "-3/4 + 2*log(2)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{2}x\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=\\frac{x^2}2$. $I=\\left[\\frac{x^2}2\\ln x\\right]_1^{2}-\\int_1^{2}u'v\\,dx=\\left[\\frac{x^2}2\\ln x-\\frac{x^2}4\\right]_1^{2}=-\\frac{3}{4} + 2 \\ln2$."
+      },
+      {
+       "ans": "1/4 + 3*exp(4)/4",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e^{2}}x\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=\\frac{x^2}2$. $I=\\left[\\frac{x^2}2\\ln x\\right]_1^{e^{2}}-\\int_1^{e^{2}}u'v\\,dx=\\left[\\frac{x^2}2\\ln x-\\frac{x^2}4\\right]_1^{e^{2}}=\\frac{1}{4} + \\frac{3 e^{4}}{4}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver $\\ln$ : $u=\\ln x$, $u'=\\frac1x$",
@@ -1541,6 +2841,26 @@
        "ans": "(2*exp(Rational(3,2))+4)/9",
        "enonce": "Calculer $I=\\int_1^e\\sqrt x\\ln x\\,dx$.",
        "sol": "$\\left[\\frac23x^{3/2}\\ln x\\right]_1^e-\\frac23\\int_1^e\\sqrt x=\\frac23e^{3/2}-\\frac49(e^{3/2}-1)=\\frac{2e^{3/2}+4}9$."
+      },
+      {
+       "ans": "-4 + 4*log(4)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{4}\\frac{\\ln x}{\\sqrt x}\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=2\\sqrt x$. $I=\\left[2\\sqrt x\\ln x\\right]_1^{4}-\\int_1^{4}u'v\\,dx=\\left[2\\sqrt x\\ln x-4\\sqrt x\\right]_1^{4}=-4 + 4 \\ln4$."
+      },
+      {
+       "ans": "4",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e^{2}}\\frac{\\ln x}{\\sqrt x}\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=2\\sqrt x$. $I=\\left[2\\sqrt x\\ln x\\right]_1^{e^{2}}-\\int_1^{e^{2}}u'v\\,dx=\\left[2\\sqrt x\\ln x-4\\sqrt x\\right]_1^{e^{2}}=4$."
+      },
+      {
+       "ans": "-28/9 + 16*log(4)/3",
+       "enonce": "Par IPP, calculer $I=\\int_1^{4}\\sqrt x\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=\\frac23x\\sqrt x$. $I=\\left[\\frac23x\\sqrt x\\ln x\\right]_1^{4}-\\int_1^{4}u'v\\,dx=\\left[\\frac23x\\sqrt x\\ln x-\\frac49x\\sqrt x\\right]_1^{4}=-\\frac{28}{9} + \\frac{16 \\ln4}{3}$."
+      },
+      {
+       "ans": "4/25 + 6*exp(5/2)/25",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e}x\\sqrt x\\ln x\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=\\frac25x^2\\sqrt x$. $I=\\left[\\frac25x^2\\sqrt x\\ln x\\right]_1^{e}-\\int_1^{e}u'v\\,dx=\\left[\\frac25x^2\\sqrt x\\ln x-\\frac4{25}x^2\\sqrt x\\right]_1^{e}=\\frac{4}{25} + \\frac{6 e^{\\frac{5}{2}}}{25}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver $\\ln$ : $u=\\ln x$, $u'=\\frac1x$ · $\\frac1{\\sqrt x}\\to2\\sqrt x$",
@@ -1559,6 +2879,26 @@
        "ans": "Rational(1,4)-3*exp(-2)/4",
        "enonce": "Calculer $I=\\int_1^e\\frac{\\ln x}{x^3}\\,dx$.",
        "sol": "$v=-\\frac1{2x^2}$ : $\\left[-\\frac{\\ln x}{2x^2}\\right]_1^e+\\int_1^e\\frac1{2x^3}=-\\frac1{2e^2}+\\frac14-\\frac1{4e^2}=\\frac14-\\frac3{4e^2}$."
+      },
+      {
+       "ans": "1/2 - log(2)/2",
+       "enonce": "Par IPP, calculer $I=\\int_1^{2}\\frac{\\ln x}{x^2}\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=-\\frac1x$. $I=\\left[-\\frac1x\\ln x\\right]_1^{2}-\\int_1^{2}u'v\\,dx=\\left[-\\frac1x\\ln x-\\frac1x\\right]_1^{2}=\\frac{1}{2} - \\frac{\\ln2}{2}$."
+      },
+      {
+       "ans": "1 - 3*exp(-2)",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e^{2}}\\frac{\\ln x}{x^2}\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=-\\frac1x$. $I=\\left[-\\frac1x\\ln x\\right]_1^{e^{2}}-\\int_1^{e^{2}}u'v\\,dx=\\left[-\\frac1x\\ln x-\\frac1x\\right]_1^{e^{2}}=1 - \\frac{3}{e^{2}}$."
+      },
+      {
+       "ans": "1/9 - 4*exp(-3)/9",
+       "enonce": "Par IPP, calculer $I=\\int_1^{e}\\frac{\\ln x}{x^4}\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=-\\frac1{3x^3}$. $I=\\left[-\\frac1{3x^3}\\ln x\\right]_1^{e}-\\int_1^{e}u'v\\,dx=\\left[-\\frac1{3x^3}\\ln x-\\frac1{9x^3}\\right]_1^{e}=\\frac{1}{9} - \\frac{4}{9 e^{3}}$."
+      },
+      {
+       "ans": "3/16 - log(2)/8",
+       "enonce": "Par IPP, calculer $I=\\int_1^{2}\\frac{\\ln x}{x^3}\\,dx$.",
+       "sol": "$u=\\ln x$, $u'=\\frac1x$, $v=-\\frac1{2x^2}$. $I=\\left[-\\frac1{2x^2}\\ln x\\right]_1^{2}-\\int_1^{2}u'v\\,dx=\\left[-\\frac1{2x^2}\\ln x-\\frac1{4x^2}\\right]_1^{2}=\\frac{3}{16} - \\frac{\\ln2}{8}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver $\\ln$ : $u=\\ln x$, $u'=\\frac1x$ · $\\frac1{x^2}\\to-\\frac1x$",
@@ -1585,6 +2925,26 @@
        "ans": "2-5*exp(-1)",
        "enonce": "Calculer $I=\\int_0^1x^2e^{-x}\\,dx$.",
        "sol": "Deux IPP : primitive $-(x^2+2x+2)e^{-x}$, donc $I=-5e^{-1}+2$."
+      },
+      {
+       "ans": "-1/4 + exp(2)/4",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^1x^2e^{2x}\\,dx$.",
+       "sol": "1re IPP ($u=x^2$, $v=\\frac{1}{2}e^{2x}$), 2e IPP ($u=x$). Primitive : $\\left(\\frac{1}{2}x^2-\\frac{1}{2}x+\\frac{1}{4}\\right)e^{2x}$. $I=-\\frac{1}{4} + \\frac{e^{2}}{4}$."
+      },
+      {
+       "ans": "-2/27 + 5*exp(3)/27",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^1x^2e^{3x}\\,dx$.",
+       "sol": "1re IPP ($u=x^2$, $v=\\frac{1}{3}e^{3x}$), 2e IPP ($u=x$). Primitive : $\\left(\\frac{1}{3}x^2-\\frac{2}{9}x+\\frac{2}{27}\\right)e^{3x}$. $I=-\\frac{2}{27} + \\frac{5 e^{3}}{27}$."
+      },
+      {
+       "ans": "1/4 - 5*exp(-2)/4",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^1x^2e^{-2x}\\,dx$.",
+       "sol": "1re IPP ($u=x^2$, $v=-\\frac{1}{2}e^{-2x}$), 2e IPP ($u=x$). Primitive : $\\left(-\\frac{1}{2}x^2-\\frac{1}{2}x-\\frac{1}{4}\\right)e^{-2x}$. $I=\\frac{1}{4} - \\frac{5}{4 e^{2}}$."
+      },
+      {
+       "ans": "2/27 - 17*exp(-3)/27",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^1x^2e^{-3x}\\,dx$.",
+       "sol": "1re IPP ($u=x^2$, $v=-\\frac{1}{3}e^{-3x}$), 2e IPP ($u=x$). Primitive : $\\left(-\\frac{1}{3}x^2-\\frac{2}{9}x-\\frac{2}{27}\\right)e^{-3x}$. $I=\\frac{2}{27} - \\frac{17}{27 e^{3}}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ deux fois : chaque IPP baisse le degré du polynôme",
@@ -1603,6 +2963,26 @@
        "ans": "pi**2/4-2",
        "enonce": "Calculer $I=\\int_0^{\\pi/2}x^2\\cos x\\,dx$.",
        "sol": "Deux IPP : primitive $x^2\\sin x+2x\\cos x-2\\sin x$, donc $I=\\frac{\\pi^2}4-2$."
+      },
+      {
+       "ans": "-2 + pi",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^{\\frac{\\pi}{2}}x^2\\sin(x)\\,dx$.",
+       "sol": "On dérive $x^2$, puis $x$. Primitive : $-x^2\\cos(x)+2x\\sin(x)+2\\cos(x)$. $I=-2 + \\pi$."
+      },
+      {
+       "ans": "-1/2 + pi**2/8",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^{\\frac{\\pi}{2}}x^2\\sin(2x)\\,dx$.",
+       "sol": "On dérive $x^2$, puis $x$. Primitive : $-\\frac{1}{2}x^2\\cos(2x)+\\frac{1}{2}x\\sin(2x)+\\frac{1}{4}\\cos(2x)$. $I=-\\frac{1}{2} + \\frac{\\pi^{2}}{8}$."
+      },
+      {
+       "ans": "-2*pi",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^{\\pi}x^2\\cos(x)\\,dx$.",
+       "sol": "On dérive $x^2$, puis $x$. Primitive : $x^2\\sin(x)+2x\\cos(x)-2\\sin(x)$. $I=-2 \\pi$."
+      },
+      {
+       "ans": "-1/4 + pi**2/32",
+       "enonce": "Par deux IPP, calculer $I=\\int_0^{\\frac{\\pi}{4}}x^2\\cos(2x)\\,dx$.",
+       "sol": "On dérive $x^2$, puis $x$. Primitive : $\\frac{1}{2}x^2\\sin(2x)+\\frac{1}{2}x\\cos(2x)-\\frac{1}{4}\\sin(2x)$. $I=-\\frac{1}{4} + \\frac{\\pi^{2}}{32}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ deux fois : chaque IPP baisse le degré du polynôme",
@@ -1621,6 +3001,26 @@
        "ans": "(exp(pi/2)-1)/2",
        "enonce": "Calculer $I=\\int_0^{\\pi/2}e^x\\cos x\\,dx$.",
        "sol": "Deux IPP font revenir $I$ : $2I=\\left[e^x(\\sin x+\\cos x)\\right]_0^{\\pi/2}=e^{\\pi/2}-1$."
+      },
+      {
+       "ans": "1/2 + exp(pi/2)/2",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{2}}e^{x}\\sin x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{x}$ font réapparaître $I$. On regroupe : $2I=\\left[e^{x}\\left(\\sin x-\\cos x\\right)\\right]_0^{\\frac{\\pi}{2}}$, donc $I=\\frac{1}{2} + \\frac{e^{\\frac{\\pi}{2}}}{2}$."
+      },
+      {
+       "ans": "-exp(pi)/2 - 1/2",
+       "enonce": "Calculer $I=\\int_0^{\\pi}e^{x}\\cos x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{x}$ font réapparaître $I$. On regroupe : $2I=\\left[e^{x}\\left(\\cos x+\\sin x\\right)\\right]_0^{\\pi}$, donc $I=-\\frac{e^{\\pi}}{2} - \\frac{1}{2}$."
+      },
+      {
+       "ans": "exp(-pi)/2 + 1/2",
+       "enonce": "Calculer $I=\\int_0^{\\pi}e^{-x}\\sin x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{-x}$ font réapparaître $I$. On regroupe : $2I=\\left[e^{-x}\\left(-\\sin x-\\cos x\\right)\\right]_0^{\\pi}$, donc $I=\\frac{1}{2 e^{\\pi}} + \\frac{1}{2}$."
+      },
+      {
+       "ans": "exp(-pi/2)/2 + 1/2",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{2}}e^{-x}\\cos x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{-x}$ font réapparaître $I$. On regroupe : $2I=\\left[e^{-x}\\left(-\\cos x+\\sin x\\right)\\right]_0^{\\frac{\\pi}{2}}$, donc $I=\\frac{1}{2 e^{\\frac{\\pi}{2}}} + \\frac{1}{2}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ deux fois : l'intégrale de départ réapparaît, on résout l'équation en $M$",
@@ -1639,6 +3039,26 @@
        "ans": "pi/4+log(2)/2",
        "enonce": "Calculer $I=\\int_{\\pi/4}^{\\pi/2}\\frac{x}{\\sin^2x}\\,dx$.",
        "sol": "$v=-\\cot x$ : $\\left[-x\\cot x\\right]_{\\pi/4}^{\\pi/2}+\\int\\cot x=\\frac\\pi4+\\left[\\ln\\sin x\\right]_{\\pi/4}^{\\pi/2}=\\frac\\pi4+\\frac{\\ln2}2$."
+      },
+      {
+       "ans": "-log(2) + sqrt(3)*pi/3",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{3}}\\frac{x}{\\cos^2x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v=\\tan x$ : $I=\\left[x\\tan x\\right]_0^{\\frac{\\pi}{3}}-\\int_0^{\\frac{\\pi}{3}}\\tan x\\,dx$ et $\\tan x\\to-\\ln(\\cos x)$. $I=-\\ln2 + \\frac{\\sqrt{3} \\pi}{3}$."
+      },
+      {
+       "ans": "log(sqrt(3)/2) + sqrt(3)*pi/18",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{6}}\\frac{x}{\\cos^2x}\\,dx$.",
+       "sol": "$u=x$, $u'=1$, $v=\\tan x$ : $I=\\left[x\\tan x\\right]_0^{\\frac{\\pi}{6}}-\\int_0^{\\frac{\\pi}{6}}\\tan x\\,dx$ et $\\tan x\\to-\\ln(\\cos x)$. $I=\\ln\\left(\\frac{\\sqrt{3}}{2}\\right) + \\frac{\\sqrt{3} \\pi}{18}$."
+      },
+      {
+       "ans": "log(sqrt(2)/2) + pi/4 + 1",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{4}}\\frac{x+1}{\\cos^2x}\\,dx$.",
+       "sol": "$u=x+1$, $u'=1$, $v=\\tan x$ : $I=\\left[(x+1)\\tan x\\right]_0^{\\frac{\\pi}{4}}-\\int_0^{\\frac{\\pi}{4}}\\tan x\\,dx$ et $\\tan x\\to-\\ln(\\cos x)$. $I=\\ln\\left(\\frac{\\sqrt{2}}{2}\\right) + \\frac{\\pi}{4} + 1$."
+      },
+      {
+       "ans": "3*log(sqrt(2)/2) + 3*pi/4",
+       "enonce": "Par IPP, calculer $I=\\int_0^{\\frac{\\pi}{4}}\\frac{3x}{\\cos^2x}\\,dx$.",
+       "sol": "$u=3x$, $u'=3$, $v=\\tan x$ : $I=\\left[3x\\tan x\\right]_0^{\\frac{\\pi}{4}}-3\\int_0^{\\frac{\\pi}{4}}\\tan x\\,dx$ et $\\tan x\\to-\\ln(\\cos x)$. $I=3 \\ln\\left(\\frac{\\sqrt{2}}{2}\\right) + \\frac{3 \\pi}{4}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · $\\frac1{\\cos^2x}\\to\\tan x$ · $\\int\\tan x\\,dx=-\\ln|\\cos x|$",
@@ -1665,6 +3085,26 @@
        "ans": "Rational(116,15)",
        "enonce": "Calculer $I=\\int_0^3x\\sqrt{x+1}\\,dx$ avec $t=x+1$.",
        "sol": "$\\int_1^4(t-1)\\sqrt t\\,dt=\\left[\\frac25t^{5/2}-\\frac23t^{3/2}\\right]_1^4=\\frac{62}5-\\frac{14}3=\\frac{116}{15}$."
+      },
+      {
+       "ans": "506/15",
+       "enonce": "Calculer $I=\\int_0^{5}x\\sqrt{x+4}\\,dx$ en posant $t=x+4$.",
+       "sol": "$x=t-4$, $dx=dt$, bornes $4$ et $9$ : $I=\\int_{4}^{9}(t-4)\\sqrt t\\,dt=\\left[\\frac25t^{5/2}-\\frac{8}{3}t^{3/2}\\right]_{4}^{9}=\\frac{506}{15}$."
+      },
+      {
+       "ans": "16*sqrt(2)/15 + 32/15",
+       "enonce": "Calculer $I=\\int_0^{2}x\\sqrt{x+2}\\,dx$ en posant $t=x+2$.",
+       "sol": "$x=t-2$, $dx=dt$, bornes $2$ et $4$ : $I=\\int_{2}^{4}(t-2)\\sqrt t\\,dt=\\left[\\frac25t^{5/2}-\\frac{4}{3}t^{3/2}\\right]_{2}^{4}=\\frac{16 \\sqrt{2}}{15} + \\frac{32}{15}$."
+      },
+      {
+       "ans": "1192/15",
+       "enonce": "Calculer $I=\\int_0^{8}x\\sqrt{x+1}\\,dx$ en posant $t=x+1$.",
+       "sol": "$x=t-1$, $dx=dt$, bornes $1$ et $9$ : $I=\\int_{1}^{9}(t-1)\\sqrt t\\,dt=\\left[\\frac25t^{5/2}-\\frac{2}{3}t^{3/2}\\right]_{1}^{9}=\\frac{1192}{15}$."
+      },
+      {
+       "ans": "-16/5 + 12*sqrt(3)/5",
+       "enonce": "Calculer $I=\\int_0^{1}x\\sqrt{x+3}\\,dx$ en posant $t=x+3$.",
+       "sol": "$x=t-3$, $dx=dt$, bornes $3$ et $4$ : $I=\\int_{3}^{4}(t-3)\\sqrt t\\,dt=\\left[\\frac25t^{5/2}-2t^{3/2}\\right]_{3}^{4}=-\\frac{16}{5} + \\frac{12 \\sqrt{3}}{5}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$)",
@@ -1683,6 +3123,26 @@
        "ans": "pi/12",
        "enonce": "Calculer $I=\\int_{-1}^2\\frac{dx}{(x+1)^2+9}$.",
        "sol": "$t=x+1$ : $\\left[\\frac13\\arctan\\frac t3\\right]_0^3=\\frac13\\cdot\\frac\\pi4=\\frac\\pi{12}$."
+      },
+      {
+       "ans": "pi/12",
+       "enonce": "À l'aide du changement de variable $x=3t+2$, calculer $I=\\int_{2}^{5}\\frac{dx}{(x-2)^2+9}$.",
+       "sol": "$dx=3\\,dt$, $(x-2)^2+9=9(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{3}\\int_0^{1}\\frac{dt}{1+t^2}=\\frac1{3}\\arctan1=\\frac{\\pi}{12}$."
+      },
+      {
+       "ans": "pi/20",
+       "enonce": "À l'aide du changement de variable $x=5t+3$, calculer $I=\\int_{3}^{8}\\frac{dx}{(x-3)^2+25}$.",
+       "sol": "$dx=5\\,dt$, $(x-3)^2+25=25(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{5}\\int_0^{1}\\frac{dt}{1+t^2}=\\frac1{5}\\arctan1=\\frac{\\pi}{20}$."
+      },
+      {
+       "ans": "pi/12",
+       "enonce": "À l'aide du changement de variable $x=4t-2$, calculer $I=\\int_{-2}^{-2 + 4 \\sqrt{3}}\\frac{dx}{(x+2)^2+16}$.",
+       "sol": "$dx=4\\,dt$, $(x+2)^2+16=16(t^2+1)$, bornes $0$ et $\\sqrt{3}$ : $I=\\frac1{4}\\int_0^{\\sqrt{3}}\\frac{dt}{1+t^2}=\\frac1{4}\\arctan\\sqrt{3}=\\frac{\\pi}{12}$."
+      },
+      {
+       "ans": "pi/8",
+       "enonce": "À l'aide du changement de variable $x=2t+4$, calculer $I=\\int_{4}^{6}\\frac{dx}{(x-4)^2+4}$.",
+       "sol": "$dx=2\\,dt$, $(x-4)^2+4=4(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{2}\\int_0^{1}\\frac{dt}{1+t^2}=\\frac1{2}\\arctan1=\\frac{\\pi}{8}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -1701,6 +3161,26 @@
        "ans": "Rational(3,2)-2*log(2)",
        "enonce": "Calculer $I=\\int_0^1\\frac{x^2}{(x+1)^2}\\,dx$ avec $t=x+1$.",
        "sol": "$\\int_1^2\\frac{(t-1)^2}{t^2}dt=\\int_1^2\\left(1-\\frac2t+\\frac1{t^2}\\right)dt=1-2\\ln2+\\frac12$."
+      },
+      {
+       "ans": "5/3 - 4*log(3/2)",
+       "enonce": "Calculer $I=\\int_0^{1}\\frac{x^2}{(x+2)^2}\\,dx$ en posant $t=x+2$.",
+       "sol": "$x=t-2$ : $\\frac{(t-2)^2}{t^2}=1-\\frac{4}t+\\frac{4}{t^2}$. $I=\\left[t-4\\ln t-\\frac{4}t\\right]_{2}^{3}=\\frac{5}{3} - 4 \\ln\\left(\\frac{3}{2}\\right)$."
+      },
+      {
+       "ans": "8/3 - 2*log(3)",
+       "enonce": "Calculer $I=\\int_0^{2}\\frac{x^2}{(x+1)^2}\\,dx$ en posant $t=x+1$.",
+       "sol": "$x=t-1$ : $\\frac{(t-1)^2}{t^2}=1-\\frac{2}t+\\frac{1}{t^2}$. $I=\\left[t-2\\ln t-\\frac{1}t\\right]_{1}^{3}=\\frac{8}{3} - 2 \\ln3$."
+      },
+      {
+       "ans": "9/2 - 6*log(2)",
+       "enonce": "Calculer $I=\\int_0^{3}\\frac{x^2}{(x+3)^2}\\,dx$ en posant $t=x+3$.",
+       "sol": "$x=t-3$ : $\\frac{(t-3)^2}{t^2}=1-\\frac{6}t+\\frac{9}{t^2}$. $I=\\left[t-6\\ln t-\\frac{9}t\\right]_{3}^{6}=\\frac{9}{2} - 6 \\ln2$."
+      },
+      {
+       "ans": "3 - 4*log(2)",
+       "enonce": "Calculer $I=\\int_0^{2}\\frac{x^2}{(x+2)^2}\\,dx$ en posant $t=x+2$.",
+       "sol": "$x=t-2$ : $\\frac{(t-2)^2}{t^2}=1-\\frac{4}t+\\frac{4}{t^2}$. $I=\\left[t-4\\ln t-\\frac{4}t\\right]_{2}^{4}=3 - 4 \\ln2$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1t\\to\\ln|t|$ · $\\frac1{t^2}\\to-\\frac1t$",
@@ -1728,6 +3208,26 @@
        "ans": "pi/12",
        "enonce": "Calculer $I=\\int_0^3\\frac{dx}{x^2+9}$.",
        "sol": "$x=3u$ : $\\left[\\frac13\\arctan\\frac x3\\right]_0^3=\\frac\\pi{12}$."
+      },
+      {
+       "ans": "pi/16",
+       "enonce": "Calculer $I=\\int_0^{4}\\frac{dx}{x^2+16}$ en posant $t=\\frac x{4}$.",
+       "sol": "$dx=4\\,dt$, $x^2+16=16(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{4}\\arctan1=\\frac{\\pi}{16}$."
+      },
+      {
+       "ans": "pi/20",
+       "enonce": "Calculer $I=\\int_0^{5}\\frac{dx}{x^2+25}$ en posant $t=\\frac x{5}$.",
+       "sol": "$dx=5\\,dt$, $x^2+25=25(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{5}\\arctan1=\\frac{\\pi}{20}$."
+      },
+      {
+       "ans": "pi/24",
+       "enonce": "Calculer $I=\\int_0^{6}\\frac{dx}{x^2+36}$ en posant $t=\\frac x{6}$.",
+       "sol": "$dx=6\\,dt$, $x^2+36=36(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{6}\\arctan1=\\frac{\\pi}{24}$."
+      },
+      {
+       "ans": "pi/28",
+       "enonce": "Calculer $I=\\int_0^{7}\\frac{dx}{x^2+49}$ en posant $t=\\frac x{7}$.",
+       "sol": "$dx=7\\,dt$, $x^2+49=49(t^2+1)$, bornes $0$ et $1$ : $I=\\frac1{7}\\arctan1=\\frac{\\pi}{28}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -1746,6 +3246,26 @@
        "ans": "pi*sqrt(2)/8",
        "enonce": "Calculer $I=\\int_0^{\\sqrt2}\\frac{dx}{x^2+2}$.",
        "sol": "$\\left[\\frac1{\\sqrt2}\\arctan\\frac x{\\sqrt2}\\right]_0^{\\sqrt2}=\\frac1{\\sqrt2}\\cdot\\frac\\pi4=\\frac{\\pi\\sqrt2}8$."
+      },
+      {
+       "ans": "sqrt(5)*pi/20",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{5}}\\frac{dx}{x^2+5}$ en posant $t=\\frac x{\\sqrt{5}}$.",
+       "sol": "$dx=\\sqrt{5}\\,dt$, $x^2+5=5(t^2+1)$, borne haute $t=1$ : $I=\\frac1{\\sqrt{5}}\\arctan1=\\frac{\\sqrt{5} \\pi}{20}$."
+      },
+      {
+       "ans": "sqrt(6)*pi/24",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{6}}\\frac{dx}{x^2+6}$ en posant $t=\\frac x{\\sqrt{6}}$.",
+       "sol": "$dx=\\sqrt{6}\\,dt$, $x^2+6=6(t^2+1)$, borne haute $t=1$ : $I=\\frac1{\\sqrt{6}}\\arctan1=\\frac{\\sqrt{6} \\pi}{24}$."
+      },
+      {
+       "ans": "sqrt(3)*pi/9",
+       "enonce": "Calculer $I=\\int_0^{3}\\frac{dx}{x^2+3}$ en posant $t=\\frac x{\\sqrt{3}}$.",
+       "sol": "$dx=\\sqrt{3}\\,dt$, $x^2+3=3(t^2+1)$, borne haute $t=\\sqrt{3}$ : $I=\\frac1{\\sqrt{3}}\\arctan\\sqrt{3}=\\frac{\\sqrt{3} \\pi}{9}$."
+      },
+      {
+       "ans": "sqrt(7)*pi/28",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{7}}\\frac{dx}{x^2+7}$ en posant $t=\\frac x{\\sqrt{7}}$.",
+       "sol": "$dx=\\sqrt{7}\\,dt$, $x^2+7=7(t^2+1)$, borne haute $t=1$ : $I=\\frac1{\\sqrt{7}}\\arctan1=\\frac{\\sqrt{7} \\pi}{28}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -1764,6 +3284,26 @@
        "ans": "pi/6",
        "enonce": "Calculer $I=\\int_0^{2\\sqrt3}\\frac{dx}{4+x^2}$.",
        "sol": "$\\left[\\frac12\\arctan\\frac x2\\right]_0^{2\\sqrt3}=\\frac12\\cdot\\frac\\pi3=\\frac\\pi6$."
+      },
+      {
+       "ans": "pi/9",
+       "enonce": "Calculer $I=\\int_0^{3 \\sqrt{3}}\\frac{dx}{9+x^2}$ en posant $t=\\frac x{3}$.",
+       "sol": "$dx=3\\,dt$, $9+x^2=9(1+t^2)$, borne haute $t=\\sqrt{3}$ : $I=\\frac1{3}\\arctan\\sqrt{3}=\\frac{\\pi}{9}$."
+      },
+      {
+       "ans": "pi/15",
+       "enonce": "Calculer $I=\\int_0^{5 \\sqrt{3}}\\frac{dx}{25+x^2}$ en posant $t=\\frac x{5}$.",
+       "sol": "$dx=5\\,dt$, $25+x^2=25(1+t^2)$, borne haute $t=\\sqrt{3}$ : $I=\\frac1{5}\\arctan\\sqrt{3}=\\frac{\\pi}{15}$."
+      },
+      {
+       "ans": "pi/18",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{3}}\\frac{dx}{9+x^2}$ en posant $t=\\frac x{3}$.",
+       "sol": "$dx=3\\,dt$, $9+x^2=9(1+t^2)$, borne haute $t=\\frac{\\sqrt{3}}{3}$ : $I=\\frac1{3}\\arctan\\frac{\\sqrt{3}}{3}=\\frac{\\pi}{18}$."
+      },
+      {
+       "ans": "pi/36",
+       "enonce": "Calculer $I=\\int_0^{2 \\sqrt{3}}\\frac{dx}{36+x^2}$ en posant $t=\\frac x{6}$.",
+       "sol": "$dx=6\\,dt$, $36+x^2=36(1+t^2)$, borne haute $t=\\frac{\\sqrt{3}}{3}$ : $I=\\frac1{6}\\arctan\\frac{\\sqrt{3}}{3}=\\frac{\\pi}{36}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -1782,6 +3322,26 @@
        "ans": "pi/6",
        "enonce": "Calculer $I=\\int_{-\\ln\\sqrt3}^{\\ln\\sqrt3}\\frac{dt}{e^{-t}+e^t}$.",
        "sol": "$u=e^t$ : $\\int_{1/\\sqrt3}^{\\sqrt3}\\frac{du}{1+u^2}=\\frac\\pi3-\\frac\\pi6=\\frac\\pi6$."
+      },
+      {
+       "ans": "pi/12",
+       "enonce": "Calculer $I=\\int_{-\\ln\\sqrt3}^{0}\\frac{dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "$dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $I=\\left[\\arctan x\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\pi}{12}$."
+      },
+      {
+       "ans": "pi/4",
+       "enonce": "Calculer $I=\\int_{0}^{\\ln\\sqrt3}\\frac{3\\,dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "$dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $I=3\\left[\\arctan x\\right]_{1}^{\\sqrt{3}}=\\frac{\\pi}{4}$."
+      },
+      {
+       "ans": "pi",
+       "enonce": "Calculer $I=\\int_{-\\ln\\sqrt3}^{\\ln\\sqrt3}\\frac{6\\,dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "$dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $I=6\\left[\\arctan x\\right]_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}=\\pi$."
+      },
+      {
+       "ans": "pi/6",
+       "enonce": "Calculer $I=\\int_{-\\ln\\sqrt3}^{0}\\frac{2\\,dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "$dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $I=2\\left[\\arctan x\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\pi}{6}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $x=e^t$ : $dt=\\frac{dx}x$ · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -1809,6 +3369,26 @@
        "ans": "2",
        "enonce": "Calculer $I=\\int_0^1e^{\\sqrt x}\\,dx$ avec $t=\\sqrt x$.",
        "sol": "$dx=2t\\,dt$ : $\\int_0^12te^t\\,dt=2\\left[(t-1)e^t\\right]_0^1=2$."
+      },
+      {
+       "ans": "2 + 4*exp(3)",
+       "enonce": "Calculer $I=\\int_{0}^{9}e^{\\sqrt x}\\,dx$ en posant $t=\\sqrt x$.",
+       "sol": "$x=t^2$, $dx=2t\\,dt$ : $I=\\int_{0}^{3}2te^t\\,dt$, puis IPP : $\\left[2(t-1)e^t\\right]_{0}^{3}=2 + 4 e^{3}$."
+      },
+      {
+       "ans": "2 + 6*exp(4)",
+       "enonce": "Calculer $I=\\int_{0}^{16}e^{\\sqrt x}\\,dx$ en posant $t=\\sqrt x$.",
+       "sol": "$x=t^2$, $dx=2t\\,dt$ : $I=\\int_{0}^{4}2te^t\\,dt$, puis IPP : $\\left[2(t-1)e^t\\right]_{0}^{4}=2 + 6 e^{4}$."
+      },
+      {
+       "ans": "2*exp(2)",
+       "enonce": "Calculer $I=\\int_{1}^{4}e^{\\sqrt x}\\,dx$ en posant $t=\\sqrt x$.",
+       "sol": "$x=t^2$, $dx=2t\\,dt$ : $I=\\int_{1}^{2}2te^t\\,dt$, puis IPP : $\\left[2(t-1)e^t\\right]_{1}^{2}=2 e^{2}$."
+      },
+      {
+       "ans": "4*exp(3)",
+       "enonce": "Calculer $I=\\int_{1}^{9}e^{\\sqrt x}\\,dx$ en posant $t=\\sqrt x$.",
+       "sol": "$x=t^2$, $dx=2t\\,dt$ : $I=\\int_{1}^{3}2te^t\\,dt$, puis IPP : $\\left[2(t-1)e^t\\right]_{1}^{3}=4 e^{3}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\sqrt x$ : $x=t^2$, $dx=2t\\,dt$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$",
@@ -1827,6 +3407,26 @@
        "ans": "4",
        "enonce": "Calculer $I=\\int_1^{e^2}\\frac{\\ln x}{\\sqrt x}\\,dx$.",
        "sol": "$\\left[2\\sqrt x\\ln x-4\\sqrt x\\right]_1^{e^2}=(4e-4e)-(0-4)=4$."
+      },
+      {
+       "ans": "4 + 2*exp(3/2)",
+       "enonce": "Calculer $I=\\int_1^{e^{3}}\\frac{\\ln x}{\\sqrt x}\\,dx$ en posant $t=\\ln x$.",
+       "sol": "$x=e^t$, $dx=e^t\\,dt$ : $I=\\int_0^{3}te^{t/2}\\,dt$, puis IPP : $\\left[(2t-4)e^{t/2}\\right]_0^{3}=4 + 2 e^{\\frac{3}{2}}$."
+      },
+      {
+       "ans": "4 + 4*exp(2)",
+       "enonce": "Calculer $I=\\int_1^{e^{4}}\\frac{\\ln x}{\\sqrt x}\\,dx$ en posant $t=\\ln x$.",
+       "sol": "$x=e^t$, $dx=e^t\\,dt$ : $I=\\int_0^{4}te^{t/2}\\,dt$, puis IPP : $\\left[(2t-4)e^{t/2}\\right]_0^{4}=4 + 4 e^{2}$."
+      },
+      {
+       "ans": "1 - 2*exp(-1)",
+       "enonce": "Calculer $I=\\int_1^{e}\\frac{\\ln x}{x^2}\\,dx$ en posant $t=\\ln x$.",
+       "sol": "$x=e^t$, $dx=e^t\\,dt$ : $I=\\int_0^{1}te^{-t}\\,dt$, puis IPP : $\\left[-(t+1)e^{-t}\\right]_0^{1}=1 - \\frac{2}{e}$."
+      },
+      {
+       "ans": "1 - 3*exp(-2)",
+       "enonce": "Calculer $I=\\int_1^{e^{2}}\\frac{\\ln x}{x^2}\\,dx$ en posant $t=\\ln x$.",
+       "sol": "$x=e^t$, $dx=e^t\\,dt$ : $I=\\int_0^{2}te^{-t}\\,dt$, puis IPP : $\\left[-(t+1)e^{-t}\\right]_0^{2}=1 - \\frac{3}{e^{2}}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\ln x$ : $x=e^t$, $dx=e^t\\,dt$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$",
@@ -1845,6 +3445,26 @@
        "ans": "pi/2",
        "enonce": "Calculer $I=\\int_{-1}^0\\frac{dx}{(x+2)\\sqrt{x+1}}$ avec $t=\\sqrt{x+1}$.",
        "sol": "$dx=2t\\,dt$ : $\\int_0^1\\frac{2\\,dt}{t^2+1}=2\\cdot\\frac\\pi4=\\frac\\pi2$."
+      },
+      {
+       "ans": "pi/3",
+       "enonce": "Calculer $I=\\int_{-\\frac{2}{3}}^{2}\\frac{dx}{(x+2)\\sqrt{x+1}}$ en posant $t=\\sqrt{x+1}$.",
+       "sol": "$x=t^2-1$, $dx=2t\\,dt$, bornes $\\frac{\\sqrt{3}}{3}$ et $\\sqrt{3}$ : $I=\\int_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}\\frac{2\\,dt}{t^2+1}=2\\left[\\arctan t\\right]_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}=\\frac{\\pi}{3}$."
+      },
+      {
+       "ans": "pi/12",
+       "enonce": "Calculer $I=\\int_{4}^{12}\\frac{dx}{(x+4)\\sqrt{x}}$ en posant $t=\\sqrt{x}$.",
+       "sol": "$x=t^2$, $dx=2t\\,dt$, bornes $2$ et $2 \\sqrt{3}$ : $I=\\int_{2}^{2 \\sqrt{3}}\\frac{2\\,dt}{t^2+4}=\\left[\\arctan\\frac t2\\right]_{2}^{2 \\sqrt{3}}=\\frac{\\pi}{12}$."
+      },
+      {
+       "ans": "pi/9",
+       "enonce": "Calculer $I=\\int_{1}^{25}\\frac{dx}{(x+11)\\sqrt{x+2}}$ en posant $t=\\sqrt{x+2}$.",
+       "sol": "$x=t^2-2$, $dx=2t\\,dt$, bornes $\\sqrt{3}$ et $3 \\sqrt{3}$ : $I=\\int_{\\sqrt{3}}^{3 \\sqrt{3}}\\frac{2\\,dt}{t^2+9}=\\frac{2}{3}\\left[\\arctan\\frac t3\\right]_{\\sqrt{3}}^{3 \\sqrt{3}}=\\frac{\\pi}{9}$."
+      },
+      {
+       "ans": "pi/6",
+       "enonce": "Calculer $I=\\int_{\\frac{4}{3}}^{2}\\frac{dx}{x\\sqrt{x-1}}$ en posant $t=\\sqrt{x-1}$.",
+       "sol": "$x=t^2+1$, $dx=2t\\,dt$, bornes $\\frac{\\sqrt{3}}{3}$ et $1$ : $I=\\int_{\\frac{\\sqrt{3}}{3}}^{1}\\frac{2\\,dt}{t^2+1}=2\\left[\\arctan t\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\pi}{6}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\sqrt{x+2}$ : $x=t^2-2$, $dx=2t\\,dt$ · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -1863,6 +3483,26 @@
        "ans": "log(3)/2",
        "enonce": "Calculer $I=\\int_{\\pi/4}^{\\pi/3}\\frac{dt}{\\sin t\\cos t}$.",
        "sol": "$\\frac1{\\sin t\\cos t}=\\frac{1+\\tan^2t}{\\tan t}$, donc $\\left[\\ln\\tan t\\right]_{\\pi/4}^{\\pi/3}=\\ln\\sqrt3=\\frac{\\ln3}2$."
+      },
+      {
+       "ans": "log(sqrt(3))",
+       "enonce": "Calculer $I=\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}\\frac{dt}{\\sin t\\cos t}$ en posant $x=\\tan t$.",
+       "sol": "$dx=(1+\\tan^2t)\\,dt$ et $\\frac1{\\sin t\\cos t}=\\frac{1+\\tan^2t}{\\tan t}$ : $I=\\left[\\ln x\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\ln3}{2}$."
+      },
+      {
+       "ans": "2*log(sqrt(3))",
+       "enonce": "Calculer $I=\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}\\frac{2\\,dt}{\\sin t\\cos t}$ en posant $x=\\tan t$.",
+       "sol": "$dx=(1+\\tan^2t)\\,dt$ et $\\frac1{\\sin t\\cos t}=\\frac{1+\\tan^2t}{\\tan t}$ : $I=2\\left[\\ln x\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\ln3$."
+      },
+      {
+       "ans": "3*log(3)",
+       "enonce": "Calculer $I=\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\frac{3\\,dt}{\\sin t\\cos t}$ en posant $x=\\tan t$.",
+       "sol": "$dx=(1+\\tan^2t)\\,dt$ et $\\frac1{\\sin t\\cos t}=\\frac{1+\\tan^2t}{\\tan t}$ : $I=3\\left[\\ln x\\right]_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}=3 \\ln3$."
+      },
+      {
+       "ans": "4*log(sqrt(3))",
+       "enonce": "Calculer $I=\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}}\\frac{4\\,dt}{\\sin t\\cos t}$ en posant $x=\\tan t$.",
+       "sol": "$dx=(1+\\tan^2t)\\,dt$ et $\\frac1{\\sin t\\cos t}=\\frac{1+\\tan^2t}{\\tan t}$ : $I=4\\left[\\ln x\\right]_{1}^{\\sqrt{3}}=2 \\ln3$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $x=\\tan t$ : $dx=\\frac{dt}{\\cos^2t}$ · $\\frac1x\\to\\ln|x|$",
@@ -1886,6 +3526,24 @@
      "id": "x1",
      "src": "Contrôle S1 nov. 2021, ex. 3 (4,5 points)",
      "enonce": "1. Calculer directement $I=\\int_0^1(x^2+1)\\sqrt{x^3+3x+1}\\,dx$.\n2. Calculer, en intégrant par parties, $J=\\int_0^1(2x+1)e^{2x}\\,dx$.\n3. À l'aide du changement de variable $x=2t+1$, calculer $K=\\int_1^{2\\sqrt3+1}\\frac{dx}{(x-1)^2+4}$.",
+     "variants": [
+      {
+       "enonce": "1. Calculer directement $I=\\int_0^1(x^2+1)\\sqrt{x^3+3x+4}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^1(4x+1)e^{2x}\\,dx$.\n3. À l'aide du changement de variable $x=3t+2$, calculer $K=\\int_{2}^{5}\\frac{dx}{(x-2)^2+9}$.",
+       "sol": "**1.** $u=x^3+3x+4$, $u'=3(x^2+1)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(8^{3/2}-4^{3/2}\\right)=-\\frac{16}{9} + \\frac{32 \\sqrt{2}}{9}$.\n\n**2.** $u=4x+1$, $u'=4$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $J=\\left[\\frac{1}{2}(4x+1)e^{2x}\\right]_0^1-2\\int_0^1e^{2x}\\,dx=\\frac{1}{2} + \\frac{3 e^{2}}{2}$.\n\n**3.** $dx=3\\,dt$, $(x-2)^2+9=9(t^2+1)$, bornes $0$ et $1$ : $K=\\frac1{3}\\int_0^{1}\\frac{dt}{1+t^2}=\\frac1{3}\\arctan1=\\frac{\\pi}{12}$."
+      },
+      {
+       "enonce": "1. Calculer directement $I=\\int_0^1(x^2+2)\\sqrt{x^3+6x+2}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^1(2x+3)e^{x}\\,dx$.\n3. À l'aide du changement de variable $x=5t+3$, calculer $K=\\int_{3}^{8}\\frac{dx}{(x-3)^2+25}$.",
+       "sol": "**1.** $u=x^3+6x+2$, $u'=3(x^2+2)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(9^{3/2}-2^{3/2}\\right)=6 - \\frac{4 \\sqrt{2}}{9}$.\n\n**2.** $u=2x+3$, $u'=2$, $v'=e^{x}$, $v=e^{x}$. $J=\\left[(2x+3)e^{x}\\right]_0^1-2\\int_0^1e^{x}\\,dx=-1 + 3 e$.\n\n**3.** $dx=5\\,dt$, $(x-3)^2+25=25(t^2+1)$, bornes $0$ et $1$ : $K=\\frac1{5}\\int_0^{1}\\frac{dt}{1+t^2}=\\frac1{5}\\arctan1=\\frac{\\pi}{20}$."
+      },
+      {
+       "enonce": "1. Calculer directement $I=\\int_0^1(x^2+1)\\sqrt{x^3+3x+5}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^1(6x-1)e^{3x}\\,dx$.\n3. À l'aide du changement de variable $x=4t-2$, calculer $K=\\int_{-2}^{-2 + 4 \\sqrt{3}}\\frac{dx}{(x+2)^2+16}$.",
+       "sol": "**1.** $u=x^3+3x+5$, $u'=3(x^2+1)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(9^{3/2}-5^{3/2}\\right)=6 - \\frac{10 \\sqrt{5}}{9}$.\n\n**2.** $u=6x-1$, $u'=6$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $J=\\left[\\frac{1}{3}(6x-1)e^{3x}\\right]_0^1-2\\int_0^1e^{3x}\\,dx=1 + e^{3}$.\n\n**3.** $dx=4\\,dt$, $(x+2)^2+16=16(t^2+1)$, bornes $0$ et $\\sqrt{3}$ : $K=\\frac1{4}\\int_0^{\\sqrt{3}}\\frac{dt}{1+t^2}=\\frac1{4}\\arctan\\sqrt{3}=\\frac{\\pi}{12}$."
+      },
+      {
+       "enonce": "1. Calculer directement $I=\\int_0^1(x^2+4)\\sqrt{x^3+12x+3}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^1(2x+1)e^{-x}\\,dx$.\n3. À l'aide du changement de variable $x=2t+4$, calculer $K=\\int_{4}^{6}\\frac{dx}{(x-4)^2+4}$.",
+       "sol": "**1.** $u=x^3+12x+3$, $u'=3(x^2+4)$ : $\\left[\\frac13\\cdot\\frac23u^{3/2}\\right]_0^1=\\frac29\\left(16^{3/2}-3^{3/2}\\right)=\\frac{128}{9} - \\frac{2 \\sqrt{3}}{3}$.\n\n**2.** $u=2x+1$, $u'=2$, $v'=e^{-x}$, $v=-e^{-x}$. $J=\\left[-(2x+1)e^{-x}\\right]_0^1+2\\int_0^1e^{-x}\\,dx=3 - \\frac{5}{e}$.\n\n**3.** $dx=2\\,dt$, $(x-4)^2+4=4(t^2+1)$, bornes $0$ et $1$ : $K=\\frac1{2}\\int_0^{1}\\frac{dt}{1+t^2}=\\frac1{2}\\arctan1=\\frac{\\pi}{8}$."
+      }
+     ],
      "sol": "**1.** $u=x^3+3x+1$, $u'=3(x^2+1)$ : $I=\\frac13\\left[\\frac23u^{3/2}\\right]_0^1=\\frac29(5\\sqrt5-1)$.\n\n**2.** $u=2x+1$, $v=\\frac12e^{2x}$ : $\\left[\\frac{(2x+1)e^{2x}}2\\right]_0^1-\\int_0^1e^{2x}\\,dx=\\frac{3e^2-1}2-\\frac{e^2-1}2=e^2$.\n\n**3.** $dx=2\\,dt$, $(x-1)^2+4=4(t^2+1)$, bornes $0\\to\\sqrt3$ : $\\frac12\\int_0^{\\sqrt3}\\frac{dt}{1+t^2}=\\frac12\\cdot\\frac\\pi3=\\frac\\pi6$.",
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac12$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
      "copie": "**1.** Sur $[0,1]$, $u(x)=x^3+3x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3(x^2+1)$, donc $(x^2+1)\\sqrt{u}=\\dfrac13u'u^{1/2}$ et $u'u^{1/2}\\to\\dfrac23u^{3/2}$.\n$I=\\dfrac13\\left[\\dfrac23(x^3+3x+1)^{3/2}\\right]_0^1=\\dfrac29\\left(5^{3/2}-1\\right)=\\boxed{\\dfrac29(5\\sqrt5-1)}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=e^{2x}$, $v(x)=\\dfrac12e^{2x}$.\n$J=\\left[\\dfrac{(2x+1)e^{2x}}2\\right]_0^1-\\displaystyle\\int_0^1e^{2x}\\,dx$.\nCrochet : $\\dfrac{3e^2-1}2$ ; intégrale restante : $\\left[\\dfrac12e^{2x}\\right]_0^1=\\dfrac{e^2-1}2$.\n$J=\\dfrac{3e^2-1}2-\\dfrac{e^2-1}2=\\boxed{e^2}$.\n**3.** Changement de variable ($C^1$) : $x=2t+1\\iff t=\\dfrac{x-1}2$, $dx=2\\,dt$.\nBornes : $x=1\\to t=0$ ; $x=2\\sqrt3+1\\to t=\\sqrt3$.\n$(x-1)^2+4=4t^2+4=4(t^2+1)$, donc $K=\\displaystyle\\int_0^{\\sqrt3}\\frac{2\\,dt}{4(t^2+1)}=\\frac12\\int_0^{\\sqrt3}\\frac{dt}{1+t^2}$.\n$K=\\dfrac12\\big[\\arctan t\\big]_0^{\\sqrt3}=\\dfrac12\\times\\dfrac\\pi3=\\boxed{\\dfrac\\pi6}$.",
@@ -1896,6 +3554,24 @@
      "id": "x2",
      "src": "Contrôle S1 nov. 2022, ex. 1 (5 points)",
      "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{2x^3+1}{(x^4+2x+1)^3}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^{\\pi/4}(2x+1)\\sin(2x)\\,dx$.\n3. Calculer $K=\\int_{-1}^1\\frac{dx}{(x+3)\\sqrt{x+2}}$ en posant $t=\\sqrt{x+2}$.",
+     "variants": [
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+1}{(x^3+3x+1)^{3}}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^{\\frac{\\pi}{4}}(3x+1)\\sin(2x)\\,dx$.\n3. Calculer $K=\\int_{-\\frac{2}{3}}^{2}\\frac{dx}{(x+2)\\sqrt{x+1}}$ en posant $t=\\sqrt{x+1}$.",
+       "sol": "**1.** $u=x^3+3x+1$, $u'=3(x^2+1)$, donc $f=\\frac13u'u^{-3}$ : $\\left[-\\frac1{6u^{2}}\\right]_0^1=\\frac{4}{25}$.\n\n**2.** $u=3x+1$, $u'=3$, $v'=\\sin(2x)$, $v=-\\frac{1}{2}\\cos(2x)$. $J=\\left[-\\frac{1}{2}(3x+1)\\cos(2x)\\right]_0^{\\frac{\\pi}{4}}+\\frac{3}{2}\\int_0^{\\frac{\\pi}{4}}\\cos(2x)\\,dx=\\frac{5}{4}$.\n\n**3.** $x=t^2-1$, $dx=2t\\,dt$, bornes $\\frac{\\sqrt{3}}{3}$ et $\\sqrt{3}$ : $K=\\int_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}\\frac{2\\,dt}{t^2+1}=2\\left[\\arctan t\\right]_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}=\\frac{\\pi}{3}$."
+      },
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+2}{(x^3+6x+1)^{2}}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^{\\frac{\\pi}{2}}(2x-1)\\cos(2x)\\,dx$.\n3. Calculer $K=\\int_{4}^{12}\\frac{dx}{(x+4)\\sqrt{x}}$ en posant $t=\\sqrt{x}$.",
+       "sol": "**1.** $u=x^3+6x+1$, $u'=3(x^2+2)$, donc $f=\\frac13u'u^{-2}$ : $\\left[-\\frac1{3u}\\right]_0^1=\\frac{7}{24}$.\n\n**2.** $u=2x-1$, $u'=2$, $v'=\\cos(2x)$, $v=\\frac{1}{2}\\sin(2x)$. $J=\\left[\\frac{1}{2}(2x-1)\\sin(2x)\\right]_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}}\\sin(2x)\\,dx=-1$.\n\n**3.** $x=t^2$, $dx=2t\\,dt$, bornes $2$ et $2 \\sqrt{3}$ : $K=\\int_{2}^{2 \\sqrt{3}}\\frac{2\\,dt}{t^2+4}=\\left[\\arctan\\frac t2\\right]_{2}^{2 \\sqrt{3}}=\\frac{\\pi}{12}$."
+      },
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+1}{(x^3+3x+2)^{2}}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^{\\frac{\\pi}{6}}(x+2)\\cos(3x)\\,dx$.\n3. Calculer $K=\\int_{1}^{25}\\frac{dx}{(x+11)\\sqrt{x+2}}$ en posant $t=\\sqrt{x+2}$.",
+       "sol": "**1.** $u=x^3+3x+2$, $u'=3(x^2+1)$, donc $f=\\frac13u'u^{-2}$ : $\\left[-\\frac1{3u}\\right]_0^1=\\frac{1}{9}$.\n\n**2.** $u=x+2$, $u'=1$, $v'=\\cos(3x)$, $v=\\frac{1}{3}\\sin(3x)$. $J=\\left[\\frac{1}{3}(x+2)\\sin(3x)\\right]_0^{\\frac{\\pi}{6}}-\\frac{1}{3}\\int_0^{\\frac{\\pi}{6}}\\sin(3x)\\,dx=\\frac{\\pi}{18} + \\frac{5}{9}$.\n\n**3.** $x=t^2-2$, $dx=2t\\,dt$, bornes $\\sqrt{3}$ et $3 \\sqrt{3}$ : $K=\\int_{\\sqrt{3}}^{3 \\sqrt{3}}\\frac{2\\,dt}{t^2+9}=\\frac{2}{3}\\left[\\arctan\\frac t3\\right]_{\\sqrt{3}}^{3 \\sqrt{3}}=\\frac{\\pi}{9}$."
+      },
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_0^1\\frac{x^2+2}{(x^3+6x+1)^{3}}\\,dx$.\n2. En intégrant par parties, calculer $J=\\int_0^{\\frac{\\pi}{4}}(4x+1)\\cos(2x)\\,dx$.\n3. Calculer $K=\\int_{\\frac{4}{3}}^{2}\\frac{dx}{x\\sqrt{x-1}}$ en posant $t=\\sqrt{x-1}$.",
+       "sol": "**1.** $u=x^3+6x+1$, $u'=3(x^2+2)$, donc $f=\\frac13u'u^{-3}$ : $\\left[-\\frac1{6u^{2}}\\right]_0^1=\\frac{21}{128}$.\n\n**2.** $u=4x+1$, $u'=4$, $v'=\\cos(2x)$, $v=\\frac{1}{2}\\sin(2x)$. $J=\\left[\\frac{1}{2}(4x+1)\\sin(2x)\\right]_0^{\\frac{\\pi}{4}}-2\\int_0^{\\frac{\\pi}{4}}\\sin(2x)\\,dx=-\\frac{1}{2} + \\frac{\\pi}{2}$.\n\n**3.** $x=t^2+1$, $dx=2t\\,dt$, bornes $\\frac{\\sqrt{3}}{3}$ et $1$ : $K=\\int_{\\frac{\\sqrt{3}}{3}}^{1}\\frac{2\\,dt}{t^2+1}=2\\left[\\arctan t\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\pi}{6}$."
+      }
+     ],
      "sol": "**1.** $u=x^4+2x+1$, $u'=2(2x^3+1)$ : $I=\\frac12\\left[-\\frac1{2u^2}\\right]_0^1=-\\frac1{64}+\\frac14=\\frac{15}{64}$.\n\n**2.** $u=2x+1$, $v=-\\frac12\\cos 2x$ : $\\left[-\\frac{(2x+1)\\cos2x}2\\right]_0^{\\pi/4}+\\int_0^{\\pi/4}\\cos2x\\,dx=\\frac12+\\frac12=1$.\n\n**3.** $x=t^2-2$, $dx=2t\\,dt$, $x+3=t^2+1$, bornes $1\\to\\sqrt3$ : $\\int_1^{\\sqrt3}\\frac{2\\,dt}{1+t^2}=2\\left(\\frac\\pi3-\\frac\\pi4\\right)=\\frac\\pi6$.",
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=-3$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\sin(ax)\\to-\\frac1a\\cos(ax)$ · $\\cos(ax)\\to\\frac1a\\sin(ax)$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\sqrt{x+2}$ : $x=t^2-2$, $dx=2t\\,dt$ · $\\frac1{1+t^2}\\to\\arctan t$",
      "copie": "**1.** Sur $[0,1]$, $u(x)=x^4+2x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x^3+2=2(2x^3+1)$, donc l'intégrande vaut $\\dfrac12u'u^{-3}$ et $u'u^{-3}\\to-\\dfrac1{2u^2}$.\n$I=\\dfrac12\\left[-\\dfrac1{2(x^4+2x+1)^2}\\right]_0^1=\\dfrac12\\left(-\\dfrac1{32}+\\dfrac12\\right)=-\\dfrac1{64}+\\dfrac14=\\boxed{\\dfrac{15}{64}}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le polynôme : $u(x)=2x+1$, $u'(x)=2$, $v'(x)=\\sin(2x)$, $v(x)=-\\dfrac12\\cos(2x)$.\n$J=\\left[-\\dfrac{(2x+1)\\cos(2x)}2\\right]_0^{\\pi/4}+\\displaystyle\\int_0^{\\pi/4}\\cos(2x)\\,dx$.\nCrochet : $0-\\left(-\\dfrac12\\right)=\\dfrac12$ ; intégrale restante : $\\left[\\dfrac12\\sin(2x)\\right]_0^{\\pi/4}=\\dfrac12$.\n$J=\\dfrac12+\\dfrac12=\\boxed{1}$.\n**3.** Changement de variable ($C^1$) : $t=\\sqrt{x+2}\\iff x=t^2-2$ ($t\\geqslant0$), $dx=2t\\,dt$.\nBornes : $x=-1\\to t=1$ ; $x=1\\to t=\\sqrt3$.\n$x+3=t^2+1$ et $\\sqrt{x+2}=t$, donc $K=\\displaystyle\\int_1^{\\sqrt3}\\frac{2t\\,dt}{(t^2+1)t}=2\\int_1^{\\sqrt3}\\frac{dt}{1+t^2}$.\n$K=2\\big[\\arctan t\\big]_1^{\\sqrt3}=2\\left(\\dfrac\\pi3-\\dfrac\\pi4\\right)=\\boxed{\\dfrac\\pi6}$.",
@@ -1906,6 +3582,24 @@
      "id": "x3",
      "src": "Examen B1-OBM oct. 2024, ex. 5 (6 points)",
      "enonce": "1. Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+2}{2x^2+4x+1}\\,dx$.\n2. Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $J=\\int_0^\\pi(x+1)\\cos\\frac x3\\,dx$.\n3. Calculer $K=\\int_0^{\\sqrt3}\\frac{dx}{3+x^2}$ en posant $t=\\frac x{\\sqrt3}$.",
+     "variants": [
+      {
+       "enonce": "1. Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+1}{x^2+x+1}\\,dx$.\n2. Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $J=\\int_0^{\\pi}(x+2)\\cos\\frac x{2}\\,dx$.\n3. Calculer $K=\\int_0^{3 \\sqrt{3}}\\frac{dx}{9+x^2}$ en posant $t=\\frac x{3}$.",
+       "sol": "**1.** $u=x^2+x+1$, $u'=2x+1$ : $\\left[\\ln(x^2+x+1)\\right]_0^1=\\ln3-\\ln1=\\ln3$.\n\n**2.** $u=x+2$, $u'=1$, $v'=\\cos\\frac x{2}$, $v=2\\sin\\frac x{2}$. $J=\\left[2(x+2)\\sin\\frac x{2}\\right]_0^{\\pi}-2\\int_0^{\\pi}\\sin\\frac x{2}\\,dx=2 \\pi$.\n\n**3.** $dx=3\\,dt$, $9+x^2=9(1+t^2)$, borne haute $t=\\sqrt{3}$ : $K=\\frac1{3}\\arctan\\sqrt{3}=\\frac{\\pi}{9}$."
+      },
+      {
+       "enonce": "1. Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+5}{x^2+5x+2}\\,dx$.\n2. Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $J=\\int_0^{\\pi}(2x+1)\\sin\\frac x{3}\\,dx$.\n3. Calculer $K=\\int_0^{5 \\sqrt{3}}\\frac{dx}{25+x^2}$ en posant $t=\\frac x{5}$.",
+       "sol": "**1.** $u=x^2+5x+2$, $u'=2x+5$ : $\\left[\\ln(x^2+5x+2)\\right]_0^1=\\ln8-\\ln2=\\ln4$.\n\n**2.** $u=2x+1$, $u'=2$, $v'=\\sin\\frac x{3}$, $v=-3\\cos\\frac x{3}$. $J=\\left[-3(2x+1)\\cos\\frac x{3}\\right]_0^{\\pi}+6\\int_0^{\\pi}\\cos\\frac x{3}\\,dx=-3 \\pi + \\frac{3}{2} + 9 \\sqrt{3}$.\n\n**3.** $dx=5\\,dt$, $25+x^2=25(1+t^2)$, borne haute $t=\\sqrt{3}$ : $K=\\frac1{5}\\arctan\\sqrt{3}=\\frac{\\pi}{15}$."
+      },
+      {
+       "enonce": "1. Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+4}{x^2+4x+1}\\,dx$.\n2. Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $J=\\int_0^{\\pi}(3x-1)\\sin\\frac x{2}\\,dx$.\n3. Calculer $K=\\int_0^{\\sqrt{3}}\\frac{dx}{9+x^2}$ en posant $t=\\frac x{3}$.",
+       "sol": "**1.** $u=x^2+4x+1$, $u'=2x+4$ : $\\left[\\ln(x^2+4x+1)\\right]_0^1=\\ln6-\\ln1=\\ln6$.\n\n**2.** $u=3x-1$, $u'=3$, $v'=\\sin\\frac x{2}$, $v=-2\\cos\\frac x{2}$. $J=\\left[-2(3x-1)\\cos\\frac x{2}\\right]_0^{\\pi}+6\\int_0^{\\pi}\\cos\\frac x{2}\\,dx=10$.\n\n**3.** $dx=3\\,dt$, $9+x^2=9(1+t^2)$, borne haute $t=\\frac{\\sqrt{3}}{3}$ : $K=\\frac1{3}\\arctan\\frac{\\sqrt{3}}{3}=\\frac{\\pi}{18}$."
+      },
+      {
+       "enonce": "1. Calculer directement avec une primitive $I=\\int_0^1\\frac{2x+2}{x^2+2x+5}\\,dx$.\n2. Via une IPP (posez $u$, $u'$, $v$, $v'$ et la formule), calculer $J=\\int_0^{\\pi}(x+3)\\sin\\frac x{3}\\,dx$.\n3. Calculer $K=\\int_0^{2 \\sqrt{3}}\\frac{dx}{36+x^2}$ en posant $t=\\frac x{6}$.",
+       "sol": "**1.** $u=x^2+2x+5$, $u'=2x+2$ : $\\left[\\ln(x^2+2x+5)\\right]_0^1=\\ln8-\\ln5=\\ln\\left(\\frac{8}{5}\\right)$.\n\n**2.** $u=x+3$, $u'=1$, $v'=\\sin\\frac x{3}$, $v=-3\\cos\\frac x{3}$. $J=\\left[-3(x+3)\\cos\\frac x{3}\\right]_0^{\\pi}+3\\int_0^{\\pi}\\cos\\frac x{3}\\,dx=-\\frac{3 \\pi}{2} + \\frac{9}{2} + \\frac{9 \\sqrt{3}}{2}$.\n\n**3.** $dx=6\\,dt$, $36+x^2=36(1+t^2)$, borne haute $t=\\frac{\\sqrt{3}}{3}$ : $K=\\frac1{6}\\arctan\\frac{\\sqrt{3}}{3}=\\frac{\\pi}{36}$."
+      }
+     ],
      "sol": "**1.** $u=2x^2+4x+1$, $u'=2(2x+2)$ : $\\frac12\\big[\\ln|u|\\big]_0^1=\\frac{\\ln7}2$.\n\n**2.** $u=x+1$, $v=3\\sin\\frac x3$ : $\\left[3(x+1)\\sin\\frac x3\\right]_0^\\pi-3\\int_0^\\pi\\sin\\frac x3\\,dx=\\frac{3\\sqrt3}2(\\pi+1)-3\\left[-3\\cos\\frac x3\\right]_0^\\pi=\\frac{3\\sqrt3}2(\\pi+1)-\\frac92$.\n\n**3.** Bornes $0\\to1$ : $\\frac1{\\sqrt3}\\arctan1=\\frac{\\pi}{4\\sqrt3}=\\frac{\\pi\\sqrt3}{12}$.",
      "formules": "$\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $\\cos(ax)\\to\\frac1a\\sin(ax)$ · $\\sin(ax)\\to-\\frac1a\\cos(ax)$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
      "copie": "**1.** Sur $[0,1]$, $u(x)=2x^2+4x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=4x+4=2(2x+2)$, donc l'intégrande vaut $\\dfrac12\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$I=\\dfrac12\\big[\\ln(2x^2+4x+1)\\big]_0^1=\\dfrac12(\\ln7-\\ln1)=\\boxed{\\dfrac{\\ln7}2}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^bu'(x)v(x)\\,dx$.\nOn dérive le polynôme : $u(x)=x+1$, $u'(x)=1$, $v'(x)=\\cos\\dfrac x3$, $v(x)=3\\sin\\dfrac x3$.\n$J=\\left[3(x+1)\\sin\\dfrac x3\\right]_0^\\pi-3\\displaystyle\\int_0^\\pi\\sin\\frac x3\\,dx$.\nCrochet : $3(\\pi+1)\\sin\\dfrac\\pi3=\\dfrac{3\\sqrt3}2(\\pi+1)$ ; intégrale restante : $\\left[-3\\cos\\dfrac x3\\right]_0^\\pi=-\\dfrac32+3=\\dfrac32$.\n$J=\\boxed{\\dfrac{3\\sqrt3}2(\\pi+1)-\\dfrac92}$.\n**3.** Changement de variable ($C^1$) : $t=\\dfrac x{\\sqrt3}\\iff x=\\sqrt3\\,t$, $dx=\\sqrt3\\,dt$.\nBornes : $x=0\\to t=0$ ; $x=\\sqrt3\\to t=1$.\n$3+x^2=3(1+t^2)$, donc $K=\\displaystyle\\int_0^1\\frac{\\sqrt3\\,dt}{3(1+t^2)}=\\frac1{\\sqrt3}\\int_0^1\\frac{dt}{1+t^2}$.\n$K=\\dfrac1{\\sqrt3}\\arctan1=\\dfrac{\\pi}{4\\sqrt3}=\\boxed{\\dfrac{\\pi\\sqrt3}{12}}$.",
@@ -1916,6 +3610,24 @@
      "id": "x4",
      "src": "Contrôle 1 S1 nov. 2020, ex. 3 (5 points)",
      "enonce": "1. Dériver $f(x)=\\sin(e^{3x}+2)$.\n2. Calculer $J=\\int_0^1\\frac{dx}{x^2+3}$ en posant $t=\\frac x{\\sqrt3}$.\n3. À l'aide d'une IPP, calculer $K=\\int_1^e\\frac{\\ln x}{\\sqrt x}\\,dx$.",
+     "variants": [
+      {
+       "enonce": "1. Dériver $f(x)=\\sin(e^{2x}+1)$.\n2. Calculer $J=\\int_0^{\\sqrt{5}}\\frac{dx}{x^2+5}$ en posant $t=\\frac x{\\sqrt{5}}$.\n3. Par IPP, calculer $K=\\int_1^{4}\\frac{\\ln x}{\\sqrt x}\\,dx$.",
+       "sol": "**1.** $u=e^{2x}+1$, $u'=2e^{2x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=2e^{2x}\\cos(e^{2x}+1)$.\n\n**2.** $dx=\\sqrt{5}\\,dt$, $x^2+5=5(t^2+1)$, borne haute $t=1$ : $J=\\frac1{\\sqrt{5}}\\arctan1=\\frac{\\sqrt{5} \\pi}{20}$.\n\n**3.** $u=\\ln x$, $u'=\\frac1x$, $v=2\\sqrt x$. $K=\\left[2\\sqrt x\\ln x\\right]_1^{4}-\\int_1^{4}u'v\\,dx=\\left[2\\sqrt x\\ln x-4\\sqrt x\\right]_1^{4}=-4 + 4 \\ln4$."
+      },
+      {
+       "enonce": "1. Dériver $f(x)=\\sin(e^{4x}-3)$.\n2. Calculer $J=\\int_0^{\\sqrt{6}}\\frac{dx}{x^2+6}$ en posant $t=\\frac x{\\sqrt{6}}$.\n3. Par IPP, calculer $K=\\int_1^{e^{2}}\\frac{\\ln x}{\\sqrt x}\\,dx$.",
+       "sol": "**1.** $u=e^{4x}-3$, $u'=4e^{4x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=4e^{4x}\\cos(e^{4x}-3)$.\n\n**2.** $dx=\\sqrt{6}\\,dt$, $x^2+6=6(t^2+1)$, borne haute $t=1$ : $J=\\frac1{\\sqrt{6}}\\arctan1=\\frac{\\sqrt{6} \\pi}{24}$.\n\n**3.** $u=\\ln x$, $u'=\\frac1x$, $v=2\\sqrt x$. $K=\\left[2\\sqrt x\\ln x\\right]_1^{e^{2}}-\\int_1^{e^{2}}u'v\\,dx=\\left[2\\sqrt x\\ln x-4\\sqrt x\\right]_1^{e^{2}}=4$."
+      },
+      {
+       "enonce": "1. Dériver $f(x)=\\sin(e^{-x}+2)$.\n2. Calculer $J=\\int_0^{3}\\frac{dx}{x^2+3}$ en posant $t=\\frac x{\\sqrt{3}}$.\n3. Par IPP, calculer $K=\\int_1^{4}\\sqrt x\\ln x\\,dx$.",
+       "sol": "**1.** $u=e^{-x}+2$, $u'=-e^{-x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=-e^{-x}\\cos(e^{-x}+2)$.\n\n**2.** $dx=\\sqrt{3}\\,dt$, $x^2+3=3(t^2+1)$, borne haute $t=\\sqrt{3}$ : $J=\\frac1{\\sqrt{3}}\\arctan\\sqrt{3}=\\frac{\\sqrt{3} \\pi}{9}$.\n\n**3.** $u=\\ln x$, $u'=\\frac1x$, $v=\\frac23x\\sqrt x$. $K=\\left[\\frac23x\\sqrt x\\ln x\\right]_1^{4}-\\int_1^{4}u'v\\,dx=\\left[\\frac23x\\sqrt x\\ln x-\\frac49x\\sqrt x\\right]_1^{4}=-\\frac{28}{9} + \\frac{16 \\ln4}{3}$."
+      },
+      {
+       "enonce": "1. Dériver $f(x)=\\sin(e^{5x}+3)$.\n2. Calculer $J=\\int_0^{\\sqrt{7}}\\frac{dx}{x^2+7}$ en posant $t=\\frac x{\\sqrt{7}}$.\n3. Par IPP, calculer $K=\\int_1^{e}x\\sqrt x\\ln x\\,dx$.",
+       "sol": "**1.** $u=e^{5x}+3$, $u'=5e^{5x}$, $(\\sin u)'=u'\\cos u$ : $f'(x)=5e^{5x}\\cos(e^{5x}+3)$.\n\n**2.** $dx=\\sqrt{7}\\,dt$, $x^2+7=7(t^2+1)$, borne haute $t=1$ : $J=\\frac1{\\sqrt{7}}\\arctan1=\\frac{\\sqrt{7} \\pi}{28}$.\n\n**3.** $u=\\ln x$, $u'=\\frac1x$, $v=\\frac25x^2\\sqrt x$. $K=\\left[\\frac25x^2\\sqrt x\\ln x\\right]_1^{e}-\\int_1^{e}u'v\\,dx=\\left[\\frac25x^2\\sqrt x\\ln x-\\frac4{25}x^2\\sqrt x\\right]_1^{e}=\\frac{4}{25} + \\frac{6 e^{\\frac{5}{2}}}{25}$."
+      }
+     ],
      "sol": "**1.** $u=e^{3x}+2$, $u'=3e^{3x}$ : $f'(x)=3e^{3x}\\cos(e^{3x}+2)$.\n\n**2.** $x^2+3=3(t^2+1)$, $dx=\\sqrt3\\,dt$, bornes $0\\to\\frac1{\\sqrt3}$ : $\\frac1{\\sqrt3}\\arctan\\frac1{\\sqrt3}=\\frac{\\pi}{6\\sqrt3}=\\frac{\\pi\\sqrt3}{18}$.\n\n**3.** $u=\\ln x$, $v=2\\sqrt x$ : $[2\\sqrt x\\ln x]_1^e-\\int_1^e\\frac2{\\sqrt x}\\,dx=2\\sqrt e-(4\\sqrt e-4)=4-2\\sqrt e$.",
      "formules": "$(\\sin u)'=u'\\cos u$ · $(e^{ax})'=ae^{ax}$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver $\\ln$ : $u=\\ln x$, $u'=\\frac1x$ · $\\frac1{\\sqrt x}\\to2\\sqrt x$",
      "copie": "**1.** $f=\\sin u$ avec $u(x)=e^{3x}+2$, $u'(x)=3e^{3x}$.\nFormule : $(\\sin u)'=u'\\cos u$.\n$f'(x)=\\boxed{3e^{3x}\\cos(e^{3x}+2)}$.\n**2.** Changement de variable ($C^1$) : $t=\\dfrac x{\\sqrt3}\\iff x=\\sqrt3\\,t$, $dx=\\sqrt3\\,dt$.\nBornes : $x=0\\to t=0$ ; $x=1\\to t=\\dfrac1{\\sqrt3}$.\n$x^2+3=3(t^2+1)$, donc $J=\\displaystyle\\int_0^{1/\\sqrt3}\\frac{\\sqrt3\\,dt}{3(t^2+1)}=\\frac1{\\sqrt3}\\int_0^{1/\\sqrt3}\\frac{dt}{1+t^2}$.\n$J=\\dfrac1{\\sqrt3}\\arctan\\dfrac1{\\sqrt3}=\\dfrac1{\\sqrt3}\\times\\dfrac\\pi6=\\boxed{\\dfrac{\\pi\\sqrt3}{18}}$.\n**3.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu\\,v'=[uv]_a^b-\\int_a^bu'v$.\nOn dérive le $\\ln$ : $u(x)=\\ln x$, $u'(x)=\\dfrac1x$, $v'(x)=\\dfrac1{\\sqrt x}$, $v(x)=2\\sqrt x$.\n$K=\\big[2\\sqrt x\\ln x\\big]_1^e-\\displaystyle\\int_1^e\\frac2{\\sqrt x}\\,dx$.\nCrochet : $2\\sqrt e$ ; intégrale restante : $\\big[4\\sqrt x\\big]_1^e=4\\sqrt e-4$.\n$K=2\\sqrt e-(4\\sqrt e-4)=\\boxed{4-2\\sqrt e}$.",
@@ -1926,6 +3638,24 @@
      "id": "x5",
      "src": "Examen B2-ASI janv. 2024, ex. 1 (10 points)",
      "enonce": "1. Donner une primitive de : $\\ln 2$, $x^4+2x$, $\\frac{e^{\\sqrt x}}{\\sqrt x}$, $\\sin x$, $1+\\tan^2x$, $\\frac1{x^2}$, $\\sqrt x$, $\\frac{x^5}{x^6+1}$.\n2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\\int_0^1(3x+1)e^{2x}\\,dx$.\n3. Calculer $K=\\int_0^{\\ln\\sqrt3}\\frac{dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+     "variants": [
+      {
+       "enonce": "1. Donner une primitive de : $\\ln3$, $x^{5}+4x$, $\\frac{3e^{\\sqrt x}}{\\sqrt x}$, $3\\sin x$, $3+3\\tan^2(x)$, $\\frac1{x^{4}}$, $3\\sqrt x$, $\\frac{x^{3}}{x^{4}+1}$.\n2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\\int_0^1(5x+2)e^{x}\\,dx$.\n3. Calculer $K=\\int_{-\\ln\\sqrt3}^{0}\\frac{dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "**1. (a)** C'est une constante : $F=x\\ln3$.\n\n**1. (b)** Terme à terme : $x^{5}\\to\\frac{x^{6}}{6}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{6}}{6}+2x^2$.\n\n**1. (c)** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=6e^{\\sqrt x}$.\n\n**1. (d)** $\\sin x\\to-\\cos x$ : $F(x)=-3\\cos x$.\n\n**1. (e)** On factorise : $f(x)=3(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=3\\tan x$.\n\n**1. (f)** $\\frac1{x^{4}}=x^{-4}\\to\\frac{x^{-3}}{-3}$ : $F(x)=-\\frac1{3x^{3}}$.\n\n**1. (g)** $\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=2x\\sqrt x$.\n\n**1. (h)** $\\frac1{4}\\cdot\\frac{u'}u$ : $F=\\frac1{4}\\ln(x^{4}+1)$.\n\n**2.** $u=5x+2$, $u'=5$, $v'=e^{x}$, $v=e^{x}$. $J=\\left[(5x+2)e^{x}\\right]_0^1-5\\int_0^1e^{x}\\,dx=3 + 2 e$.\n\n**3.** $dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $K=\\left[\\arctan x\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\pi}{12}$."
+      },
+      {
+       "enonce": "1. Donner une primitive de : $\\ln5$, $x^{2}-3x$, $\\frac{2e^{\\sqrt x}}{\\sqrt x}$, $5\\sin x$, $5+5\\tan^2(x)$, $\\frac1{x^{5}}$, $6\\sqrt x$, $\\frac{x^{3}}{x^{4}+3}$.\n2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\\int_0^1(3x-1)e^{3x}\\,dx$.\n3. Calculer $K=\\int_{0}^{\\ln\\sqrt3}\\frac{3\\,dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "**1. (a)** C'est une constante : $F=x\\ln5$.\n\n**1. (b)** Terme à terme : $x^{2}\\to\\frac{x^{3}}{3}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{3}}{3}-\\frac{3}{2}x^2$.\n\n**1. (c)** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=4e^{\\sqrt x}$.\n\n**1. (d)** $\\sin x\\to-\\cos x$ : $F(x)=-5\\cos x$.\n\n**1. (e)** On factorise : $f(x)=5(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=5\\tan x$.\n\n**1. (f)** $\\frac1{x^{5}}=x^{-5}\\to\\frac{x^{-4}}{-4}$ : $F(x)=-\\frac1{4x^{4}}$.\n\n**1. (g)** $\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=4x\\sqrt x$.\n\n**1. (h)** $\\frac1{4}\\cdot\\frac{u'}u$ : $F=\\frac1{4}\\ln(x^{4}+3)$.\n\n**2.** $u=3x-1$, $u'=3$, $v'=e^{3x}$, $v=\\frac{1}{3}e^{3x}$. $J=\\left[\\frac{1}{3}(3x-1)e^{3x}\\right]_0^1-\\int_0^1e^{3x}\\,dx=\\frac{2}{3} + \\frac{e^{3}}{3}$.\n\n**3.** $dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $K=3\\left[\\arctan x\\right]_{1}^{\\sqrt{3}}=\\frac{\\pi}{4}$."
+      },
+      {
+       "enonce": "1. Donner une primitive de : $\\ln7$, $x^{6}+x$, $\\frac{5e^{\\sqrt x}}{\\sqrt x}$, $-\\sin x$, $4+4\\tan^2(x)$, $\\frac1{x^{6}}$, $5\\sqrt x$, $\\frac{x^{7}}{x^{8}+1}$.\n2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\\int_0^1(4x+3)e^{2x}\\,dx$.\n3. Calculer $K=\\int_{-\\ln\\sqrt3}^{\\ln\\sqrt3}\\frac{6\\,dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "**1. (a)** C'est une constante : $F=x\\ln7$.\n\n**1. (b)** Terme à terme : $x^{6}\\to\\frac{x^{7}}{7}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{7}}{7}+\\frac{1}{2}x^2$.\n\n**1. (c)** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=10e^{\\sqrt x}$.\n\n**1. (d)** $\\sin x\\to-\\cos x$ : $F(x)=\\cos x$.\n\n**1. (e)** On factorise : $f(x)=4(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=4\\tan x$.\n\n**1. (f)** $\\frac1{x^{6}}=x^{-6}\\to\\frac{x^{-5}}{-5}$ : $F(x)=-\\frac1{5x^{5}}$.\n\n**1. (g)** $\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=\\frac{10}{3}x\\sqrt x$.\n\n**1. (h)** $\\frac1{8}\\cdot\\frac{u'}u$ : $F=\\frac1{8}\\ln(x^{8}+1)$.\n\n**2.** $u=4x+3$, $u'=4$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $J=\\left[\\frac{1}{2}(4x+3)e^{2x}\\right]_0^1-2\\int_0^1e^{2x}\\,dx=-\\frac{1}{2} + \\frac{5 e^{2}}{2}$.\n\n**3.** $dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $K=6\\left[\\arctan x\\right]_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}=\\pi$."
+      },
+      {
+       "enonce": "1. Donner une primitive de : $\\ln6$, $x^{7}-2x$, $\\frac{4e^{\\sqrt x}}{\\sqrt x}$, $-6\\sin x$, $7+7\\tan^2(x)$, $\\frac1{x^{7}}$, $-9\\sqrt x$, $\\frac{x^{5}}{x^{6}+5}$.\n2. Via une IPP dont vous énoncerez la formule générale, calculer $J=\\int_0^1(x+4)e^{2x}\\,dx$.\n3. Calculer $K=\\int_{-\\ln\\sqrt3}^{0}\\frac{2\\,dt}{e^{-t}+e^t}$ en posant $x=e^t$.",
+       "sol": "**1. (a)** C'est une constante : $F=x\\ln6$.\n\n**1. (b)** Terme à terme : $x^{7}\\to\\frac{x^{8}}{8}$ et $x\\to\\frac{x^2}2$. $F(x)=\\frac{x^{8}}{8}-x^2$.\n\n**1. (c)** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=8e^{\\sqrt x}$.\n\n**1. (d)** $\\sin x\\to-\\cos x$ : $F(x)=6\\cos x$.\n\n**1. (e)** On factorise : $f(x)=7(1+\\tan^2x)$ et $1+\\tan^2x\\to\\tan x$ : $F(x)=7\\tan x$.\n\n**1. (f)** $\\frac1{x^{7}}=x^{-7}\\to\\frac{x^{-6}}{-6}$ : $F(x)=-\\frac1{6x^{6}}$.\n\n**1. (g)** $\\sqrt x=x^{1/2}\\to\\frac23x^{3/2}$ : $F(x)=-6x\\sqrt x$.\n\n**1. (h)** $\\frac1{6}\\cdot\\frac{u'}u$ : $F=\\frac1{6}\\ln(x^{6}+5)$.\n\n**2.** $u=x+4$, $u'=1$, $v'=e^{2x}$, $v=\\frac{1}{2}e^{2x}$. $J=\\left[\\frac{1}{2}(x+4)e^{2x}\\right]_0^1-\\frac{1}{2}\\int_0^1e^{2x}\\,dx=-\\frac{7}{4} + \\frac{9 e^{2}}{4}$.\n\n**3.** $dt=\\frac{dx}x$ et $\\frac1{e^{-t}+e^t}=\\frac x{1+x^2}$, donc $K=2\\left[\\arctan x\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=\\frac{\\pi}{6}$."
+      }
+     ],
      "sol": "**1. (a)** $F=x\\ln2$.\n\n**1. (b)** $F(x)=\\frac{x^5}5+x^2$.\n\n**1. (c)** $u=\\sqrt x$, $u'=\\frac1{2\\sqrt x}$ : $F=2e^{\\sqrt x}$.\n\n**1. (d)** $(-\\cos)'=\\sin$ : $F(x)=-\\cos x$. Le signe moins va sur la primitive du sinus.\n\n**1. (e)** $1+\\tan^2=\\tan'$ : $F(x)=\\tan x$.\n\n**1. (f)** $x^{-2}\\to\\frac{x^{-1}}{-1}$ : $F(x)=-\\frac1x$.\n\n**1. (g)** $x^{1/2}\\to\\frac{x^{3/2}}{3/2}$ : $F(x)=\\frac23x\\sqrt x$.\n\n**1. (h)** $\\frac16\\cdot\\frac{u'}u$ : $F=\\frac16\\ln(x^6+1)$.\n\n**2.** $u=3x+1$, $v=\\frac12e^{2x}$ : $\\frac{4e^2-1}2-\\frac32\\cdot\\frac{e^2-1}2=\\frac{5e^2+1}4$.\n\n**3.** $dt=\\frac{dx}x$, $\\frac1{\\frac1x+x}=\\frac x{1+x^2}$, bornes $1\\to\\sqrt3$ : $\\int_1^{\\sqrt3}\\frac{dx}{1+x^2}=\\frac\\pi3-\\frac\\pi4=\\frac\\pi{12}$.",
      "formules": "constante $c\\to cx$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) · $u'e^u\\to e^u$ avec $u=\\sqrt x$ · $\\sin\\to-\\cos$ · $1+\\tan^2x=\\frac1{\\cos^2x}\\to\\tan x$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=-2$ : $\\frac1{x^2}\\to-\\frac1x$ · $x^n\\to\\frac{x^{n+1}}{n+1}$ ($n\\ne-1$) avec $n=\\frac12$ · $\\frac{u'}u\\to\\ln|u|$ · $\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ · dériver le polynôme, intégrer l'exponentielle ou le sinus/cosinus · $e^{ax}\\to\\frac1ae^{ax}$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $x=e^t$ : $dt=\\frac{dx}x$ · $\\frac1{1+t^2}\\to\\arctan t$",
      "copie": "**1. (a)** Sur $\\mathbb R$, la fonction constante $\\ln2$ est continue.\nForme reconnue : constante $c\\to cx$.\n$F(x)=\\boxed{x\\ln2}$.\n**1. (b)** Forme reconnue : $x^n\\to\\dfrac{x^{n+1}}{n+1}$ ($n\\neq-1$), terme à terme.\n$F(x)=\\dfrac{x^5}5+2\\times\\dfrac{x^2}2=\\boxed{\\dfrac{x^5}5+x^2}$ (à une constante près).\n**1. (c)** Forme reconnue : $u'e^u$ avec $u(x)=\\sqrt x$, $u'(x)=\\dfrac1{2\\sqrt x}$, donc $\\dfrac{e^{\\sqrt x}}{\\sqrt x}=2u'e^u$.\n$F(x)=\\boxed{2e^{\\sqrt x}}$.\n**1. (d)** Forme reconnue : $(-\\cos)'=\\sin$.\n$F(x)=\\boxed{-\\cos x}$.\n**1. (e)** Forme reconnue : $\\tan'=1+\\tan^2$.\n$F(x)=\\boxed{\\tan x}$.\n**1. (f)** Forme reconnue : $f(x)=x^{-2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$ avec $n=-2\\neq-1$.\n$F(x)=\\dfrac{x^{-1}}{-1}=\\boxed{-\\dfrac1x}$.\n**1. (g)** Forme reconnue : $f(x)=x^{1/2}$ et $x^n\\to\\dfrac{x^{n+1}}{n+1}$.\n$F(x)=\\dfrac{x^{3/2}}{3/2}=\\boxed{\\dfrac23x\\sqrt x}$.\n**1. (h)** Forme reconnue : $\\dfrac{u'}u$ avec $u(x)=x^6+1$, $u'(x)=6x^5$, donc $\\dfrac{x^5}{x^6+1}=\\dfrac16\\cdot\\dfrac{u'}u$.\n$F(x)=\\boxed{\\dfrac16\\ln(x^6+1)}$.\n**2.** Formule (IPP, $u$ et $v$ de classe $C^1$ sur $[a,b]$) : $\\displaystyle\\int_a^bu(x)v'(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^bu'(x)v(x)\\,dx$.\nOn dérive le polynôme : $u(x)=3x+1$, $u'(x)=3$, $v'(x)=e^{2x}$, $v(x)=\\dfrac12e^{2x}$.\n$J=\\left[\\dfrac{(3x+1)e^{2x}}2\\right]_0^1-\\dfrac32\\displaystyle\\int_0^1e^{2x}\\,dx$.\nCrochet : $\\dfrac{4e^2-1}2$ ; intégrale restante : $\\left[\\dfrac12e^{2x}\\right]_0^1=\\dfrac{e^2-1}2$.\n$J=\\dfrac{4e^2-1}2-\\dfrac32\\times\\dfrac{e^2-1}2=\\dfrac{8e^2-2-3e^2+3}4=\\boxed{\\dfrac{5e^2+1}4}$.\n**3.** Changement de variable ($C^1$) : $x=e^t\\iff t=\\ln x$, $dt=\\dfrac{dx}x$.\nBornes : $t=0\\to x=1$ ; $t=\\ln\\sqrt3\\to x=\\sqrt3$.\n$\\dfrac1{e^{-t}+e^t}=\\dfrac1{\\frac1x+x}=\\dfrac x{1+x^2}$, donc $K=\\displaystyle\\int_1^{\\sqrt3}\\frac x{1+x^2}\\cdot\\frac{dx}x=\\int_1^{\\sqrt3}\\frac{dx}{1+x^2}$.\n$K=\\arctan\\sqrt3-\\arctan1=\\dfrac\\pi3-\\dfrac\\pi4=\\boxed{\\dfrac\\pi{12}}$.",
@@ -1936,6 +3666,24 @@
      "id": "x6",
      "src": "Partiel S1 janv. 2023, ex. 1 (3 points)",
      "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_1^2(x-1)\\sqrt{x-1}\\,dx$.\n2. Sans IPP ni changement de variable, calculer $J=\\int_0^1\\frac{x^2+2}{x^3+6x+1}\\,dx$.",
+     "variants": [
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_{2}^{3}(x-2)\\sqrt{x-2}\\,dx$.\n2. Sans IPP ni changement de variable, calculer $J=\\int_0^1\\frac{x^2+1}{x^3+3x+1}\\,dx$.",
+       "sol": "**1.** $(x-2)\\sqrt{x-2}=(x-2)^{3/2}$ : $\\left[\\frac25(x-2)^{5/2}\\right]_{2}^{3}=\\frac25\\cdot1^{5/2}=\\frac{2}{5}$.\n\n**2.** $u=x^3+3x+1$, $u'=3(x^2+1)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln5-\\ln1\\right)=\\frac{\\ln5}{3}$."
+      },
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_{-2}^{2}(x+2)\\sqrt{x+2}\\,dx$.\n2. Sans IPP ni changement de variable, calculer $J=\\int_0^1\\frac{x^2+1}{x^3+3x+4}\\,dx$.",
+       "sol": "**1.** $(x+2)\\sqrt{x+2}=(x+2)^{3/2}$ : $\\left[\\frac25(x+2)^{5/2}\\right]_{-2}^{2}=\\frac25\\cdot4^{5/2}=\\frac{64}{5}$.\n\n**2.** $u=x^3+3x+4$, $u'=3(x^2+1)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln8-\\ln4\\right)=\\frac{\\ln2}{3}$."
+      },
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_{3}^{7}(x-3)\\sqrt{x-3}\\,dx$.\n2. Sans IPP ni changement de variable, calculer $J=\\int_0^1\\frac{x^2+3}{x^3+9x+2}\\,dx$.",
+       "sol": "**1.** $(x-3)\\sqrt{x-3}=(x-3)^{3/2}$ : $\\left[\\frac25(x-3)^{5/2}\\right]_{3}^{7}=\\frac25\\cdot4^{5/2}=\\frac{64}{5}$.\n\n**2.** $u=x^3+9x+2$, $u'=3(x^2+3)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln12-\\ln2\\right)=\\frac{\\ln6}{3}$."
+      },
+      {
+       "enonce": "1. Sans IPP ni changement de variable, calculer $I=\\int_{5}^{14}(x-5)\\sqrt{x-5}\\,dx$.\n2. Sans IPP ni changement de variable, calculer $J=\\int_0^1\\frac{x^2+2}{x^3+6x+3}\\,dx$.",
+       "sol": "**1.** $(x-5)\\sqrt{x-5}=(x-5)^{3/2}$ : $\\left[\\frac25(x-5)^{5/2}\\right]_{5}^{14}=\\frac25\\cdot9^{5/2}=\\frac{486}{5}$.\n\n**2.** $u=x^3+6x+3$, $u'=3(x^2+2)$ : $\\left[\\frac13\\ln u\\right]_0^1=\\frac13\\left(\\ln10-\\ln3\\right)=\\frac{\\ln\\left(\\frac{10}{3}\\right)}{3}$."
+      }
+     ],
      "sol": "**1.** $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$ : $\\left[\\frac25(x-1)^{5/2}\\right]_1^2=\\frac25$.\n\n**2.** $u'=3(x^2+2)$ : $\\frac13\\big[\\ln|u|\\big]_0^1=\\frac{\\ln 8}3=\\ln2$.",
      "formules": "$u'u^\\alpha\\to\\frac{u^{\\alpha+1}}{\\alpha+1}$ ($\\alpha\\ne-1$) avec $\\alpha=\\frac32$ · $\\int_a^b f(x)\\,dx=\\big[F(x)\\big]_a^b=F(b)-F(a)$ · $\\frac{u'}u\\to\\ln|u|$",
      "copie": "**1.** Sur $[1,2]$, $x-1\\geqslant0$, donc $(x-1)\\sqrt{x-1}=(x-1)^{3/2}$, continue.\nForme reconnue : $u'u^{3/2}$ avec $u(x)=x-1$, $u'(x)=1$, et $u'u^n\\to\\dfrac{u^{n+1}}{n+1}$.\n$I=\\left[\\dfrac25(x-1)^{5/2}\\right]_1^2=\\dfrac25\\times1-0=\\boxed{\\dfrac25}$.\n**2.** Sur $[0,1]$, $u(x)=x^3+6x+1\\geqslant1 > 0$, donc l'intégrande est continue.\nForme reconnue : $u'(x)=3x^2+6=3(x^2+2)$, donc l'intégrande vaut $\\dfrac13\\cdot\\dfrac{u'}u$ et $\\dfrac{u'}u\\to\\ln|u|$.\n$J=\\dfrac13\\big[\\ln(x^3+6x+1)\\big]_0^1=\\dfrac13(\\ln8-\\ln1)=\\dfrac{3\\ln2}3=\\boxed{\\ln2}$.",
@@ -1963,6 +3711,26 @@
        "ans": "pi/4-Rational(1,2)",
        "enonce": "Calculer $I=\\int_0^1x\\arctan x\\,dx$.",
        "sol": "$\\left[\\frac{x^2}2\\arctan x\\right]_0^1-\\frac12\\int_0^1\\frac{x^2}{1+x^2}=\\frac\\pi8-\\frac12\\left(1-\\frac\\pi4\\right)=\\frac\\pi4-\\frac12$."
+      },
+      {
+       "ans": "-log(4)/2 + sqrt(3)*pi/3",
+       "enonce": "Calculer $I=\\int_0^{\\sqrt{3}}\\arctan(x)\\,dx$.",
+       "sol": "IPP avec $u=\\arctan(x)$, $v'=1$ : $I=\\left[x\\arctan(x)\\right]_0^{\\sqrt{3}}-\\int_0^{\\sqrt{3}}\\frac{x}{1+x^2}\\,dx=\\left[x\\arctan(x)-\\frac{1}{2}\\ln(1+x^2)\\right]_0^{\\sqrt{3}}=-\\frac{\\ln4}{2} + \\frac{\\sqrt{3} \\pi}{3}$."
+      },
+      {
+       "ans": "-log(2)/4 + pi/8",
+       "enonce": "Calculer $I=\\int_0^{\\frac{1}{2}}\\arctan(2x)\\,dx$.",
+       "sol": "IPP avec $u=\\arctan(2x)$, $v'=1$ : $I=\\left[x\\arctan(2x)\\right]_0^{\\frac{1}{2}}-\\int_0^{\\frac{1}{2}}\\frac{2x}{1+4x^2}\\,dx=\\left[x\\arctan(2x)-\\frac{1}{4}\\ln(1+4x^2)\\right]_0^{\\frac{1}{2}}=-\\frac{\\ln2}{4} + \\frac{\\pi}{8}$."
+      },
+      {
+       "ans": "-log(4/3)/2 + sqrt(3)*pi/18",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\sqrt{3}}{3}}\\arctan(x)\\,dx$.",
+       "sol": "IPP avec $u=\\arctan(x)$, $v'=1$ : $I=\\left[x\\arctan(x)\\right]_0^{\\frac{\\sqrt{3}}{3}}-\\int_0^{\\frac{\\sqrt{3}}{3}}\\frac{x}{1+x^2}\\,dx=\\left[x\\arctan(x)-\\frac{1}{2}\\ln(1+x^2)\\right]_0^{\\frac{\\sqrt{3}}{3}}=-\\frac{\\ln\\left(\\frac{4}{3}\\right)}{2} + \\frac{\\sqrt{3} \\pi}{18}$."
+      },
+      {
+       "ans": "-log(2)/6 + pi/12",
+       "enonce": "Calculer $I=\\int_0^{\\frac{1}{3}}\\arctan(3x)\\,dx$.",
+       "sol": "IPP avec $u=\\arctan(3x)$, $v'=1$ : $I=\\left[x\\arctan(3x)\\right]_0^{\\frac{1}{3}}-\\int_0^{\\frac{1}{3}}\\frac{3x}{1+9x^2}\\,dx=\\left[x\\arctan(3x)-\\frac{1}{6}\\ln(1+9x^2)\\right]_0^{\\frac{1}{3}}=-\\frac{\\ln2}{6} + \\frac{\\pi}{12}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ avec $u=\\arctan x$, $v'=1$ · $\\frac{u'}u\\to\\ln|u|$",
@@ -1980,6 +3748,26 @@
        "ans": "2*exp(2)-2",
        "enonce": "Calculer $I=\\int_1^{e^2}\\ln^2x\\,dx$.",
        "sol": "Deux IPP : primitive $x(\\ln^2x-2\\ln x+2)$, donc $I=2e^2-2$."
+      },
+      {
+       "ans": "-4*log(2) + 2*log(2)**2 + 2",
+       "enonce": "Calculer $I=\\int_1^{2}(\\ln x)^2\\,dx$.",
+       "sol": "Deux IPP avec $v'=1$ : $I=\\left[x\\left(\\ln^2x-2\\ln x+2\\right)\\right]_1^{2}=-4 \\ln2 + 2 \\ln2^{2} + 2$."
+      },
+      {
+       "ans": "-6*log(3) + 3*log(3)**2 + 4",
+       "enonce": "Calculer $I=\\int_1^{3}(\\ln x)^2\\,dx$.",
+       "sol": "Deux IPP avec $v'=1$ : $I=\\left[x\\left(\\ln^2x-2\\ln x+2\\right)\\right]_1^{3}=-6 \\ln3 + 3 \\ln3^{2} + 4$."
+      },
+      {
+       "ans": "-2 + 5*exp(3)",
+       "enonce": "Calculer $I=\\int_1^{e^{3}}(\\ln x)^2\\,dx$.",
+       "sol": "Deux IPP avec $v'=1$ : $I=\\left[x\\left(\\ln^2x-2\\ln x+2\\right)\\right]_1^{e^{3}}=-2 + 5 e^{3}$."
+      },
+      {
+       "ans": "-1/4 + exp(2)/4",
+       "enonce": "Calculer $I=\\int_1^ex(\\ln x)^2\\,dx$.",
+       "sol": "IPP : $I=\\left[\\frac{x^2}2\\ln^2x\\right]_1^e-\\int_1^ex\\ln x\\,dx=\\frac{e^2}2-\\frac{e^2+1}4=\\frac{e^2-1}4$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ avec $u=(\\ln x)^2$, $v'=1$ · $\\int_1^e\\ln x\\,dx=1$",
@@ -1997,6 +3785,26 @@
        "ans": "pi/4",
        "enonce": "Calculer $I=\\int_{-2}^{-1}\\frac{dx}{x^2+4x+5}$.",
        "sol": "$x^2+4x+5=(x+2)^2+1$ : $\\left[\\arctan(x+2)\\right]_{-2}^{-1}=\\frac\\pi4$."
+      },
+      {
+       "ans": "pi/4",
+       "enonce": "Calculer $I=\\int_{-3}^{-2}\\frac{dx}{x^2+6x+10}$ (aucun changement de variable n'est donné).",
+       "sol": "Forme canonique : $(x+3)^2+1$. On pose $x=t-3$, bornes $0$ et $1$ : $I=\\arctan1=\\frac{\\pi}{4}$."
+      },
+      {
+       "ans": "pi/8",
+       "enonce": "Calculer $I=\\int_{-1}^{1}\\frac{dx}{x^2+2x+5}$ (aucun changement de variable n'est donné).",
+       "sol": "Forme canonique : $(x+1)^2+4$. On pose $x=2t-1$, bornes $0$ et $1$ : $I=\\frac{1}{2}\\arctan1=\\frac{\\pi}{8}$."
+      },
+      {
+       "ans": "pi/12",
+       "enonce": "Calculer $I=\\int_{-2}^{1}\\frac{dx}{x^2+4x+13}$ (aucun changement de variable n'est donné).",
+       "sol": "Forme canonique : $(x+2)^2+9$. On pose $x=3t-2$, bornes $0$ et $1$ : $I=\\frac{1}{3}\\arctan1=\\frac{\\pi}{12}$."
+      },
+      {
+       "ans": "pi/6",
+       "enonce": "Calculer $I=\\int_{1}^{1 + 2 \\sqrt{3}}\\frac{dx}{x^2-2x+5}$ (aucun changement de variable n'est donné).",
+       "sol": "Forme canonique : $(x-1)^2+4$. On pose $x=2t+1$, bornes $0$ et $\\sqrt{3}$ : $I=\\frac{1}{2}\\arctan\\sqrt{3}=\\frac{\\pi}{6}$."
       }
      ],
      "formules": "forme canonique : $x^2+2x+2=(x+1)^2+1$ · $x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $\\frac1{1+t^2}\\to\\arctan t$",
@@ -2014,6 +3822,26 @@
        "ans": "2*(exp(pi/2)+1)/5",
        "enonce": "Calculer $I=\\int_0^{\\pi/2}e^x\\sin(2x)\\,dx$.",
        "sol": "Deux IPP font revenir $I$ : $5I=\\left[e^x(\\sin2x-2\\cos2x)\\right]_0^{\\pi/2}=2e^{\\pi/2}+2$."
+      },
+      {
+       "ans": "-3/10 + exp(3*pi/2)/10",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{2}}e^{3x}\\cos x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{3x}$ font réapparaître $I$. On regroupe : $10I=\\left[e^{3x}\\left(3\\cos x+\\sin x\\right)\\right]_0^{\\frac{\\pi}{2}}$, donc $I=-\\frac{3}{10} + \\frac{e^{\\frac{3 \\pi}{2}}}{10}$."
+      },
+      {
+       "ans": "1/5 + 2*exp(pi)/5",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{2}}e^{2x}\\sin x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{2x}$ font réapparaître $I$. On regroupe : $5I=\\left[e^{2x}\\left(2\\sin x-\\cos x\\right)\\right]_0^{\\frac{\\pi}{2}}$, donc $I=\\frac{1}{5} + \\frac{2 e^{\\pi}}{5}$."
+      },
+      {
+       "ans": "1/10 + exp(3*pi)/10",
+       "enonce": "Calculer $I=\\int_0^{\\pi}e^{3x}\\sin x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{3x}$ font réapparaître $I$. On regroupe : $10I=\\left[e^{3x}\\left(3\\sin x-\\cos x\\right)\\right]_0^{\\pi}$, donc $I=\\frac{1}{10} + \\frac{e^{3 \\pi}}{10}$."
+      },
+      {
+       "ans": "exp(-pi)/5 + 2/5",
+       "enonce": "Calculer $I=\\int_0^{\\frac{\\pi}{2}}e^{-2x}\\cos x\\,dx$.",
+       "sol": "Deux IPP en intégrant à chaque fois $e^{-2x}$ font réapparaître $I$. On regroupe : $5I=\\left[e^{-2x}\\left(-2\\cos x+\\sin x\\right)\\right]_0^{\\frac{\\pi}{2}}$, donc $I=\\frac{1}{5 e^{\\pi}} + \\frac{2}{5}$."
       }
      ],
      "formules": "$\\int_a^b u\\,v'=\\big[uv\\big]_a^b-\\int_a^b u'\\,v$ deux fois : l'intégrale de départ réapparaît, on résout l'équation en $I$",
@@ -2031,6 +3859,26 @@
        "ans": "Rational(14,3)",
        "enonce": "Calculer $I=\\int_0^5\\frac{x}{\\sqrt{x+4}}\\,dx$.",
        "sol": "$t=\\sqrt{x+4}$ : $\\int_2^3(t^2-4)\\cdot2\\,dt=2\\left[\\frac{t^3}3-4t\\right]_2^3=\\frac{14}3$."
+      },
+      {
+       "ans": "20/3",
+       "enonce": "Calculer $I=\\int_0^{7}\\frac x{\\sqrt{x+9}}\\,dx$ en posant $t=\\sqrt{x+9}$.",
+       "sol": "$x=t^2-9$, $dx=2t\\,dt$ : $I=2\\int_{3}^{4}(t^2-9)\\,dt=2\\left[\\frac{t^3}3-9t\\right]_{3}^{4}=\\frac{20}{3}$."
+      },
+      {
+       "ans": "40/3",
+       "enonce": "Calculer $I=\\int_0^{8}\\frac x{\\sqrt{x+1}}\\,dx$ en posant $t=\\sqrt{x+1}$.",
+       "sol": "$x=t^2-1$, $dx=2t\\,dt$ : $I=2\\int_{1}^{3}(t^2-1)\\,dt=2\\left[\\frac{t^3}3-t\\right]_{1}^{3}=\\frac{40}{3}$."
+      },
+      {
+       "ans": "64/3",
+       "enonce": "Calculer $I=\\int_0^{12}\\frac x{\\sqrt{x+4}}\\,dx$ en posant $t=\\sqrt{x+4}$.",
+       "sol": "$x=t^2-4$, $dx=2t\\,dt$ : $I=2\\int_{2}^{4}(t^2-4)\\,dt=2\\left[\\frac{t^3}3-4t\\right]_{2}^{4}=\\frac{64}{3}$."
+      },
+      {
+       "ans": "88/3",
+       "enonce": "Calculer $I=\\int_0^{16}\\frac x{\\sqrt{x+9}}\\,dx$ en posant $t=\\sqrt{x+9}$.",
+       "sol": "$x=t^2-9$, $dx=2t\\,dt$ : $I=2\\int_{3}^{5}(t^2-9)\\,dt=2\\left[\\frac{t^3}3-9t\\right]_{3}^{5}=\\frac{88}{3}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\sqrt{x+1}$ : $x=t^2-1$, $dx=2t\\,dt$",
@@ -2048,6 +3896,26 @@
        "ans": "2*sqrt(3)-2*pi/3",
        "enonce": "Calculer $I=\\int_0^{\\ln4}\\sqrt{e^x-1}\\,dx$.",
        "sol": "$t=\\sqrt{e^x-1}$, $dx=\\frac{2t}{1+t^2}dt$ : $\\int_0^{\\sqrt3}\\frac{2t^2}{1+t^2}dt=2\\left[t-\\arctan t\\right]_0^{\\sqrt3}=2\\sqrt3-\\frac{2\\pi}3$."
+      },
+      {
+       "ans": "-2 - pi/6 + 2*sqrt(3)",
+       "enonce": "Calculer $I=\\int_{\\ln2}^{\\ln4}\\sqrt{e^x-1}\\,dx$ (changement de variable à trouver).",
+       "sol": "$t=\\sqrt{e^x-1}$, $dx=\\frac{2t}{1+t^2}\\,dt$ : $I=\\int_{1}^{\\sqrt{3}}\\frac{2t^2}{1+t^2}\\,dt=2\\left[t-\\arctan t\\right]_{1}^{\\sqrt{3}}=-2 - \\frac{\\pi}{6} + 2 \\sqrt{3}$."
+      },
+      {
+       "ans": "-pi/3 + 2*sqrt(3)/3",
+       "enonce": "Calculer $I=\\int_{0}^{\\ln\\left(\\frac{4}{3}\\right)}\\sqrt{e^x-1}\\,dx$ (changement de variable à trouver).",
+       "sol": "$t=\\sqrt{e^x-1}$, $dx=\\frac{2t}{1+t^2}\\,dt$ : $I=\\int_{0}^{\\frac{\\sqrt{3}}{3}}\\frac{2t^2}{1+t^2}\\,dt=2\\left[t-\\arctan t\\right]_{0}^{\\frac{\\sqrt{3}}{3}}=-\\frac{\\pi}{3} + \\frac{2 \\sqrt{3}}{3}$."
+      },
+      {
+       "ans": "-2*sqrt(3)/3 - pi/6 + 2",
+       "enonce": "Calculer $I=\\int_{\\ln\\left(\\frac{4}{3}\\right)}^{\\ln2}\\sqrt{e^x-1}\\,dx$ (changement de variable à trouver).",
+       "sol": "$t=\\sqrt{e^x-1}$, $dx=\\frac{2t}{1+t^2}\\,dt$ : $I=\\int_{\\frac{\\sqrt{3}}{3}}^{1}\\frac{2t^2}{1+t^2}\\,dt=2\\left[t-\\arctan t\\right]_{\\frac{\\sqrt{3}}{3}}^{1}=-\\frac{2 \\sqrt{3}}{3} - \\frac{\\pi}{6} + 2$."
+      },
+      {
+       "ans": "-pi/3 + 4*sqrt(3)/3",
+       "enonce": "Calculer $I=\\int_{\\ln\\left(\\frac{4}{3}\\right)}^{\\ln4}\\sqrt{e^x-1}\\,dx$ (changement de variable à trouver).",
+       "sol": "$t=\\sqrt{e^x-1}$, $dx=\\frac{2t}{1+t^2}\\,dt$ : $I=\\int_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}\\frac{2t^2}{1+t^2}\\,dt=2\\left[t-\\arctan t\\right]_{\\frac{\\sqrt{3}}{3}}^{\\sqrt{3}}=-\\frac{\\pi}{3} + \\frac{4 \\sqrt{3}}{3}$."
       }
      ],
      "formules": "$x=\\varphi(t)$ : $dx=\\varphi'(t)\\,dt$ et on change les bornes · $t=\\sqrt{e^x-1}$ : $dx=\\frac{2t\\,dt}{t^2+1}$ · $\\frac{t^2}{1+t^2}=1-\\frac1{1+t^2}$ · $\\frac1{1+t^2}\\to\\arctan t$",

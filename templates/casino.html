@@ -10,7 +10,7 @@
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
   <link rel="stylesheet" href="/static/niveaux.css?v=51">
-  <link rel="stylesheet" href="/static/casino/casino.css?v=3">
+  <link rel="stylesheet" href="/static/casino/casino.css?v=4">
 </head>
 <body class="lv-page">
 {% set active = 'casino' %}{% include 'nav.html' %}
@@ -34,8 +34,9 @@
     </dl>
     <p class="cs-result" id="cs-result" role="status"></p>
     {% if game == 'roulette' %}
-    <fieldset class="cs-mises cs-paris">
+    <fieldset class="cs-choix">
       <legend>Pari</legend>
+      <div class="cs-mises cs-paris" data-slide="fill" data-slide-items="label, select">
       {% for key, p in paris.items() %}
       <label><input type="radio" name="pari" value="{{ key }}"{% if loop.first %} checked{% endif %}><span>{{ p[0] }}<small>x{{ p[1] }}</small></span></label>
       {% endfor %}
@@ -43,13 +44,16 @@
       <select id="cs-numero" aria-label="Numéro à jouer">
         {% for n in range(37) %}<option{% if n == 7 %} selected{% endif %}>{{ n }}</option>{% endfor %}
       </select>
+      </div>
     </fieldset>
     {% endif %}
-    <fieldset class="cs-mises">
+    <fieldset class="cs-choix">
       <legend>Mise</legend>
+      <div class="cs-mises" data-slide="fill" data-slide-items="label">
       {% for b in bets %}
       <label><input type="radio" name="mise" value="{{ b }}"{% if loop.first %} checked{% endif %}><span>{{ b }}</span></label>
       {% endfor %}
+      </div>
     </fieldset>
     <button class="lv-btn primary cs-go" id="cs-go" type="button">Jouer</button>
     <a class="lv-btn primary cs-go" id="cs-exo" href="/niveaux" hidden>Faire un exercice</a>
@@ -104,7 +108,7 @@
   {% endfor %}
 </div>
 <script src="/static/niveaux.js?v=42"></script>
-<script type="module" src="/static/casino/casino.js?v=3"></script>
+<script type="module" src="/static/casino/casino.js?v=4"></script>
 {% include 'footer.html' %}
 </body>
 </html>

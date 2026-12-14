@@ -445,8 +445,8 @@ def review_queue(conn, uid, today):
 
 
 def versions(exo):
-    """The base exercise, then each variant (other numbers); a variant keeps no copy of the base: it has its own or none."""
-    return [exo] + [{**exo, 'src': None, 'copie': None, 'pourquoi': None, **v} for v in exo.get('variants', [])]
+    """The base exercise, then each variant (other numbers); a variant has its own copy or none; `modele` is the copy of the base."""
+    return [exo] + [{**exo, 'src': None, 'copie': None, 'pourquoi': None, 'modele': exo.get('copie'), **v} for v in exo.get('variants', [])]
 
 
 def variant(exo, tries):
@@ -1062,7 +1062,7 @@ def level_page(subject):
              # one formula per line; the level notions stay below as course reminder
              'formules': md('\n'.join(f'- {f}' for f in exo.get('formules', '').split(' · ') if f)),
              # one step per line, like the official copies
-             'copie': md(exo['copie'].replace('\n', '  \n')) if exo.get('copie') else None},
+             **{k: md(exo[k].replace('\n', '  \n')) if exo.get(k) else None for k in ('copie', 'modele')}},
         notions=[{'titre': notions[i]['titre'], 'formule': md(notions[i]['formule']),
                   'exemple': md(notions[i]['exemple']), 'cours': md(notions[i]['cours'])}
                  for i in lvl['notions']],

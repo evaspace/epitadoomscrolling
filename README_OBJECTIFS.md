@@ -511,3 +511,7 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 ![Roulette sur téléphone, après un numéro gagnant](docs/casino-roulette.png)
 
 ![Page casino sur téléphone, machine Chat après un tour](docs/casino-mobile.png)
+
+### Variantes des intégrales et boutons du casino (2026-12-14, nuit)
+- « Mets l'animation des slides sur les boutons du casino. »
+- « Rajoute des variantes pour les intégrales, c'est souvent les mêmes exos sans changer les chiffres, donc je les mémorise trop facilement. » Avant : 2 versions par exercice, aucune sur les sujets d'examen. Maintenant : 6 versions par exercice, 5 par sujet d'examen.
