@@ -463,9 +463,19 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - « Des fois on reprend les niveaux précédents : il faut continuer la progression à partir de l'exercice qu'on a choisi, et pas que ça boucle sur cet exercice. Mais il ne faut pas que ça efface l'ancienne progression : ça continue comme si on ne réécrivait pas sur le livre déjà écrit. »
 - Fait : ouvrir un niveau enchaîne ses exercices dans l'ordre, puis les niveaux suivants, jusqu'au niveau en cours où la progression normale reprend. Le niveau enregistré ne bouge pas et un raté en reprise ne fait pas repasser un carré vert au rouge (il revient quand même en révision espacée).
 
+## Page « Cours et formules » (2026-12-12)
+- « J'ai un endroit où j'ai toutes les formules pour tous les cours, il faudrait que ça apparaisse. Il y a déjà une case cours mais elle n'est pas incroyable. » Puis, sur la proposition : « vas-y, fais tout ça ».
+- Fait : `/cours/` refaite (recherche, formules, fiches, cours Moodle repliés sans les vides), une seule entrée « Cours et formules » dans le menu et sur l'accueil, menu du site sur toutes les pages de cours, `/formules` sans compte.
+- Reste : la fiche de formules n'a ni algo, ni prog, et l'électronique s'arrête aux filtres.
+
 ## Descendre puis remonter, refaire ses ratés (2026-12-14)
 - « Fais en sorte que si je fail ça me descende de niveau jusqu'à ce que je valide les niveaux et que ça me fasse remonter. » « Rajoute la fonction par chapitre de retravail de seulement ce qui a été raté, et tu mets un bouton bien intégré. »
 - Fait : sur un niveau ouvert en avance, un raté propose de descendre ; 2 réussites font remonter à l'exercice raté. Bouton « Refaire mes ratés (N) » par chapitre.
 
 ## Décisions du conseil
+- 2026-12-14 (soir) : méthode de travail et TDAH, aucun questionnaire entre deux exercices. Compte rendu : `~/claude-config/councils/2026-12-14-methode-examen-tdah.md`.
 - 2026-12-14 : descente puis remontée, 2 réussites par palier, bouton « Refaire mes ratés ». Le conseil refusait la descente depuis un niveau ouvert librement ; l'utilisateur la demande, elle est faite. Compte rendu : `~/claude-config/councils/2026-12-14-descente-niveaux.md`.
+
+## Enchaîner, et page méthode (2026-12-14)
+- « Faut que refaire mes ratés nous fasse commencer directement depuis le niveau le plus bas, et si on le rate il reste dans les ratés. Le but c'est d'enchaîner, j'ai pas envie de répondre à un QCM à chaque fin de question. Documente une page où tu expliques comment charbonner les bonnes notes, avec tous les conseils cérébraux et sur l'application, un vrai truc sérieux. »
+- Fait : ordre du plus bas au plus haut ; sur un sujet d'examen raté, le site choisit seul la notion la moins maîtrisée ; pas de pari de confiance dans ces deux modes. Page `/methode` (texte dans `METHODE.md`), chaque conseil avec son niveau de preuve et sa source.

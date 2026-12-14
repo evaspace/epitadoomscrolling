@@ -4,11 +4,13 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 ## 14 décembre 2026
 
-- Bloqué sur un sujet d'examen ou un niveau ouvert en avance ? Le site te fait descendre reprendre les bases : deux réussites et tu remontes à l'exercice raté. Sur un sujet d'examen, tu choisis ce qui a bloqué (IPP, changement de variable…).
-- « Refaire mes ratés » : un bouton par chapitre dans « Mes niveaux », qui enchaîne seulement les exercices encore en rouge.
+- Bloqué sur un sujet d'examen ou un niveau ouvert en avance ? Le site te fait descendre reprendre les bases : deux réussites et tu remontes à l'exercice raté. Sur un sujet d'examen, il choisit la notion que tu maîtrises le moins.
+- « Refaire mes ratés » : un bouton par chapitre dans « Mes niveaux », qui enchaîne seulement les exercices encore en rouge, du niveau le plus bas au plus haut.
+- Nouvelle page « [Méthode de travail](/methode) » : séance type, semaine type, quoi faire quand tu bloques en examen, ce qui change avec un TDAH, avec les études.
 
 ## 12 décembre 2026
 
+- Nouvelle page « Cours et formules » : toutes les formules des annales en premier, puis les fiches de maths et les cours Moodle, sans les cours vides. Les formules s'ouvrent maintenant sans compte, et le menu du site est présent sur toutes les pages de cours.
 - Reprendre un ancien niveau : « Exercice suivant » avance maintenant dans l'ordre, exercice après exercice puis niveau après niveau, au lieu de tourner sur le même niveau. Ta progression enregistrée ne bouge pas, et un raté n'efface plus un exercice déjà réussi.
 - Anglais, chinois, russe : les pages d'exercices sont traduites en entier. Plus de phrases à moitié en français, et les formules restent intactes.
 

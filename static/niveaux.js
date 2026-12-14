@@ -297,7 +297,7 @@
       setTimeout(() => { if (!$('btn-ko').disabled) $('btn-ok').disabled = false; }, 1500);
     };
     $('btn-correction').onclick = () => {
-      if (!pariOn.checked) return reveal();
+      if (!pariOn.checked || exo.dataset.libre === '1') return reveal();
       $('btn-correction').disabled = true;
       $('pari-row').hidden = false;
       $('pari-row').querySelector('button').focus();

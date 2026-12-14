@@ -353,21 +353,22 @@ def parse_stack(levels, raw, n):
     return stack if all(a > b for a, b in zip(ks, ks[1:])) else []
 
 
-def ladder_down(levels, n, titles):
+def ladder_down(levels, n, st):
     lvl = levels[n - 1]
     if n == 1:
-        return []
+        return None
     if not lvl.get('examen'):
-        return [(easier_level(levels, n), None)]
-    out = {}
-    for notion in lvl['notions']:
-        k = next((x['n'] for x in reversed(levels[:n - 1]) if notion in x['notions'] and not x.get('examen')), None)
-        if k:
-            out.setdefault(k, titles[notion])
-    return sorted(out.items()) or [(easier_level(levels, n), None)]
+        return easier_level(levels, n)
+    found = {next((x['n'] for x in reversed(levels[:n - 1]) if notion in x['notions'] and not x.get('examen')), None)
+             for notion in lvl['notions']} - {None}
+
+    def green_share(k):
+        marks = level_status(st, levels[k - 1]).values()
+        return sum(v == 1 for v in marks) / len(marks)
+    return min(found, key=lambda k: (green_share(k), k)) if found else easier_level(levels, n)
 
 
-def ladder_links(subject, levels, n, exo_id, stack, wins, titles):
+def ladder_links(subject, levels, n, exo_id, stack, wins, st):
     def url(k, pile, **extra):
         args = {'n': k, **extra}
         if pile:
@@ -380,10 +381,11 @@ def ladder_links(subject, levels, n, exo_id, stack, wins, titles):
         else:
             k, missed = stack[-1]
             up = {'url': url(k, stack[:-1], exo=missed), 'texte': f'Remonter au niveau {k}'}
-    down = [{'url': url(k, stack + [(n, exo_id)]), 'texte': t or f'Descendre au niveau {k}'}
-            for k, t in ladder_down(levels, n, titles)]
-    if not down and stack:
-        down = [{'url': url(n, stack), 'texte': f'Réessayer au niveau {n}'}]
+    k, down = ladder_down(levels, n, st), None
+    if k:
+        down = {'url': url(k, stack + [(n, exo_id)]), 'texte': f'Descendre au niveau {k}'}
+    elif stack:
+        down = {'url': url(n, stack), 'texte': f'Réessayer au niveau {n}'}
     return up, down
 
 
@@ -392,12 +394,16 @@ def pick_missed_first(exos, status, last_id, attempts):
     return red[0] if red else pick_exo(exos, status, last_id, attempts)
 
 
-def missed(conn, uid, subject, data):
-    st = statuses(conn, uid, subject)
-    known = {(lvl['n'], e['id']) for lvl in data['levels'] for e in lvl['exos']}
-    rows = conn.execute('SELECT level, exo_id FROM exo_log WHERE account_id=? AND subject=? '
-                        'GROUP BY level, exo_id ORDER BY MAX(id)', (uid, subject))
-    return [(r[0], r[1]) for r in rows if st.get((r[0], r[1])) == 0 and (r[0], r[1]) in known]
+def missed(st, data):
+    return [(lvl['n'], e['id']) for lvl in data['levels'] for e in lvl['exos'] if st.get((lvl['n'], e['id'])) == 0]
+
+
+def next_missed(queue, data, after):
+    order = [f"{lvl['n']}.{e['id']}" for lvl in data['levels'] for e in lvl['exos']]
+    if after not in order:
+        return queue[0]
+    rank = order.index(after)
+    return next((q for q in queue if order.index(f'{q[0]}.{q[1]}') > rank), queue[0])
 
 
 REVIEW_EVERY = 5 # in the grind, one due review is slipped in after this many answers (never blocks)
@@ -883,7 +889,7 @@ def levels_home():
                              'ecue': data['subject']['ecue'], 'semestre': data['subject']['semestre'],
                              'level': level, 'best': best, 'n': n, 'percent': total_percent(st, data),
                              'prestige': prestige(conn, uid, sid), 'started': bool(st),
-                             'rates': len(missed(conn, uid, sid, data)) if st else 0,
+                             'rates': len(missed(st, data)),
                              'squares': squares(data['levels'][level - 1], level_status(st, data['levels'][level - 1])),
                              'levels': [{'n': l['n'], 'titre': l['titre'], 'examen': l.get('examen', False)}
                                         for l in data['levels']]})
@@ -945,10 +951,10 @@ def levels_review():
 def level_missed(subject):
     data = get_parcours(subject)
     with db() as conn:
-        queue = missed(conn, session['uid'], subject, data)
+        queue = missed(statuses(conn, session['uid'], subject), data)
     if not queue:
         return redirect('/niveaux?refaits=1')
-    n, exo_id = queue[0]
+    n, exo_id = next_missed(queue, data, request.args.get('apres'))
     return redirect(f'/niveaux/{subject}?' + urlencode({'n': n, 'exo': exo_id, 'rates': 1}))
 
 
@@ -999,8 +1005,8 @@ def level_page(subject):
                              (uid, subject, n, exo['id'])).fetchone()[0]
         version = tries % len(versions(exo))
         exo = variant(exo, tries)
-        up, down = (ladder_links(subject, data['levels'], n, exo['id'], pile, wins, {x['id']: x['titre'] for x in data['notions']})
-                    if plain and (pile or n > level) else (None, []))
+        up, down = (ladder_links(subject, data['levels'], n, exo['id'], pile, wins, st)
+                    if plain and (pile or n > level) else (None, None))
         lignes = copie_lignes(exo) if methodo_on(conn, uid) else None
         ref, limit = timing(conn, subject, lvl, exo)
         bonus = time_bonus(conn, uid, subject, n, exo['id'])
@@ -1032,7 +1038,7 @@ def level_page(subject):
         pile=pile, wins=wins, ladder_wins=LADDER_WINS,
         suite=f'/niveaux/{subject}' + ('?' + urlencode({'n': suite[0], 'exo': suite[1]}) if suite else ''),
         mix=f'/niveaux/{subject}' if skipped else
-            f'/niveaux/{subject}/rates' if rates else
+            f'/niveaux/{subject}/rates?' + urlencode({'apres': f"{n}.{exo['id']}"}) if rates else
             '/beta/seance/' + quote(request.args['seance']) if request.args.get('seance') else
             ('/niveaux/melange?' + urlencode(_filters(), doseq=True)) if request.args.get('mix') else
             (f"/niveaux/{request.args['apres']}" if request.args.get('apres') in load_parcours() else '/niveaux/revoir')
@@ -1497,7 +1503,6 @@ def formula_sheet():
 
 
 @bp.route('/formules')
-@login_required
 def formulas_page():
     return render_template('formules.html', sections=formula_sheet())
 

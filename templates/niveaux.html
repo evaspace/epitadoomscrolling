@@ -9,13 +9,13 @@
   <link rel="stylesheet" href="/static/style.css?v=20261207c">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=47">
+  <link rel="stylesheet" href="/static/niveaux.css?v=48">
 </head>
 <body class="lv-page">
 {% set active = 'niveaux' %}{% include 'nav.html' %}
 <div class="lv-wrap">
   <h1>Mes niveaux</h1>
-  <p>Exercices sur papier, un par formule. Un niveau est validé quand toutes ses formules sont en vert. Un raté passe en rouge et revient à J+1, J+3 puis J+7 ; deux ratés d'affilée font redescendre d'un niveau (les verts restent acquis).</p>
+  <p>Exercices sur papier, un par formule. Un niveau est validé quand toutes ses formules sont en vert. Un raté passe en rouge et revient à J+1, J+3 puis J+7 ; deux ratés d'affilée font redescendre d'un niveau (les verts restent acquis). <a href="/methode">Comment bien réviser</a></p>
   {% if n_review %}<p class="lv-review"><a class="lv-btn primary" href="/niveaux/revoir">{{ n_review }} à revoir aujourd'hui</a></p>
   {% elif reviewed %}<p class="lv-review">Rien d'autre à revoir aujourd'hui.</p>{% endif %}
 

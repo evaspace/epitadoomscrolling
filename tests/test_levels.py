@@ -500,7 +500,7 @@ class Api(unittest.TestCase):
         lv = self.data['levels']
         exam = next(l for l in lv if l.get('examen'))
         top = self._page(f"/niveaux/{SUBJECT}?n={exam['n']}&exo={exam['exos'][1]['id']}")
-        self.assertEqual(len(top[4]), 3)
+        self.assertEqual(len(top[4]), 1)
         self.assertEqual((self._send(top, False)['event'], top[2]), ('practice', False))
         low = self._page(top[4][0])
         self.assertLess(low[0], exam['n'])
@@ -532,6 +532,29 @@ class Api(unittest.TestCase):
         for bad in ('1.zzz', 'x', '99.a', f"1.{lv[0]['exos'][0]['id']}"):
             self.assertFalse(self._page(f'/niveaux/{SUBJECT}?n=1&pile={bad}')[2])
 
+    def test_missed_start_from_the_lowest_level(self):
+        data = {'levels': [{'n': 1, 'exos': [{'id': 'a'}, {'id': 'b'}]}, {'n': 2, 'exos': [{'id': 'c'}]}]}
+        queue = levels.missed({(2, 'c'): 0, (1, 'b'): 0, (1, 'a'): 1}, data)
+        self.assertEqual(queue, [(1, 'b'), (2, 'c')])
+        for after, want in ((None, (1, 'b')), ('1.b', (2, 'c')), ('2.c', (1, 'b')), ('zz', (1, 'b'))):
+            self.assertEqual(levels.next_missed(queue, data, after), want)
+
+    def test_method_page_is_public_and_linked(self):
+        page = self.app.test_client().get('/methode')
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertEqual(html.count('<h1'), 1)
+        self.assertIn('Si tu bloques', html)
+        self.register('methodreader')
+        self.assertIn('href="/methode"', self.c.get('/niveaux').get_data(as_text=True))
+
+    def test_exam_miss_goes_to_the_least_mastered_notion(self):
+        lv = self.data['levels']
+        exam = next(l for l in lv if l.get('examen'))
+        low = levels.ladder_down(lv, exam['n'], {})
+        done = {(low, e['id']): 1 for e in lv[low - 1]['exos']}
+        self.assertNotEqual(levels.ladder_down(lv, exam['n'], done), low)
+
     def test_redo_missed_only(self):
         self.register('redo')
         self.addCleanup(self._forget, 'redo')
@@ -543,12 +566,12 @@ class Api(unittest.TestCase):
         self.assertIn('Refaire mes ratés (2)', self.c.get('/niveaux').get_data(as_text=True))
         url = f'/niveaux/{SUBJECT}/rates'
         page = self._page(url)
-        self.assertEqual((page[1], page[2], page[3]), (a, True, [url]))
+        self.assertEqual((page[1], page[2], page[3]), (a, True, [f'{url}?apres=1.{a}']))
         self.assertEqual(self._send(page, False)['event'], 'practice')
-        page = self._page(url)
+        page = self._page(page[3][0])
         self.assertEqual(page[1], b)
         self._send(page, True)
-        page = self._page(url)
+        page = self._page(page[3][0])
         self.assertEqual(page[1], a)
         self._send(page, True)
         self.assertIn('refaits=1', self.c.get(url).headers['Location'])

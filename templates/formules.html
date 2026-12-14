@@ -9,16 +9,17 @@
   <link rel="stylesheet" href="/static/style.css?v=20261207c">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=47">
+  <link rel="stylesheet" href="/static/niveaux.css?v=48">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 </head>
 <body class="lv-page">
-{% set active = 'formules' %}{% include 'nav.html' %}
+{% set active = 'cours' %}{% include 'nav.html' %}
 <div class="lv-wrap">
+  <p><a class="fo-back" href="/cours/">Cours et formules</a></p>
   <h1 id="top">Fiche des formules</h1>
-  <p>Toutes les formules qui servent à résoudre les annales de maths, par type d'exercice. Le nombre entre parenthèses compte les exercices d'annales de ce type.</p>
+  <p>Toutes les formules qui servent à résoudre les annales, par type d'exercice. Le nombre entre parenthèses compte les exercices d'annales de ce type.</p>
   <nav class="fo-jump" aria-label="Aller au chapitre">
     {% for m, secs in sections|groupby('matiere') %}<div class="fo-group"><span>{{ m }}</span>
       {% for s in secs %}<a href="#{{ s.id }}" style="--h: {{ s.teinte }}">{{ s.titre }}</a>{% endfor %}</div>{% endfor %}

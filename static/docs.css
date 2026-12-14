@@ -4,9 +4,8 @@ html:has(body.docs-page), body.docs-page {
   user-select: text; -webkit-user-select: text;
 }
 .docs-page { background: var(--ground); color: var(--text-color); font-family: var(--font-family); }
-.docs-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 14px max(16px, calc((100vw - 900px)/2)); background: var(--card-bg); border-bottom: 2px solid var(--border-color); }
-.docs-header a, .docs-footer a { color: var(--text-color); text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .04em; }
-.docs-header a:hover, .docs-footer a:hover, .docs-breadcrumb a:hover { color: var(--accent-color); }
+.docs-footer a { color: var(--text-color); text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .04em; }
+.docs-footer a:hover, .docs-breadcrumb a:hover { color: var(--accent-color); }
 .docs-main { width: min(900px, calc(100% - 24px)); margin: 20px auto 60px; }
 .docs-breadcrumb { margin: 0 0 12px; color: var(--text-muted); font-size: .78rem; overflow-wrap: anywhere; }
 .docs-breadcrumb a { color: var(--text-color); font-weight: 700; text-decoration: none; }
@@ -25,14 +24,14 @@ html:has(body.docs-page), body.docs-page {
 .docs-content code { font-family: inherit; background: var(--surface-2); padding: .1em .3em; }
 .docs-content pre code { padding: 0; background: transparent; }
 .docs-content blockquote { margin: 0 0 1em; padding: 6px 16px; border-left: 4px solid var(--accent-color); color: var(--text-muted); background: var(--surface-2); }
-.docs-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
-.docs-content th, .docs-content td { border: 2px solid var(--border-color); padding: 6px 10px; text-align: left; }
+.docs-content table { display: block; margin: 0 0 1em; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.docs-content th, .docs-content td { overflow-wrap: break-word; border: 2px solid var(--border-color); padding: 6px 10px; text-align: left; }
 .docs-content th { background: var(--surface-2); }
 .docs-content .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .docs-footer { text-align: center; padding: 28px; }
 .course-library-link { display: flex; justify-content: space-between; align-items: center; max-width: 540px; margin: 18px auto 8px; padding: 14px 18px; border: 2px solid var(--border-color); background: var(--card-bg); color: var(--text-color); text-decoration: none; font-weight: 700; }
 .course-library-link:hover { border-color: var(--accent-color); color: var(--accent-color); }
-@media (max-width: 600px) { .docs-main { margin-top: 12px; } .docs-header { padding: 12px 14px; } }
+@media (max-width: 600px) { .docs-main { margin-top: 12px; } }
 /* Notion sheets (fiches/) and the Pagefind search box on /cours/ */
 .docs-fiche-id { color: var(--accent-color); }
 .docs-fiche-meta { margin: -12px 0 20px; color: var(--text-muted); font-size: .82rem; }

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/static/style.css?v=20261207c">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=47">
+  <link rel="stylesheet" href="/static/niveaux.css?v=48">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -26,7 +26,7 @@
   {% if seance %}<p class="lv-practice" id="seance-line">{{ seance }}</p>{% endif %}
   {% if review %}<p class="lv-practice">Révision espacée : cet exercice raté revient pour vérifier qu'il est acquis.</p>
   {% elif easier %}<p class="lv-practice">Plus facile, même notion. Ta progression ne bouge pas ; ensuite, retour au niveau {{ current }}.</p>
-  {% elif rates %}<p class="lv-practice">Tes ratés de ce chapitre, du plus ancien au plus récent. Réussi, il sort de la liste ; raté, il repasse à la fin.
+  {% elif rates %}<p class="lv-practice">Tes ratés de ce chapitre, du niveau le plus bas au plus haut. Réussi, il sort de la liste ; raté, il y reste et tu passes au suivant.
       <a href="/niveaux">Arrêter</a></p>
   {% elif pile %}<p class="lv-practice">Tu reprends les bases au niveau {{ lvl.n }} : {{ ladder_wins }} réussites et tu remontes au niveau {{ pile[-1][0] }} ({{ wins }} sur {{ ladder_wins }}). Ta progression reste enregistrée au niveau {{ current }}.
       <a href="/niveaux/{{ subject.id }}">Y retourner</a></p>
@@ -139,8 +139,7 @@
   </div>
   <div id="feedback" role="status"></div>
   <div class="lv-row" id="next" hidden><a class="lv-btn primary" href="{{ up.url if up else mix or suite }}">{{ up.texte if up else 'Exercice suivant' }}</a></div>
-  {% if down %}<div class="lv-row" id="next-ko" hidden>{% if down|length > 1 %}<span class="lv-pari-q">Qu'est-ce qui a bloqué ? Tu le retravailles, puis tu reviens à ce sujet</span>{% endif %}
-    {% for l in down %}<a class="lv-btn primary" href="{{ l.url }}">{{ l.texte }}</a>{% endfor %}</div>{% endif %}
+  {% if down %}<div class="lv-row" id="next-ko" hidden><a class="lv-btn primary" href="{{ down.url }}">{{ down.texte }}</a></div>{% endif %}
 </div>
 <div class="lv-slam" id="combo-slam" aria-hidden="true"></div>
 <canvas id="gore-canvas" class="gore-canvas lv-gore" aria-hidden="true"></canvas>
