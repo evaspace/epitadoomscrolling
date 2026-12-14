@@ -297,7 +297,7 @@
       setTimeout(() => { if (!$('btn-ko').disabled) $('btn-ok').disabled = false; }, 1500);
     };
     $('btn-correction').onclick = () => {
-      if (!pariOn.checked || exo.dataset.libre === '1') return reveal();
+      if (!pariOn.checked) return reveal();
       $('btn-correction').disabled = true;
       $('pari-row').hidden = false;
       $('pari-row').querySelector('button').focus();
@@ -460,21 +460,24 @@
     if ($('btn-copy-ia')) $('btn-copy-ia').addEventListener('click', () =>
       post(`/api/niveaux/${exo.dataset.subject}/copie`, { level: +exo.dataset.level, exo_id: exo.dataset.exo }));  // counted for /stats
     document.querySelectorAll('#next a, #next-ko a').forEach((a) => { a.onclick = (e) => { e.preventDefault(); next(e.currentTarget.href); }; });
+    [$('btn-correction'), $('btn-ok'), $('btn-ko'), ...document.querySelectorAll('#next a, #next-ko a')].forEach((b) => dwell(b, () => b.click(), 800));
     if ($('btn-skip')) $('btn-skip').onclick = (e) => { e.preventDefault(); clearInterval(tick); next(e.currentTarget.href); };
   }
 
   // Mouse only: resting on an element for `ms` runs `fn` (a fill shows the wait); touch and keyboard still click.
   function dwell(el, fn, ms = 400) {
-    let t = null;
-    const stop = () => { clearTimeout(t); el.classList.remove('lv-dwell'); };
+    let t = null, armed = true;
+    const stop = () => { clearTimeout(t); t = null; el.classList.remove('lv-dwell'); };
+    const off = (e) => e.pointerType !== 'mouse' || el.disabled || el.closest('[hidden]');
     el.style.setProperty('--dwell', ms + 'ms');
-    el.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse' || el.disabled || el.closest('[hidden]')) return;
-      if (!ms) return fn();  // instant: just passing over it counts
+    if (!ms) { el.addEventListener('pointerenter', (e) => { if (!off(e)) fn(); }); return; }
+    el.addEventListener('pointermove', (e) => {
+      if (t || !armed || off(e) || !(e.movementX || e.movementY)) return;
       el.classList.add('lv-dwell');
-      t = setTimeout(() => { stop(); if (!el.disabled) fn(); }, ms);
+      t = setTimeout(() => { stop(); armed = false; if (!el.disabled) fn(); }, ms);
     });
-    el.addEventListener('pointerleave', stop);
+    el.addEventListener('click', () => { stop(); armed = false; });
+    el.addEventListener('pointerleave', () => { stop(); armed = true; });
   }
 
   // Next exercise without a page reload: fetch the next page and swap #exo (a full load is the fallback).

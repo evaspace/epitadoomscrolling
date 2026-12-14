@@ -6,6 +6,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 - Bloqué sur un sujet d'examen ou un niveau ouvert en avance ? Le site te fait descendre reprendre les bases : deux réussites et tu remontes à l'exercice raté. Sur un sujet d'examen, il choisit la notion que tu maîtrises le moins.
 - « Refaire mes ratés » : un bouton par chapitre dans « Mes niveaux », qui enchaîne seulement les exercices encore en rouge, du niveau le plus bas au plus haut.
+- Plus besoin de cliquer pour enchaîner : laisse la souris un instant sur « J'ai ma réponse », « Réussi », « Raté » ou « Exercice suivant », le bouton se remplit et se valide. Sors du bouton pour annuler.
 - Nouvelle page « [Méthode de travail](/methode) » : séance type, semaine type, quoi faire quand tu bloques en examen, ce qui change avec un TDAH, avec les études.
 
 ## 12 décembre 2026
