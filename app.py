@@ -22,6 +22,7 @@ from levels import PUBLIC_URL, bp as levels_bp, init_levels_db, is_admin, secret
 from ratelimit import client_ip, too_many
 from scroll import bp as scroll_bp, init_scroll_db
 from blogsection import bp as blog_bp
+from casino import bp as casino_bp, init_casino_db
 from themes import clean_name, syllabus_rank, theme_for, theme_order
 
 logging.basicConfig(level=logging.INFO, format='[%(asctime)s] %(levelname)s: %(message)s')
@@ -52,6 +53,8 @@ app.register_blueprint(levels_bp)
 init_scroll_db()
 app.register_blueprint(scroll_bp)
 app.register_blueprint(blog_bp)
+init_casino_db()
+app.register_blueprint(casino_bp)
 DOCS_ROOT = Path(__file__).resolve().parent / 'EPITA_Moodle_Notes_MD'
 DOC_TAGS = ['p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li',
             'blockquote', 'strong', 'em', 'del', 'code', 'pre', 'table', 'thead', 'tbody',

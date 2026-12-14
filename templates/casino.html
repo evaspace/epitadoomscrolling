@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Casino · Epita Doomscrolling</title>
+  {% include "share.html" %}
+  <link rel="stylesheet" href="/static/style.css?v=20261207c">
+  {% include "theme.html" %}
+  <link rel="stylesheet" href="/static/footer.css?v=20261126p">
+  <link rel="stylesheet" href="/static/niveaux.css?v=50">
+  <link rel="stylesheet" href="/static/casino/casino.css?v=1">
+</head>
+<body class="lv-page">
+{% set active = 'casino' %}{% include 'nav.html' %}
+<div class="lv-wrap">
+  <h1>Casino</h1>
+  <p>Un exercice fini donne {{ tours_exo }} tours, réussi ou raté. Tes points servent de jetons : perdre ici ne change pas ton classement.</p>
+
+  <nav class="lv-tabs cl-tabs" aria-label="Machine" data-slide="fill">
+    {% for key, g in games.items() %}
+    <a href="?j={{ key }}&p={{ period }}"{% if key == game %} aria-current="page"{% endif %}>{{ g.titre }}</a>
+    {% endfor %}
+  </nav>
+
+  <section class="cs-machine" id="casino" data-game="{{ game }}" data-jetons="{{ jetons }}" data-tours="{{ tours }}" data-complet="{{ complet|int }}" data-plinko='{{ plinko|tojson }}'>
+    <p class="cs-aide">{{ games[game].aide }}</p>
+    <canvas id="cs-screen" role="img" aria-label="Machine {{ games[game].titre }}"></canvas>
+    <dl class="cs-solde">
+      <div><dt>Jetons</dt><dd id="cs-jetons">{{ jetons }}</dd></div>
+      <div><dt>Tours</dt><dd id="cs-tours">{{ tours }}</dd></div>
+    </dl>
+    <p class="cs-result" id="cs-result" role="status"></p>
+    <fieldset class="cs-mises">
+      <legend>Mise</legend>
+      {% for b in bets %}
+      <label><input type="radio" name="mise" value="{{ b }}"{% if loop.first %} checked{% endif %}><span>{{ b }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <button class="lv-btn primary cs-go" id="cs-go" type="button">Jouer</button>
+    <a class="lv-btn primary cs-go" id="cs-exo" href="/niveaux" hidden>Faire un exercice (+{{ tours_exo }} tours)</a>
+    <label class="cl-toggle"><input type="checkbox" id="cs-son"> Son</label>
+  </section>
+
+  <details class="cs-regles">
+    <summary>Gains et règles</summary>
+    {% if machine %}
+    <table class="st-hist">
+      <thead><tr><th>Symbole</th><th>3 alignés</th><th>2 sur la ligne</th></tr></thead>
+      <tbody>
+        {% for id, nom in [('cherry', 'Cerise'), ('lemon', 'Citron'), ('bell', 'Cloche'), ('bar', 'Bar'), ('seven', 'Sept'), ('diamond', 'Diamant'), ('wild', 'Chat' if game == 'chat' else 'Joker')] %}
+        <tr><th scope="row">{{ nom }}</th><td>x{{ machine.trois[id] }}</td><td>{% if machine.deux[id] %}x{{ machine.deux[id] }}{% else %}0{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p>Il y a 5 lignes : 3 horizontales et 2 diagonales. Chaque ligne joue un cinquième de la mise. {{ 'Le chat' if game == 'chat' else 'Le joker' }} remplace n'importe quel symbole.</p>
+    {% else %}
+    <p>La bille part du haut et tombe au hasard à gauche ou à droite de chaque clou. La case du bas multiplie ta mise.</p>
+    {% endif %}
+    <p>En moyenne, une machine rend environ 96 jetons sur 100 misés. Les tirages sont faits par le serveur.</p>
+    <p>Un exercice compte à partir de {{ min_secs }} secondes, jusqu'à {{ max_exos }} exercices par jour. Les tours non joués disparaissent à minuit. Les jetons n'ont aucune valeur en argent et ne s'achètent pas.</p>
+  </details>
+
+  <h2 class="cs-titre" id="classement-casino">Classement casino</h2>
+  <label class="cl-toggle">
+    <input type="checkbox" id="board-visible" data-reload="1"{% if visible %} checked{% endif %}>
+    Apparaître dans le classement
+  </label>
+  <p class="lv-muted" id="board-msg" role="status">{% if not visible %}Tu es caché : les autres ne te voient pas, et tu n'as pas de rang.{% endif %}</p>
+  <nav class="lv-tabs cl-tabs" aria-label="Période" data-slide="fill">
+    {% for key, label in periods.items() %}
+    <a href="?j={{ game }}&p={{ key }}#classement-casino"{% if key == period %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% include 'cup.html' %}
+  {% for key, title in [('benefice', 'Bénéfice'), ('gain', 'Plus gros gain')] %}
+  {% include 'board.html' %}
+  {% endfor %}
+</div>
+<script src="/static/niveaux.js?v=41"></script>
+<script type="module" src="/static/casino/casino.js?v=1"></script>
+{% include 'footer.html' %}
+</body>
+</html>

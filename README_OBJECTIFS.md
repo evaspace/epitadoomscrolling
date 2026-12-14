@@ -479,3 +479,18 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 ## Enchaîner, et page méthode (2026-12-14)
 - « Faut que refaire mes ratés nous fasse commencer directement depuis le niveau le plus bas, et si on le rate il reste dans les ratés. Le but c'est d'enchaîner, j'ai pas envie de répondre à un QCM à chaque fin de question. Documente une page où tu expliques comment charbonner les bonnes notes, avec tous les conseils cérébraux et sur l'application, un vrai truc sérieux. »
 - Fait : ordre du plus bas au plus haut ; sur un sujet d'examen raté, le site choisit seul la notion la moins maîtrisée. Le pari de confiance reste partout : « on passe juste la souris dessus et hop ça coche, ce qui est chiant c'est de devoir cliquer ». « J'ai ma réponse », Réussi, Raté et l'exercice suivant se valident donc aussi en laissant la souris 0,8 s. Page `/methode` (texte dans `METHODE.md`), chaque conseil avec son niveau de preuve et sa source.
+
+## Casino et récompense du classement (2026-12-14)
+- « J'ai promis une récompense pour les gens du classement », « why not faire un casino en ligne avec les points qu'on a eus », « j'ai envie d'être addict à la révision, actuellement ce n'est pas le cas ». Puis : reprendre des machines à sous existantes de GitHub, dans une nouvelle page, avec un classement casino, et « pour rejouer faut faire des exos ».
+- Constat dans les données : 72 % des exercices sont réussis, mais 50 % des séances seulement finissent sur une réussite (181 séances). Les gens arrêtent après un raté.
+- Fait : page `/casino` avec trois machines (Fruits, Chat, Plinko). Un exercice fini donne 3 tours, réussi ou raté, donc mentir ne rapporte rien de plus. Après chaque exercice, un lien indique les tours à jouer.
+- Les jetons sont les points gagnés, plus ou moins le résultat au casino. Perdre ne touche ni aux points ni à `/classement`. Table `casino_log`, code `casino.py`.
+- Limites (choix de l'assistant, modifiables en haut de `casino.py`) : exercice d'au moins 20 secondes, 20 exercices par jour, tours perdus à minuit, mises de 10 à 500.
+- Le serveur tire les résultats. Retour moyen calculé et testé : Fruits 96,0 %, Chat 96,6 %, Plinko 96,6 %.
+- Classement casino : bénéfice et plus gros gain, par période, avec la même case « Apparaître dans le classement ».
+- Jamais d'argent réel ni de lot lié au casino (règle de `README_MONETISATION.md`).
+- Récompense de décembre, annoncée sur `/classement` : titre pour les 3 premiers en points du mois, et le premier choisit le prochain chapitre. Reste à faire début janvier : vérifier les gagnants dans `/admin/stats` et afficher les titres.
+- À mesurer le 2026-12-28 : part des séances qui continuent après un raté, avant et après le casino. Pas de mieux : on retire ou on change.
+- Dessins et sons : [Lemelson/casino-by-ai](https://github.com/Lemelson/casino-by-ai) (MIT, commit d2601ac), dans `static/casino/`. Moteur repris, couleurs adaptées, scènes réécrites pour afficher le tirage du serveur.
+
+![Page casino sur téléphone, machine Chat après un tour](docs/casino-mobile.png)

@@ -1,0 +1,31 @@
+{% set rows = boards[key] %}
+<section class="cl-board" id="board-{{ key }}">
+  <div class="cl-head">
+    <h2>{{ title }}</h2>
+    {% if rows|selectattr('me')|list %}<button class="lv-btn cl-find" type="button" data-find="board-{{ key }}">Ma place</button>{% endif %}
+  </div>
+  {% if rows %}
+  <ol class="cl-podium">
+    {% for r in rows[:3] %}
+    <li class="cl-p{{ loop.index }} cl-r{{ r.rank }}{% if r.me %} me{% endif %}"{% if r.me %} tabindex="-1"{% endif %}>
+      <svg class="cl-cup" aria-hidden="true"><use href="#cup"/></svg>
+      <span class="cl-name" translate="no">{{ r.name }}</span>
+      <span class="cl-val">{{ r.value }}</span>
+      <span class="cl-step">{{ r.rank }}<span class="sr-only">{{ 'er' if r.rank == 1 else 'e' }}</span></span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if rows|length > 3 %}
+  <table class="st-hist">
+    <tbody>
+    {% for r in rows[3:] %}
+      {% if r.gap %}<tr class="cl-gap" aria-hidden="true"><td>…</td><td></td><td></td></tr>{% endif %}
+      <tr{% if r.me %} class="me" tabindex="-1"{% endif %}><td>{{ r.rank }}</td><td class="cl-name" translate="no">{{ r.name }}</td><td>{{ r.value }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% else %}
+  <p class="lv-muted">Personne sur cette période.</p>
+  {% endif %}
+</section>

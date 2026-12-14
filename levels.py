@@ -1162,6 +1162,8 @@ def level_result(subject):
                      question_bonus=q_bonus,
                      combo=combo_now, points=pts, double=double, calib=calib, conf=conf, xp=total_xp, timeout=timeout, secs=secs, ref=ref, peek=peek, green=green, total=len(status),
                      percent=total_percent(st, data))
+        from casino import tours_left
+        extra['tours'] = tours_left(conn, uid)
         fraud = fraud_reasons(conn, uid)
         if fraud:
             extra['warning'] = FRAUD_WARNING + ' (' + ' · '.join(fraud) + ')'
@@ -1658,6 +1660,7 @@ def user_stats(uid, username):
 # ---------------------------------------------------------- classement ----
 PERIODS = {'jour': "Aujourd'hui", 'semaine': 'Cette semaine', 'mois': 'Ce mois', 'annee': 'Cette année'}
 BOARD_SIZE = 20
+PRIZE_MONTH = '2026-12'
 
 
 def period_start(period, now):
@@ -1692,6 +1695,12 @@ def ranks(values):
     for i, v in enumerate(values):
         out.append(out[-1] if i and v == values[i - 1] else i + 1)
     return out
+
+
+def ranked_board(rows, uid, fmt=str):
+    ranked = [{'rank': rank, 'name': name, 'value': fmt(v), 'me': aid == uid}
+              for (aid, name, v), rank in zip(rows, ranks([r[2] for r in rows]))]
+    return ranked[:BOARD_SIZE] + [dict(r, gap=True) for r in ranked[BOARD_SIZE:] if r['me']]
 
 
 def _duration(secs):
@@ -1828,15 +1837,10 @@ def leaderboard_page():
         raw = leaderboards(conn, period_start(period, datetime.now(ZoneInfo(TZ))), subjects)
         visible = conn.execute('SELECT leaderboard FROM account WHERE id=?', (uid,)).fetchone()[0]
     fmt = {'temps': _duration, 'niveaux': str, 'points': str}
-    boards = {}
-    for key, rows in raw.items():
-        ranked = [{'rank': rank, 'name': name, 'value': fmt[key](v), 'me': aid == uid}
-                  for (aid, name, v), rank in zip(rows, ranks([r[2] for r in rows]))]
-        top = ranked[:BOARD_SIZE]
-        top += [dict(r, gap=True) for r in ranked[BOARD_SIZE:] if r['me']]  # own rank even outside the top
-        boards[key] = top
+    boards = {key: ranked_board(rows, uid, fmt[key]) for key, rows in raw.items()}
     return render_template('classement.html', boards=boards, periods=PERIODS, period=period,
-                           mats=mats, mat=mat, visible=visible)
+                           mats=mats, mat=mat, visible=visible,
+                           recompense=datetime.now(ZoneInfo(TZ)).strftime('%Y-%m') == PRIZE_MONTH)
 
 
 # -------------------------------------------------------------- triche ----

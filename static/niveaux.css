@@ -600,3 +600,5 @@ a.bt-card:hover, a.bt-card:focus-visible { transform: translateY(-2px); backgrou
 .co-fold .lv-levels a { min-height: 44px; box-sizing: border-box; align-items: center; }
 .co-fold > summary .lv-muted { white-space: nowrap; }
 .lv-wrap > .docs-search { margin-top: 16px; }
+.cl-prize { margin: 20px 0 0; padding: 16px; max-width: 65ch; line-height: 1.5; background: var(--tint-warm); }
+.cl-prize a { color: inherit; }

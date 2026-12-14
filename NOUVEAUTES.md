@@ -4,6 +4,8 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 
 ## 14 décembre 2026
 
+- [Casino](/casino) : trois machines à jouer avec tes points. Un exercice fini donne 3 tours, réussi ou raté. Perdre ne change pas ton classement.
+- Récompense de décembre : les 3 premiers en points du mois gagnent un titre, et le premier choisit le prochain chapitre. Détails sur le [classement](/classement).
 - Bloqué sur un sujet d'examen ou un niveau ouvert en avance ? Le site te fait descendre reprendre les bases : deux réussites et tu remontes à l'exercice raté. Sur un sujet d'examen, il choisit la notion que tu maîtrises le moins.
 - « Refaire mes ratés » : un bouton par chapitre dans « Mes niveaux », qui enchaîne seulement les exercices encore en rouge, du niveau le plus bas au plus haut.
 - Plus besoin de cliquer pour enchaîner : laisse la souris un instant sur « J'ai ma réponse », « Réussi », « Raté » ou « Exercice suivant », une barre noire traverse le bouton, et il se valide quand elle arrive au bout. Sors du bouton pour annuler.
