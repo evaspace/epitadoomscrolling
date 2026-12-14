@@ -22,3 +22,9 @@
 .cs-regles p { max-width: 65ch; margin: 12px 0; line-height: 1.5; }
 .cs-titre { margin-top: 48px; }
 .cs-regles h3 { margin: 20px 0 8px; font-size: 16px; }
+.cs-paris { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+.cs-paris span { grid-auto-flow: column; justify-content: center; gap: 6px; }
+.cs-paris small { font-size: 13px; font-weight: 500; }
+.cs-paris select { grid-column: span 2; min-height: 48px; padding: 0 12px; border: 2px solid var(--border-color); border-radius: 0; font: inherit; font-weight: 700; }
+[data-game="roulette"] #cs-screen { image-rendering: auto; }
+#cs-screen { max-height: 44vh; object-fit: contain; scroll-margin-top: 8px; }

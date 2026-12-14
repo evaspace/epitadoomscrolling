@@ -502,4 +502,12 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - Casino fermé de 23 h à 6 h (heure de Paris).
 - Une perte n'est plus fêtée : pièces, son et « +N » seulement si le gain dépasse la mise, et le texte donne le résultat net.
 
+### Flou de vitesse et roulette (2026-12-14, nuit)
+- « Rajoute l'effet de flou quand on fait tourner les roues, ça va très vite, comme au casino, puis ça s'arrête, genre pour être satisfaisant », « trouve une roulette sur GitHub et intègre-la ».
+- Rouleaux : 42 symboles par seconde, flou de mouvement proportionnel à la vitesse (`static/casino/engine/blur.js`), arrêt de gauche à droite avec un petit rebond. Le rythme est toujours le même : pas de suspense ajouté sur un « presque gagné » (avis du conseil).
+- Roulette : reprise de casino-by-ai (MIT), roue européenne à 37 cases. Le serveur tire le numéro. Paris : rouge, noir, pair, impair, 1 à 18, 19 à 36 (x2), douzaines (x3), un numéro (x36). Retour moyen 97,3 % sur tous les paris.
+- Un seul pari par tour. Les réglages « animations réduites » du téléphone affichent le résultat tout de suite.
+
+![Roulette sur téléphone, après un numéro gagnant](docs/casino-roulette.png)
+
 ![Page casino sur téléphone, machine Chat après un tour](docs/casino-mobile.png)
