@@ -473,6 +473,7 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - Fait : sur un niveau ouvert en avance, un raté propose de descendre ; 2 réussites font remonter à l'exercice raté. Bouton « Refaire mes ratés (N) » par chapitre.
 
 ## Décisions du conseil
+- 2026-12-14 (nuit) : améliorer le casino (tours par lots de 5 exercices, report au lieu de l'expiration, fermeture la nuit, pas de pertes déguisées en gains). Décision en attente. Compte rendu : `~/claude-config/councils/2026-12-14-casino-revision.md`.
 - 2026-12-14 (soir) : méthode de travail et TDAH, aucun questionnaire entre deux exercices. Compte rendu : `~/claude-config/councils/2026-12-14-methode-examen-tdah.md`.
 - 2026-12-14 : descente puis remontée, 2 réussites par palier, bouton « Refaire mes ratés ». Le conseil refusait la descente depuis un niveau ouvert librement ; l'utilisateur la demande, elle est faite. Compte rendu : `~/claude-config/councils/2026-12-14-descente-niveaux.md`.
 
