@@ -582,12 +582,10 @@ a.bt-card:hover, a.bt-card:focus-visible { transform: translateY(-2px); backgrou
 .lv-toggle[aria-pressed="true"] { background: var(--text-color); color: var(--on-ink); box-shadow: inset 0 3px 0 #000; }
 .lv-toggle:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 2px; }
 
-/* hover-to-validate (niveaux.js dwell): a light fill grows while the mouse rests */
-.lv-dwell, .lv-btn.lv-dwell { background-image: linear-gradient(var(--success-bg), var(--success-bg)); background-repeat: no-repeat;
-            background-size: 0 100%; animation: lv-dwell var(--dwell, 400ms) linear forwards; }
-.lv-btn.primary.lv-dwell { background-image: linear-gradient(var(--success-color), var(--success-color)); }
-@keyframes lv-dwell { to { background-size: 100% 100%; } }
-@media (prefers-reduced-motion: reduce) { .lv-dwell { animation: none; background-size: 100% 100%; } }
+.lv-btn.lv-dwell, .lv-btn.lv-held { position: relative; isolation: isolate; color: #fff; }
+.lv-btn.lv-dwell::before, .lv-btn.lv-held::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: #111; transform-origin: left; }
+.lv-btn.lv-dwell::before { animation: lv-dwell var(--dwell) linear both; }
+@keyframes lv-dwell { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 #pari-row .lv-btn[aria-pressed="true"] { background: var(--text-color); color: var(--on-ink); }
 .st-copie { list-style: none; }
 .st-copie li { margin-bottom: 18px; }

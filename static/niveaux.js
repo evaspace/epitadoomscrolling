@@ -474,10 +474,10 @@
     el.addEventListener('pointermove', (e) => {
       if (t || !armed || off(e) || !(e.movementX || e.movementY)) return;
       el.classList.add('lv-dwell');
-      t = setTimeout(() => { stop(); armed = false; if (!el.disabled) fn(); }, ms);
+      t = setTimeout(() => { stop(); armed = false; if (!el.disabled) { el.classList.add('lv-held'); fn(); } }, ms);
     });
     el.addEventListener('click', () => { stop(); armed = false; });
-    el.addEventListener('pointerleave', () => { stop(); armed = true; });
+    el.addEventListener('pointerleave', () => { stop(); armed = true; el.classList.remove('lv-held'); });
   }
 
   // Next exercise without a page reload: fetch the next page and swap #exo (a full load is the fallback).
