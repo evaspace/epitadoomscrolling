@@ -131,7 +131,7 @@
     down: (d) => `Deux ratés d'affilée : retour au niveau ${d.level}. Relis les formules ci-dessus avant de continuer.`,
     retry: () => 'Raté : relis les formules ci-dessus, puis réessaie avec un autre exercice.',
     review: (d) => d.ok ? 'Récupéré : cet exercice revient plus tard, de plus en plus espacé.' : 'Pas encore acquis : il revient demain. Ton niveau ne bouge pas.',
-    practice: () => 'Noté. Ta progression enregistrée ne bouge pas, continue avec l\'exercice suivant.',
+    practice: () => 'Noté. Ta progression enregistrée ne bouge pas.',
   };
 
   // Combo (server count: +1 per success, a miss resets it to 0). Small feedback on every success,
@@ -317,7 +317,7 @@
       $('btn-ok').disabled = $('btn-ko').disabled = true;
       $('pari-row').hidden = true;
       lockGrid();
-      const res = await post(`/api/niveaux/${exo.dataset.subject}/result`, { level: +exo.dataset.level, exo_id: exo.dataset.exo, ok, peek, timeout, conf, revoir: exo.dataset.revoir === '1', fautes });
+      const res = await post(`/api/niveaux/${exo.dataset.subject}/result`, { level: +exo.dataset.level, exo_id: exo.dataset.exo, ok, peek, timeout, conf, revoir: exo.dataset.revoir === '1', libre: exo.dataset.libre === '1', fautes });
       const fb = $('feedback');
       if (res.data.pause) { forcedBreak(res.data.pause); $('btn-ok').disabled = $('btn-ko').disabled = false; unlockGrid(); return; }
       checkBreak();
@@ -386,8 +386,9 @@
         $('btn-formules').setAttribute('aria-expanded', 'true');
       }
       $('copy-ia').hidden = false;  // after every answer: a success can still hide a correction not understood
-      $('next').hidden = false;
-      $('next').querySelector('a').focus();
+      const after = (!ok && $('next-ko')) || $('next');
+      after.hidden = false;
+      after.querySelector('a').focus();
     }
     const manques = () => boxes.filter(b => !b.checked).map(b => +b.dataset.i);
     $('btn-ok').onclick = () => answer(true, false, lignesMode ? manques() : null);
@@ -458,7 +459,7 @@
     };
     if ($('btn-copy-ia')) $('btn-copy-ia').addEventListener('click', () =>
       post(`/api/niveaux/${exo.dataset.subject}/copie`, { level: +exo.dataset.level, exo_id: exo.dataset.exo }));  // counted for /stats
-    $('next').querySelector('a').onclick = (e) => { e.preventDefault(); next(e.currentTarget.href); };
+    document.querySelectorAll('#next a, #next-ko a').forEach((a) => { a.onclick = (e) => { e.preventDefault(); next(e.currentTarget.href); }; });
     if ($('btn-skip')) $('btn-skip').onclick = (e) => { e.preventDefault(); clearInterval(tick); next(e.currentTarget.href); };
   }
 

@@ -480,6 +480,79 @@ class Api(unittest.TestCase):
         self.assertEqual(seen, [(n, e['id']) for n in (1, 2) for e in lv[n - 1]['exos']])
         self.assertIsNone(replay_next(lv, len(lv), lv[-1]['exos'][-1]['id'], 1))
 
+    def _forget(self, name):
+        with levels.db() as conn:
+            conn.execute('DELETE FROM exo_log WHERE account_id=(SELECT id FROM account WHERE username=?)', (name,))
+
+    def _page(self, url):
+        html = self.c.get(url, follow_redirects=True).get_data(as_text=True)
+        m = re.search(r'id="exo" [^>]*data-level="(\d+)" data-exo="([^"]+)"[^>]*data-libre="(\d)"', html)
+        link = lambda i: [u.replace('&amp;', '&') for u in re.findall(r'href="([^"]+)"', (re.search(rf'id="{i}" hidden>(.*?)</div>', html, re.S) or ['', ''])[1])]
+        return int(m[1]), m[2], m[3] == '1', link('next'), link('next-ko')
+
+    def _send(self, page, ok):
+        return self.c.post(f'/api/niveaux/{SUBJECT}/result',
+                           json={'level': page[0], 'exo_id': page[1], 'ok': ok, 'libre': page[2]}).get_json()
+
+    def test_ladder_goes_down_then_back_up_to_the_missed_exercise(self):
+        self.register('ladder')
+        self.addCleanup(self._forget, 'ladder')
+        lv = self.data['levels']
+        exam = next(l for l in lv if l.get('examen'))
+        top = self._page(f"/niveaux/{SUBJECT}?n={exam['n']}&exo={exam['exos'][1]['id']}")
+        self.assertEqual(len(top[4]), 3)
+        self.assertEqual((self._send(top, False)['event'], top[2]), ('practice', False))
+        low = self._page(top[4][0])
+        self.assertLess(low[0], exam['n'])
+        self.assertFalse(lv[low[0] - 1].get('examen'))
+        self._send(low, False)
+        lower = self._page(low[4][0])
+        self.assertLess(lower[0], low[0])
+        for _ in range(2):
+            self._send(lower, True)
+            lower = self._page(lower[3][0])
+        self.assertEqual(lower[:2], low[:2])
+        for _ in range(2):
+            self._send(lower, True)
+            lower = self._page(lower[3][0])
+        self.assertEqual(lower[:2], top[:2])
+        self.assertIn('Continuer au niveau 1<', self.c.get('/niveaux').get_data(as_text=True))
+
+    def test_ladder_bottom_retries_and_bad_stack_is_ignored(self):
+        self.register('bottom')
+        self.addCleanup(self._forget, 'bottom')
+        lv = self.data['levels']
+        low = self._page(f"/niveaux/{SUBJECT}?n=1&pile=2.{lv[1]['exos'][0]['id']}")
+        for _ in range(3):
+            self.assertEqual(self._send(low, False)['level'], 1)
+            nxt = self._page(low[4][0])
+            self.assertEqual(nxt[0], 1)
+            self.assertNotEqual(nxt[1], low[1])
+            low = nxt
+        for bad in ('1.zzz', 'x', '99.a', f"1.{lv[0]['exos'][0]['id']}"):
+            self.assertFalse(self._page(f'/niveaux/{SUBJECT}?n=1&pile={bad}')[2])
+
+    def test_redo_missed_only(self):
+        self.register('redo')
+        self.addCleanup(self._forget, 'redo')
+        self.assertNotIn('Refaire mes ratés', self.c.get('/niveaux').get_data(as_text=True))
+        self.assertIn('refaits=1', self.c.get(f'/niveaux/{SUBJECT}/rates').headers['Location'])
+        a, b = [e['id'] for e in self.data['levels'][0]['exos'][:2]]
+        for e in (a, b):
+            self._send((1, e, False), False)
+        self.assertIn('Refaire mes ratés (2)', self.c.get('/niveaux').get_data(as_text=True))
+        url = f'/niveaux/{SUBJECT}/rates'
+        page = self._page(url)
+        self.assertEqual((page[1], page[2], page[3]), (a, True, [url]))
+        self.assertEqual(self._send(page, False)['event'], 'practice')
+        page = self._page(url)
+        self.assertEqual(page[1], b)
+        self._send(page, True)
+        page = self._page(url)
+        self.assertEqual(page[1], a)
+        self._send(page, True)
+        self.assertIn('refaits=1', self.c.get(url).headers['Location'])
+
     def test_reserved_and_lookalike_usernames(self):
         for name in ('admin', 'Adm1n', 'M0rgan_Pierrefeu', 'morgan-pierrefeu', 'pierref', 'root', 'super.admin'):
             self.assertTrue(levels.banned_name(name), name)

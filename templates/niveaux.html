@@ -20,6 +20,7 @@
   {% elif reviewed %}<p class="lv-review">Rien d'autre à revoir aujourd'hui.</p>{% endif %}
 
 
+  {% if redone %}<p class="lv-review" role="status">Plus aucun raté dans ce chapitre.</p>{% endif %}
   <form class="lv-pick" method="get" action="/niveaux">
     <fieldset class="lv-order"><legend>Choisir d'abord</legend>
       <label><input type="radio" name="ordre" value="semestre" {{ 'checked' if f.ordre == 'semestre' }}> le semestre</label>
@@ -44,6 +45,7 @@
     <p><strong>{{ s.percent }} %</strong> · niveau {{ s.level }} sur {{ s.n }} ·
       <span class="lv-squares" role="img" aria-label="{{ s.squares|selectattr('state', 'equalto', 'ok')|list|length }} réussis sur {{ s.squares|length }}">{% for q in s.squares %}<i class="{{ q.state }}" data-exo="{{ q.id }}"></i>{% endfor %}</span></p>
     <div class="lv-row"><a class="lv-btn primary" href="/niveaux/{{ s.id }}">Continuer au niveau {{ s.level }}</a>
+      {% if s.rates %}<a class="lv-btn" href="/niveaux/{{ s.id }}/rates">Refaire mes ratés ({{ s.rates }})</a>{% endif %}
       <a class="lv-btn" href="/scroll/{{ s.id }}">Scroll : le cours en cartes</a></div>
     <details class="lv-all"><summary>Tous les niveaux ({{ s.best }} validés sur {{ s.n }})</summary>
     <ol class="lv-levels" data-slide="fill" data-slide-items="a">

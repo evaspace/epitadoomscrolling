@@ -339,6 +339,67 @@ def easier_level(levels, n):
     return shared[0] if shared else max(1, n - 1)
 
 
+LADDER_WINS = 2
+
+
+def parse_stack(levels, raw, n):
+    stack = []
+    for part in (raw or '').split(',') if raw else []:
+        k, _, exo_id = part.partition('.')
+        if not k.isdecimal() or not 1 <= int(k) <= len(levels) or exo_id not in {e['id'] for e in levels[int(k) - 1]['exos']}:
+            return []
+        stack.append((int(k), exo_id))
+    ks = [k for k, _ in stack] + [n]
+    return stack if all(a > b for a, b in zip(ks, ks[1:])) else []
+
+
+def ladder_down(levels, n, titles):
+    lvl = levels[n - 1]
+    if n == 1:
+        return []
+    if not lvl.get('examen'):
+        return [(easier_level(levels, n), None)]
+    out = {}
+    for notion in lvl['notions']:
+        k = next((x['n'] for x in reversed(levels[:n - 1]) if notion in x['notions'] and not x.get('examen')), None)
+        if k:
+            out.setdefault(k, titles[notion])
+    return sorted(out.items()) or [(easier_level(levels, n), None)]
+
+
+def ladder_links(subject, levels, n, exo_id, stack, wins, titles):
+    def url(k, pile, **extra):
+        args = {'n': k, **extra}
+        if pile:
+            args['pile'] = ','.join(f'{a}.{b}' for a, b in pile)
+        return f'/niveaux/{subject}?' + urlencode(args)
+    up = None
+    if stack:
+        if wins + 1 < LADDER_WINS:
+            up = {'url': url(n, stack, gagne=wins + 1), 'texte': f'Encore un au niveau {n}'}
+        else:
+            k, missed = stack[-1]
+            up = {'url': url(k, stack[:-1], exo=missed), 'texte': f'Remonter au niveau {k}'}
+    down = [{'url': url(k, stack + [(n, exo_id)]), 'texte': t or f'Descendre au niveau {k}'}
+            for k, t in ladder_down(levels, n, titles)]
+    if not down and stack:
+        down = [{'url': url(n, stack), 'texte': f'Réessayer au niveau {n}'}]
+    return up, down
+
+
+def pick_missed_first(exos, status, last_id, attempts):
+    red = [e for e in exos if status.get(e['id']) == 0 and e['id'] != last_id]
+    return red[0] if red else pick_exo(exos, status, last_id, attempts)
+
+
+def missed(conn, uid, subject, data):
+    st = statuses(conn, uid, subject)
+    known = {(lvl['n'], e['id']) for lvl in data['levels'] for e in lvl['exos']}
+    rows = conn.execute('SELECT level, exo_id FROM exo_log WHERE account_id=? AND subject=? '
+                        'GROUP BY level, exo_id ORDER BY MAX(id)', (uid, subject))
+    return [(r[0], r[1]) for r in rows if st.get((r[0], r[1])) == 0 and (r[0], r[1]) in known]
+
+
 REVIEW_EVERY = 5 # in the grind, one due review is slipped in after this many answers (never blocks)
 REVIEW_DAYS = (1, 3, 7)  # a failed exercise comes back at D+1, then D+3, then D+7 after each success
 
@@ -822,6 +883,7 @@ def levels_home():
                              'ecue': data['subject']['ecue'], 'semestre': data['subject']['semestre'],
                              'level': level, 'best': best, 'n': n, 'percent': total_percent(st, data),
                              'prestige': prestige(conn, uid, sid), 'started': bool(st),
+                             'rates': len(missed(conn, uid, sid, data)) if st else 0,
                              'squares': squares(data['levels'][level - 1], level_status(st, data['levels'][level - 1])),
                              'levels': [{'n': l['n'], 'titre': l['titre'], 'examen': l.get('examen', False)}
                                         for l in data['levels']]})
@@ -832,7 +894,7 @@ def levels_home():
     subjects.sort(key=lambda x: -last.get(x['id'], 0))  # the path worked on last comes first (stable otherwise)
     return render_template('niveaux.html', subjects=subjects, username=session['username'], xp=total_xp,
                            f=f, sel=selector(paths, f), qs=urlencode(f, doseq=True), n_review=n_review,
-                           reviewed=bool(request.args.get('revu')))
+                           reviewed=bool(request.args.get('revu')), redone=bool(request.args.get('refaits')))
 
 
 @bp.route('/niveaux/<subject>/abandon', methods=['POST'])
@@ -878,6 +940,18 @@ def levels_review():
     return redirect(f'/niveaux/{subject}?' + urlencode({'n': n, 'exo': exo_id, 'revoir': 1}))
 
 
+@bp.route('/niveaux/<subject>/rates')
+@login_required
+def level_missed(subject):
+    data = get_parcours(subject)
+    with db() as conn:
+        queue = missed(conn, session['uid'], subject, data)
+    if not queue:
+        return redirect('/niveaux?refaits=1')
+    n, exo_id = queue[0]
+    return redirect(f'/niveaux/{subject}?' + urlencode({'n': n, 'exo': exo_id, 'rates': 1}))
+
+
 @bp.route('/niveaux/<subject>')
 @login_required
 def level_page(subject):
@@ -909,7 +983,13 @@ def level_page(subject):
                             (uid, subject, n, uid, subject, n)).fetchone()
         asked = next((e for e in lvl['exos'] if e['id'] == request.args.get('exo')), None)  # review queue
         others = [e for e in lvl['exos'] if e['id'] != skipped] or lvl['exos']  # level 1: another exercise
-        replay = n != level and not skipped and not any(request.args.get(k) for k in ('seance', 'mix', 'revoir'))
+        rates = bool(request.args.get('rates'))
+        plain = not skipped and not any(request.args.get(k) for k in ('seance', 'mix', 'revoir', 'rates'))
+        pile = parse_stack(data['levels'], request.args.get('pile'), n) if plain else []
+        wins = min(LADDER_WINS - 1, max(0, request.args.get('gagne', 0, type=int)))
+        if pile and not asked:
+            asked = pick_missed_first(lvl['exos'], status, last[0] if last else None, last[1] if last else 0)
+        replay = n != level and plain
         suite = None
         if replay:
             asked = asked or lvl['exos'][0]
@@ -919,6 +999,8 @@ def level_page(subject):
                              (uid, subject, n, exo['id'])).fetchone()[0]
         version = tries % len(versions(exo))
         exo = variant(exo, tries)
+        up, down = (ladder_links(subject, data['levels'], n, exo['id'], pile, wins, {x['id']: x['titre'] for x in data['notions']})
+                    if plain and (pile or n > level) else (None, []))
         lignes = copie_lignes(exo) if methodo_on(conn, uid) else None
         ref, limit = timing(conn, subject, lvl, exo)
         bonus = time_bonus(conn, uid, subject, n, exo['id'])
@@ -946,9 +1028,11 @@ def level_page(subject):
     return render_template(
         'niveau.html', subject=data['subject'], lvl=lvl, n_levels=n_levels, current=level,
         best=best, practice=(n != level), percent=total_percent(st, data), xp=total_xp,
-        easier=bool(skipped),
+        easier=bool(skipped), up=up, down=down, libre=bool(pile or rates), rates=rates,
+        pile=pile, wins=wins, ladder_wins=LADDER_WINS,
         suite=f'/niveaux/{subject}' + ('?' + urlencode({'n': suite[0], 'exo': suite[1]}) if suite else ''),
         mix=f'/niveaux/{subject}' if skipped else
+            f'/niveaux/{subject}/rates' if rates else
             '/beta/seance/' + quote(request.args['seance']) if request.args.get('seance') else
             ('/niveaux/melange?' + urlencode(_filters(), doseq=True)) if request.args.get('mix') else
             (f"/niveaux/{request.args['apres']}" if request.args.get('apres') in load_parcours() else '/niveaux/revoir')
@@ -1038,7 +1122,7 @@ def level_result(subject):
     with db() as conn:
         level, _, best = progress(conn, uid, subject)
         review = bool(body.get('revoir'))
-        practice = n != level or review  # a review miss only puts the exercise back at D+1, never demotes
+        practice = n != level or review or (bool(body.get('libre')) and not ok)  # a review miss only puts the exercise back at D+1, never demotes
         if not review:
             session['grind_n'] = session.get('grind_n', 0) + 1
         prev = conn.execute('SELECT ok FROM exo_log WHERE account_id=? AND subject=? AND level=? AND practice=0 '

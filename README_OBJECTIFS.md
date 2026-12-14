@@ -462,3 +462,10 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 ## Reprendre un ancien niveau (2026-12-12)
 - « Des fois on reprend les niveaux précédents : il faut continuer la progression à partir de l'exercice qu'on a choisi, et pas que ça boucle sur cet exercice. Mais il ne faut pas que ça efface l'ancienne progression : ça continue comme si on ne réécrivait pas sur le livre déjà écrit. »
 - Fait : ouvrir un niveau enchaîne ses exercices dans l'ordre, puis les niveaux suivants, jusqu'au niveau en cours où la progression normale reprend. Le niveau enregistré ne bouge pas et un raté en reprise ne fait pas repasser un carré vert au rouge (il revient quand même en révision espacée).
+
+## Descendre puis remonter, refaire ses ratés (2026-12-14)
+- « Fais en sorte que si je fail ça me descende de niveau jusqu'à ce que je valide les niveaux et que ça me fasse remonter. » « Rajoute la fonction par chapitre de retravail de seulement ce qui a été raté, et tu mets un bouton bien intégré. »
+- Fait : sur un niveau ouvert en avance, un raté propose de descendre ; 2 réussites font remonter à l'exercice raté. Bouton « Refaire mes ratés (N) » par chapitre.
+
+## Décisions du conseil
+- 2026-12-14 : descente puis remontée, 2 réussites par palier, bouton « Refaire mes ratés ». Le conseil refusait la descente depuis un niveau ouvert librement ; l'utilisateur la demande, elle est faite. Compte rendu : `~/claude-config/councils/2026-12-14-descente-niveaux.md`.

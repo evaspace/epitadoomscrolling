@@ -16,7 +16,7 @@
 </head>
 <body class="lv-page lv-exo">
 {% set active = 'niveaux' %}{% include 'nav.html' %}
-<div class="lv-wrap" id="exo" data-subject="{{ subject.id }}" data-level="{{ lvl.n }}" data-exo="{{ exo.id }}" data-duree="{{ exo.duree }}" data-ref="{{ exo.ref }}" data-revoir="{{ 1 if review else 0 }}" data-combo="{{ combo }}" data-pari="{{ 1 if pari else 0 }}">
+<div class="lv-wrap" id="exo" data-subject="{{ subject.id }}" data-level="{{ lvl.n }}" data-exo="{{ exo.id }}" data-duree="{{ exo.duree }}" data-ref="{{ exo.ref }}" data-revoir="{{ 1 if review else 0 }}" data-libre="{{ 1 if libre else 0 }}" data-combo="{{ combo }}" data-pari="{{ 1 if pari else 0 }}">
   <h1 tabindex="-1">Niveau {{ lvl.n }} : {{ lvl.titre }}</h1>
   <div class="lv-meter" role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100"
        aria-label="Progression totale {{ subject.titre }}"><span id="total-bar" style="width: {{ percent }}%"></span></div>
@@ -26,6 +26,10 @@
   {% if seance %}<p class="lv-practice" id="seance-line">{{ seance }}</p>{% endif %}
   {% if review %}<p class="lv-practice">Révision espacée : cet exercice raté revient pour vérifier qu'il est acquis.</p>
   {% elif easier %}<p class="lv-practice">Plus facile, même notion. Ta progression ne bouge pas ; ensuite, retour au niveau {{ current }}.</p>
+  {% elif rates %}<p class="lv-practice">Tes ratés de ce chapitre, du plus ancien au plus récent. Réussi, il sort de la liste ; raté, il repasse à la fin.
+      <a href="/niveaux">Arrêter</a></p>
+  {% elif pile %}<p class="lv-practice">Tu reprends les bases au niveau {{ lvl.n }} : {{ ladder_wins }} réussites et tu remontes au niveau {{ pile[-1][0] }} ({{ wins }} sur {{ ladder_wins }}). Ta progression reste enregistrée au niveau {{ current }}.
+      <a href="/niveaux/{{ subject.id }}">Y retourner</a></p>
   {% elif practice %}
     <p class="lv-practice">Tu parcours le niveau {{ lvl.n }} : les exercices s'enchaînent dans l'ordre, ta progression reste enregistrée au niveau {{ current }}.
       <a href="/niveaux/{{ subject.id }}">Y retourner</a></p>
@@ -49,7 +53,7 @@
     <button class="lv-btn" type="button" id="btn-formules" aria-expanded="false" aria-controls="notions">Formules de la solution</button>
     <button class="lv-btn" type="button" id="btn-temps">Plus de temps</button>
     <button class="lv-btn primary" type="button" id="btn-correction" aria-controls="solution"{% if choix %} hidden{% endif %}>J'ai ma réponse</button>
-    {% if not practice and not review and not mix %}<a class="lv-btn" id="btn-skip" href="/niveaux/{{ subject.id }}?facile={{ exo.id }}">Trop dur, passer</a>{% endif %}
+    {% if not practice and not review and not mix and not pile %}<a class="lv-btn" id="btn-skip" href="/niveaux/{{ subject.id }}?facile={{ exo.id }}">Trop dur, passer</a>{% endif %}
   </div>
   <div class="lv-row" data-slide="fill" data-slide-items=".lv-btn" id="pari-row" hidden><span class="lv-pari-q">Ta confiance avant de voir la correction</span>
     <button class="lv-btn" type="button" data-conf="2">Sûr</button>
@@ -134,7 +138,9 @@
     <button class="lv-btn primary" type="button" id="btn-ko" disabled>Raté</button>
   </div>
   <div id="feedback" role="status"></div>
-  <div class="lv-row" id="next" hidden><a class="lv-btn primary" href="{{ mix or suite }}">Exercice suivant</a></div>
+  <div class="lv-row" id="next" hidden><a class="lv-btn primary" href="{{ up.url if up else mix or suite }}">{{ up.texte if up else 'Exercice suivant' }}</a></div>
+  {% if down %}<div class="lv-row" id="next-ko" hidden>{% if down|length > 1 %}<span class="lv-pari-q">Qu'est-ce qui a bloqué ? Tu le retravailles, puis tu reviens à ce sujet</span>{% endif %}
+    {% for l in down %}<a class="lv-btn primary" href="{{ l.url }}">{{ l.texte }}</a>{% endfor %}</div>{% endif %}
 </div>
 <div class="lv-slam" id="combo-slam" aria-hidden="true"></div>
 <canvas id="gore-canvas" class="gore-canvas lv-gore" aria-hidden="true"></canvas>
@@ -144,7 +150,7 @@
 </div>
 {% include 'footer.html' %}
 <script src="/static/cat.js?v=20261122"></script>
-<script src="/static/niveaux.js?v=37"></script>
+<script src="/static/niveaux.js?v=38"></script>
 <script src="/static/copy-for-llm.js?v=1.0.0"></script>
 <script>CopyForLLM.config({ done: 'Copié', failed: 'Copie impossible' });</script>
 </body>
