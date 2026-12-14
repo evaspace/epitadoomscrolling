@@ -508,6 +508,8 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - Roulette : reprise de casino-by-ai (MIT), roue européenne à 37 cases. Le serveur tire le numéro. Paris : rouge, noir, pair, impair, 1 à 18, 19 à 36 (x2), douzaines (x3), un numéro (x36). Retour moyen 97,3 % sur tous les paris.
 - Un seul pari par tour. Les réglages « animations réduites » du téléphone affichent le résultat tout de suite.
 
+- Plus aucune mention du casino sur la page d'exercice (« enlève le fait de mettre explicitement combien il nous reste à jouer, sauf si c'est mieux pour devenir fort en maths ») : après un exercice, l'attention va à la correction. La jauge se remplit toujours et se voit sur `/casino`.
+
 ![Roulette sur téléphone, après un numéro gagnant](docs/casino-roulette.png)
 
 ![Page casino sur téléphone, machine Chat après un tour](docs/casino-mobile.png)

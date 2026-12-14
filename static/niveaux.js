@@ -344,14 +344,6 @@
       if (d.calib) lines.push(ok ? `Pari tenu : tu étais sûr, +${d.calib} points de lucidité` : `Tu savais que tu ne savais pas : +${d.calib} points de lucidité`);
       if (d.question_bonus) lines.push(`Réponse à la question de l'admin : +${d.question_bonus} points`);
       fb.replaceChildren(...lines.map((t, i) => { const p = document.createElement('p'); p.textContent = t; if (i) p.className = 'lv-points'; return p; }));
-      if (d.casino && d.casino.cases && !d.casino.ferme && !d.casino.complet) {
-        const c = d.casino, p = document.createElement('p'), a = document.createElement('a');
-        p.className = 'lv-points';
-        a.href = '/casino';
-        a.textContent = c.tours ? `Casino : ${c.tours} tour${c.tours > 1 ? 's' : ''} à jouer` : `Casino : jauge ${c.jauge} sur ${c.jauge_max}`;
-        p.append(a, ` (+${c.cases} case${c.cases > 1 ? 's' : ''})`);
-        fb.append(p);
-      }
       if (d.warning) {
         const w = document.createElement('p');
         w.className = 'fraud-warn';
