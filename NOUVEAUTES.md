@@ -5,7 +5,7 @@ Ce qui change sur le site, du plus récent au plus ancien. Une remarque ? Laisse
 ## 14 décembre 2026
 
 - Intégrales : chaque exercice a maintenant 5 ou 6 versions avec d'autres chiffres, contre 2 avant, et les sujets d'examen aussi. Tu en vois une nouvelle à chaque passage : tu apprends la méthode, pas la réponse. La copie 20/20 de la version d'origine reste sous le corrigé comme modèle.
-- Casino : le bloc noir glisse sous les mises et les paris quand tu les survoles, et traverse le bouton « Jouer ».
+- Casino : le bloc noir glisse sous les jetons à miser quand tu les survoles, et traverse les boutons « Jouer » et « Effacer ».
 - [Casino](/casino) : deux machines à sous, un plinko et une roulette à jouer avec tes points. Tes exercices, réussis ou ratés, remplissent une jauge : 5 cases donnent 15 tours, et les niveaux hauts comptent jusqu'à 3 cases. Tu gardes 30 tours pour le lendemain. Fermé de 23 h à 6 h. Perdre ne change pas ton classement.
 - Récompense de décembre : les 3 premiers en points du mois gagnent un titre, et le premier choisit le prochain chapitre. Détails sur le [classement](/classement).
 - Bloqué sur un sujet d'examen ou un niveau ouvert en avance ? Le site te fait descendre reprendre les bases : deux réussites et tu remontes à l'exercice raté. Sur un sujet d'examen, il choisit la notion que tu maîtrises le moins.

@@ -13,6 +13,7 @@ bp = Blueprint('casino', __name__)
 rng = SystemRandom()
 
 BETS = (10, 50, 100, 500)
+MAX_TABLE = 2000
 START = '2026-12-14'
 GAUGE = 5
 LOT = 15
@@ -40,11 +41,14 @@ PARIS = {
     'pair': ('Pair', 2, set(range(2, 37, 2))), 'impair': ('Impair', 2, set(range(1, 37, 2))),
     'bas': ('1 à 18', 2, set(range(1, 19))), 'haut': ('19 à 36', 2, set(range(19, 37))),
     'd1': ('1 à 12', 3, set(range(1, 13))), 'd2': ('13 à 24', 3, set(range(13, 25))), 'd3': ('25 à 36', 3, set(range(25, 37))),
+    'c1': ('Colonne du 1', 3, set(range(1, 37, 3))), 'c2': ('Colonne du 2', 3, set(range(2, 37, 3))),
+    'c3': ('Colonne du 3', 3, set(range(3, 37, 3))),
 }
 NUMEROS = {f'n{n}': (str(n), 36, {n}) for n in range(37)}
+TAPIS = {**PARIS, **NUMEROS}
 GAMES = {**{k: {'titre': m['titre'], 'aide': m['aide']} for k, m in SLOTS.items()},
          'plinko': {'titre': 'Plinko', 'aide': 'La bille choisit, gros gains sur les bords'},
-         'roulette': {'titre': 'Roulette', 'aide': 'Choisis ton pari, puis lance la bille'}}
+         'roulette': {'titre': 'Roulette', 'aide': 'Pose tes jetons sur le tapis, puis lance la bille'}}
 
 SCHEMA = '''
     CREATE TABLE IF NOT EXISTS casino_log (
@@ -87,16 +91,25 @@ def plinko_rtp():
 
 
 def roulette_rtp(pari):
-    _, mult, numbers = {**PARIS, **NUMEROS}[pari]
+    _, mult, numbers = TAPIS[pari]
     return mult * len(numbers) / 37
 
 
-def draw(game, bet, pari=None):
+def table_total(paris):
+    if not isinstance(paris, dict) or not paris or not all(k in TAPIS for k in paris):
+        return None
+    if any(type(v) is not int or v < BETS[0] or v % BETS[0] for v in paris.values()):
+        return None
+    total = sum(paris.values())
+    return total if total <= MAX_TABLE else None
+
+
+def draw(game, bet, paris=None):
     if game == 'roulette':
         n = rng.randrange(37)
-        _, mult, numbers = {**PARIS, **NUMEROS}[pari]
+        won = [k for k in paris if n in TAPIS[k][2]]
         color = 'vert' if not n else 'rouge' if n in ROUGES else 'noir'
-        return {'numero': n, 'couleur': color}, bet * mult if n in numbers else 0
+        return {'numero': n, 'couleur': color, 'gagnants': won}, sum(paris[k] * TAPIS[k][1] for k in won)
     if game == 'plinko':
         dirs = [rng.choice((-1, 1)) for _ in range(PLINKO_ROWS)]
         return {'dirs': dirs}, round(bet * PLINKO[dirs.count(1)])
@@ -167,7 +180,7 @@ def casino_page():
         raw = boards(conn, levels.period_start(period, now()))
         visible = conn.execute('SELECT leaderboard FROM account WHERE id=?', (uid,)).fetchone()[0]
         state = {'jetons': jetons(conn, uid), **tours_state(conn, uid)}
-    return render_template('casino.html', games=GAMES, game=game, machine=SLOTS.get(game), plinko=PLINKO, paris=PARIS, bets=BETS,
+    return render_template('casino.html', games=GAMES, game=game, machine=SLOTS.get(game), plinko=PLINKO, tapis=TAPIS, rouges=ROUGES, max_table=MAX_TABLE, bets=BETS,
                            lot=LOT, min_secs=MIN_EXO_SECS, max_tours=LOT * MAX_LOTS_DAY, max_gardes=MAX_KEPT,
                            steps=LEVEL_STEPS, fermeture=CLOSE_HOUR, ouverture=OPEN_HOUR,
                            boards={k: levels.ranked_board(rows, uid) for k, rows in raw.items()},
@@ -180,11 +193,13 @@ def play():
     body = request.get_json(silent=True)
     body = body if isinstance(body, dict) else {}
     game, bet, uid = body.get('game'), body.get('bet'), session['uid']
-    if not isinstance(game, str) or game not in GAMES or type(bet) is not int or bet not in BETS:
+    paris = body.get('paris') if game == 'roulette' else None
+    if game == 'roulette':
+        bet = table_total(paris)
+        if bet is None:
+            return jsonify(error=f'Pose entre {BETS[0]} et {MAX_TABLE} jetons sur le tapis'), 400
+    elif not isinstance(game, str) or game not in GAMES or type(bet) is not int or bet not in BETS:
         return jsonify(error='mise ou machine inconnue'), 400
-    pari = body.get('pari')
-    if game == 'roulette' and (not isinstance(pari, str) or pari not in {**PARIS, **NUMEROS}):
-        return jsonify(error='pari inconnu'), 400
     if is_closed():
         return jsonify(error=f'Casino fermé de {CLOSE_HOUR} h à {OPEN_HOUR} h'), 409
     with levels.db() as conn:
@@ -193,6 +208,6 @@ def play():
             return jsonify(error='Plus de tour : fais un exercice pour rejouer'), 409
         if jetons(conn, uid) < bet:
             return jsonify(error='Pas assez de jetons pour cette mise'), 409
-        result, win = draw(game, bet, pari)
+        result, win = draw(game, bet, paris)
         conn.execute('INSERT INTO casino_log (account_id, game, bet, win) VALUES (?, ?, ?, ?)', (uid, game, bet, win))
         return jsonify(**result, bet=bet, win=win, jetons=jetons(conn, uid), **tours_state(conn, uid))
