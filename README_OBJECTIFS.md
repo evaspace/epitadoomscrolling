@@ -473,7 +473,7 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - Fait : sur un niveau ouvert en avance, un raté propose de descendre ; 2 réussites font remonter à l'exercice raté. Bouton « Refaire mes ratés (N) » par chapitre.
 
 ## Décisions du conseil
-- 2026-12-14 (nuit) : améliorer le casino (tours par lots de 5 exercices, report au lieu de l'expiration, fermeture la nuit, pas de pertes déguisées en gains). Décision en attente. Compte rendu : `~/claude-config/councils/2026-12-14-casino-revision.md`.
+- 2026-12-14 (nuit) : améliorer le casino (tours par lots de 5 exercices, report au lieu de l'expiration, fermeture la nuit, pas de pertes déguisées en gains). Appliqué le jour même, sauf la suppression du classement casino. Compte rendu : `~/claude-config/councils/2026-12-14-casino-revision.md`.
 - 2026-12-14 (soir) : méthode de travail et TDAH, aucun questionnaire entre deux exercices. Compte rendu : `~/claude-config/councils/2026-12-14-methode-examen-tdah.md`.
 - 2026-12-14 : descente puis remontée, 2 réussites par palier, bouton « Refaire mes ratés ». Le conseil refusait la descente depuis un niveau ouvert librement ; l'utilisateur la demande, elle est faite. Compte rendu : `~/claude-config/councils/2026-12-14-descente-niveaux.md`.
 
@@ -493,5 +493,13 @@ Refaire l'accueil en style néo-brutaliste d'après une maquette. D'abord géné
 - Récompense de décembre, annoncée sur `/classement` : titre pour les 3 premiers en points du mois, et le premier choisit le prochain chapitre. Reste à faire début janvier : vérifier les gagnants dans `/admin/stats` et afficher les titres.
 - À mesurer le 2026-12-28 : part des séances qui continuent après un raté, avant et après le casino. Pas de mieux : on retire ou on change.
 - Dessins et sons : [Lemelson/casino-by-ai](https://github.com/Lemelson/casino-by-ai) (MIT, commit d2601ac), dans `static/casino/`. Moteur repris, couleurs adaptées, scènes réécrites pour afficher le tirage du serveur.
+
+### Casino, deuxième version (2026-12-14, nuit)
+- « Applique les autres conseils mais gardons-le en ligne », « tous les niveaux ne se valent pas, faire des niveaux hauts c'est mieux ». Ces règles remplacent les 3 tours par exercice et la perte à minuit décrites plus haut.
+- Jauge de 5 cases = 15 tours. Niveaux 1 à 4 : 1 case. Niveaux 5 à 8 : 2 cases. Niveau 9 et plus : 3 cases. Réussi ou raté, pareil.
+- Temps minimum : 20 s pour 1 case, 1 min pour 2, 2 min pour 3. Sinon, ouvrir un niveau 15 et cliquer « Raté » tout de suite rapporterait le plus.
+- 60 tours gagnés par jour au maximum. 30 tours gardés au plus pour le lendemain, débloqués par un exercice. La jauge commencée est gardée aussi.
+- Casino fermé de 23 h à 6 h (heure de Paris).
+- Une perte n'est plus fêtée : pièces, son et « +N » seulement si le gain dépasse la mise, et le texte donne le résultat net.
 
 ![Page casino sur téléphone, machine Chat après un tour](docs/casino-mobile.png)

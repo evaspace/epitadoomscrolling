@@ -27,7 +27,7 @@ export function createSlots({ audio, cat }) {
   function show() {
     shown = true;
     shownAt = time;
-    if (result.win) {
+    if (result.win > result.bet) {
       audio.win(result.win >= result.bet * 8);
       for (const k of result.lines) LINES[k].forEach((row, i) => {
         for (let n = 0; n < 6 && coins.length < 60; n++) coins.push({
@@ -92,7 +92,7 @@ export function createSlots({ audio, cat }) {
         for (let row = 0; row <= ROWS; row++) symbol(g, at(r, base + row), x + 2, Math.round(REEL_TOP + (row - frac) * CELL) + 1);
         g.unclip();
       });
-      if (!shown || !result.win) return;
+      if (!shown || result.win <= result.bet) return;
       for (const k of result.lines) {
         const pts = LINES[k].map((row, i) => [START_X + i * (RW + GAP) + RW / 2, REEL_TOP + row * CELL + CELL / 2]);
         for (let i = 0; i < 2; i++) for (const d of [0, 1]) g.line(pts[i][0], pts[i][1] + d, pts[i + 1][0], pts[i + 1][1] + d, C.red);
@@ -102,7 +102,7 @@ export function createSlots({ audio, cat }) {
         g.px(p.x - 1, p.y - 1, C.yellow);
       }
       const t = time - shownAt;
-      if (t < 2) drawTextCenteredOutlined(g, '+' + Math.floor(lerp(0, result.win, easeOutCubic(clamp(t / 0.7, 0, 1)))),
+      if (t < 2) drawTextCenteredOutlined(g, '+' + Math.floor(lerp(0, result.win - result.bet, easeOutCubic(clamp(t / 0.7, 0, 1)))),
         SIZE.w / 2, 60, C.yellow, C.redDk, { scale: Math.max(1, Math.round(1 + easeOutBack(clamp(t / 0.4, 0, 1)))) });
     },
   };

@@ -1162,8 +1162,8 @@ def level_result(subject):
                      question_bonus=q_bonus,
                      combo=combo_now, points=pts, double=double, calib=calib, conf=conf, xp=total_xp, timeout=timeout, secs=secs, ref=ref, peek=peek, green=green, total=len(status),
                      percent=total_percent(st, data))
-        from casino import tours_left
-        extra['tours'] = tours_left(conn, uid)
+        from casino import cells, tours_state
+        extra['casino'] = dict(tours_state(conn, uid), cases=cells(n, secs))
         fraud = fraud_reasons(conn, uid)
         if fraud:
             extra['warning'] = FRAUD_WARNING + ' (' + ' · '.join(fraud) + ')'

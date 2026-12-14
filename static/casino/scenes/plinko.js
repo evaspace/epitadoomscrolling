@@ -74,7 +74,7 @@ export function createPlinko({ audio, mults }) {
         g.circle(ball.x, ball.y, 3, C.magenta);
         g.px(ball.x - 1, ball.y - 1, C.white);
       }
-      if (time - shownAt < 2) drawTextCenteredOutlined(g, '+' + result.win, CX, 56, C.yellow, C.redDk, { scale: 3 });
+      if (time - shownAt < 2 && result.win > result.bet) drawTextCenteredOutlined(g, '+' + (result.win - result.bet), CX, 56, C.yellow, C.redDk, { scale: 3 });
     },
   };
 }

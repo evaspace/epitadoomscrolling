@@ -1,7 +1,7 @@
 .cs-machine { margin-top: 24px; max-width: 576px; }
 .cs-aide { margin: 0 0 8px; font-weight: 700; }
 #cs-screen { display: block; width: 100%; background: #111; image-rendering: pixelated; }
-.cs-solde { display: grid; grid-template-columns: 1fr 1fr; margin: 0; background: #111; color: #fff; }
+.cs-solde { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin: 0; background: #111; color: #fff; }
 .cs-solde div { padding: 12px 16px; }
 .cs-solde dt { font-size: 14px; }
 .cs-solde dd { margin: 0; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -19,5 +19,6 @@
 .cs-go[hidden] { display: none; }
 .cs-regles { margin-top: 24px; }
 .cs-regles summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
-.cs-regles p { max-width: 65ch; line-height: 1.5; }
+.cs-regles p { max-width: 65ch; margin: 12px 0; line-height: 1.5; }
 .cs-titre { margin-top: 48px; }
+.cs-regles h3 { margin: 20px 0 8px; font-size: 16px; }

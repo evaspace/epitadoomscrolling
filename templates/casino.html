@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="/static/style.css?v=20261207c">
   {% include "theme.html" %}
   <link rel="stylesheet" href="/static/footer.css?v=20261126p">
-  <link rel="stylesheet" href="/static/niveaux.css?v=50">
-  <link rel="stylesheet" href="/static/casino/casino.css?v=1">
+  <link rel="stylesheet" href="/static/niveaux.css?v=51">
+  <link rel="stylesheet" href="/static/casino/casino.css?v=2">
 </head>
 <body class="lv-page">
 {% set active = 'casino' %}{% include 'nav.html' %}
 <div class="lv-wrap">
   <h1>Casino</h1>
-  <p>Un exercice fini donne {{ tours_exo }} tours, réussi ou raté. Tes points servent de jetons : perdre ici ne change pas ton classement.</p>
+  <p>Remplis la jauge avec tes exercices, réussis ou ratés : {{ jauge_max }} cases donnent {{ lot }} tours. Plus le niveau est haut, plus elle monte vite. Perdre ici ne change pas ton classement.</p>
 
   <nav class="lv-tabs cl-tabs" aria-label="Machine" data-slide="fill">
     {% for key, g in games.items() %}
@@ -24,12 +24,13 @@
     {% endfor %}
   </nav>
 
-  <section class="cs-machine" id="casino" data-game="{{ game }}" data-jetons="{{ jetons }}" data-tours="{{ tours }}" data-complet="{{ complet|int }}" data-plinko='{{ plinko|tojson }}'>
+  <section class="cs-machine" id="casino" data-game="{{ game }}" data-jetons="{{ jetons }}" data-tours="{{ tours }}" data-complet="{{ complet|int }}" data-ferme="{{ ferme|int }}" data-gardes="{{ gardes }}" data-heures="Fermé de {{ fermeture }} h à {{ ouverture }} h. Tes tours sont gardés." data-plinko='{{ plinko|tojson }}'>
     <p class="cs-aide">{{ games[game].aide }}</p>
     <canvas id="cs-screen" role="img" aria-label="Machine {{ games[game].titre }}"></canvas>
     <dl class="cs-solde">
       <div><dt>Jetons</dt><dd id="cs-jetons">{{ jetons }}</dd></div>
       <div><dt>Tours</dt><dd id="cs-tours">{{ tours }}</dd></div>
+      <div><dt>Jauge</dt><dd>{{ jauge }}/{{ jauge_max }}</dd></div>
     </dl>
     <p class="cs-result" id="cs-result" role="status"></p>
     <fieldset class="cs-mises">
@@ -39,7 +40,7 @@
       {% endfor %}
     </fieldset>
     <button class="lv-btn primary cs-go" id="cs-go" type="button">Jouer</button>
-    <a class="lv-btn primary cs-go" id="cs-exo" href="/niveaux" hidden>Faire un exercice (+{{ tours_exo }} tours)</a>
+    <a class="lv-btn primary cs-go" id="cs-exo" href="/niveaux" hidden>Faire un exercice</a>
     <label class="cl-toggle"><input type="checkbox" id="cs-son"> Son</label>
   </section>
 
@@ -59,7 +60,17 @@
     <p>La bille part du haut et tombe au hasard à gauche ou à droite de chaque clou. La case du bas multiplie ta mise.</p>
     {% endif %}
     <p>En moyenne, une machine rend environ 96 jetons sur 100 misés. Les tirages sont faits par le serveur.</p>
-    <p>Un exercice compte à partir de {{ min_secs }} secondes, jusqu'à {{ max_exos }} exercices par jour. Les tours non joués disparaissent à minuit. Les jetons n'ont aucune valeur en argent et ne s'achètent pas.</p>
+    <h3>Remplir la jauge</h3>
+    <table class="st-hist">
+      <thead><tr><th>Exercice</th><th>Cases</th><th>Temps minimum</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Niveaux 1 à {{ steps[0] - 1 }}</th><td>1</td><td>{{ min_secs }} s</td></tr>
+        <tr><th scope="row">Niveaux {{ steps[0] }} à {{ steps[1] - 1 }}</th><td>2</td><td>1 min</td></tr>
+        <tr><th scope="row">Niveau {{ steps[1] }} et plus</th><td>3</td><td>2 min</td></tr>
+      </tbody>
+    </table>
+    <p>Un exercice haut fini plus vite donne moins de cases. Maximum {{ max_tours }} tours gagnés par jour.</p>
+    <p>Tu gardes jusqu'à {{ max_gardes }} tours pour le lendemain, et un exercice les débloque. Le casino ferme de {{ fermeture }} h à {{ ouverture }} h. Les jetons n'ont aucune valeur en argent et ne s'achètent pas.</p>
   </details>
 
   <h2 class="cs-titre" id="classement-casino">Classement casino</h2>
@@ -78,8 +89,8 @@
   {% include 'board.html' %}
   {% endfor %}
 </div>
-<script src="/static/niveaux.js?v=41"></script>
-<script type="module" src="/static/casino/casino.js?v=1"></script>
+<script src="/static/niveaux.js?v=42"></script>
+<script type="module" src="/static/casino/casino.js?v=2"></script>
 {% include 'footer.html' %}
 </body>
 </html>

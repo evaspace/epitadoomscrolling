@@ -3,8 +3,10 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
+from zoneinfo import ZoneInfo
 
 os.environ.setdefault('DB_PATH', os.path.join(tempfile.mkdtemp(), 'test.db'))
 os.environ.update(COOKIE_INSECURE='1', SECRET_KEY='test')
@@ -31,6 +33,11 @@ class Odds(unittest.TestCase):
             self.assertEqual(casino.draw('plinko', 100), ({'dirs': [1] * 8}, 1000))
 
 
+    def test_high_levels_fill_the_gauge_faster_but_need_real_time(self):
+        self.assertEqual([casino.cells(n, 600) for n in (1, 4, 5, 8, 9, 22)], [1, 1, 2, 2, 3, 3])
+        self.assertEqual([casino.cells(15, s) for s in (None, 19, 20, 60, 120)], [0, 0, 1, 2, 3])
+
+
 class Api(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -45,35 +52,66 @@ class Api(unittest.TestCase):
         self.assertTrue(self.c.post('/api/register', json={'username': self.name, 'password': 'secret1'}).get_json())
         with self.c.session_transaction() as sess:
             self.uid = sess['uid']
+        self.clock(0)
 
-    def exos(self, n, secs=60, points=100, at=None):
+    def clock(self, days, hour=12):
+        real = datetime.now(ZoneInfo(levels.TZ)) + timedelta(days=days)
+        patch = mock.patch.object(casino, 'now', return_value=real.replace(hour=hour))
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def state(self):
+        with levels.db() as conn:
+            return casino.tours_state(conn, self.uid)
+
+    def exos(self, n, secs=60, points=100, at=None, level=1):
         with levels.db() as conn:
             for _ in range(n):
                 conn.execute("INSERT INTO exo_log (account_id, subject, level, exo_id, ok, secs, points, at) "
-                             "VALUES (?, 's', 1, 'e', 1, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))", (self.uid, secs, points, at))
+                             "VALUES (?, 's', ?, 'e', 1, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))", (self.uid, level, secs, points, at))
 
     def play(self, game='fruits', bet=10):
         return self.c.post('/api/casino/play', json={'game': game, 'bet': bet})
 
-    def test_no_exercise_no_game(self):
-        self.exos(1, at='2026-01-01 12:00:00')
-        self.exos(1, secs=5)
+    def test_four_cells_are_not_enough(self):
+        self.exos(9, at='2026-01-01 12:00:00')
+        self.exos(9, secs=5)
+        self.exos(4)
+        self.assertEqual((self.state()['tours'], self.state()['jauge']), (0, 4))
         self.assertEqual(self.play().status_code, 409)
 
-    def test_one_exercise_gives_three_games(self):
-        self.exos(1)
+    def test_full_gauge_gives_one_lot(self):
+        self.exos(5)
         with mock.patch.object(casino, 'draw', return_value=({'dirs': []}, 0)):
-            got = [self.play() for _ in range(4)]
-        self.assertEqual([r.status_code for r in got], [200, 200, 200, 409])
-        self.assertEqual((got[2].get_json()['tours'], got[2].get_json()['jetons']), (0, 70))
+            got = [self.play().status_code for _ in range(casino.LOT + 1)]
+        self.assertEqual(got, [200] * casino.LOT + [409])
+
+    def test_two_high_exercises_are_enough(self):
+        self.exos(2, secs=200, level=12)
+        self.assertEqual((self.state()['tours'], self.state()['jauge']), (casino.LOT, 1))
 
     def test_daily_cap(self):
-        self.exos(casino.MAX_EXOS_DAY + 5)
-        with levels.db() as conn:
-            self.assertEqual(casino.tours_left(conn, self.uid), casino.MAX_EXOS_DAY * casino.TOURS_PER_EXO)
+        self.exos(casino.GAUGE * (casino.MAX_LOTS_DAY + 2))
+        self.assertEqual((self.state()['tours'], self.state()['complet']), (casino.LOT * casino.MAX_LOTS_DAY, True))
+
+    def test_kept_for_tomorrow_and_unlocked_by_an_exercise(self):
+        self.exos(casino.GAUGE * 3 + 2)
+        self.clock(1)
+        s = self.state()
+        self.assertEqual((s['tours'], s['gardes'], s['jauge']), (0, casino.MAX_KEPT, 2))
+        tomorrow = (datetime.now(ZoneInfo('UTC')) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')
+        self.exos(1, at=tomorrow)
+        s = self.state()
+        self.assertEqual((s['tours'], s['gardes'], s['jauge']), (casino.MAX_KEPT, 0, 3))
+
+    def test_closed_at_night(self):
+        self.exos(5)
+        for hour, code in ((22, 200), (23, 409), (2, 409), (5, 409), (6, 200)):
+            self.clock(0, hour)
+            self.assertEqual(self.play().status_code, code, hour)
 
     def test_bad_bets(self):
-        self.exos(1)
+        self.exos(5, points=20)
         for bet in (-10, 0, 7, True, '10', 10.0, None, [10]):
             self.assertEqual(self.play(bet=bet).status_code, 400, bet)
         self.assertEqual(self.play(game=['fruits']).status_code, 400)
@@ -81,7 +119,7 @@ class Api(unittest.TestCase):
         self.assertEqual(self.play(bet=500).status_code, 409)
 
     def test_points_and_main_board_do_not_move(self):
-        self.exos(1)
+        self.exos(5, points=20)
         with mock.patch.object(casino, 'draw', return_value=({'dirs': []}, 0)):
             self.play(bet=100)
         with levels.db() as conn:
@@ -89,7 +127,7 @@ class Api(unittest.TestCase):
             self.assertEqual(casino.jetons(conn, self.uid), 0)
 
     def test_board_only_shows_visible_winners(self):
-        self.exos(1)
+        self.exos(5, points=20)
         with mock.patch.object(casino, 'draw', return_value=({'dirs': []}, 400)):
             self.play()
         with levels.db() as conn:

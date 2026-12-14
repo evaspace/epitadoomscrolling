@@ -1,4 +1,5 @@
-from datetime import datetime
+from collections import defaultdict
+from datetime import datetime, timezone
 from itertools import product
 from math import comb
 from secrets import SystemRandom
@@ -12,9 +13,14 @@ bp = Blueprint('casino', __name__)
 rng = SystemRandom()
 
 BETS = (10, 50, 100, 500)
-TOURS_PER_EXO = 3
+START = '2026-12-14'
+GAUGE = 5
+LOT = 15
+MAX_LOTS_DAY = 4
+MAX_KEPT = 30
+LEVEL_STEPS = (5, 9)
 MIN_EXO_SECS = 20
-MAX_EXOS_DAY = 20
+CLOSE_HOUR, OPEN_HOUR = 23, 6
 
 WEIGHTS = {'cherry': 5, 'lemon': 5, 'bell': 4, 'bar': 3, 'seven': 2, 'diamond': 2, 'wild': 1}
 LINES = ((0, 0, 0), (1, 1, 1), (2, 2, 2), (0, 1, 2), (2, 1, 0))
@@ -81,21 +87,43 @@ def draw(game, bet):
     return {'reels': reels, 'lines': [i for i, m in enumerate(mults) if m]}, sum(mults) * bet // len(LINES)
 
 
-def today_start():
-    return levels.period_start('jour', datetime.now(ZoneInfo(levels.TZ)))
+def now():
+    return datetime.now(ZoneInfo(levels.TZ))
 
 
-def tours_left(conn, uid):
-    since = today_start()
-    exos = conn.execute('SELECT COUNT(*) FROM exo_log WHERE account_id=? AND at >= ? AND secs >= ?',
-                        (uid, since, MIN_EXO_SECS)).fetchone()[0]
-    played = conn.execute('SELECT COUNT(*) FROM casino_log WHERE account_id=? AND at >= ?', (uid, since)).fetchone()[0]
-    return max(0, min(exos, MAX_EXOS_DAY) * TOURS_PER_EXO - played)
+def is_closed():
+    return now().hour >= CLOSE_HOUR or now().hour < OPEN_HOUR
 
 
-def day_full(conn, uid):
-    return conn.execute('SELECT COUNT(*) FROM casino_log WHERE account_id=? AND at >= ?',
-                        (uid, today_start())).fetchone()[0] >= MAX_EXOS_DAY * TOURS_PER_EXO
+def cells(level, secs):
+    if not secs or secs < MIN_EXO_SECS:
+        return 0
+    by_level = 1 + sum(level >= n for n in LEVEL_STEPS)
+    return min(by_level, 1 + secs // 60)
+
+
+def local_day(at):
+    return datetime.fromisoformat(at).replace(tzinfo=timezone.utc).astimezone(ZoneInfo(levels.TZ)).date()
+
+
+def tours_state(conn, uid):
+    since = levels.period_start('jour', datetime.fromisoformat(START).replace(tzinfo=ZoneInfo(levels.TZ)))
+    days = defaultdict(lambda: [0, 0])
+    for level, secs, at in conn.execute('SELECT level, secs, at FROM exo_log WHERE account_id=? AND at >= ?', (uid, since)):
+        days[local_day(at)][0] += cells(level, secs)
+    for (at,) in conn.execute('SELECT at FROM casino_log WHERE account_id=? AND at >= ?', (uid, since)):
+        days[local_day(at)][1] += 1
+    today = now().date()
+    days[today]
+    stock = gauge = lots = 0
+    for day in sorted(days):
+        gained, played = days[day]
+        stock = min(stock, MAX_KEPT)
+        lots = min((gauge + gained) // GAUGE, MAX_LOTS_DAY)
+        gauge = (gauge + gained) % GAUGE
+        stock = max(0, stock + lots * LOT - played)
+    return {'tours': stock if days[today][0] else 0, 'gardes': 0 if days[today][0] else min(stock, MAX_KEPT),
+            'jauge': gauge, 'jauge_max': GAUGE, 'complet': lots >= MAX_LOTS_DAY, 'ferme': is_closed()}
 
 
 def jetons(conn, uid):
@@ -117,11 +145,12 @@ def casino_page():
     period = request.args.get('p') if request.args.get('p') in levels.PERIODS else 'semaine'
     uid = session['uid']
     with levels.db() as conn:
-        raw = boards(conn, levels.period_start(period, datetime.now(ZoneInfo(levels.TZ))))
+        raw = boards(conn, levels.period_start(period, now()))
         visible = conn.execute('SELECT leaderboard FROM account WHERE id=?', (uid,)).fetchone()[0]
-        state = {'jetons': jetons(conn, uid), 'tours': tours_left(conn, uid), 'complet': day_full(conn, uid)}
+        state = {'jetons': jetons(conn, uid), **tours_state(conn, uid)}
     return render_template('casino.html', games=GAMES, game=game, machine=SLOTS.get(game), plinko=PLINKO, bets=BETS,
-                           tours_exo=TOURS_PER_EXO, min_secs=MIN_EXO_SECS, max_exos=MAX_EXOS_DAY,
+                           lot=LOT, min_secs=MIN_EXO_SECS, max_tours=LOT * MAX_LOTS_DAY, max_gardes=MAX_KEPT,
+                           steps=LEVEL_STEPS, fermeture=CLOSE_HOUR, ouverture=OPEN_HOUR,
                            boards={k: levels.ranked_board(rows, uid) for k, rows in raw.items()},
                            periods=levels.PERIODS, period=period, visible=visible, **state)
 
@@ -134,13 +163,14 @@ def play():
     game, bet, uid = body.get('game'), body.get('bet'), session['uid']
     if not isinstance(game, str) or game not in GAMES or type(bet) is not int or bet not in BETS:
         return jsonify(error='mise ou machine inconnue'), 400
+    if is_closed():
+        return jsonify(error=f'Casino fermé de {CLOSE_HOUR} h à {OPEN_HOUR} h'), 409
     with levels.db() as conn:
         conn.execute('BEGIN IMMEDIATE')
-        if not tours_left(conn, uid):
+        if not tours_state(conn, uid)['tours']:
             return jsonify(error='Plus de tour : fais un exercice pour rejouer'), 409
         if jetons(conn, uid) < bet:
             return jsonify(error='Pas assez de jetons pour cette mise'), 409
         result, win = draw(game, bet)
         conn.execute('INSERT INTO casino_log (account_id, game, bet, win) VALUES (?, ?, ?, ?)', (uid, game, bet, win))
-        return jsonify(**result, bet=bet, win=win, jetons=jetons(conn, uid), tours=tours_left(conn, uid),
-                       complet=day_full(conn, uid))
+        return jsonify(**result, bet=bet, win=win, jetons=jetons(conn, uid), **tours_state(conn, uid))

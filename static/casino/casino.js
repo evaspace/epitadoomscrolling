@@ -8,7 +8,7 @@ const root = $('casino'), canvas = $('cs-screen'), go = $('cs-go'), out = $('cs-
 const bets = [...document.querySelectorAll('input[name="mise"]')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const game = root.dataset.game;
-const state = { jetons: +root.dataset.jetons, tours: +root.dataset.tours, complet: root.dataset.complet === '1' };
+const state = { jetons: +root.dataset.jetons, tours: +root.dataset.tours, complet: root.dataset.complet === '1', ferme: root.dataset.ferme === '1', gardes: +root.dataset.gardes };
 let busy = false;
 
 const real = createAudio();
@@ -38,11 +38,15 @@ function refresh() {
   for (const b of bets) b.disabled = busy || +b.value > state.jetons;
   const chosen = bets.find((b) => b.checked);
   if (!busy && chosen.disabled) (bets.filter((b) => !b.disabled).pop() || bets[0]).checked = true;
-  const stop = !busy && (!state.tours || bets.every((b) => b.disabled));
+  const stop = !busy && (state.ferme || !state.tours || bets.every((b) => b.disabled));
   go.hidden = stop;
   go.disabled = busy;
-  $('cs-exo').hidden = !stop || state.complet;
-  if (stop && state.complet) out.textContent = [out.textContent, 'Maximum du jour atteint, retour demain.'].filter(Boolean).join(' ');
+  $('cs-exo').hidden = !stop || state.ferme || (state.complet && !state.tours);
+  if (!stop) return;
+  const why = state.ferme ? root.dataset.heures
+    : state.gardes ? `${state.gardes} tours gardés : un exercice les débloque.`
+      : state.complet && !state.tours ? 'Maximum du jour atteint, retour demain.' : '';
+  out.textContent = [out.textContent, why].filter(Boolean).join(' ');
 }
 
 async function play() {
@@ -69,9 +73,9 @@ async function play() {
   const done = scene.play(data);
   if (calm) for (let i = 0; i < 400; i++) scene.update(1 / 60);
   await done;
-  Object.assign(state, { jetons: data.jetons, tours: data.tours, complet: data.complet });
-  out.textContent = data.win > bet ? `Gagné : ${data.win} jetons pour ${bet} misés`
-    : data.win ? `${data.win} jetons rendus sur ${bet} misés` : `Perdu : ${bet} jetons`;
+  Object.assign(state, data);
+  const net = data.win - bet;
+  out.textContent = net > 0 ? `Gagné : ${net} jetons` : net ? `Perdu : ${-net} jetons` : 'Mise rendue';
   busy = false;
   refresh();
 }
